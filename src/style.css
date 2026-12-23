@@ -117,27 +117,35 @@ footer {
 }
 
 /* Card grid: 1 column on phones, 2 on tablets, 4 on desktops. */
-main {
+.course-grid {
     display: grid;
     gap: 1rem;
     grid-template-columns: 1fr;
+    /* Only the opened card grows; its neighbors keep their height. */
+    align-items: start;
 }
 
 @media (min-width: 640px) {
-    main {
+    .course-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (min-width: 1024px) {
-    main {
+    .course-grid {
         grid-template-columns: repeat(4, 1fr);
     }
 }
 
-/* Only the opened card grows; its neighbors keep their height. */
-main {
-    align-items: start;
+/* Heading block at the top of a page. */
+.page-head {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1rem 0 2rem;
+}
+
+.page-head p {
+    color: var(--muted);
 }
 
 .topic-toggle {
@@ -203,8 +211,29 @@ main {
     gap: 0.75rem;
 }
 
-.topic-card.is-open .lessons {
+.topic-card.is-open .lessons,
+.lessons.is-visible {
     display: grid;
+}
+
+.lessons.is-visible {
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+    gap: 1.25rem;
+}
+
+.card-more {
+    display: none;
+}
+
+.topic-card.is-open .card-more {
+    display: block;
+}
+
+.course-link {
+    color: var(--accent);
+    font-weight: 500;
 }
 
 .lessons li {
@@ -259,25 +288,31 @@ main {
     font-size: 0.75rem;
 }
 
-.lesson-link {
-    justify-self: start;
-    padding: 0.25rem 0.625rem;
-    border: 1px solid var(--accent);
-    border-radius: var(--radius);
-    color: var(--accent);
-    font-size: 0.875rem;
-    font-weight: 500;
+.lesson-title {
+    color: var(--text);
+    font-weight: 600;
     text-decoration: none;
 }
 
-.lesson-link:hover {
-    background: var(--accent);
-    color: var(--bg);
+.lesson-title:hover {
+    color: var(--accent);
+    text-decoration: underline;
 }
 
-.lesson-link:focus-visible {
+.lesson-title:focus-visible,
+.course-link:focus-visible,
+.lesson-nav a:focus-visible,
+.lesson-pager a:focus-visible,
+.start-btn:focus-visible,
+.breadcrumb a:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
+    border-radius: var(--radius);
+}
+
+.tag-accent {
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
 /* Top bar: brand on the left, theme toggle on the right. */
@@ -382,4 +417,120 @@ main {
 .lesson-meta {
     font-family: ui-monospace, "JetBrains Mono", monospace;
     font-size: 0.75rem;
+}
+
+/* Lesson page: course outline on the side (wide screens), the lesson text beside it. */
+.lesson-layout {
+    display: grid;
+    gap: 2rem;
+}
+
+@media (min-width: 900px) {
+    .lesson-layout {
+        grid-template-columns: 16rem minmax(0, 1fr);
+        align-items: start;
+    }
+}
+
+.lesson-nav {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.lesson-nav-title a {
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    text-decoration: none;
+}
+
+.lesson-nav ol {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lesson-nav li a {
+    display: block;
+    padding: 0.25rem 0.5rem;
+    border-left: 2px solid transparent;
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.lesson-nav li a:hover {
+    color: var(--text);
+}
+
+.lesson-nav li a[aria-current="page"] {
+    border-left-color: var(--accent);
+    color: var(--text);
+    font-weight: 600;
+}
+
+.lesson-article {
+    display: grid;
+    gap: 1rem;
+    max-width: 42rem;
+}
+
+.lesson-article h1 {
+    font-size: 2.5rem;
+}
+
+.lesson-article p {
+    font-size: 1.0625rem;
+}
+
+.takeaway {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+}
+
+.takeaway p {
+    font-size: 1rem;
+}
+
+.start-btn {
+    justify-self: start;
+    padding: 0.625rem 1rem;
+    background: var(--accent);
+    border-radius: var(--radius);
+    color: var(--bg);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.start-btn:hover {
+    opacity: 0.9;
+}
+
+.lesson-pager {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.lesson-pager a {
+    color: var(--accent);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.lesson-pager a:hover {
+    text-decoration: underline;
 }
