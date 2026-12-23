@@ -2,6 +2,113 @@
     box-sizing: border-box;
 }
 
-body {
+/* Five colors only: background, elevated surface, text, muted text, accent. */
+:root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --text: #18181b;
+    --muted: #5b5b63;
+    --accent: #c2410c;
+    --border: #e5e7eb;
 
+    --font-display: "Instrument Serif", Georgia, serif;
+    --font-body: "Geist", system-ui, sans-serif;
+    --radius: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0c0c0d;
+        --surface: #141416;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --accent: #fb923c;
+        --border: #27272a;
+    }
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+h1,
+h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+h1 {
+    font-size: 3rem;
+}
+
+h2 {
+    font-size: 1.75rem;
+}
+
+p {
+    margin: 0;
+}
+
+header,
+main,
+footer {
+    width: min(100% - 4rem, 68rem);
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+header {
+    display: grid;
+    gap: 0.5rem;
+    padding-top: 3rem;
+}
+
+header p,
+footer p {
+    color: var(--muted);
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+    font-size: 0.875rem;
+}
+
+.topic-card {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.topic-card p {
+    color: var(--muted);
+}
+
+/* Card grid: 1 column on phones, 2 on tablets, 4 on desktops. */
+main {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+    main {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    main {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }

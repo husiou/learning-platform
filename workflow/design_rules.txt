@@ -1,0 +1,29 @@
+TheLearningTank - Design Rules (strict)
+
+Decisions: light/dark follows the OS, ONE accent color for the whole site (no
+per-topic colors), audience is any age, final lessons are interactive.
+
+Banned
+- No purple, indigo or neon-blue gradients.
+- No glassmorphism (backdrop-blur, translucent cards).
+- No generic SaaS landing layouts (3-column icon feature grids, floating hero
+  mockups, pill badges above headlines).
+- No default Inter or Roboto.
+- No filler copy ("Elevate your workflow", "Unleash the power of...").
+
+Color and surfaces
+- Exactly 5 colors: background, elevated surface, primary text, muted text,
+  one sharp accent.
+- Structure comes from 1px solid borders (#E5E7EB light, #27272A dark), not
+  heavy drop shadows.
+
+Type and spacing
+- Expressive display font (Instrument Serif / Space Grotesk / Syne) paired with
+  a clean geometric or mono font (Plus Jakarta Sans / Geist / JetBrains Mono).
+- Generous outer padding (2rem-3rem), tight grouping inside components (0.5rem-0.75rem).
+- Left-align text. Center only short labels or isolated metrics.
+
+Layout and restraint
+- Information density and utility over decoration.
+- Border radius subtle: max 6px (circles only for circular elements).
+- Every icon or animation must serve a function.
