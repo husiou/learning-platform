@@ -17,7 +17,7 @@ Phase 2 — JavaScript basics
 [x] CLAUDE Interactive timeline lesson "Make a basic cut" (lessons/video-cut.html)
 
 Phase 3 — React + Vite
-[ ] CLAUDE Set up Vite + React project, move existing content over, explain the files
+[x] CLAUDE Set up Vite + React project, move existing content over, explain the files (workflow/vite_setup.txt)
 [ ] YOU    Write first components: TopicCard, TopicList
 [ ] YOU    Pass topic data with props
 [ ] CLAUDE Add React Router with a page per topic (/topics/hardware etc.)
