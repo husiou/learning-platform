@@ -3,7 +3,6 @@
 /* style.css makes every <main> a 4-column grid; lessons are one column. */
 main.lesson {
     display: block;
-    max-width: 52rem;
 }
 
 main.lesson > section + section {
