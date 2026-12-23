@@ -26,6 +26,12 @@ function createCard(topic) {
         const summary = document.createElement("span");
         summary.textContent = sub.summary;
         item.append(name, summary);
+        if (sub.lesson) {
+            const link = document.createElement("a");
+            link.href = sub.lesson;
+            link.textContent = "Try the interactive lesson";
+            item.append(link);
+        }
         list.append(item);
     }
 
