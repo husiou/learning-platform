@@ -41,6 +41,12 @@ const VideoCutLogic = (() => {
         });
     }
 
+    // The source position shown at timeline `time`, or null past the end.
+    function sourceTimeAt(clips, time) {
+        const hit = layout(clips).find((slot) => time >= slot.from && time < slot.to);
+        return hit ? hit.clip.start + (time - hit.from) : null;
+    }
+
     // Cuts the clip under `time` (timeline tenths) in two. Returns a new array;
     // returns the same array if `time` is not strictly inside a clip.
     function split(clips, time) {
@@ -98,7 +104,7 @@ const VideoCutLogic = (() => {
         return { passed: messages.length === 0, messages };
     }
 
-    return { SOURCE_LENGTH, TOLERANCE, SCENES, initialClips, totalLength, layout, split, deleteClip, check };
+    return { SOURCE_LENGTH, TOLERANCE, SCENES, initialClips, totalLength, layout, sourceTimeAt, split, deleteClip, check };
 })();
 
 // Lets Vitest import it later without changing how the browser loads it.

@@ -8,6 +8,10 @@ const state = {
 };
 
 const trackEl = document.querySelector("#track");
+const playheadEl = document.querySelector("#playhead");
+const playheadInput = document.querySelector("#playhead-input");
+const monitorTime = document.querySelector("#monitor-time");
+const monitorScene = document.querySelector("#monitor-scene");
 
 function formatTime(tenths) {
     return `${Math.floor(tenths / 10)}.${tenths % 10}s`;
@@ -54,4 +58,28 @@ function renderTrack() {
     }
 }
 
-renderTrack();
+function renderPlayhead() {
+    const total = VideoCutLogic.totalLength(state.clips);
+    state.playhead = Math.min(state.playhead, total);
+
+    playheadInput.max = String(total);
+    playheadInput.value = String(state.playhead);
+    playheadEl.style.left = `${(state.playhead / VideoCutLogic.SOURCE_LENGTH) * 100}%`;
+
+    monitorTime.textContent = formatTime(state.playhead);
+    const source = VideoCutLogic.sourceTimeAt(state.clips, state.playhead);
+    const scene = VideoCutLogic.SCENES.find((s) => source !== null && source >= s.start && source < s.end);
+    monitorScene.textContent = scene ? scene.label : "End of edit";
+}
+
+playheadInput.addEventListener("input", () => {
+    state.playhead = Number(playheadInput.value);
+    renderPlayhead();
+});
+
+function render() {
+    renderTrack();
+    renderPlayhead();
+}
+
+render();
