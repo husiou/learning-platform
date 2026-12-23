@@ -22,40 +22,66 @@
         <main class="lesson">
             <section class="brief">
                 <h2>The goal</h2>
-                <p>This 20 second clip has a silent start and a flub. Cut the dead air and the flub out, and keep both highlights whole. The intro is your call.</p>
-                <ol>
-                    <li>Move the playhead to where a cut should go.</li>
-                    <li>Press <strong>Split at playhead</strong>.</li>
-                    <li>Select the piece you don't want and press <strong>Delete</strong>. The gap closes by itself.</li>
-                    <li>Press <strong>Check my edit</strong>.</li>
-                </ol>
+                <p>This 20 second clip has a silent start and a flub. Cut out the dead air and the flub, and keep both highlights whole. The intro is your call.</p>
+                <p class="steps">Drag the playhead to a cut point, <strong>Split</strong>, select the piece you don't want, <strong>Delete</strong> (the gap closes by itself), then <strong>Check my edit</strong>.</p>
             </section>
 
             <section class="editor" aria-labelledby="editor-title">
-                <h2 id="editor-title">Timeline</h2>
+                <h2 id="editor-title" class="sr-only">Video editor</h2>
 
-                <div class="monitor" id="monitor">
-                    <span class="monitor-time" id="monitor-time">0.0s</span>
-                    <span class="monitor-scene" id="monitor-scene"></span>
+                <div class="preview-area">
+                    <div class="preview" id="preview">
+                        <p class="preview-scene" id="monitor-scene"></p>
+                        <p class="preview-source" id="monitor-source"></p>
+                    </div>
+                    <div class="transport">
+                        <button type="button" id="play-btn" class="icon-btn" aria-label="Play">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon" d="M7 4l13 8-13 8z"></path></svg>
+                        </button>
+                        <span class="timecode" id="monitor-time">00:00.0</span>
+                        <span class="timecode-total" id="monitor-total">/ 00:20.0</span>
+                    </div>
+                </div>
+
+                <div class="toolbar" role="toolbar" aria-label="Editing tools">
+                    <button type="button" id="split-btn" class="tool" title="Split at playhead (S)">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 6H4v12h4M16 6h4v12h-4"></path></svg>
+                        <span>Split</span>
+                    </button>
+                    <button type="button" id="delete-btn" class="tool" title="Delete selected clip (Delete)" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg>
+                        <span>Delete</span>
+                    </button>
+                    <button type="button" id="undo-btn" class="tool" title="Undo (Ctrl+Z)" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"></path></svg>
+                        <span>Undo</span>
+                    </button>
+                    <button type="button" id="reset-btn" class="tool" title="Start over">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"></path></svg>
+                        <span>Reset</span>
+                    </button>
+                    <button type="button" id="check-btn" class="check">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                        <span>Check my edit</span>
+                    </button>
                 </div>
 
                 <div class="timeline" id="timeline">
-                    <div class="track" id="track" role="group" aria-label="Clips on the timeline"></div>
-                    <div class="playhead" id="playhead" aria-hidden="true"></div>
-                </div>
-
-                <label class="scrub" for="playhead-input">Playhead</label>
-                <input type="range" id="playhead-input" min="0" max="200" step="1" value="0">
-
-                <div class="controls">
-                    <button type="button" id="split-btn">Split at playhead</button>
-                    <button type="button" id="delete-btn" disabled>Delete selected</button>
-                    <button type="button" id="undo-btn" disabled>Undo</button>
-                    <button type="button" id="reset-btn">Reset</button>
-                    <button type="button" id="check-btn" class="primary">Check my edit</button>
+                    <div class="gutter">
+                        <div class="gutter-ruler"></div>
+                        <div class="gutter-track">Video</div>
+                    </div>
+                    <div class="lane-area" id="lane-area">
+                        <div class="ruler" id="ruler" role="slider" tabindex="0" aria-label="Playhead position"
+                             aria-valuemin="0" aria-valuemax="200" aria-valuenow="0" aria-valuetext="0.0s"></div>
+                        <div class="track" id="track" role="group" aria-label="Clips on the timeline"></div>
+                        <div class="playhead" id="playhead" aria-hidden="true"><span class="playhead-head"></span></div>
+                    </div>
                 </div>
 
                 <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+                <p class="shortcuts">Shortcuts: Space play/pause, S split, Delete remove, Ctrl+Z undo, arrow keys move the playhead (when the ruler is focused).</p>
             </section>
 
             <noscript>Turn on JavaScript to use the timeline.</noscript>
