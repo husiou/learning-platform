@@ -58,9 +58,9 @@ p {
 header,
 main,
 footer {
-    max-width: 72rem;
+    width: min(100% - 4rem, 68rem);
     margin: 0 auto;
-    padding: 2rem;
+    padding: 2rem 0;
 }
 
 header {
