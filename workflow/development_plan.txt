@@ -1,0 +1,14 @@
+Development Plan
+
+Approach: a mix. The first time a concept comes up, YOU write the code
+(Claude hints and reviews). Repetitive work, setup and tooling go to CLAUDE,
+with an explanation of what it did and why.
+
+Workflow
+- One task at a time from tasks.txt.
+- Claude works on a claude/<topic> branch; you review, then merge.
+- You can work on main or your own branch; pull before starting.
+- Start a fresh Claude session per task (saves usage); point it at tasks.txt.
+
+Order: HTML/CSS -> JavaScript -> React + Vite -> tests + deploy -> quizzes.
+See tasks.txt for the checklist and technologies.txt for why each tool.

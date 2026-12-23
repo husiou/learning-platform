@@ -1,0 +1,35 @@
+Learning Platform — Tasks
+(YOU = you write it, CLAUDE = Claude does it on a branch for you to review)
+Mark done with [x].
+
+Phase 1 — Plain HTML/CSS (learn the basics)
+[x] CLAUDE Fix index.html line 5: viewport meta -> content="width=device-width, initial-scale=1.0"
+[x] CLAUDE Fix index.html line 6: rel=""stylesheet" -> rel="stylesheet"
+[ ] YOU    Wrap each topic (h2 + p) in a <section class="topic-card">; add <header>, <main>, <footer>
+[ ] YOU    style.css: fonts, colors, spacing; lay out the 4 cards with CSS grid
+[ ] YOU    Make it responsive: 1 column on phone, 2 on tablet, 4 on desktop (media queries)
+[ ] CLAUDE Review your HTML/CSS for accessibility (contrast, headings, alt text)
+
+Phase 2 — JavaScript basics
+[ ] YOU    Click a topic card -> show its subtopics (DOM events, classList)
+[ ] YOU    Store topics as a JS array of objects and render the cards from it
+[ ] CLAUDE Explain + review: arrays/objects, functions, events
+
+Phase 3 — React + Vite
+[ ] CLAUDE Set up Vite + React project, move existing content over, explain the files
+[ ] YOU    Write first components: TopicCard, TopicList
+[ ] YOU    Pass topic data with props
+[ ] CLAUDE Add React Router with a page per topic (/topics/hardware etc.)
+[ ] YOU    Build one lesson page layout yourself
+[ ] CLAUDE Fill remaining lesson content using your layout
+
+Phase 4 — Quality + publish
+[ ] CLAUDE Set up Vitest + one example test; YOU write the next test
+[ ] CLAUDE Deploy to Vercel so others can try it
+[ ] CLAUDE GitHub Action that runs tests on each push
+
+Phase 5 — Quizzes (later)
+[ ] YOU    Quiz logic: check answers, score (core logic = yours)
+[ ] CLAUDE Quiz UI polish and question content
+
+Later (after MVP): TypeScript, saved progress (backend + database + login), assignments.
