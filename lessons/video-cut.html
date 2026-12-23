@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../src/style.css">
+        <link rel="stylesheet" href="../src/lesson.css">
+        <meta name="description" content="Practice a basic cut on a simulated timeline: remove dead air and a flub, keep the highlights.">
+        <title>Make a basic cut - TheLearningTank</title>
+    </head>
+
+    <body>
+        <header>
+            <p><a href="../index.html">&larr; All topics</a></p>
+            <h1>Make a basic cut</h1>
+            <p>Content Creation &middot; Video editing basics</p>
+        </header>
+
+        <main class="lesson">
+            <section class="brief">
+                <h2>The goal</h2>
+                <p>This 20 second clip has a silent start and a flub. Cut the dead air and the flub out, and keep both highlights whole. The intro is your call.</p>
+                <ol>
+                    <li>Move the playhead to where a cut should go.</li>
+                    <li>Press <strong>Split at playhead</strong>.</li>
+                    <li>Select the piece you don't want and press <strong>Delete</strong>. The gap closes by itself.</li>
+                    <li>Press <strong>Check my edit</strong>.</li>
+                </ol>
+            </section>
+
+            <section class="editor" aria-labelledby="editor-title">
+                <h2 id="editor-title">Timeline</h2>
+
+                <div class="monitor" id="monitor">
+                    <span class="monitor-time" id="monitor-time">0.0s</span>
+                    <span class="monitor-scene" id="monitor-scene"></span>
+                </div>
+
+                <div class="timeline" id="timeline">
+                    <div class="track" id="track" role="group" aria-label="Clips on the timeline"></div>
+                    <div class="playhead" id="playhead" aria-hidden="true"></div>
+                </div>
+
+                <label class="scrub" for="playhead-input">Playhead</label>
+                <input type="range" id="playhead-input" min="0" max="200" step="1" value="0">
+
+                <div class="controls">
+                    <button type="button" id="split-btn">Split at playhead</button>
+                    <button type="button" id="delete-btn" disabled>Delete selected</button>
+                    <button type="button" id="undo-btn" disabled>Undo</button>
+                    <button type="button" id="reset-btn">Reset</button>
+                    <button type="button" id="check-btn" class="primary">Check my edit</button>
+                </div>
+
+                <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+            </section>
+
+            <noscript>Turn on JavaScript to use the timeline.</noscript>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 TheLearningTank</p>
+        </footer>
+        <script src="../src/lessons/video-cut-logic.js"></script>
+        <script src="../src/lessons/video-cut.js"></script>
+    </body>
+</html>

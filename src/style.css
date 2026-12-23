@@ -164,3 +164,14 @@ main {
     color: var(--muted);
     font-size: 0.875rem;
 }
+
+.subtopics a {
+    color: var(--accent);
+    font-size: 0.875rem;
+}
+
+.subtopics a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: var(--radius);
+}
