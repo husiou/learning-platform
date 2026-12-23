@@ -28,7 +28,7 @@ Phase 4 — Quality + publish
 [x] CLAUDE Set up Vitest + one example test (tests/video-cut-logic.test.js)
 [ ] YOU    Write the next Vitest test (ideas: deleteClip, or check() with dead air left)
 [ ] CLAUDE Deploy to Vercel so others can try it
-[ ] CLAUDE GitHub Action that runs tests on each push
+[x] CLAUDE GitHub Action that runs tests on each push (.github/workflows/test.yml)
 
 Phase 5 — Quizzes (later)
 [ ] YOU    Quiz logic: check answers, score (core logic = yours)
