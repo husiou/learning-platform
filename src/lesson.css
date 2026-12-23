@@ -9,9 +9,6 @@ main.lesson > section + section {
     margin-top: 2rem;
 }
 
-header a {
-    color: var(--accent);
-}
 
 .sr-only {
     position: absolute;

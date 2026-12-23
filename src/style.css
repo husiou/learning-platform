@@ -4,6 +4,7 @@
 
 /* Five colors only: background, elevated surface, text, muted text, accent. */
 :root {
+    color-scheme: light;
     --bg: #fafaf9;
     --surface: #ffffff;
     --text: #18181b;
@@ -16,8 +17,20 @@
     --radius: 6px;
 }
 
+/* theme.js sets data-theme. Without JavaScript the OS setting still applies. */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0c0c0d;
+    --surface: #141416;
+    --text: #f4f4f5;
+    --muted: #a1a1aa;
+    --accent: #fb923c;
+    --border: #27272a;
+}
+
 @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme]) {
+        color-scheme: dark;
         --bg: #0c0c0d;
         --surface: #141416;
         --text: #f4f4f5;
@@ -90,8 +103,17 @@ footer {
     border-radius: var(--radius);
 }
 
+.topic-card:hover {
+    border-color: var(--muted);
+}
+
 .topic-card p {
     color: var(--muted);
+}
+
+.course-meta {
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: 0.75rem;
 }
 
 /* Card grid: 1 column on phones, 2 on tablets, 4 on desktops. */
@@ -119,6 +141,11 @@ main {
 }
 
 .topic-toggle {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
     padding: 0;
     border: 0;
     background: none;
@@ -132,17 +159,42 @@ main {
     color: var(--accent);
 }
 
-.topic-toggle:focus-visible {
+.topic-toggle:focus-visible,
+.theme-toggle:focus-visible,
+.brand:focus-visible,
+.topbar a:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
     border-radius: var(--radius);
+}
+
+.chevron {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .chevron {
+        transition: transform 0.15s;
+    }
+}
+
+.topic-card.is-open .chevron {
+    transform: rotate(180deg);
 }
 
 .topic-card.is-open {
     border-color: var(--accent);
 }
 
-.subtopics {
+/* The course outline: numbered lessons joined by a line, like a path through the course. */
+.lessons {
     display: none;
     margin: 0.5rem 0 0;
     padding: 0.75rem 0 0;
@@ -151,27 +203,183 @@ main {
     gap: 0.75rem;
 }
 
-.topic-card.is-open .subtopics {
+.topic-card.is-open .lessons {
     display: grid;
 }
 
-.subtopics li {
+.lessons li {
+    position: relative;
     display: grid;
-    gap: 0.25rem;
+    grid-template-columns: 1.75rem 1fr;
+    column-gap: 0.75rem;
+    row-gap: 0.25rem;
 }
 
-.subtopics span {
+.lessons li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 1.75rem;
+    bottom: -0.75rem;
+    left: 0.875rem;
+    width: 1px;
+    background: var(--border);
+}
+
+.step {
+    display: grid;
+    grid-row: span 3;
+    place-items: center;
+    align-self: start;
+    width: 1.75rem;
+    height: 1.75rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--muted);
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: 0.75rem;
+}
+
+.lessons li.has-lesson .step {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.lessons span:not(.step):not(.tag) {
     color: var(--muted);
     font-size: 0.875rem;
 }
 
-.subtopics a {
+.tag {
+    justify-self: start;
+    padding: 0 0.375rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.lesson-link {
+    justify-self: start;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
     color: var(--accent);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.lesson-link:hover {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+.lesson-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Top bar: brand on the left, theme toggle on the right. */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    width: min(100% - 4rem, 68rem);
+    margin: 0 auto;
+    padding: 0.75rem 0;
+}
+
+.brand {
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.topnav {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.topnav a:not(.brand) {
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.topnav a:not(.brand):hover {
+    color: var(--accent);
+}
+
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    background: none;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.theme-toggle[hidden] {
+    display: none;
+}
+
+.theme-toggle svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Shows the icon for the theme you would switch TO. */
+.theme-toggle .icon-sun {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+    display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+    display: none;
+}
+
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     font-size: 0.875rem;
 }
 
-.subtopics a:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-    border-radius: var(--radius);
+.breadcrumb a {
+    color: var(--accent);
+}
+
+.lesson-meta {
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: 0.75rem;
 }
