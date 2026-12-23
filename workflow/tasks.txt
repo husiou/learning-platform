@@ -13,7 +13,7 @@ Phase 1 — Plain HTML/CSS (learn the basics)
 Phase 2 — JavaScript basics
 [x] YOU    Click a topic card -> show its subtopics (DOM events, classList)
 [x] YOU    Store topics as a JS array of objects and render the cards from it
-[ ] CLAUDE Explain + review: arrays/objects, functions, events
+[x] CLAUDE Explain + review: arrays/objects, functions, events (workflow/phase2_review.txt)
 [x] CLAUDE Interactive timeline lesson "Make a basic cut" (lessons/video-cut.html)
 
 Phase 3 — React + Vite
