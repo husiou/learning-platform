@@ -21,3 +21,7 @@ eventually could have quizzes, assignments like khan academy
 data backend could be stored for progress eventually
 
 and way down the road could have ads on side from adsense just like miniclip games stuff like that
+## Contributors
+
+- husiou
+- Claude (AI assistant), interactive timeline lesson, editor and course UI
