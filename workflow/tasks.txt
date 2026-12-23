@@ -3,8 +3,8 @@ Learning Platform — Tasks
 Mark done with [x].
 
 Phase 1 — Plain HTML/CSS (learn the basics)
-[ ] YOU    Fix index.html line 5: viewport meta -> content="width=device-width, initial-scale=1.0"
-[ ] YOU    Fix index.html line 6: rel=""stylesheet" -> rel="stylesheet"
+[x] CLAUDE Fix index.html line 5: viewport meta -> content="width=device-width, initial-scale=1.0"
+[x] CLAUDE Fix index.html line 6: rel=""stylesheet" -> rel="stylesheet"
 [ ] YOU    Wrap each topic (h2 + p) in a <section class="topic-card">; add <header>, <main>, <footer>
 [ ] YOU    style.css: fonts, colors, spacing; lay out the 4 cards with CSS grid
 [ ] YOU    Make it responsive: 1 column on phone, 2 on tablet, 4 on desktop (media queries)
