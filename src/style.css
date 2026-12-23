@@ -93,3 +93,22 @@ footer {
 .topic-card p {
     color: var(--muted);
 }
+
+/* Card grid: 1 column on phones, 2 on tablets, 4 on desktops. */
+main {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+    main {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    main {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
