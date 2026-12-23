@@ -6,9 +6,9 @@ Phase 1 — Plain HTML/CSS (learn the basics)
 [x] CLAUDE Fix index.html line 5: viewport meta -> content="width=device-width, initial-scale=1.0"
 [x] CLAUDE Fix index.html line 6: rel=""stylesheet" -> rel="stylesheet"
 [x] YOU    Wrap each topic (h2 + p) in a <section class="topic-card">; add <header>, <main>, <footer>
-[ ] YOU    style.css: fonts, colors, spacing; lay out the 4 cards with CSS grid
-[ ] YOU    Make it responsive: 1 column on phone, 2 on tablet, 4 on desktop (media queries)
-[ ] CLAUDE Review your HTML/CSS for accessibility (contrast, headings, alt text)
+[x] YOU    style.css: fonts, colors, spacing; lay out the 4 cards with CSS grid
+[x] YOU    Make it responsive: 1 column on phone, 2 on tablet, 4 on desktop (media queries)
+[x] CLAUDE Review your HTML/CSS for accessibility (contrast, headings, alt text)
 
 Phase 2 — JavaScript basics
 [ ] YOU    Click a topic card -> show its subtopics (DOM events, classList)

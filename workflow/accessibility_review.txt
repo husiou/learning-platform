@@ -1,0 +1,16 @@
+Accessibility review - Phase 1 (HTML/CSS)
+
+Checked
+- Contrast (WCAG AA needs 4.5:1 for body text):
+    light: text 17.0, muted 6.4 (6.7 on cards), accent 5.0
+    dark:  text 17.8, muted 7.6 (7.2 on cards), accent 8.6
+- Headings: one h1, then h2 per topic, no skipped levels.
+- Landmarks: header, main, footer present; html lang="en" set.
+- No images yet, so no alt text needed.
+- Layout: no horizontal scroll at 390, 768 or 1280px; follows OS dark mode.
+
+To do when it becomes relevant
+- Cards will become clickable in Phase 2: use a real <a> or <button> (not a
+  div), add a visible :focus-visible outline in the accent color.
+- Add a skip-to-content link once there is a nav bar.
+- Respect prefers-reduced-motion if any animation is added.
