@@ -1,4 +1,4 @@
-// Pure logic for the "Make a basic cut" lesson. No DOM, so it can be tested later (Vitest, Phase 4).
+// Pure logic for the "Make a basic cut" lesson. No DOM, so it can be tested with Vitest (Phase 4).
 // All times are whole tenths of a second (200 = 20.0s) to avoid floating point errors.
 // A clip is { id, start, end } where start/end are positions in the SOURCE footage.
 // Clips sit back to back on the timeline, so deleting one closes the gap (ripple).
@@ -107,7 +107,4 @@ const VideoCutLogic = (() => {
     return { SOURCE_LENGTH, TOLERANCE, SCENES, initialClips, totalLength, layout, sourceTimeAt, split, deleteClip, check };
 })();
 
-// Lets Vitest import it later without changing how the browser loads it.
-if (typeof module !== "undefined") {
-    module.exports = VideoCutLogic;
-}
+export default VideoCutLogic;

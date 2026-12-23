@@ -1,3 +1,5 @@
+import VideoCutLogic from "./video-cut-logic.js";
+
 // DOM wiring for the "Make a basic cut" lesson. The rules live in video-cut-logic.js.
 // Times are whole tenths of a second; the format functions are the only place they become text.
 
