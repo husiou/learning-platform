@@ -2,6 +2,27 @@
     box-sizing: border-box;
 }
 
-body {
+/* Five colors only: background, elevated surface, text, muted text, accent. */
+:root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --text: #18181b;
+    --muted: #5b5b63;
+    --accent: #c2410c;
+    --border: #e5e7eb;
 
+    --font-display: "Instrument Serif", Georgia, serif;
+    --font-body: "Geist", system-ui, sans-serif;
+    --radius: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0c0c0d;
+        --surface: #141416;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --accent: #fb923c;
+        --border: #27272a;
+    }
 }
