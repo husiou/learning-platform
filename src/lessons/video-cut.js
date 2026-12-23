@@ -4,7 +4,8 @@
 const state = {
     clips: VideoCutLogic.initialClips(),
     selectedId: null,
-    playhead: 0
+    playhead: 0,
+    history: [] // earlier clip lists, newest last, for Undo
 };
 
 const trackEl = document.querySelector("#track");
@@ -12,6 +13,11 @@ const playheadEl = document.querySelector("#playhead");
 const playheadInput = document.querySelector("#playhead-input");
 const monitorTime = document.querySelector("#monitor-time");
 const monitorScene = document.querySelector("#monitor-scene");
+const splitBtn = document.querySelector("#split-btn");
+const deleteBtn = document.querySelector("#delete-btn");
+const undoBtn = document.querySelector("#undo-btn");
+const resetBtn = document.querySelector("#reset-btn");
+const feedbackEl = document.querySelector("#feedback");
 
 function formatTime(tenths) {
     return `${Math.floor(tenths / 10)}.${tenths % 10}s`;
@@ -77,9 +83,67 @@ playheadInput.addEventListener("input", () => {
     renderPlayhead();
 });
 
+function renderControls() {
+    deleteBtn.disabled = state.selectedId === null;
+    undoBtn.disabled = state.history.length === 0;
+}
+
 function render() {
     renderTrack();
     renderPlayhead();
+    renderControls();
 }
+
+// Every edit goes through here so Undo can step back one change at a time.
+function applyEdit(newClips) {
+    state.history.push(state.clips);
+    state.clips = newClips;
+    state.selectedId = null;
+    feedbackEl.textContent = "";
+    render();
+}
+
+trackEl.addEventListener("click", (event) => {
+    const button = event.target.closest(".clip");
+    if (!button) {
+        return;
+    }
+    const id = Number(button.dataset.id);
+    state.selectedId = state.selectedId === id ? null : id;
+    render();
+});
+
+splitBtn.addEventListener("click", () => {
+    const newClips = VideoCutLogic.split(state.clips, state.playhead);
+    if (newClips === state.clips) {
+        feedbackEl.textContent = "Move the playhead to the inside of a clip to split it. It can't split at an existing cut or at the ends.";
+        return;
+    }
+    applyEdit(newClips);
+});
+
+deleteBtn.addEventListener("click", () => {
+    if (state.selectedId !== null) {
+        applyEdit(VideoCutLogic.deleteClip(state.clips, state.selectedId));
+    }
+});
+
+undoBtn.addEventListener("click", () => {
+    if (state.history.length > 0) {
+        state.clips = state.history.pop();
+        state.selectedId = null;
+        feedbackEl.textContent = "";
+        render();
+    }
+});
+
+resetBtn.addEventListener("click", () => {
+    state.clips = VideoCutLogic.initialClips();
+    state.history = [];
+    state.selectedId = null;
+    state.playhead = 0;
+    feedbackEl.textContent = "";
+    render();
+});
 
 render();
