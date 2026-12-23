@@ -5,7 +5,7 @@ Mark done with [x].
 Phase 1 — Plain HTML/CSS (learn the basics)
 [x] CLAUDE Fix index.html line 5: viewport meta -> content="width=device-width, initial-scale=1.0"
 [x] CLAUDE Fix index.html line 6: rel=""stylesheet" -> rel="stylesheet"
-[ ] YOU    Wrap each topic (h2 + p) in a <section class="topic-card">; add <header>, <main>, <footer>
+[x] YOU    Wrap each topic (h2 + p) in a <section class="topic-card">; add <header>, <main>, <footer>
 [ ] YOU    style.css: fonts, colors, spacing; lay out the 4 cards with CSS grid
 [ ] YOU    Make it responsive: 1 column on phone, 2 on tablet, 4 on desktop (media queries)
 [ ] CLAUDE Review your HTML/CSS for accessibility (contrast, headings, alt text)
