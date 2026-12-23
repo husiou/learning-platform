@@ -15,19 +15,30 @@ Files
                         (index.html and lessons/video-cut.html)
   .gitignore            node_modules/ and dist/ are generated, so not in git
   index.html            the page shell; React fills <main id="topic-list">
-  src/main.jsx          entry: mounts <App /> into the page
-  src/App.jsx           renders the course cards from TOPICS
-  src/topics.js         the course data (now `export`ed, so App can `import` it)
+  src/main.jsx          entry: mounts <App /> inside <BrowserRouter>
+  src/App.jsx           the route table: URL -> page
+  src/topics.js         builds TOPICS from src/courses/ and has findTopic/findLesson
+  src/courses/*.js      one file per course: lesson text, summaries, takeaways
+  src/components/       Layout (top bar, footer), ThemeToggle, TopicList, TopicCard, LessonList
+  src/pages/            HomePage, TopicPage (/topics/:topicId), LessonPage
+                        (/topics/:topicId/:lessonSlug), NotFoundPage
   src/lessons/*         the video cut lesson: logic (export default) + editor script
   public/theme.js       copied as-is to the site root; it must run before the page
                         paints (to avoid a light/dark flash), so it is not bundled
 
 What changed in the code
 - Scripts became modules: `import` / `export` replace global variables.
-- App.jsx replaces app.js. Instead of building elements and toggling classes by
+- Components replace app.js. Instead of building elements and toggling classes by
   hand, you describe the card for the current state and React updates the page.
-  The open cards live in one state value (openIds); clicking calls setOpenIds.
+  Each TopicCard keeps its own open/closed state (useState).
+- React Router: the URL decides the page. Links use <Link to=...> so moving
+  between pages does not reload. Deep links work (e.g. /topics/hardware/gpus)
+  because the dev and preview servers fall back to index.html. A real host needs
+  the same rule (a rewrite to /index.html); the Vercel task handles that.
+- The interactive lesson stays a separate page (/lessons/video-cut.html), so it
+  uses a normal <a href> instead of <Link>.
 - The CSS and the lesson page are unchanged; only paths became root-relative ("/src/...").
 
-Your tasks (tasks.txt, Phase 3)
-- Split App.jsx into TopicList and TopicCard and pass the data down as props.
+Adding a lesson: add an object to a course file in src/courses/ (slug, title,
+summary, body paragraphs, takeaway). The tests in tests/topics.test.js check that
+slugs are unique and every lesson has text.
