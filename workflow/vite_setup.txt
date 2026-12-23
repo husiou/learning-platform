@@ -1,0 +1,33 @@
+Vite + React setup - what each file does
+
+Run it
+  npm install        (once, installs what package.json lists into node_modules)
+  npm run dev        dev server at http://localhost:5173, reloads as you save
+  npm run build      makes the publishable site in dist/
+  npm run preview    serves dist/ to check the real build
+Double-clicking index.html no longer works: browsers block module imports from
+file://, and Vite also turns the JSX into plain JavaScript first.
+
+Files
+  package.json          project name, scripts, and the libraries it depends on
+  package-lock.json     exact versions installed (commit it, never edit by hand)
+  vite.config.js        Vite settings: the React plugin, and TWO pages
+                        (index.html and lessons/video-cut.html)
+  .gitignore            node_modules/ and dist/ are generated, so not in git
+  index.html            the page shell; React fills <main id="topic-list">
+  src/main.jsx          entry: mounts <App /> into the page
+  src/App.jsx           renders the course cards from TOPICS
+  src/topics.js         the course data (now `export`ed, so App can `import` it)
+  src/lessons/*         the video cut lesson: logic (export default) + editor script
+  public/theme.js       copied as-is to the site root; it must run before the page
+                        paints (to avoid a light/dark flash), so it is not bundled
+
+What changed in the code
+- Scripts became modules: `import` / `export` replace global variables.
+- App.jsx replaces app.js. Instead of building elements and toggling classes by
+  hand, you describe the card for the current state and React updates the page.
+  The open cards live in one state value (openIds); clicking calls setOpenIds.
+- The CSS and the lesson page are unchanged; only paths became root-relative ("/src/...").
+
+Your tasks (tasks.txt, Phase 3)
+- Split App.jsx into TopicList and TopicCard and pass the data down as props.

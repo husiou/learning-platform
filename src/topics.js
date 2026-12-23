@@ -1,8 +1,7 @@
 // All topic content lives here, so changing a lesson never means touching HTML.
-// Loaded as a normal script (not a module) so index.html also works when you
-// double-click it; Phase 3 (Vite) switches this to import/export.
+// A subtopic may have an optional `lesson`: the path of its interactive page.
 
-const TOPICS = [
+export const TOPICS = [
     {
         id: "content-creation",
         title: "Content Creation",
