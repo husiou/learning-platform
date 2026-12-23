@@ -9,7 +9,8 @@ const TOPICS = [
         description: "Learn about editing, uploading, and algorithms",
         // DRAFT: written by Claude, waiting for the site owner's review (their expertise).
         subtopics: [
-            { title: "Video editing basics", summary: "Cuts, trims, the timeline and layers: how a raw clip becomes a finished video." },
+            { title: "Video editing basics", summary: "Cuts, trims, the timeline and layers: how existing footage becomes an edit people enjoy watching." },
+            { title: "Storytelling and pacing", summary: "Where to cut, how long to hold a shot, and how rhythm keeps people watching." },
             { title: "Photo editing", summary: "Cropping, exposure and color correction, and why editing in layers keeps your original safe." },
             { title: "Audio cleanup", summary: "Levels, noise removal and EQ, and why bad audio loses viewers faster than bad video." },
             { title: "Exporting and uploading", summary: "Formats, resolution and bitrate, and how each platform's upload limits change what you export." },
