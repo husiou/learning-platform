@@ -11,8 +11,8 @@ Phase 1 — Plain HTML/CSS (learn the basics)
 [x] CLAUDE Review your HTML/CSS for accessibility (contrast, headings, alt text)
 
 Phase 2 — JavaScript basics
-[ ] YOU    Click a topic card -> show its subtopics (DOM events, classList)
-[ ] YOU    Store topics as a JS array of objects and render the cards from it
+[x] YOU    Click a topic card -> show its subtopics (DOM events, classList)
+[x] YOU    Store topics as a JS array of objects and render the cards from it
 [ ] CLAUDE Explain + review: arrays/objects, functions, events
 
 Phase 3 — React + Vite

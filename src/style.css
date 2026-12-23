@@ -112,3 +112,55 @@ main {
         grid-template-columns: repeat(4, 1fr);
     }
 }
+
+/* Only the opened card grows; its neighbors keep their height. */
+main {
+    align-items: start;
+}
+
+.topic-toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.topic-toggle:hover {
+    color: var(--accent);
+}
+
+.topic-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: var(--radius);
+}
+
+.topic-card.is-open {
+    border-color: var(--accent);
+}
+
+.subtopics {
+    display: none;
+    margin: 0.5rem 0 0;
+    padding: 0.75rem 0 0;
+    border-top: 1px solid var(--border);
+    list-style: none;
+    gap: 0.75rem;
+}
+
+.topic-card.is-open .subtopics {
+    display: grid;
+}
+
+.subtopics li {
+    display: grid;
+    gap: 0.25rem;
+}
+
+.subtopics span {
+    color: var(--muted);
+    font-size: 0.875rem;
+}
