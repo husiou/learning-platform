@@ -1,0 +1,28 @@
+Next task: interactive timeline lesson "Make a basic cut" (Content Creation)
+
+Decisions already made with the site owner
+- Timeline only (simulated clips, no real video files, no export).
+- The platform checks the learner's edit automatically.
+- Owner's niche: enjoyable edits made from existing footage.
+- Follow workflow/design_rules.txt (5 colors only, 1px borders, 6px max radius).
+- Plain scripts, not modules (so index.html works by double-click).
+
+Design
+- New page lessons/video-cut.html, linked from the "Video editing basics"
+  subtopic (add an optional `lesson` field in src/topics.js, render it as a link).
+- Source clip is 20.0s, labeled scenes (no color-coding, labels carry meaning):
+  Dead air 0-3s, Intro 3-7s, Highlight 7-13s, Flub 13-15s, Highlight 15-20s.
+- Times stored as whole tenths of a second to avoid floating point errors.
+- Tools: playhead (range input), Split at playhead, select clip + Delete,
+  Undo, Reset, Check my edit. Deleting closes the gap (ripple).
+- Check rules, each with a specific message (tolerance 0.2s):
+  no dead air left, flub removed, both highlights fully kept.
+- Pure logic (split, delete, check) lives in src/lessons/video-cut-logic.js with
+  no DOM, so it can be tested later with Vitest (Phase 4).
+- DOM code in src/lessons/video-cut.js, styles in src/lesson.css.
+- Note: `main` is a 4-column grid in style.css; the lesson page needs
+  `main.lesson` to override it.
+
+Commit plan (one small commit each): logic, page + css, render tracks,
+playhead + monitor, split/delete/undo/reset, check + feedback, link from card,
+tick off tasks.txt.
