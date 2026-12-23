@@ -1,0 +1,37 @@
+Phase 2 review - arrays/objects, functions, events
+
+Arrays and objects (src/topics.js)
+- TOPICS is an array of objects; each topic holds another array (subtopics) of
+  small objects. Rendering is "loop over the array, build one element per item".
+- Adding a field is cheap: `lesson` is optional, and app.js checks `if (sub.lesson)`
+  before using it. Missing fields are `undefined`, which counts as false.
+- Array methods used in app.js: forEach (build items, gives the index for step
+  numbers), filter (count interactive lessons). map/find/reduce do the same
+  kind of job when you need a new array, one item, or one total.
+- Keep `id` values unique: they become DOM ids (`content-creation-lessons`),
+  and aria-controls points at them.
+
+Functions (src/app.js)
+- createCard(topic) takes data in and returns an element. It never reads the
+  page, which makes it easy to reason about. createChevron() does one small job.
+- Good habit already there: textContent instead of innerHTML, so topic text
+  can never be run as HTML.
+- Watch: createCard is now ~60 lines. Next time you touch it, pull the lesson
+  list item into its own createLessonItem(sub, index).
+- Arrow functions are used for callbacks (`(sub, index) => {...}`); plain
+  `function` declarations for named, reusable pieces.
+
+Events (src/app.js, src/lessons/video-cut.js)
+- addEventListener("click", handler): the handler runs later, when the click happens.
+- classList.toggle("is-open") returns true/false for the new state, so one line
+  both flips the CSS class and tells you the state for aria-expanded.
+- State lives in the DOM class here. In the lesson it lives in a `state` object
+  and render() redraws from it. That is the idea React formalizes in Phase 3.
+- Event delegation: the lesson listens once on the track and finds the clicked
+  clip with event.target.closest(".clip"), so re-rendered clips need no new listeners.
+
+Try yourself (practice, optional)
+1. Add a fifth topic to TOPICS and watch a new card appear with no HTML change.
+2. Give "Storytelling and pacing" a fake `lesson: "lessons/x.html"` and see the
+   link replace "Coming soon", then remove it.
+3. Make only one card open at a time (close the others in the click handler).
