@@ -17,6 +17,7 @@ const splitBtn = document.querySelector("#split-btn");
 const deleteBtn = document.querySelector("#delete-btn");
 const undoBtn = document.querySelector("#undo-btn");
 const resetBtn = document.querySelector("#reset-btn");
+const checkBtn = document.querySelector("#check-btn");
 const feedbackEl = document.querySelector("#feedback");
 
 function formatTime(tenths) {
@@ -135,6 +136,22 @@ undoBtn.addEventListener("click", () => {
         feedbackEl.textContent = "";
         render();
     }
+});
+
+checkBtn.addEventListener("click", () => {
+    const result = VideoCutLogic.check(state.clips);
+    feedbackEl.replaceChildren();
+    if (result.passed) {
+        feedbackEl.textContent = `Clean cut. The dead air and the flub are gone, both highlights are whole, and the edit runs ${formatTime(VideoCutLogic.totalLength(state.clips))}.`;
+        return;
+    }
+    const list = document.createElement("ul");
+    for (const message of result.messages) {
+        const item = document.createElement("li");
+        item.textContent = message;
+        list.append(item);
+    }
+    feedbackEl.append(list);
 });
 
 resetBtn.addEventListener("click", () => {
