@@ -1,6 +1,6 @@
 # learning-platform
 
-Run: `npm install`, then `npm run dev` (see workflow/vite_setup.txt).
+Run: `npm install`, then `npm run dev` (see workflow/vite_setup.txt). Tests: `npm test`.
 
 Learning platform, MVP is just good ui, and different topics separated
 actual learning topics could be:
