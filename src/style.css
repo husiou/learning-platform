@@ -79,3 +79,17 @@ footer {
     margin-top: 2rem;
     font-size: 0.875rem;
 }
+
+.topic-card {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.topic-card p {
+    color: var(--muted);
+}
