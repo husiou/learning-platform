@@ -54,3 +54,28 @@ h2 {
 p {
     margin: 0;
 }
+
+header,
+main,
+footer {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+header {
+    display: grid;
+    gap: 0.5rem;
+    padding-top: 3rem;
+}
+
+header p,
+footer p {
+    color: var(--muted);
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+    font-size: 0.875rem;
+}
