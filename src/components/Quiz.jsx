@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { scoreQuiz } from "../quiz/quiz-logic.js";
+import { progress } from "../progress.js";
 
 // A multiple-choice quiz for one lesson. The scoring lives in quiz-logic.js.
-export default function Quiz({ id, questions }) {
+export default function Quiz({ id, questions, lessonKey, onComplete }) {
     const [answers, setAnswers] = useState({}); // question index -> chosen choice index
     const [checked, setChecked] = useState(false);
     const score = scoreQuiz(questions, answers);
@@ -20,6 +21,12 @@ export default function Quiz({ id, questions }) {
     function check(event) {
         event.preventDefault();
         setChecked(true);
+        if (score.perfect) {
+            progress.mark(lessonKey, "quiz");
+            if (onComplete) {
+                onComplete();
+            }
+        }
     }
 
     let summary = "";
