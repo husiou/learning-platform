@@ -20,6 +20,7 @@ export default defineConfig({
                 rippleAdd: "lessons/ripple-add.html",
                 runAlu: "lessons/run-alu.html",
                 latchLab: "lessons/latch-lab.html",
+                findTheFault: "lessons/find-the-fault.html",
                 counterBench: "lessons/counter-bench.html",
                 stateTable: "lessons/state-table.html",
                 timingBudget: "lessons/timing-budget.html",
