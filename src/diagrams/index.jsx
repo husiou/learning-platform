@@ -8,7 +8,10 @@ import placeValue from "./place-value.jsx";
 import hexNibbles from "./hex-nibbles.jsx";
 import twosWeights from "./twos-weights.jsx";
 import numberRing from "./number-ring.jsx";
+import gates from "./gates.jsx";
+import mux from "./mux.jsx";
+import decoder from "./decoder.jsx";
 
-const DIAGRAM_LIST = [placeValue, hexNibbles, twosWeights, numberRing];
+const DIAGRAM_LIST = [placeValue, hexNibbles, twosWeights, numberRing, gates, mux, decoder];
 
 export const DIAGRAMS = Object.fromEntries(DIAGRAM_LIST.map((diagram) => [diagram.id, diagram]));
