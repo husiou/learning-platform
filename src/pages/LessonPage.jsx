@@ -69,10 +69,10 @@ export default function LessonPage() {
                 <LessonBlocks key={lesson.slug} lesson={lesson} lessonKey={`${course.id}/${lesson.slug}`} />
 
                 <aside className="takeaway">
-                    <strong>{lesson.summary ? "Summary" : "Key idea"}</strong>
-                    {lesson.summary ? (
+                    <strong>{lesson.recap ? "Summary" : "Key idea"}</strong>
+                    {lesson.recap ? (
                         <ul>
-                            {lesson.summary.map((point) => <li key={point}>{point}</li>)}
+                            {lesson.recap.map((point) => <li key={point}>{point}</li>)}
                         </ul>
                     ) : (
                         <p>{lesson.takeaway}</p>
