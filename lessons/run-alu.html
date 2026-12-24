@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600&display=swap" rel="stylesheet">
+        <script src="/theme.js"></script>
+        <link rel="stylesheet" href="/src/style.css">
+        <link rel="stylesheet" href="/src/lesson.css">
+        <meta name="description" content="Work out the result and flags of four-bit ALU operations.">
+        <title>Run the ALU - TheLearningTank</title>
+    </head>
+
+    <body data-course="hardware">
+        <div class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="/">TheLearningTank</a>
+                <div class="topnav">
+                    <a href="/">Topics</a>
+                    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" hidden>
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"></path></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                </button>
+                </div>
+            </div>
+        </div>
+
+        <header>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Topics</a>
+                <span aria-hidden="true">/</span>
+                <a href="/topics/hardware">Hardware</a>
+                <span aria-hidden="true">/</span>
+                <a href="/courses/intro-electronics/from-blocks-to-an-alu">Intro Electronics: From blocks to an ALU</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Interactive lesson</span>
+            </nav>
+            <h1>Run the ALU</h1>
+            <p class="lesson-meta">Interactive lesson &middot; Your answer is checked automatically</p>
+        </header>
+
+        <main class="lesson" data-lesson="intro-electronics/from-blocks-to-an-alu">
+            <section class="brief">
+                <h2>The goal</h2>
+                <p>Run <strong id="problem">ADD 0111 + 0001</strong> through a four-bit ALU.</p>
+                <p class="steps">Set the four <strong>Result</strong> bits and the four flags by selecting them to flip between 0 and 1. <strong>Z</strong> is 1 when the result is all zeros, <strong>N</strong> is the result's top bit, <strong>C</strong> is the adder's carry-out and <strong>V</strong> is signed overflow. SUB works as A + (NOT B) + 1, so C = 1 means no borrow. AND is plain logic, so C and V are 0. Then press <strong>Check my answer</strong>. Stuck? Ask the coach.</p>
+            </section>
+
+            <section class="editor" aria-labelledby="editor-title">
+                <h2 id="editor-title" class="sr-only">The operation</h2>
+                <table class="truth ripple" id="alu-inputs">
+                    <thead><tr><th scope="col"></th><th scope="col">Bit 3</th><th scope="col">Bit 2</th><th scope="col">Bit 1</th><th scope="col">Bit 0</th></tr></thead>
+                    <tbody>
+                        <tr id="row-a"><th scope="row">A</th></tr>
+                        <tr id="row-b"><th scope="row">B</th></tr>
+                        <tr id="row-r"><th scope="row">Result</th></tr>
+                    </tbody>
+                </table>
+                <table class="truth ripple" id="alu-flags">
+                    <thead><tr><th scope="col">Z</th><th scope="col">N</th><th scope="col">C</th><th scope="col">V</th></tr></thead>
+                    <tbody><tr id="row-flags"></tr></tbody>
+                </table>
+                <p class="photo-readout" id="goal-count" aria-live="polite"></p>
+
+                <div class="toolbar" role="toolbar" aria-label="Actions">
+                    <button type="button" id="reset-btn" class="tool" title="Set every answer to 0">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"></path></svg>
+                        <span>All zeros</span>
+                    </button>
+                    <button type="button" id="check-btn" class="check">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                        <span>Check my answer</span>
+                    </button>
+                </div>
+
+                <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+                <section id="coach" aria-label="Coach"></section>
+            </section>
+
+            <noscript>Turn on JavaScript to use this lesson.</noscript>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 TheLearningTank</p>
+        </footer>
+        <script type="module" src="/src/lessons/run-alu.js"></script>
+    </body>
+</html>

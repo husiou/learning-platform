@@ -18,6 +18,7 @@ export default defineConfig({
                 overflowLab: "lessons/overflow-lab.html",
                 truthTables: "lessons/truth-tables.html",
                 rippleAdd: "lessons/ripple-add.html",
+                runAlu: "lessons/run-alu.html",
                 buildAPc: "lessons/build-a-pc.html"
             }
         }
