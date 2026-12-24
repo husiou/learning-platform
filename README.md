@@ -51,4 +51,4 @@ For an interactive lesson, see `workflow/interactive_lessons.txt`.
 
 ## More
 
-See CONTRIBUTING.md, CHANGELOG.md and LICENSE.
+See DEPLOY.md, CONTRIBUTING.md, CHANGELOG.md and LICENSE.
