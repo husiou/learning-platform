@@ -26,7 +26,7 @@ describe("section-format lessons", () => {
         it(`${name}: every section has a heading, and every teaching section ends up with a check`, () => {
             for (const section of lessonSections(lesson)) {
                 expect(section.heading, name).toBeTruthy();
-                const hasCheck = section.blocks.some((b) => typeof b === "object" && (b.type === "choice" || b.type === "fill"));
+                const hasCheck = section.blocks.some((b) => typeof b === "object" && (b.type === "choice" || b.type === "fill" || b.type === "trace"));
                 const isMistakes = /mistake|error/i.test(section.heading);
                 expect(hasCheck || isMistakes, `${name}: section "${section.heading}" has no check`).toBe(true);
             }
