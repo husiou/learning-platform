@@ -925,6 +925,8 @@ body:has(main.lesson) main.lesson {
 
 /* Truth tables: a small table whose output cells are buttons. */
 .truth {
+    width: 100%;
+    max-width: 28rem;
     border-collapse: collapse;
     margin: 0.5rem 0 0;
     font-family: ui-monospace, "JetBrains Mono", monospace;
