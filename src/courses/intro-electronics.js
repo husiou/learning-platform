@@ -12,6 +12,7 @@ import { registersAndCounters } from "./intro-electronics/registers-and-counters
 import { stateMachines } from "./intro-electronics/state-machines.js";
 import { timingAndAsynchronousInputs } from "./intro-electronics/timing-and-asynchronous-inputs.js";
 import { machineStateAndTheIsa } from "./intro-electronics/machine-state-and-the-isa.js";
+import { datapathAndControl } from "./intro-electronics/datapath-and-control.js";
 
 export const introElectronics = {
     id: "intro-electronics",
@@ -20,7 +21,7 @@ export const introElectronics = {
     units: [
         { title: "Bits, numbers and logic", summary: "How information is represented, and how logic gates and blocks build up to an ALU.", lessons: ["bits-binary-and-hex", "signed-numbers-and-overflow", "boolean-logic", "combinational-building-blocks", "from-blocks-to-an-alu"] },
         { title: "Sequential logic", summary: "Circuits that remember: latches, flip-flops, registers, counters, state machines and timing.", lessons: ["latches-and-flip-flops", "registers-and-counters", "state-machines", "timing-and-asynchronous-inputs"] },
-        { title: "Computer architecture", summary: "What a processor remembers, the instruction set, the datapath and memory.", lessons: ["machine-state-and-the-isa"] }
+        { title: "Computer architecture", summary: "What a processor remembers, the instruction set, the datapath and memory.", lessons: ["machine-state-and-the-isa", "datapath-and-control"] }
     ],
     subtopics: [
         bitsBinaryAndHex,
@@ -32,7 +33,8 @@ export const introElectronics = {
         registersAndCounters,
         stateMachines,
         timingAndAsynchronousInputs,
-        machineStateAndTheIsa
+        machineStateAndTheIsa,
+        datapathAndControl
     ],
     upcoming: [
         { title: "Systems programming", summary: "The C memory model, bit operations, caches and debugging.", unit: "Unit 4" },
