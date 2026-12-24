@@ -63,7 +63,7 @@ main.lesson > section + section {
 
 .preview-scene {
     font-family: var(--font-display);
-    font-size: clamp(1.75rem, 6vw, 3rem);
+    font-size: clamp(1.5rem, 5vw, 2.25rem);
     line-height: 1.1;
 }
 
@@ -365,7 +365,7 @@ button:focus-visible,
 }
 
 .coach-title {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
 }
 
 .coach-log {
