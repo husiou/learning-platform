@@ -100,14 +100,14 @@ function createCursor(shouldStop) {
 export function createCoach(container, getStep) {
     container.classList.add("coach");
     container.innerHTML = `
-        <h2 class="coach-title">Coach</h2>
+        <h2 class="coach-title">Stuck?</h2>
         <div class="coach-log" role="log" aria-live="polite"></div>
         <div class="coach-actions">
             <button type="button" class="coach-hint">Give me a hint</button>
             <button type="button" class="coach-show" hidden>Show me this step</button>
             <button type="button" class="coach-stop" hidden>Stop</button>
         </div>
-        <p class="coach-note">Hints come from this lesson's own rules, not a live AI. The cursor you see during a demo is only a picture; it never moves your real mouse.</p>
+        <p class="coach-note">Hints come from this lesson's rules, not a live AI. The demo cursor is only a picture.</p>
     `;
     const log = container.querySelector(".coach-log");
     const hintBtn = container.querySelector(".coach-hint");
@@ -131,8 +131,6 @@ export function createCoach(container, getStep) {
         log.append(line);
         log.scrollTop = log.scrollHeight;
     }
-
-    say("coach", "Stuck? Ask for a hint. I start with a nudge, then get more specific, and I can show you the step.");
 
     hintBtn.addEventListener("click", () => {
         if (running) {
