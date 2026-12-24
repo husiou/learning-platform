@@ -18,9 +18,11 @@ export default function LessonList({ course, visible = false, lessons = course.s
                     </span>
                     <Link className="lesson-title" to={`/courses/${course.id}/${sub.slug}`}>{sub.title}</Link>
                     <span>{sub.summary}</span>
-                    <span className={sub.lesson ? "tag tag-accent" : "tag"}>
-                        {sub.lesson ? "Interactive" : "Reading"}
-                    </span>
+                    {sub.lesson ? (
+                        <a className="interactive-link" href={sub.lesson}>Open the interactive</a>
+                    ) : (
+                        <span className="tag">Reading</span>
+                    )}
                 </li>
                 );
             })}
