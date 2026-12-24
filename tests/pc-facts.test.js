@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { cpus } from "../src/courses/hardware/cpus.js";
 import { gpus } from "../src/courses/hardware/gpus.js";
-import { cycleNs, jobMs, pixels, pixelsPerSecond, taskTime } from "../src/sim/pc.js";
+import { memoryVsStorage } from "../src/courses/hardware/memory.js";
+import { copySeconds, cycleNs, jobMs, pixels, pixelsPerSecond, taskTime } from "../src/sim/pc.js";
 
 const blocks = (lesson) => lesson.sections.flatMap((s) => s.blocks);
 const find = (lesson, id) => blocks(lesson).find((b) => b.id === id);
@@ -54,5 +55,20 @@ describe("PC basics lesson 2 (GPUs): every number checked", () => {
         expect(jobMs(1200, 1, 4)).toBe(300);
         expect(jobMs(1200, 4, 1200)).toBe(4);
         expect(jobMs(1, 1, 4)).toBeLessThan(jobMs(1, 4, 1200));
+    });
+});
+
+describe("PC basics lesson 3 (memory vs storage): every number checked", () => {
+    it("copy-trace: 6 GB at 150, 500 and 3000 MB/s", () => {
+        for (const row of find(memoryVsStorage, "copy-trace").rows) {
+            expect(Number(answerOf(row[2])), row[0]).toBe(copySeconds(6, Number(row[1])));
+        }
+    });
+
+    it("typed answer and quiz claims", () => {
+        expect(copySeconds(12, 3000)).toBe(Number(find(memoryVsStorage, "copy-12gb").answers[0]));
+        expect(copySeconds(6, 500)).toBe(12);
+        expect(copySeconds(6, 150)).toBe(40);
+        expect(copySeconds(6, 150) / copySeconds(6, 3000)).toBeCloseTo(20, 5); // "about 20 times quicker"
     });
 });
