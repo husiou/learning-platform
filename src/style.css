@@ -1406,3 +1406,16 @@ output,
     text-transform: none;
     letter-spacing: 0;
 }
+
+.quiz-from {
+    display: block;
+    margin-bottom: 0.125rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 400;
+}
+
+.quiz-intro {
+    margin: 0 0 1rem;
+    color: var(--muted);
+}
