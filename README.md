@@ -48,3 +48,7 @@ For an interactive lesson, see `workflow/interactive_lessons.txt`.
 - `npm run dev`: start the app at localhost:5173
 - `npm test`: run the tests
 - `npm run build`: make a production build
+
+## More
+
+See CONTRIBUTING.md, CHANGELOG.md and LICENSE.
