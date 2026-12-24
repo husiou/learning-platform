@@ -54,7 +54,8 @@ export const contentCreation = {
                     answer: 2,
                     explanation: "Viewers decide within the first few seconds whether to keep watching."
                 }
-            ]
+            ],
+            lesson: "/lessons/tighten-pacing.html"
         },
         {
             slug: "photo-editing",
@@ -79,7 +80,8 @@ export const contentCreation = {
                     answer: 2,
                     explanation: "Cropping changes the frame; exposure sets the brightness."
                 }
-            ]
+            ],
+            lesson: "/lessons/photo-exposure.html"
         },
         {
             slug: "audio-cleanup",
@@ -104,7 +106,8 @@ export const contentCreation = {
                     answer: 0,
                     explanation: "When the signal is louder than the system can hold, it distorts. Lower the level."
                 }
-            ]
+            ],
+            lesson: "/lessons/audio-levels.html"
         },
         {
             slug: "exporting-and-uploading",
@@ -129,7 +132,8 @@ export const contentCreation = {
                     answer: 1,
                     explanation: "9:16 is tall and narrow, like a phone held upright."
                 }
-            ]
+            ],
+            lesson: "/lessons/export-settings.html"
         },
         {
             slug: "how-feed-algorithms-work",
