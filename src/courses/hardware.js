@@ -1,5 +1,7 @@
 import { cpus } from "./hardware/cpus.js";
 
+import { gpus } from "./hardware/gpus.js";
+
 export const hardware = {
     id: "hardware",
     title: "PC basics",
@@ -10,31 +12,7 @@ export const hardware = {
     ],
     subtopics: [
         cpus,
-        {
-            slug: "gpus",
-            title: "GPUs",
-            summary: "Why graphics cards do many small jobs at once, for games, video and AI.",
-            body: [
-                "A GPU (graphics processing unit) does many small jobs at the same time. Drawing an image means working out the color of millions of pixels, and each pixel can be worked on independently.",
-                "That same strength helps with video editing, 3D graphics and AI, which repeat simple math across huge amounts of data.",
-                "A CPU has a few powerful cores; a GPU has thousands of simpler ones. Each is built for different jobs."
-            ],
-            takeaway: "GPUs shine when a job splits into many small, similar pieces.",
-            quiz: [
-                {
-                    question: "Why are GPUs good at drawing images?",
-                    choices: ["Each pixel can be worked on independently, so many jobs run at once", "They run one instruction extremely fast", "They keep files when the power is off"],
-                    answer: 0,
-                    explanation: "Thousands of simple cores each handle a small piece at the same time."
-                },
-                {
-                    question: "Which job also repeats simple math over lots of data?",
-                    choices: ["Writing an email", "AI", "Charging a phone"],
-                    answer: 1,
-                    explanation: "AI, video editing and 3D graphics all split into many similar pieces."
-                }
-            ]
-        },
+        gpus,
         {
             slug: "memory-vs-storage",
             title: "Memory vs. storage",
