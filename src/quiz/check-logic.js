@@ -3,6 +3,10 @@
 // A check is one of:
 //   { id, type: "choice", question, code?, choices: [...], answer: index, feedback?: [one line per choice], explanation }
 //   { id, type: "fill",   question, code?, answers: ["accepted", ...], hint, explanation }
+//   { id, type: "trace",  question, columns: [...], rows: [[cell, ...], ...], rowLabels?, hint, explanation }
+//     A trace is a table to complete, one row per step (for example one row per clock edge).
+//     A cell is either given text, or { answer: "1" } for a blank the learner fills in.
+// Any check can also have pretest: true, which means "predict before reading" (a guess is fine).
 // `code` is an optional snippet shown above the question (for "what does this print?" questions).
 // `feedback[i]` explains why choice i is wrong (or right); `hint` is shown for a wrong typed answer.
 
@@ -11,7 +15,37 @@ export function normalise(text) {
     return String(text).trim().toLowerCase().replace(/\s+/g, "");
 }
 
+// The blank cells of a trace, as { key: "row,col", answer }.
+export function traceBlanks(check) {
+    const blanks = [];
+    check.rows.forEach((row, r) => row.forEach((cell, c) => {
+        if (cell && typeof cell === "object") {
+            blanks.push({ key: `${r},${c}`, row: r, col: c, answer: cell.answer });
+        }
+    }));
+    return blanks;
+}
+
 export function gradeCheck(check, response) {
+    if (check.type === "trace") {
+        const filled = response || {};
+        const blanks = traceBlanks(check);
+        if (blanks.some((b) => normalise(filled[b.key] ?? "") === "")) {
+            return { answered: false, correct: false, feedback: "Fill in every blank first.", wrong: [] };
+        }
+        const wrong = blanks.filter((b) => normalise(filled[b.key]) !== normalise(b.answer)).map((b) => b.key);
+        if (wrong.length === 0) {
+            return { answered: true, correct: true, feedback: check.explanation, wrong };
+        }
+        const first = blanks.find((b) => b.key === wrong[0]);
+        const label = check.rowLabels ? check.rowLabels[first.row] : `row ${first.row + 1}`;
+        return {
+            answered: true,
+            correct: false,
+            feedback: `${wrong.length} of ${blanks.length} blanks are wrong. Start with the earliest one: ${label}, column "${check.columns[first.col]}". ${check.hint}`,
+            wrong
+        };
+    }
     if (check.type === "choice") {
         if (!Number.isInteger(response)) {
             return { answered: false, correct: false, feedback: "Choose an answer first." };
@@ -75,6 +109,31 @@ export function findCheckProblems(checks) {
                         }
                     });
                 }
+            }
+        } else if (check.type === "trace") {
+            if (!Array.isArray(check.columns) || check.columns.length < 2) {
+                problems.push(`${where} needs at least two columns`);
+                return;
+            }
+            if (!Array.isArray(check.rows) || check.rows.length < 2) {
+                problems.push(`${where} needs at least two rows`);
+                return;
+            }
+            if (check.rows.some((row) => row.length !== check.columns.length)) {
+                problems.push(`${where} has a row that does not match the columns`);
+            }
+            if (check.rowLabels && check.rowLabels.length !== check.rows.length) {
+                problems.push(`${where} needs one row label per row`);
+            }
+            const blanks = traceBlanks(check);
+            if (blanks.length === 0) {
+                problems.push(`${where} has no blanks to fill in`);
+            }
+            if (blanks.some((b) => b.answer === undefined || String(b.answer).trim() === "")) {
+                problems.push(`${where} has a blank with no answer`);
+            }
+            if (!check.hint) {
+                problems.push(`${where} has no hint`);
             }
         } else if (check.type === "fill") {
             if (!Array.isArray(check.answers) || check.answers.length === 0) {
