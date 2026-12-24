@@ -78,3 +78,12 @@ export function markInteractiveDone() {
         progress.mark(main.dataset.lesson, "interactive");
     }
 }
+
+// Practice labs beyond a lesson's main interactive. They are saved separately and never count toward
+// finishing the lesson: `<main data-lesson="...">` says which lesson, and `id` names the lab.
+export function markExtraDone(id) {
+    const main = document.querySelector("[data-lesson]");
+    if (main) {
+        progress.mark(main.dataset.lesson, `extra-${id}`);
+    }
+}

@@ -84,6 +84,21 @@ export default function LessonPage() {
                     </aside>
                 )}
 
+                {lesson.extras && lesson.extras.length > 0 && (
+                    <aside className="extras" aria-label="More practice labs">
+                        <strong>More practice</strong>
+                        <ul>
+                            {lesson.extras.map((extra) => (
+                                <li key={extra.id}>
+                                    <a href={extra.href}>{extra.title}</a>
+                                    <span>{extra.blurb}</span>
+                                    {progress.get(`${course.id}/${lesson.slug}`)[`extra-${extra.id}`] && <span className="tag">Done</span>}
+                                </li>
+                            ))}
+                        </ul>
+                    </aside>
+                )}
+
                 <LessonBlocks key={lesson.slug} lesson={lesson} lessonKey={`${course.id}/${lesson.slug}`} />
 
                 <aside className="takeaway">

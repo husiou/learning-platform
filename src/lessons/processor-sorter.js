@@ -14,8 +14,14 @@ for (const option of OPTIONS) {
     button.className = "tool";
     button.textContent = option;
     button.addEventListener("click", () => {
-        state = pick(state, option);
-        feedbackEl.textContent = "";
+        if (isDone(state)) return;
+        const result = check(pick(state, option)); // choosing checks straight away
+        state = result.state;
+        feedbackEl.textContent = state.message;
+        if (isDone(state)) {
+            feedbackEl.textContent = "All eight jobs sorted. A GPU wins on the same simple job done on lots of separate data. A CPU wins on one task, decisions and dependent steps.";
+            markInteractiveDone();
+        }
         render();
     });
     optionButtons[option] = button;

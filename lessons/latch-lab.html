@@ -38,14 +38,16 @@
                 <span aria-current="page">Interactive lesson</span>
             </nav>
             <h1>Latch lab</h1>
-            <p class="lesson-meta">Interactive lesson &middot; Your answer is checked automatically</p>
         </header>
 
         <main class="lesson" data-lesson="intro-electronics/latches-and-flip-flops">
             <section class="brief">
                 <h2>The goal</h2>
                 <p id="goal-prompt">Set the latch: make Q equal 1.</p>
-                <p class="steps">This is an SR latch made of two NOR gates. Select <strong>S</strong> or <strong>R</strong> to flip it between 0 and 1 and watch <strong>Q</strong> and <strong>Q&#x2032;</strong>. Before you flip a switch, say to yourself what you expect Q to do. Press <strong>Check my answer</strong> when the goal is met. Stuck? Ask the coach.</p>
+                <details class="how">
+                    <summary>How this works</summary>
+                    <p class="steps">This is an SR latch made of two NOR gates. Select <strong>S</strong> or <strong>R</strong> to flip it between 0 and 1 and watch <strong>Q</strong> and <strong>Q&#x2032;</strong>. Before you flip a switch, say to yourself what you expect Q to do. The lab moves on by itself when you reach the goal. Stuck? Ask the coach.</p>
+                </details>
             </section>
 
             <section class="editor" aria-labelledby="editor-title">
@@ -67,7 +69,7 @@
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"></path></svg>
                         <span>Start over</span>
                     </button>
-                    <button type="button" id="check-btn" class="check">
+                    <button type="button" id="check-btn" class="check" hidden>
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
                         <span>Check my answer</span>
                     </button>
