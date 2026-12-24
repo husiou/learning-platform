@@ -2,6 +2,7 @@
 // It follows the roadmap in the learner's intro-electronics study plan. The lessons teach the
 // ideas and let you practice; the unit projects (like the 4-bit ALU) are yours to build.
 // `upcoming` lists what is planned but not written yet. It shows on the course page and has no links.
+
 import { bitsBinaryAndHex } from "./intro-electronics/bits-binary-and-hex.js";
 import { signedNumbersAndOverflow } from "./intro-electronics/signed-numbers-and-overflow.js";
 import { booleanLogic } from "./intro-electronics/boolean-logic.js";
@@ -12,6 +13,7 @@ import { registersAndCounters } from "./intro-electronics/registers-and-counters
 import { stateMachines } from "./intro-electronics/state-machines.js";
 import { timingAndAsynchronousInputs } from "./intro-electronics/timing-and-asynchronous-inputs.js";
 import { machineStateAndTheIsa } from "./intro-electronics/machine-state-and-the-isa.js";
+import { datapathAndControl } from "./intro-electronics/datapath-and-control.js";
 import { riscVAssemblyBasics } from "./intro-electronics/risc-v-assembly-basics.js";
 
 export const introElectronics = {
@@ -21,7 +23,7 @@ export const introElectronics = {
     units: [
         { title: "Bits, numbers and logic", summary: "How information is represented, and how logic gates and blocks build up to an ALU.", lessons: ["bits-binary-and-hex", "signed-numbers-and-overflow", "boolean-logic", "combinational-building-blocks", "from-blocks-to-an-alu"] },
         { title: "Sequential logic", summary: "Circuits that remember: latches, flip-flops, registers, counters, state machines and timing.", lessons: ["latches-and-flip-flops", "registers-and-counters", "state-machines", "timing-and-asynchronous-inputs"] },
-        { title: "Computer architecture", summary: "What a processor remembers, the instruction set, the datapath and memory.", lessons: ["machine-state-and-the-isa", "risc-v-assembly-basics"] }
+        { title: "Computer architecture", summary: "What a processor remembers, the instruction set, the datapath and memory.", lessons: ["machine-state-and-the-isa", "risc-v-assembly-basics", "datapath-and-control"] }
     ],
     subtopics: [
         bitsBinaryAndHex,
@@ -34,7 +36,8 @@ export const introElectronics = {
         stateMachines,
         timingAndAsynchronousInputs,
         machineStateAndTheIsa,
-        riscVAssemblyBasics
+        riscVAssemblyBasics,
+        datapathAndControl
     ],
     upcoming: [
         { title: "Systems programming", summary: "The C memory model, bit operations, caches and debugging.", unit: "Unit 4" },
