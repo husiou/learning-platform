@@ -11,7 +11,8 @@ export default defineConfig({
                 videoCut: "lessons/video-cut.html",
                 tightenPacing: "lessons/tighten-pacing.html",
                 audioLevels: "lessons/audio-levels.html",
-                photoExposure: "lessons/photo-exposure.html"
+                photoExposure: "lessons/photo-exposure.html",
+                exportSettings: "lessons/export-settings.html"
             }
         }
     }
