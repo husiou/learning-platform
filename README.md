@@ -42,3 +42,9 @@ and way down the road could have ads on side from adsense just like miniclip gam
 Add an object to a course file in `src/courses/` (slug, title, summary, body, takeaway and a quiz).
 The tests in `tests/topics.test.js` check that every lesson has text and a valid quiz.
 For an interactive lesson, see `workflow/interactive_lessons.txt`.
+
+## Commands
+
+- `npm run dev`: start the app at localhost:5173
+- `npm test`: run the tests
+- `npm run build`: make a production build
