@@ -25,7 +25,7 @@ export const introElectronics = {
     units: [
         { title: "Bits, numbers and logic", summary: "How information is represented, and how logic gates and blocks build up to an ALU.", lessons: ["bits-binary-and-hex", "signed-numbers-and-overflow", "boolean-logic", "combinational-building-blocks", "from-blocks-to-an-alu"] },
         { title: "Sequential logic", summary: "Circuits that remember: latches, flip-flops, registers, counters, state machines and timing.", lessons: ["latches-and-flip-flops", "registers-and-counters", "state-machines", "timing-and-asynchronous-inputs"] },
-        { title: "Computer architecture", summary: "What a processor remembers, the instruction set, the datapath and memory.", lessons: ["machine-state-and-the-isa", "risc-v-assembly-basics", "memory-and-locality", "datapath-and-control"] }
+        { title: "Computer architecture", summary: "What a processor remembers, the instruction set, the datapath and memory.", lessons: ["machine-state-and-the-isa", "risc-v-assembly-basics", "datapath-and-control", "memory-and-locality"] }
     ],
     subtopics: [
         bitsBinaryAndHex,
@@ -39,8 +39,8 @@ export const introElectronics = {
         timingAndAsynchronousInputs,
         machineStateAndTheIsa,
         riscVAssemblyBasics,
-        memoryAndLocality,
-        datapathAndControl
+        datapathAndControl,
+        memoryAndLocality
     ],
     upcoming: [
         { title: "Systems programming", summary: "The C memory model, bit operations, caches and debugging.", unit: "Unit 4" },
