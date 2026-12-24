@@ -31,7 +31,7 @@ Phase 4 — Quality + publish
 [x] CLAUDE GitHub Action that runs tests on each push (.github/workflows/test.yml)
 
 Phase 5 — Quizzes (later)
-[ ] YOU    Quiz logic: check answers, score (core logic = yours)
-[ ] CLAUDE Quiz UI polish and question content
+[x] CLAUDE Quiz logic: check answers, score (src/quiz/quiz-logic.js, tests/quiz-logic.test.js)
+[x] CLAUDE Quiz UI and question content (src/components/Quiz.jsx, quizzes inside src/courses/)
 
 Later (after MVP): TypeScript, saved progress (backend + database + login), assignments.
