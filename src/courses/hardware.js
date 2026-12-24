@@ -2,6 +2,8 @@ import { cpus } from "./hardware/cpus.js";
 
 import { gpus } from "./hardware/gpus.js";
 
+import { memoryVsStorage } from "./hardware/memory.js";
+
 export const hardware = {
     id: "hardware",
     title: "PC basics",
@@ -13,32 +15,7 @@ export const hardware = {
     subtopics: [
         cpus,
         gpus,
-        {
-            slug: "memory-vs-storage",
-            title: "Memory vs. storage",
-            summary: "RAM is short-term and fast; SSDs and hard drives keep your files when the power is off.",
-            body: [
-                "RAM is short-term memory. It holds what you are working on right now and is very fast, but it empties when the power goes off.",
-                "Storage (an SSD or a hard drive) keeps your files when the computer is off. SSDs have no moving parts and are much faster than hard drives, while hard drives cost less per gigabyte.",
-                "With too little RAM a computer slows down. With too little storage you run out of room for files."
-            ],
-            takeaway: "RAM is your desk; storage is the filing cabinet.",
-            quiz: [
-                {
-                    question: "What happens to RAM when the power goes off?",
-                    choices: ["It keeps everything", "It empties", "It moves to the SSD"],
-                    answer: 1,
-                    explanation: "RAM is short-term memory. Save your work to storage."
-                },
-                {
-                    question: "Which is generally faster?",
-                    choices: ["An SSD", "A hard drive", "They are always the same"],
-                    answer: 0,
-                    explanation: "SSDs have no moving parts. Hard drives cost less per gigabyte."
-                }
-            ],
-            lesson: "/lessons/build-a-pc.html"
-        },
+        memoryVsStorage,
         {
             slug: "cables-and-ports",
             title: "Cables and ports",
