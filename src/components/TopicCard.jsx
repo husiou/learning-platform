@@ -18,7 +18,6 @@ export default function TopicCard({ topic }) {
         },
         { done: 0, total: 0 }
     );
-    const courseWord = topic.courses.length === 1 ? "course" : "courses";
 
     return (
         <section data-course={topic.id} className={isOpen ? "topic-card is-open" : "topic-card"}>
@@ -38,7 +37,8 @@ export default function TopicCard({ topic }) {
             </h2>
             <p>{topic.description}</p>
             <p className="course-meta">
-                {topic.courses.length} {courseWord} · {lessons} lessons{interactive > 0 ? ` · ${interactive} interactive` : ""}
+                {topic.courses.length > 1 ? `${topic.courses.length} courses · ` : ""}
+                {lessons} lessons{interactive > 0 ? ` · ${interactive} interactive` : ""}
             </p>
             <ProgressBar done={done} total={total} />
             <CourseList topic={topic} />
