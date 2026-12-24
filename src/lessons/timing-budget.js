@@ -43,9 +43,29 @@ function render() {
     buttons["delay-up"].hidden = !isHold;
 }
 
+// The lab checks itself: reaching the goal moves on at once, and near misses get a nudge.
+function settle() {
+    if (isDone(state)) {
+        return;
+    }
+    const result = check(state);
+    if (result.passed) {
+        state = advance(state);
+        if (isDone(state)) {
+            feedbackEl.textContent = "All goals done. Setup is cured by a slower clock. Hold is not: it needs a change to the circuit.";
+            markInteractiveDone();
+        } else {
+            feedbackEl.textContent = "Got it. Next goal.";
+        }
+    } else if (!/too short/.test(result.message)) {
+        feedbackEl.textContent = result.message;
+    }
+}
+
 function act(fn) {
     state = fn(state);
     feedbackEl.textContent = "";
+    settle();
     render();
 }
 
