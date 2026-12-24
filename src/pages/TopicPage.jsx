@@ -20,8 +20,8 @@ export default function TopicPage() {
     const { done, total } = progress.summarize(topic);
 
     return (
-        <>
-            <div className="page-head">
+        <div data-course={topic.id}>
+            <div className="page-head is-course">
                 <nav className="breadcrumb" aria-label="Breadcrumb">
                     <Link to="/">Courses</Link>
                     <span aria-hidden="true">/</span>
@@ -35,6 +35,6 @@ export default function TopicPage() {
                 <ProgressBar done={done} total={total} />
             </div>
             <LessonList topic={topic} visible />
-        </>
+        </div>
     );
 }

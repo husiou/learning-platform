@@ -11,7 +11,7 @@ export default function TopicCard({ topic }) {
     const { done, total } = progress.summarize(topic);
 
     return (
-        <section className={isOpen ? "topic-card is-open" : "topic-card"}>
+        <section data-course={topic.id} className={isOpen ? "topic-card is-open" : "topic-card"}>
             <h2>
                 <button
                     type="button"
