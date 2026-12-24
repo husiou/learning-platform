@@ -23,3 +23,8 @@ Open a pull request from `main` into `release` and merge it. That is one product
 - Never commit API keys. Use the site's environment variables in Netlify.
 - To disconnect later: GitHub > Settings > Applications, remove Netlify (Installed GitHub Apps
   and Authorized OAuth Apps). The repository is not affected.
+
+## Other hosts
+`vercel.json` is kept in case Vercel is used later: it sets the Vite build and sends every path to
+`index.html`. Cloudflare Pages also works with the same `public/_redirects` and `public/_headers`
+files (build command `npm run build`, output `dist`).
