@@ -126,6 +126,7 @@ export const introElectronics = {
             slug: "boolean-logic",
             title: "Boolean logic",
             summary: "Gates, truth tables, De Morgan's laws and simplifying logic.",
+            lesson: "/lessons/truth-tables.html",
             body: [
                 "Boolean logic works with two values, true and false, or 1 and 0. Every digital circuit is built from a few simple operations on these values, called gates. AND gives 1 only when both inputs are 1. OR gives 1 when at least one input is 1. NOT flips its input. Three more are common: NAND (AND, then NOT), NOR (OR, then NOT) and XOR, which gives 1 when its two inputs are different.",
                 "A truth table lists every possible input combination and the output for each. With n inputs there are 2^n rows, so two inputs give 4 rows and three give 8. Truth tables are the plain, complete description of what a logic function does, and a good way to check your thinking.",
