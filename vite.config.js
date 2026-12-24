@@ -9,7 +9,8 @@ export default defineConfig({
             input: {
                 main: "index.html",
                 videoCut: "lessons/video-cut.html",
-                tightenPacing: "lessons/tighten-pacing.html"
+                tightenPacing: "lessons/tighten-pacing.html",
+                audioLevels: "lessons/audio-levels.html"
             }
         }
     }
