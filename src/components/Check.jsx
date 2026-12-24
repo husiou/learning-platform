@@ -33,8 +33,9 @@ export default function Check({ check, lessonKey, number, done, onCorrect }) {
     return (
         <form className="check" onSubmit={submit} aria-labelledby={`${fieldId}-q`}>
             <p className="check-label">
-                {check.pretest ? "Predict first" : `Check ${number}`}
+                {check.pretest ? "Predict first" : check.finish ? `Finish the example ${check.finish.step} of ${check.finish.of}` : `Check ${number}`}
                 {check.pretest && <span className="check-note"> · A guess is fine. Trying first helps you learn the answer.</span>}
+                {check.finish && <span className="check-note"> · {check.finish.step === check.finish.of ? "You do most of the steps now." : "Some steps are filled in for you. Fill in the rest."}</span>}
                 {done && <span className="check-done"> · Answered</span>}
             </p>
             <p className="check-question" id={`${fieldId}-q`}>{check.question}</p>
