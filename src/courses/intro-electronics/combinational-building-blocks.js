@@ -155,6 +155,18 @@ export const combinationalBuildingBlocks = {
         {
             heading: "The ripple-carry adder",
             blocks: [
+                {
+                    type: "choice", id: "pretest-chain", pretest: true,
+                    question: "Before we explain it: you want to add two four-bit numbers by chaining four one-bit full adders. What must each adder pass to its neighbor?",
+                    choices: ["Its sum bit", "Its carry-out", "A copy of its inputs"],
+                    answer: 1,
+                    feedback: [
+                        "The sum bit is part of the final answer. It does not need to go to the next adder.",
+                        "",
+                        "The neighbor already gets its own two input bits. What does it not have?"
+                    ],
+                    explanation: "The carry-out of one column is the carry-in of the next, just like carrying a 1 when you add by hand."
+                },
                 "Chain full adders and you get a ripple-carry adder. The first adder, for the rightmost bit, has a carry-in of 0. Each stage passes its carry-out to the carry-in of the next stage on its left. A four-bit adder uses four full adders and produces a four-bit sum plus the carry-out of the top stage.",
                 { type: "figure", diagram: "ripple-adder", caption: "Four full adders in a row add two four-bit numbers. The carry ripples from right to left." },
                 {
@@ -166,6 +178,20 @@ export const combinationalBuildingBlocks = {
                         "Bit 3: 0 + 0 + 1 = 1, so sum 1 and carry 0.",
                         "Reading the sums from bit 3 down to bit 0: 1001, which is 9 = 6 + 3."
                     ]
+                },
+                {
+                    type: "trace", id: "ripple-trace",
+                    question: "Your turn. Add 0111 + 0001 on a four-bit ripple-carry adder. Work from the bottom row (bit 0) up. Fill in the carry-in, sum and carry-out for each bit.",
+                    columns: ["Bit", "A", "B", "Carry in", "Sum", "Carry out"],
+                    rowLabels: ["bit 3", "bit 2", "bit 1", "bit 0"],
+                    rows: [
+                        ["3", "0", "0", { answer: "1" }, { answer: "1" }, { answer: "0" }],
+                        ["2", "1", "0", { answer: "1" }, { answer: "0" }, { answer: "1" }],
+                        ["1", "1", "0", { answer: "1" }, { answer: "0" }, { answer: "1" }],
+                        ["0", "1", "1", "0", { answer: "0" }, { answer: "1" }]
+                    ],
+                    hint: "Each carry-in is the carry-out of the row below it. Bit 0 has carry-in 0. Add the three bits in a row and write the total in binary: sum is the right digit, carry-out is the left digit.",
+                    explanation: "The sum bits read 1000 from bit 3 down to bit 0, which is 8 = 7 + 1. The carry into the top bit is 1 and the carry out of it is 0, so there is signed overflow."
                 },
                 "The design is simple and it grows by adding one more full adder per bit, but there is a cost. Bit 3 cannot finish until bit 2 has produced its carry, and bit 2 had to wait for bit 1, and so on. The total delay grows with the number of bits, so a 64-bit ripple adder would be slow. Faster designs (carry-lookahead adders) compute the carries in parallel at the cost of more gates.",
                 {
