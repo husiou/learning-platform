@@ -72,10 +72,10 @@ describe("traces", () => {
     it("validates the shape of a trace", () => {
         expect(findCheckProblems([trace])).toEqual([]);
         expect(findCheckProblems([{ ...trace, columns: ["Only"] }])[0]).toMatch(/two columns/);
-        expect(findCheckProblems([{ ...trace, rows: [["1", "0"]] }])[0]).toMatch(/two rows/);
-        expect(findCheckProblems([{ ...trace, rows: [["1", "0"], ["2", "1"]] }])[0]).toMatch(/does not match the columns/);
-        expect(findCheckProblems([{ ...trace, rows: [["1", "0", "0"], ["2", "1", "1"]] }])[0]).toMatch(/no blanks/);
-        expect(findCheckProblems([{ ...trace, rows: [["1", "0", { answer: "" }], ["2", "1", "1"]] }])[0]).toMatch(/no answer/);
+        expect(findCheckProblems([{ ...trace, rowLabels: undefined, rows: [["1", "0", "0"]] }])[0]).toMatch(/two rows/);
+        expect(findCheckProblems([{ ...trace, rowLabels: undefined, rows: [["1", "0"], ["2", "1"]] }])[0]).toMatch(/does not match the columns/);
+        expect(findCheckProblems([{ ...trace, rowLabels: undefined, rows: [["1", "0", "0"], ["2", "1", "1"]] }])[0]).toMatch(/no blanks/);
+        expect(findCheckProblems([{ ...trace, rowLabels: undefined, rows: [["1", "0", { answer: "" }], ["2", "1", "1"]] }])[0]).toMatch(/no answer/);
         expect(findCheckProblems([{ ...trace, rowLabels: ["a"] }])[0]).toMatch(/row label/);
     });
 });
