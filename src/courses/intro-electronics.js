@@ -11,6 +11,7 @@ export const introElectronics = {
             slug: "bits-binary-and-hex",
             title: "Bits, binary and hex",
             summary: "How computers store numbers as bits, and how to convert between binary, decimal and hexadecimal.",
+            lesson: "/lessons/bit-flipper.html",
             body: [
                 "A computer stores everything as bits. A bit is a single 0 or 1: in hardware, a low or high voltage, off or on. Four bits make a nibble and eight bits make a byte.",
                 "In everyday decimal we use ten digits, and each place is worth ten times the one to its right. Binary works the same way with two digits, so each place is worth two times the one to its right: 1, 2, 4, 8, and so on. To read a binary number, add the weight of every place that holds a 1. So 1101 is 8 + 4 + 0 + 1 = 13.",
