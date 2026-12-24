@@ -69,6 +69,10 @@ export const introElectronics = {
                 "To widen a signed number, copy its leftmost bit into every new position. This is sign extension, and it keeps the value: 1101 (-3) becomes 11111101 (still -3), and 0011 becomes 00000011. Going the other way, truncation, just drops the top bits, and the value may change."
             ],
             takeaway: "The same bits can mean different numbers. Carry-out says an unsigned result did not fit; signed overflow says a signed result did not fit. They are separate flags.",
+            figures: [
+                { after: 1, diagram: "twos-weights", caption: "In two\u2019s complement the leftmost bit counts as a negative number. Everything else is added as usual." },
+                { after: 4, diagram: "number-ring", caption: "Think of the sixteen four-bit patterns as a ring. Counting up past 7 lands on -8 (signed overflow), and counting up past -1 lands on 0 (carry-out)." }
+            ],
             quiz: [
                 {
                     question: "What is 1111 as a four-bit two's-complement number?",
