@@ -906,3 +906,19 @@ body:has(main.lesson) main.lesson {
     font-family: ui-monospace, "JetBrains Mono", monospace;
     font-size: 1.25rem;
 }
+
+/* Overflow lab: four-bit rows and their labels. */
+.bit-row.four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 24rem;
+}
+
+.bit-name {
+    margin: 1rem 0 0.5rem;
+    font-weight: 600;
+}
+
+.bit-name span {
+    color: var(--muted);
+    font-weight: 400;
+}
