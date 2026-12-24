@@ -11,7 +11,10 @@ import numberRing from "./number-ring.jsx";
 import gates from "./gates.jsx";
 import mux from "./mux.jsx";
 import decoder from "./decoder.jsx";
+import halfAdder from "./half-adder.jsx";
+import fullAdder from "./full-adder.jsx";
+import rippleAdder from "./ripple-adder.jsx";
 
-const DIAGRAM_LIST = [placeValue, hexNibbles, twosWeights, numberRing, gates, mux, decoder];
+const DIAGRAM_LIST = [placeValue, hexNibbles, twosWeights, numberRing, gates, mux, decoder, halfAdder, fullAdder, rippleAdder];
 
 export const DIAGRAMS = Object.fromEntries(DIAGRAM_LIST.map((diagram) => [diagram.id, diagram]));
