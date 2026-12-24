@@ -7,7 +7,7 @@ function PixelGrid() {
         <svg className="dg" viewBox="0 0 560 230" aria-hidden="true" style={{ maxWidth: "36rem" }}>
             <text className="muted" x="30" y="22" style={{ fontSize: "11px" }}>A tiny 10 by 6 screen: 60 pixels, each worked out by itself</text>
             {cells.map(([c, r]) => (
-                <rect key={`${c}-${r}`} className={shade(c, r) < 2 ? "hl" : shade(c, r) < 4 ? "soft" : "box"} x={30 + c * 26} y={34 + r * 26} width="24" height="24" />
+                <rect key={`${c}-${r}`} className={shade(c, r) < 2 ? "hl" : "soft"} x={30 + c * 26} y={34 + r * 26} width="24" height="24" />
             ))}
             <path className="line" d="M300 94 H350" />
             <text className="mid" x="440" y="82">1920 x 1080 =</text>
