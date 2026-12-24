@@ -22,8 +22,10 @@ Color and surfaces
   heavy drop shadows.
 
 Type and spacing
-- Expressive display font (Instrument Serif / Space Grotesk / Syne) paired with
-  a clean geometric or mono font (Plus Jakarta Sans / Geist / JetBrains Mono).
+- Readability first (the audience is any age): Lexend for headings and Atkinson
+  Hyperlegible for body text, both designed for easy reading. Mono (system) for
+  numbers and times. Body text is 17px, headings are semi-bold.
+- Still banned: default Inter or Roboto.
 - Generous outer padding (2rem-3rem), tight grouping inside components (0.5rem-0.75rem).
 - Left-align text. Center only short labels or isolated metrics.
 

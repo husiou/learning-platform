@@ -2,7 +2,7 @@
     box-sizing: border-box;
 }
 
-/* Five colors only: background, elevated surface, text, muted text, accent. */
+/* Neutrals (background, surface, text, muted, border), a brand accent, and one color per course. */
 :root {
     color-scheme: light;
     --bg: #fafaf9;
@@ -18,8 +18,8 @@
     --c-cybersecurity: #15803d;
     --c-coding: #be185d;
 
-    --font-display: "Instrument Serif", Georgia, serif;
-    --font-body: "Geist", system-ui, sans-serif;
+    --font-display: "Lexend", system-ui, sans-serif;
+    --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
     --radius: 6px;
 }
 
@@ -67,23 +67,25 @@ body {
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-body);
-    line-height: 1.6;
+    font-size: 1.0625rem;
+    line-height: 1.65;
 }
 
 h1,
 h2 {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: 400;
-    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
 }
 
 h1 {
-    font-size: 3rem;
+    font-size: 2.5rem;
 }
 
 h2 {
-    font-size: 1.75rem;
+    font-size: 1.5rem;
 }
 
 p {
@@ -140,7 +142,7 @@ footer {
 
 .course-meta {
     font-family: ui-monospace, "JetBrains Mono", monospace;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
 }
 
 /* Card grid: 1 column on phones, 2 on tablets, 4 on desktops. */
@@ -294,7 +296,7 @@ footer {
     border-radius: 50%;
     color: var(--muted);
     font-family: ui-monospace, "JetBrains Mono", monospace;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
 }
 
 .lessons li.has-lesson .step {
@@ -313,7 +315,7 @@ footer {
     border: 1px solid var(--border);
     border-radius: 4px;
     color: var(--muted);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
 }
 
 .lesson-title {
@@ -365,7 +367,8 @@ footer {
 .brand {
     color: var(--text);
     font-family: var(--font-display);
-    font-size: 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
     line-height: 1;
     text-decoration: none;
 }
@@ -444,7 +447,7 @@ footer {
 
 .lesson-meta {
     font-family: ui-monospace, "JetBrains Mono", monospace;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
 }
 
 /* Lesson page: course outline on the side (wide screens), the lesson text beside it. */
@@ -472,7 +475,8 @@ footer {
 .lesson-nav-title a {
     color: var(--text);
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: 1.125rem;
+    font-weight: 600;
     text-decoration: none;
 }
 
@@ -510,11 +514,11 @@ footer {
 }
 
 .lesson-article h1 {
-    font-size: 2.5rem;
+    font-size: 2.25rem;
 }
 
 .lesson-article p {
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
 }
 
 .takeaway {
@@ -572,7 +576,7 @@ footer {
 }
 
 .quiz h2 {
-    font-size: 1.5rem;
+    font-size: 1.375rem;
 }
 
 .quiz form {
@@ -697,7 +701,7 @@ footer {
 
 .progress-text {
     font-family: ui-monospace, "JetBrains Mono", monospace;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
 }
 
 .page-head .progress {
