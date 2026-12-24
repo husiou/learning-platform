@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import LessonList from "./LessonList.jsx";
 import ProgressBar from "./ProgressBar.jsx";
+import CourseIcon from "./CourseIcon.jsx";
 import { progress } from "../progress.js";
 
 // One course on the home page. The data arrives as the `topic` prop.
@@ -20,7 +21,7 @@ export default function TopicCard({ topic }) {
                     aria-controls={`${topic.id}-lessons`}
                     onClick={() => setIsOpen(!isOpen)}
                 >
-                    <span>{topic.title}</span>
+                    <span className="topic-name"><CourseIcon id={topic.id} />{topic.title}</span>
                     <svg className="chevron" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M6 9l6 6 6-6" />
                     </svg>

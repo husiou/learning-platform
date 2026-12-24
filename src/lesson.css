@@ -806,3 +806,26 @@ button:focus-visible,
 
 /* The editor panel is always dark, so it uses the dark shade of the course color. */
 [data-course="cybersecurity"] .editor { --accent: #4ade80; }
+
+/* Interactive lesson pages: a tighter header so the tool shows without scrolling. */
+body:has(main.lesson) header {
+    gap: 0.25rem;
+    padding-top: 1.25rem;
+    padding-bottom: 0;
+}
+
+body:has(main.lesson) header h1 {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+}
+
+body:has(main.lesson) main.lesson {
+    padding-top: 1rem;
+}
+
+.brief h2 {
+    font-size: 1.125rem;
+}
+
+.brief p {
+    font-size: 1rem;
+}
