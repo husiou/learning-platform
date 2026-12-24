@@ -21,7 +21,7 @@ function SrLatch() {
             <path className="line" d="M262 150 V92 H100 V60 H116" />
             <circle cx="240" cy="50" r="2.5" fill="var(--text)" />
             <circle cx="262" cy="150" r="2.5" fill="var(--text)" />
-            <text className="muted mid" x="175" y="104" style={{ fontSize: "11px" }}>each output feeds the other gate</text>
+            <text className="muted" x="30" y="200" style={{ fontSize: "11px" }}>each output is wired back into the other gate</text>
         </svg>
     );
 }

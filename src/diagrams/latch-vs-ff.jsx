@@ -3,7 +3,7 @@ import { Guides, Wave, risingEdges } from "./waveform.jsx";
 import { dLatch, runDFlipFlop } from "../sim/sequential.js";
 
 const CLOCK = [0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0];
-const D = [0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1];
+const D = [0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1];
 
 function LatchVsFf() {
     let latch = 0;
