@@ -1,4 +1,5 @@
 import { Link, NavLink, useParams } from "react-router-dom";
+import Quiz from "../components/Quiz.jsx";
 import NotFoundPage from "./NotFoundPage.jsx";
 import useDocumentTitle from "../useDocumentTitle.js";
 import { findLesson, findTopic } from "../topics.js";
@@ -60,6 +61,8 @@ export default function LessonPage() {
                 {lesson.lesson && (
                     <a className="start-btn" href={lesson.lesson}>Start the interactive lesson</a>
                 )}
+
+                <Quiz key={lesson.slug} id={lesson.slug} questions={lesson.quiz} />
 
                 <nav className="lesson-pager" aria-label="Previous and next lesson">
                     {previous ? (
