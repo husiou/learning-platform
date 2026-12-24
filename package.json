@@ -1,6 +1,12 @@
 {
   "name": "learning-platform",
   "version": "0.0.0",
+  "description": "A learning platform with short courses, quizzes and interactive lessons.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "directories": {
     "test": "tests"
   },
@@ -19,8 +25,6 @@
     "url": "https://github.com/husiou/learning-platform/issues"
   },
   "homepage": "https://github.com/husiou/learning-platform#readme",
-  "private": true,
-  "type": "module",
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
