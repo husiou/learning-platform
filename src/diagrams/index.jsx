@@ -28,7 +28,8 @@ import coreScaling from "./core-scaling.jsx";
 import cpuChip from "./cpu-chip.jsx";
 import cpuVsGpu from "./cpu-vs-gpu.jsx";
 import pixelGrid from "./pixel-grid.jsx";
+import fetchDecodeExecute from "./fetch-decode-execute.jsx";
 
-const DIAGRAM_LIST = [placeValue, hexNibbles, twosWeights, numberRing, gates, kmap, mux, decoder, halfAdder, fullAdder, rippleAdder, aluBlock, aluInside, srLatch, dffTiming, latchVsFf, shiftRegister, counterTiming, fsmTurnstile, setupHold, coreScaling, cpuChip, cpuVsGpu, pixelGrid];
+const DIAGRAM_LIST = [placeValue, hexNibbles, twosWeights, numberRing, gates, kmap, mux, decoder, halfAdder, fullAdder, rippleAdder, aluBlock, aluInside, srLatch, dffTiming, latchVsFf, shiftRegister, counterTiming, fsmTurnstile, setupHold, coreScaling, cpuChip, cpuVsGpu, pixelGrid, fetchDecodeExecute];
 
 export const DIAGRAMS = Object.fromEntries(DIAGRAM_LIST.map((diagram) => [diagram.id, diagram]));
