@@ -1,7 +1,7 @@
 TheLearningTank - Design Rules (strict)
 
-Decisions: light/dark follows the OS, ONE accent color for the whole site (no
-per-topic colors), audience is any age, final lessons are interactive.
+Decisions: light/dark follows the OS (with a toggle), one color per course on top
+of neutrals, audience is any age, final lessons are interactive.
 
 Banned
 - No purple, indigo or neon-blue gradients.
@@ -12,8 +12,12 @@ Banned
 - No filler copy ("Elevate your workflow", "Unleash the power of...").
 
 Color and surfaces
-- Exactly 5 colors: background, elevated surface, primary text, muted text,
-  one sharp accent.
+- Neutrals: background, elevated surface, primary text, muted text.
+- Color: each course has its own color (orange Content Creation, blue Hardware,
+  green Cybersecurity, rose Coding), used for that course's cards, headers, steps,
+  progress and buttons. Everything else (top bar, home page) uses the orange brand
+  accent. Each color must have 4.5:1 contrast on the page and card backgrounds in
+  both themes (tests/colors.test.js checks this). No purple or neon gradients.
 - Structure comes from 1px solid borders (#E5E7EB light, #27272A dark), not
   heavy drop shadows.
 
