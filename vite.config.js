@@ -19,6 +19,7 @@ export default defineConfig({
                 truthTables: "lessons/truth-tables.html",
                 rippleAdd: "lessons/ripple-add.html",
                 runAlu: "lessons/run-alu.html",
+                latchLab: "lessons/latch-lab.html",
                 buildAPc: "lessons/build-a-pc.html"
             }
         }

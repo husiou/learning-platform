@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600&display=swap" rel="stylesheet">
+        <script src="/theme.js"></script>
+        <link rel="stylesheet" href="/src/style.css">
+        <link rel="stylesheet" href="/src/lesson.css">
+        <meta name="description" content="Drive an SR latch: set it, make it remember, reset it, and see why S = R = 1 is forbidden.">
+        <title>Latch lab - TheLearningTank</title>
+    </head>
+
+    <body data-course="hardware">
+        <div class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="/">TheLearningTank</a>
+                <div class="topnav">
+                    <a href="/">Topics</a>
+                    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" hidden>
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"></path></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                </button>
+                </div>
+            </div>
+        </div>
+
+        <header>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Topics</a>
+                <span aria-hidden="true">/</span>
+                <a href="/topics/hardware">Hardware</a>
+                <span aria-hidden="true">/</span>
+                <a href="/courses/intro-electronics/latches-and-flip-flops">Intro Electronics: Latches and flip-flops</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Interactive lesson</span>
+            </nav>
+            <h1>Latch lab</h1>
+            <p class="lesson-meta">Interactive lesson &middot; Your answer is checked automatically</p>
+        </header>
+
+        <main class="lesson" data-lesson="intro-electronics/latches-and-flip-flops">
+            <section class="brief">
+                <h2>The goal</h2>
+                <p id="goal-prompt">Set the latch: make Q equal 1.</p>
+                <p class="steps">This is an SR latch made of two NOR gates. Select <strong>S</strong> or <strong>R</strong> to flip it between 0 and 1 and watch <strong>Q</strong> and <strong>Q&#x2032;</strong>. Before you flip a switch, say to yourself what you expect Q to do. Press <strong>Check my answer</strong> when the goal is met. Stuck? Ask the coach.</p>
+            </section>
+
+            <section class="editor" aria-labelledby="editor-title">
+                <h2 id="editor-title" class="sr-only">The latch</h2>
+                <ol class="bit-row two" id="inputs"></ol>
+                <dl class="bit-readout">
+                    <div><dt>Q</dt><dd id="out-q">0</dd></div>
+                    <div><dt>Q&#x2032; (not Q)</dt><dd id="out-qn">1</dd></div>
+                </dl>
+                <p class="latch-note" id="sim-note" role="status"></p>
+                <button type="button" id="release-btn" class="tool" hidden>
+                    <span>Release both at once</span>
+                </button>
+                <ul class="latch-log" id="log" aria-label="What you did"></ul>
+                <p class="photo-readout" id="goal-count" aria-live="polite"></p>
+
+                <div class="toolbar" role="toolbar" aria-label="Actions">
+                    <button type="button" id="reset-btn" class="tool" title="Start over">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"></path></svg>
+                        <span>Start over</span>
+                    </button>
+                    <button type="button" id="check-btn" class="check">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                        <span>Check my answer</span>
+                    </button>
+                </div>
+
+                <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+                <section id="coach" aria-label="Coach"></section>
+            </section>
+
+            <noscript>Turn on JavaScript to use this lesson.</noscript>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 TheLearningTank</p>
+        </footer>
+        <script type="module" src="/src/lessons/latch-lab.js"></script>
+    </body>
+</html>
