@@ -3,7 +3,7 @@ import { scoreQuiz } from "../quiz/quiz-logic.js";
 import { progress } from "../progress.js";
 
 // A multiple-choice quiz for one lesson. The scoring lives in quiz-logic.js.
-export default function Quiz({ id, questions, lessonKey, onComplete }) {
+export default function Quiz({ id, questions, lessonKey, onComplete, perfectNote }) {
     const [answers, setAnswers] = useState({}); // question index -> chosen choice index
     const [checked, setChecked] = useState(false);
     const score = scoreQuiz(questions, answers);
@@ -68,7 +68,10 @@ export default function Quiz({ id, questions, lessonKey, onComplete }) {
                     <button type="submit" className="quiz-check">Check answers</button>
                     <button type="button" className="quiz-reset" onClick={tryAgain}>Try again</button>
                 </div>
-                <p className="quiz-summary" role="status">{summary}</p>
+                <p className="quiz-summary" role="status">
+                    {summary}
+                    {checked && score.perfect && perfectNote ? ` ${perfectNote}` : ""}
+                </p>
             </form>
         </section>
     );

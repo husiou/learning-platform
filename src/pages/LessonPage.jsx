@@ -81,6 +81,11 @@ export default function LessonPage() {
                     questions={lesson.quiz}
                     lessonKey={`${topic.id}/${lesson.slug}`}
                     onComplete={() => setVersion((v) => v + 1)}
+                    perfectNote={
+                        progress.isComplete(`${topic.id}/${lesson.slug}`, lesson)
+                            ? "Lesson complete."
+                            : "Quiz passed. Finish the interactive lesson to complete this lesson."
+                    }
                 />
 
                 <nav className="lesson-pager" aria-label="Previous and next lesson">
