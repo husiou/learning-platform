@@ -22,6 +22,7 @@ export default defineConfig({
                 latchLab: "lessons/latch-lab.html",
                 counterBench: "lessons/counter-bench.html",
                 stateTable: "lessons/state-table.html",
+                timingBudget: "lessons/timing-budget.html",
                 buildAPc: "lessons/build-a-pc.html"
             }
         }
