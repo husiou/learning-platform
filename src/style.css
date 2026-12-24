@@ -676,7 +676,7 @@ footer {
     max-width: 20rem;
 }
 
-.step.is-complete {
+.lessons li .step.is-complete {
     background: var(--accent);
     border-color: var(--accent);
     color: var(--bg);
