@@ -48,3 +48,34 @@ describe("finding problems", () => {
         expect(findCheckProblems([{ ...fill, type: "essay" }])[0]).toMatch(/unknown type/);
     });
 });
+
+describe("traces", () => {
+    const trace = {
+        id: "t1", type: "trace", question: "Complete the table.", columns: ["Step", "In", "Out"],
+        rows: [["1", "0", { answer: "0" }], ["2", "1", { answer: "1" }], ["3", "1", { answer: "1" }]],
+        rowLabels: ["step 1", "step 2", "step 3"], hint: "Out copies In.", explanation: "Out follows In."
+    };
+    it("asks for every blank before it grades", () => {
+        expect(gradeCheck(trace, { "0,2": "0" })).toMatchObject({ answered: false, correct: false });
+        expect(gradeCheck(trace, undefined)).toMatchObject({ answered: false });
+    });
+    it("accepts a fully right trace", () => {
+        expect(gradeCheck(trace, { "0,2": "0", "1,2": "1", "2,2": "1" })).toMatchObject({ answered: true, correct: true, wrong: [] });
+    });
+    it("names the earliest wrong blank and lists all wrong ones", () => {
+        const result = gradeCheck(trace, { "0,2": "1", "1,2": "1", "2,2": "0" });
+        expect(result.correct).toBe(false);
+        expect(result.wrong).toEqual(["0,2", "2,2"]);
+        expect(result.feedback).toMatch(/2 of 3 blanks are wrong/);
+        expect(result.feedback).toMatch(/step 1, column "Out"/);
+    });
+    it("validates the shape of a trace", () => {
+        expect(findCheckProblems([trace])).toEqual([]);
+        expect(findCheckProblems([{ ...trace, columns: ["Only"] }])[0]).toMatch(/two columns/);
+        expect(findCheckProblems([{ ...trace, rows: [["1", "0"]] }])[0]).toMatch(/two rows/);
+        expect(findCheckProblems([{ ...trace, rows: [["1", "0"], ["2", "1"]] }])[0]).toMatch(/does not match the columns/);
+        expect(findCheckProblems([{ ...trace, rows: [["1", "0", "0"], ["2", "1", "1"]] }])[0]).toMatch(/no blanks/);
+        expect(findCheckProblems([{ ...trace, rows: [["1", "0", { answer: "" }], ["2", "1", "1"]] }])[0]).toMatch(/no answer/);
+        expect(findCheckProblems([{ ...trace, rowLabels: ["a"] }])[0]).toMatch(/row label/);
+    });
+});
