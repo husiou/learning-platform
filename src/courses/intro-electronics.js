@@ -9,6 +9,7 @@ import { combinationalBuildingBlocks } from "./intro-electronics/combinational-b
 import { fromBlocksToAnAlu } from "./intro-electronics/from-blocks-to-an-alu.js";
 import { latchesAndFlipFlops } from "./intro-electronics/latches-and-flip-flops.js";
 import { registersAndCounters } from "./intro-electronics/registers-and-counters.js";
+import { stateMachines } from "./intro-electronics/state-machines.js";
 
 export const introElectronics = {
     id: "intro-electronics",
@@ -21,10 +22,10 @@ export const introElectronics = {
         combinationalBuildingBlocks,
         fromBlocksToAnAlu,
         latchesAndFlipFlops,
-        registersAndCounters
+        registersAndCounters,
+        stateMachines
     ],
     upcoming: [
-        { title: "State machines", summary: "States, transitions, outputs, state diagrams and state tables.", unit: "Unit 2" },
         { title: "Timing and asynchronous inputs", summary: "Setup, hold, propagation delay and metastability.", unit: "Unit 2" },
         { title: "Computer architecture", summary: "Datapath, instruction sets, RISC-V assembly and memory.", unit: "Unit 3" },
         { title: "Systems programming", summary: "The C memory model, bit operations, caches and debugging.", unit: "Unit 4" },
