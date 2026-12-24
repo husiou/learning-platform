@@ -12,6 +12,12 @@
     --accent: #c2410c;
     --border: #e5e7eb;
 
+    /* One color per course, so each course is easy to recognize. */
+    --c-content-creation: #c2410c;
+    --c-hardware: #1d5fb0;
+    --c-cybersecurity: #15803d;
+    --c-coding: #be185d;
+
     --font-display: "Instrument Serif", Georgia, serif;
     --font-body: "Geist", system-ui, sans-serif;
     --radius: 6px;
@@ -26,6 +32,11 @@
     --muted: #a1a1aa;
     --accent: #fb923c;
     --border: #27272a;
+
+    --c-content-creation: #fb923c;
+    --c-hardware: #60a5fa;
+    --c-cybersecurity: #4ade80;
+    --c-coding: #f472b6;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -37,8 +48,19 @@
         --muted: #a1a1aa;
         --accent: #fb923c;
         --border: #27272a;
+
+        --c-content-creation: #fb923c;
+        --c-hardware: #60a5fa;
+        --c-cybersecurity: #4ade80;
+        --c-coding: #f472b6;
     }
 }
+
+/* Inside a course, the accent becomes that course's color. */
+[data-course="content-creation"] { --accent: var(--c-content-creation); }
+[data-course="hardware"] { --accent: var(--c-hardware); }
+[data-course="cybersecurity"] { --accent: var(--c-cybersecurity); }
+[data-course="coding"] { --accent: var(--c-coding); }
 
 body {
     margin: 0;
@@ -103,8 +125,13 @@ footer {
     border-radius: var(--radius);
 }
 
+.topic-card {
+    border-top: 4px solid var(--accent);
+}
+
 .topic-card:hover {
     border-color: var(--muted);
+    border-top-color: var(--accent);
 }
 
 .topic-card p {
@@ -199,6 +226,7 @@ footer {
 
 .topic-card.is-open {
     border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
 }
 
 /* The course outline: numbered lessons joined by a line, like a path through the course. */
@@ -726,4 +754,30 @@ footer {
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+}
+
+/* Course page header: a flat tint of the course color. */
+.page-head.is-course {
+    padding: 1.5rem;
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent);
+    border-radius: var(--radius);
+}
+
+.page-head.is-course h1 {
+    color: var(--accent);
+}
+
+/* Lesson page: tinted key idea, colored outline and lesson label. */
+.takeaway {
+    background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+.lesson-article .lesson-meta {
+    color: var(--accent);
+}
+
+.lesson-nav {
+    border-top: 4px solid var(--accent);
 }
