@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+        <script src="/theme.js"></script>
+        <link rel="stylesheet" href="/src/style.css">
+        <link rel="stylesheet" href="/src/lesson.css">
+        <meta name="description" content="Practice choosing export settings that fit a platform: format, shape, resolution and bitrate.">
+        <title>Export for a short-form app - TheLearningTank</title>
+    </head>
+
+    <body>
+        <div class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="/">TheLearningTank</a>
+                <div class="topnav">
+                    <a href="/">Courses</a>
+                    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" hidden>
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"></path></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                </button>
+                </div>
+            </div>
+        </div>
+
+        <header>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Courses</a>
+                <span aria-hidden="true">/</span>
+                <a href="/topics/content-creation">Content Creation</a>
+                <span aria-hidden="true">/</span>
+                <a href="/topics/content-creation/exporting-and-uploading">Exporting and uploading</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Interactive lesson</span>
+            </nav>
+            <h1>Export for a short-form app</h1>
+            <p class="lesson-meta">Interactive lesson &middot; Your edit is checked automatically</p>
+        </header>
+
+        <main class="lesson">
+            <section class="brief">
+                <h2>The goal</h2>
+                <p>You are posting a 30 second vertical video to a short-form app. It accepts MP4 only, shows videos at 9:16, and rejects files over 50 MB. Choose export settings that follow those rules and still look sharp.</p>
+                <p class="steps">Pick a format, shape and resolution, set the bitrate, and watch the estimated file size. Then <strong>Check my export</strong>. Stuck? Ask the coach.</p>
+            </section>
+
+            <section class="editor" aria-labelledby="editor-title">
+                <h2 id="editor-title" class="sr-only">Export settings</h2>
+
+                <div class="export-grid">
+                    <div class="export-options">
+                    <fieldset class="choice">
+                        <legend>Format</legend>
+                        <label class="choice-option"><input type="radio" name="format" value="mp4"> <span>MP4 (H.264)</span></label>
+                        <label class="choice-option"><input type="radio" name="format" value="mov"> <span>MOV (ProRes)</span></label>
+                        <label class="choice-option"><input type="radio" name="format" value="avi"> <span>AVI</span></label>
+                    </fieldset>
+                    <fieldset class="choice">
+                        <legend>Shape (aspect ratio)</legend>
+                        <label class="choice-option"><input type="radio" name="aspect" value="16:9"> <span>16:9 widescreen</span></label>
+                        <label class="choice-option"><input type="radio" name="aspect" value="9:16"> <span>9:16 vertical</span></label>
+                        <label class="choice-option"><input type="radio" name="aspect" value="1:1"> <span>1:1 square</span></label>
+                    </fieldset>
+                    <fieldset class="choice">
+                        <legend>Resolution</legend>
+                        <label class="choice-option"><input type="radio" name="resolution" value="480p"> <span>480p</span></label>
+                        <label class="choice-option"><input type="radio" name="resolution" value="720p"> <span>720p</span></label>
+                        <label class="choice-option"><input type="radio" name="resolution" value="1080p"> <span>1080p</span></label>
+                        <label class="choice-option"><input type="radio" name="resolution" value="4k"> <span>4K</span></label>
+                    </fieldset>
+
+                        <div class="adjust-row bitrate-row">
+                            <label for="bitrate">Bitrate</label>
+                            <input type="range" id="bitrate" min="1" max="40" step="1" value="30">
+                            <output id="bitrate-out" for="bitrate">30</output>
+                        </div>
+                    </div>
+
+                    <div class="export-preview">
+                        <div class="shape-box"><div class="shape" id="shape"></div></div>
+                        <p class="photo-readout" id="shape-label"></p>
+                        <div class="size">
+                            <p>Estimated file size: <strong id="size-out">0 MB</strong> of 50 MB allowed</p>
+                            <div class="meter size-meter">
+                                <div class="meter-fill" id="size-fill"></div>
+                                <div class="meter-mark" id="size-limit"><span>50 MB limit</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="toolbar" role="toolbar" aria-label="Export actions">
+                    <button type="button" id="reset-btn" class="tool" title="Start over">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"></path></svg>
+                        <span>Reset</span>
+                    </button>
+                    <button type="button" id="check-btn" class="check">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                        <span>Check my export</span>
+                    </button>
+                </div>
+
+                <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+                <section id="coach" aria-label="Coach"></section>
+            </section>
+
+            <noscript>Turn on JavaScript to use this lesson.</noscript>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 TheLearningTank</p>
+        </footer>
+        <script type="module" src="/src/lessons/export-settings.js"></script>
+    </body>
+</html>
