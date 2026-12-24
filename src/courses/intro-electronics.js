@@ -176,6 +176,7 @@ export const introElectronics = {
             slug: "combinational-building-blocks",
             title: "Combinational building blocks",
             summary: "Multiplexers, decoders and adders.",
+            lesson: "/lessons/ripple-add.html",
             body: [
                 "A circuit is combinational when its output depends only on its inputs right now. It has no memory. Larger designs, including a CPU's arithmetic unit, are made by wiring together a small set of combinational blocks.",
                 "A multiplexer (mux) picks one of several inputs and passes it to the output. A 2-to-1 mux has two data inputs, A and B, and one select line S. When S is 0 the output is A, and when S is 1 the output is B. As an expression: output = S'·A + S·B. A 4-to-1 mux needs two select lines, and in general a mux with n select lines chooses among 2^n inputs.",
