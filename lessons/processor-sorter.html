@@ -38,14 +38,16 @@
                 <span aria-current="page">Interactive lesson</span>
             </nav>
             <h1>Which processor?</h1>
-            <p class="lesson-meta">Interactive lesson &middot; Your answer is checked automatically</p>
         </header>
 
         <main class="lesson" data-lesson="hardware/gpus">
             <section class="brief">
                 <h2>The goal</h2>
                 <p>Decide which processor suits each job. You need all eight right. A wrong choice explains why, and you try again.</p>
-                <p class="steps">Ask yourself: is this the same simple job on lots of separate data, or one task with decisions and dependent steps? Then press <strong>Check my answer</strong>. Stuck? Ask the coach.</p>
+                <details class="how">
+                    <summary>How this works</summary>
+                    <p class="steps">Ask yourself: is this the same simple job on lots of separate data, or one task with decisions and dependent steps? Choosing an answer checks it straight away. Stuck? Ask the coach.</p>
+                </details>
             </section>
 
             <section class="editor" aria-labelledby="editor-title">
@@ -59,7 +61,7 @@
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"></path></svg>
                         <span>Start over</span>
                     </button>
-                    <button type="button" id="check-btn" class="check">
+                    <button type="button" id="check-btn" class="check" hidden>
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h5V6h6v12h5"></path></svg>
                         <span>Check my answer</span>
                     </button>
