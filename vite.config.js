@@ -1,14 +1,15 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// Two HTML pages: the home page (React) and the video cut lesson.
+// HTML pages: the home page (React) and the interactive lessons.
 export default defineConfig({
     plugins: [react()],
     build: {
         rollupOptions: {
             input: {
                 main: "index.html",
-                videoCut: "lessons/video-cut.html"
+                videoCut: "lessons/video-cut.html",
+                tightenPacing: "lessons/tighten-pacing.html"
             }
         }
     }
