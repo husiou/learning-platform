@@ -26,7 +26,7 @@ export default function LessonPage() {
     const lessonPath = (sub) => `/topics/${topic.id}/${sub.slug}`;
 
     return (
-        <div className="lesson-layout">
+        <div className="lesson-layout" data-course={topic.id}>
             <nav className="lesson-nav" aria-label={`${topic.title} lessons`}>
                 <p className="lesson-nav-title">
                     <Link to={`/topics/${topic.id}`}>{topic.title}</Link>
