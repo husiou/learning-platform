@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { COURSES, TOPICS, findCourse, findLesson, findTopic, plural, topicOf, upcomingOf } from "../src/topics.js";
 import { findQuizProblems } from "../src/quiz/quiz-logic.js";
+import { lessonSections } from "../src/lesson-structure.js";
 
 describe("course data", () => {
     it("has unique topic ids and unique course ids", () => {
@@ -18,15 +19,15 @@ describe("course data", () => {
         }
     });
 
-    it("gives every lesson a unique slug, text and a takeaway", () => {
+    it("gives every lesson a unique slug, text and a takeaway or recap", () => {
         for (const course of COURSES) {
             const slugs = course.subtopics.map((sub) => sub.slug);
             expect(new Set(slugs).size, course.id).toBe(slugs.length);
             for (const sub of course.subtopics) {
                 expect(sub.title, sub.slug).toBeTruthy();
                 expect(sub.summary, sub.slug).toBeTruthy();
-                expect(sub.body.length, sub.slug).toBeGreaterThan(0);
-                expect(sub.takeaway, sub.slug).toBeTruthy();
+                expect(lessonSections(sub).flatMap((s) => s.blocks).length, sub.slug).toBeGreaterThan(0);
+                expect(sub.takeaway || (sub.recap && sub.recap.length), sub.slug).toBeTruthy();
             }
         }
     });

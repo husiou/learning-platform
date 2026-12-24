@@ -3,7 +3,7 @@ import { Link, NavLink, useParams } from "react-router-dom";
 import CheckIcon from "../components/CheckIcon.jsx";
 import { progress } from "../progress.js";
 import Quiz from "../components/Quiz.jsx";
-import Figure from "../components/Figure.jsx";
+import LessonBlocks from "../components/LessonBlocks.jsx";
 import NotFoundPage from "./NotFoundPage.jsx";
 import useDocumentTitle from "../useDocumentTitle.js";
 import { findCourse, findLesson, topicOf } from "../topics.js";
@@ -61,25 +61,22 @@ export default function LessonPage() {
                     <span aria-current="page">{lesson.title}</span>
                 </nav>
                 <p className="lesson-meta">
-                    Lesson {index + 1} of {course.subtopics.length} · {lesson.lesson ? "Interactive" : "Reading"}
+                    Lesson {index + 1} of {course.subtopics.length} · {lesson.lesson ? "Interactive" : "Reading"}{lesson.minutes ? ` · About ${lesson.minutes} min` : ""}
                     {progress.isComplete(`${course.id}/${lesson.slug}`, lesson) ? " · Complete" : ""}
                 </p>
                 <h1>{lesson.title}</h1>
 
-                {lesson.body.map((paragraph, paragraphIndex) => (
-                    <div className="lesson-block" key={paragraph}>
-                        <p>{paragraph}</p>
-                        {(lesson.figures || [])
-                            .filter((figure) => figure.after === paragraphIndex)
-                            .map((figure) => (
-                                <Figure key={figure.diagram} figure={figure} />
-                            ))}
-                    </div>
-                ))}
+                <LessonBlocks key={lesson.slug} lesson={lesson} lessonKey={`${course.id}/${lesson.slug}`} />
 
                 <aside className="takeaway">
-                    <strong>Key idea</strong>
-                    <p>{lesson.takeaway}</p>
+                    <strong>{lesson.recap ? "Summary" : "Key idea"}</strong>
+                    {lesson.recap ? (
+                        <ul>
+                            {lesson.recap.map((point) => <li key={point}>{point}</li>)}
+                        </ul>
+                    ) : (
+                        <p>{lesson.takeaway}</p>
+                    )}
                 </aside>
 
                 {lesson.lesson && (
@@ -89,6 +86,7 @@ export default function LessonPage() {
                 <Quiz
                     key={lesson.slug}
                     id={lesson.slug}
+                    title={lesson.sections ? "Practice" : "Check your understanding"}
                     questions={lesson.quiz}
                     lessonKey={`${course.id}/${lesson.slug}`}
                     onComplete={() => setVersion((v) => v + 1)}

@@ -30,6 +30,16 @@ export function createProgress(storage) {
             data[lessonKey] = { ...data[lessonKey], [part]: true };
             write(data);
         },
+        // Remember that one check inside a lesson was answered correctly.
+        markCheck(lessonKey, checkId) {
+            const data = read();
+            const entry = data[lessonKey] || {};
+            data[lessonKey] = { ...entry, checks: { ...entry.checks, [checkId]: true } };
+            write(data);
+        },
+        checksDone(lessonKey) {
+            return Object.keys((read()[lessonKey] || {}).checks || {});
+        },
         reset() {
             try {
                 storage.removeItem(KEY);

@@ -59,3 +59,17 @@ describe("progress", () => {
         expect(() => p.reset()).not.toThrow();
     });
 });
+
+describe("checks inside a lesson", () => {
+    it("remembers which checks were answered correctly, without touching quiz progress", () => {
+        const store = new Map();
+        const progress = createProgress({ getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) });
+        progress.mark("c/l", "quiz");
+        progress.markCheck("c/l", "a");
+        progress.markCheck("c/l", "b");
+        progress.markCheck("c/l", "a");
+        expect(progress.checksDone("c/l").sort()).toEqual(["a", "b"]);
+        expect(progress.get("c/l").quiz).toBe(true);
+        expect(progress.checksDone("other")).toEqual([]);
+    });
+});
