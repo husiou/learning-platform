@@ -51,7 +51,8 @@ export const cybersecurity = {
                     answer: 1,
                     explanation: "Open the real site on your own, not through the message."
                 }
-            ]
+            ],
+            lesson: "/lessons/phishing.html"
         },
         {
             slug: "encryption",
