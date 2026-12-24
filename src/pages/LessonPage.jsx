@@ -3,6 +3,7 @@ import { Link, NavLink, useParams } from "react-router-dom";
 import CheckIcon from "../components/CheckIcon.jsx";
 import { progress } from "../progress.js";
 import Quiz from "../components/Quiz.jsx";
+import Figure from "../components/Figure.jsx";
 import NotFoundPage from "./NotFoundPage.jsx";
 import useDocumentTitle from "../useDocumentTitle.js";
 import { findCourse, findLesson, topicOf } from "../topics.js";
@@ -65,8 +66,15 @@ export default function LessonPage() {
                 </p>
                 <h1>{lesson.title}</h1>
 
-                {lesson.body.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
+                {lesson.body.map((paragraph, paragraphIndex) => (
+                    <div className="lesson-block" key={paragraph}>
+                        <p>{paragraph}</p>
+                        {(lesson.figures || [])
+                            .filter((figure) => figure.after === paragraphIndex)
+                            .map((figure) => (
+                                <Figure key={figure.diagram} figure={figure} />
+                            ))}
+                    </div>
                 ))}
 
                 <aside className="takeaway">

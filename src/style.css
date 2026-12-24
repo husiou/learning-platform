@@ -1123,3 +1123,94 @@ output,
         padding-block: 0.5rem;
     }
 }
+
+/* Lesson text blocks and figures (diagrams with a caption). */
+.lesson-block {
+    display: grid;
+    gap: 1rem;
+}
+
+.figure {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.figure-art {
+    display: grid;
+    justify-items: center;
+    overflow-x: auto;
+}
+
+.figure figcaption {
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+/* Shared drawing rules for diagrams. */
+.dg {
+    width: 100%;
+    max-width: 36rem;
+    height: auto;
+    font-family: var(--font-body);
+    font-size: 13px;
+}
+
+.dg .line {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.dg .soft {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 1;
+}
+
+.dg .box {
+    fill: var(--bg);
+    stroke: var(--text);
+    stroke-width: 1.5;
+}
+
+.dg .hl {
+    fill: color-mix(in srgb, var(--accent) 14%, var(--surface));
+    stroke: var(--accent);
+    stroke-width: 1.5;
+}
+
+.dg text {
+    fill: var(--text);
+}
+
+.dg .muted {
+    fill: var(--muted);
+}
+
+.dg .accent {
+    fill: var(--accent);
+    font-weight: 600;
+}
+
+.dg .mono {
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+}
+
+.dg .big {
+    font-size: 18px;
+}
+
+.dg .mid {
+    text-anchor: middle;
+}
+
+.dg .end {
+    text-anchor: end;
+}

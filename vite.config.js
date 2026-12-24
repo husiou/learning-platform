@@ -14,6 +14,11 @@ export default defineConfig({
                 photoExposure: "lessons/photo-exposure.html",
                 exportSettings: "lessons/export-settings.html",
                 phishing: "lessons/phishing.html",
+                bitFlipper: "lessons/bit-flipper.html",
+                overflowLab: "lessons/overflow-lab.html",
+                truthTables: "lessons/truth-tables.html",
+                rippleAdd: "lessons/ripple-add.html",
+                runAlu: "lessons/run-alu.html",
                 buildAPc: "lessons/build-a-pc.html"
             }
         }
