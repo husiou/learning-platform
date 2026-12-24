@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+        <script src="/theme.js"></script>
+        <link rel="stylesheet" href="/src/style.css">
+        <link rel="stylesheet" href="/src/lesson.css">
+        <meta name="description" content="Practice fixing a dark, flat photo with exposure and contrast, without blowing out the highlights.">
+        <title>Fix the exposure - TheLearningTank</title>
+    </head>
+
+    <body>
+        <div class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="/">TheLearningTank</a>
+                <div class="topnav">
+                    <a href="/">Courses</a>
+                    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" hidden>
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"></path></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                </button>
+                </div>
+            </div>
+        </div>
+
+        <header>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Courses</a>
+                <span aria-hidden="true">/</span>
+                <a href="/topics/content-creation">Content Creation</a>
+                <span aria-hidden="true">/</span>
+                <a href="/topics/content-creation/photo-editing">Photo editing</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Interactive lesson</span>
+            </nav>
+            <h1>Fix the exposure</h1>
+            <p class="lesson-meta">Interactive lesson &middot; Your edit is checked automatically</p>
+        </header>
+
+        <main class="lesson">
+            <section class="brief">
+                <h2>The goal</h2>
+                <p>This photo came out dark and flat. Fix the exposure and contrast so you can see detail everywhere, without blowing out the sky or turning the shadows solid black.</p>
+                <p class="steps">Drag <strong>Exposure</strong> and <strong>Contrast</strong>, use <strong>Show original</strong> to compare (your original is never changed), then <strong>Check my edit</strong>. Stuck? Ask the coach.</p>
+            </section>
+
+            <section class="editor" aria-labelledby="editor-title">
+                <h2 id="editor-title" class="sr-only">Photo editor</h2>
+
+                <div class="photo-area">
+                    <div class="photo-frame">
+                        <svg id="photo" class="photo" viewBox="0 0 320 200" role="img" aria-label="A landscape photo with a tree, hills and a low sun">
+                            <defs>
+                                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0" stop-color="#5aa9e6"></stop>
+                                    <stop offset="1" stop-color="#f7d9a0"></stop>
+                                </linearGradient>
+                            </defs>
+                            <rect width="320" height="200" fill="url(#sky)"></rect>
+                            <circle cx="235" cy="95" r="22" fill="#fff4b8"></circle>
+                            <path d="M0 130 Q70 95 140 125 T320 115 V200 H0 Z" fill="#3f8a3c"></path>
+                            <path d="M0 160 Q90 130 180 155 T320 150 V200 H0 Z" fill="#2c6a2b"></path>
+                            <rect x="82" y="105" width="9" height="55" fill="#5b3a22"></rect>
+                            <circle cx="86" cy="95" r="28" fill="#2a7a34"></circle>
+                            <circle cx="70" cy="108" r="17" fill="#2f8a3a"></circle>
+                            <circle cx="104" cy="106" r="18" fill="#2f8a3a"></circle>
+                        </svg>
+                    </div>
+                    <p class="photo-readout" id="readout"></p>
+                </div>
+
+                <div class="adjust">
+                    <div class="adjust-row">
+                        <label for="exposure">Exposure</label>
+                        <input type="range" id="exposure" min="-100" max="100" step="1" value="0">
+                        <output id="exposure-out" for="exposure">0</output>
+                    </div>
+                    <div class="adjust-row">
+                        <label for="contrast">Contrast</label>
+                        <input type="range" id="contrast" min="-100" max="100" step="1" value="0">
+                        <output id="contrast-out" for="contrast">0</output>
+                    </div>
+                </div>
+
+                <div class="toolbar" role="toolbar" aria-label="Photo actions">
+                    <button type="button" id="compare-btn" class="tool" aria-pressed="false" title="Show the original photo">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
+                        <span>Show original</span>
+                    </button>
+                    <button type="button" id="reset-btn" class="tool" title="Start over">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"></path></svg>
+                        <span>Reset</span>
+                    </button>
+                    <button type="button" id="check-btn" class="check">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                        <span>Check my edit</span>
+                    </button>
+                </div>
+
+                <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+                <section id="coach" aria-label="Coach"></section>
+            </section>
+
+            <noscript>Turn on JavaScript to use this lesson.</noscript>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 TheLearningTank</p>
+        </footer>
+        <script type="module" src="/src/lessons/photo-exposure.js"></script>
+    </body>
+</html>
