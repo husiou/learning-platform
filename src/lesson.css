@@ -984,3 +984,28 @@ body:has(main.lesson) main.lesson {
     font-family: ui-monospace, "JetBrains Mono", monospace;
     font-size: 0.8125rem;
 }
+
+/* Counter bench: predict-first row of buttons. */
+.predict {
+    margin: 1rem 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.predict legend {
+    padding: 0;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.predict-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.predict-row .tool[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft, var(--surface));
+    font-weight: 700;
+}
