@@ -23,9 +23,27 @@ function render() {
     $("#out-target").textContent = `${j.target} min or less`;
 }
 
+// The lab checks itself: reaching the goal moves on at once, and near misses get a nudge.
+function settle() {
+    if (isDone(state)) return;
+    const result = check(state);
+    if (result.passed) {
+        state = advance(state);
+        if (isDone(state)) {
+            feedbackEl.textContent = "All goals done. More cores speed up work that can be split into pieces. Work that cannot be split needs a faster core.";
+            markInteractiveDone();
+        } else {
+            feedbackEl.textContent = "Got it. Next goal.";
+        }
+    } else if (!/^Too slow/.test(result.message)) {
+        feedbackEl.textContent = result.message;
+    }
+}
+
 function act(fn) {
     state = fn(state);
     feedbackEl.textContent = "";
+    settle();
     render();
 }
 
