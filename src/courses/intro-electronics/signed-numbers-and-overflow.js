@@ -29,6 +29,18 @@ export const signedNumbersAndOverflow = {
         {
             heading: "Two's complement",
             blocks: [
+                {
+                    type: "choice", id: "pretest-1111", pretest: true,
+                    question: "Before we explain it: a computer needs to store negative numbers with only bits. If four bits can mean 1111, what do you guess is a sensible signed meaning for it?",
+                    choices: ["15", "-1", "-7"],
+                    answer: 1,
+                    feedback: [
+                        "15 is the unsigned reading. Signed numbers need to give up some patterns to make room for negatives, so 1111 can mean something else.",
+                        "",
+                        "Not this one, but guessing was the right move. You will see where the real value comes from in a moment."
+                    ],
+                    explanation: "1111 is -1 in four-bit two's complement. The reason comes next."
+                },
                 "In two's complement, the leftmost bit has a negative weight. In four bits the weights are -8, 4, 2 and 1. You add up the weights of the bits that are 1, exactly like unsigned binary, except that the leftmost place counts as a negative number.",
                 { type: "figure", diagram: "twos-weights", caption: "In two's complement the leftmost bit counts as a negative number. Everything else is added as usual." },
                 {
