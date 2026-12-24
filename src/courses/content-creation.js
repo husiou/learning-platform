@@ -4,6 +4,11 @@ export const contentCreation = {
     id: "content-creation",
     title: "Content Creation",
     description: "Learn about editing, uploading, and algorithms",
+    units: [
+        { title: "Video", summary: "Editing video and telling a story with pacing.", lessons: ["video-editing-basics", "storytelling-and-pacing"] },
+        { title: "Photo and audio", summary: "Fixing images and cleaning up sound.", lessons: ["photo-editing", "audio-cleanup"] },
+        { title: "Publishing", summary: "Exporting your work and understanding how feeds decide who sees it.", lessons: ["exporting-and-uploading", "how-feed-algorithms-work"] }
+    ],
     subtopics: [
         {
             slug: "video-editing-basics",

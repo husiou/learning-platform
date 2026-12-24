@@ -2,6 +2,10 @@ export const coding = {
     id: "coding",
     title: "Coding",
     description: "Learn various programming languages, their core structures, and differences",
+    units: [
+        { title: "Languages and data", summary: "Which language fits which job, and how programs hold information.", lessons: ["what-each-language-is-made-for", "variables-and-data-types"] },
+        { title: "Control and practice", summary: "Repeating and reusing code, and where programming shows up in the real world.", lessons: ["loops-and-functions", "real-world-applications"] }
+    ],
     subtopics: [
         {
             slug: "what-each-language-is-made-for",
