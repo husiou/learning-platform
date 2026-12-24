@@ -66,6 +66,22 @@ export const fromBlocksToAnAlu = {
         {
             heading: "Status flags",
             blocks: [
+                {
+                    type: "choice", id: "pretest-flags", pretest: true,
+                    question: "Before we explain it: an ALU computes 7 + 1 in four bits and gets 1000. Besides the result, what would a program most want to be told?",
+                    choices: [
+                        "That the result is zero",
+                        "That the answer does not fit as a signed number",
+                        "How many gates were used"
+                    ],
+                    answer: 1,
+                    feedback: [
+                        "The result 1000 is not zero. Think about what is wrong with it.",
+                        "",
+                        "That is not something the program can use. Think about what is wrong with 1000 here."
+                    ],
+                    explanation: "7 + 1 = 8 does not fit in four signed bits, and 1000 reads as -8. Status flags report facts like this one."
+                },
                 "Besides the result, the ALU reports four flags that describe it. Later steps in a program, like a conditional jump, read them.",
                 {
                     type: "code",
