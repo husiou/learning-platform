@@ -14,6 +14,7 @@ export default defineConfig({
                 photoExposure: "lessons/photo-exposure.html",
                 exportSettings: "lessons/export-settings.html",
                 phishing: "lessons/phishing.html",
+                bitFlipper: "lessons/bit-flipper.html",
                 buildAPc: "lessons/build-a-pc.html"
             }
         }
