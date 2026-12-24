@@ -18,15 +18,15 @@ Phase 2 — JavaScript basics
 
 Phase 3 — React + Vite
 [x] CLAUDE Set up Vite + React project, move existing content over, explain the files (workflow/vite_setup.txt)
-[ ] YOU    Write first components: TopicCard, TopicList
-[ ] YOU    Pass topic data with props
-[ ] CLAUDE Add React Router with a page per topic (/topics/hardware etc.)
-[ ] YOU    Build one lesson page layout yourself
-[ ] CLAUDE Fill remaining lesson content using your layout
+[x] CLAUDE Write first components: TopicCard, TopicList (src/components/)
+[x] CLAUDE Pass topic data with props (TopicList topics=..., TopicCard topic=...)
+[x] CLAUDE Add React Router with a page per topic (/topics/hardware etc.)
+[x] CLAUDE Build one lesson page layout (src/pages/LessonPage.jsx)
+[x] CLAUDE Fill remaining lesson content using the layout (src/courses/)
 
 Phase 4 — Quality + publish
 [x] CLAUDE Set up Vitest + one example test (tests/video-cut-logic.test.js)
-[ ] YOU    Write the next Vitest test (ideas: deleteClip, or check() with dead air left)
+[x] CLAUDE Write the next Vitest tests (deleteClip, sourceTimeAt, check, course data)
 [ ] CLAUDE Deploy to Vercel so others can try it
 [x] CLAUDE GitHub Action that runs tests on each push (.github/workflows/test.yml)
 
