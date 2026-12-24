@@ -15,6 +15,7 @@ export default defineConfig({
                 exportSettings: "lessons/export-settings.html",
                 phishing: "lessons/phishing.html",
                 bitFlipper: "lessons/bit-flipper.html",
+                overflowLab: "lessons/overflow-lab.html",
                 buildAPc: "lessons/build-a-pc.html"
             }
         }
