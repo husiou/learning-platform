@@ -4,7 +4,7 @@ import CourseList from "./CourseList.jsx";
 import ProgressBar from "./ProgressBar.jsx";
 import CourseIcon from "./CourseIcon.jsx";
 import { progress } from "../progress.js";
-import { countInteractive, countLessons } from "../topics.js";
+import { countInteractive, countLessons, plural } from "../topics.js";
 
 // One topic on the home page. Opening it shows the courses inside.
 export default function TopicCard({ topic }) {
@@ -38,7 +38,7 @@ export default function TopicCard({ topic }) {
             <p>{topic.description}</p>
             <p className="course-meta">
                 {topic.courses.length > 1 ? `${topic.courses.length} courses · ` : ""}
-                {lessons} lessons{interactive > 0 ? ` · ${interactive} interactive` : ""}
+                {plural(lessons, "lesson")}{interactive > 0 ? ` · ${interactive} interactive` : ""}
             </p>
             <ProgressBar done={done} total={total} />
             <CourseList topic={topic} />

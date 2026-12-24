@@ -947,3 +947,55 @@ footer {
     color: var(--muted);
     font-size: 0.875rem;
 }
+
+/* Lessons planned but not written yet. */
+.upcoming {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.upcoming h2 {
+    font-size: 1.125rem;
+}
+
+.upcoming ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.upcoming li {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    column-gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+
+.upcoming-unit {
+    grid-row: span 2;
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: 0.8125rem;
+}
+
+.upcoming li strong {
+    color: var(--text);
+}
+
+@media (max-width: 640px) {
+    .upcoming li {
+        grid-template-columns: 1fr;
+    }
+
+    .upcoming-unit {
+        grid-row: auto;
+    }
+}
