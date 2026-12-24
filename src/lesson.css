@@ -829,3 +829,22 @@ body:has(main.lesson) main.lesson {
 .brief p {
     font-size: 1rem;
 }
+
+/* Build a PC: the dark editor uses the dark shade of the Hardware color. */
+[data-course="hardware"] .editor { --accent: #60a5fa; }
+
+.pc-grid .export-options {
+    display: grid;
+    gap: 0.5rem;
+}
+
+@media (min-width: 900px) {
+    .pc-grid {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        align-items: start;
+    }
+
+    .pc-grid .export-options {
+        grid-template-columns: 1fr 1fr;
+    }
+}
