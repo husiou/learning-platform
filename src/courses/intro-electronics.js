@@ -5,6 +5,7 @@
 import { bitsBinaryAndHex } from "./intro-electronics/bits-binary-and-hex.js";
 import { signedNumbersAndOverflow } from "./intro-electronics/signed-numbers-and-overflow.js";
 import { booleanLogic } from "./intro-electronics/boolean-logic.js";
+import { combinationalBuildingBlocks } from "./intro-electronics/combinational-building-blocks.js";
 
 export const introElectronics = {
     id: "intro-electronics",
@@ -14,64 +15,7 @@ export const introElectronics = {
         bitsBinaryAndHex,
         signedNumbersAndOverflow,
         booleanLogic,
-        {
-            slug: "combinational-building-blocks",
-            title: "Combinational building blocks",
-            summary: "Multiplexers, decoders and adders.",
-            lesson: "/lessons/ripple-add.html",
-            body: [
-                "A circuit is combinational when its output depends only on its inputs right now. It has no memory. Larger designs, including a CPU's arithmetic unit, are made by wiring together a small set of combinational blocks.",
-                "A multiplexer (mux) picks one of several inputs and passes it to the output. A 2-to-1 mux has two data inputs, A and B, and one select line S. When S is 0 the output is A, and when S is 1 the output is B. As an expression: output = S'·A + S·B. A 4-to-1 mux needs two select lines, and in general a mux with n select lines chooses among 2^n inputs.",
-                "A decoder does the opposite job: it turns a binary number into a single active line. A 3-to-8 decoder has three inputs and eight outputs, and exactly one output is 1, the one whose number matches the input. Decoders are how a computer picks one memory location or one device out of many.",
-                "A half adder adds two single bits. The sum bit is A XOR B and the carry bit is A AND B. So 1 + 1 gives sum 0 and carry 1, which is binary 10. A half adder cannot accept a carry from a previous column, so it only works for the rightmost bit.",
-                "A full adder adds two bits plus a carry-in. Its sum is A XOR B XOR Cin, and its carry-out is 1 when at least two of the three inputs are 1. With A = 1, B = 1 and Cin = 1 the total is 3, so the sum bit is 1 and the carry-out is 1.",
-                "Chain full adders and you get a ripple-carry adder. Each stage passes its carry-out to the next stage's carry-in, so a four-bit adder uses four full adders. It is simple, but each stage has to wait for the carry from the one before it, so a wider adder is slower."
-            ],
-            takeaway: "Muxes choose, decoders select, and full adders chained together add whole numbers, with each stage passing its carry to the next.",
-            figures: [
-                { after: 1, diagram: "mux", caption: "A 2-to-1 mux. The select line S decides which input reaches the output." },
-                { after: 2, diagram: "decoder", caption: "A 3-to-8 decoder. The input 101 is 5, so only output Y5 is on." },
-                { after: 3, diagram: "half-adder", caption: "A half adder is just an XOR gate and an AND gate." },
-                { after: 4, diagram: "full-adder", caption: "A full adder is two half adders and an OR gate. The OR combines the two possible carries." },
-                { after: 5, diagram: "ripple-adder", caption: "Four full adders in a row add two four-bit numbers. The carry ripples from right to left." }
-            ],
-            quiz: [
-                {
-                    question: "A half adder adds 1 + 1. What are its sum and carry outputs?",
-                    choices: ["Sum 1, carry 0", "Sum 0, carry 1", "Sum 1, carry 1"],
-                    answer: 1,
-                    explanation: "1 + 1 is binary 10: the sum bit is 0 and the carry is 1."
-                },
-                {
-                    question: "A 2-to-1 mux has S = 1. Which input does it pass to the output?",
-                    choices: ["A", "B", "Both"],
-                    answer: 1,
-                    explanation: "When S is 0 the output is A, and when S is 1 it is B."
-                },
-                {
-                    question: "How many output lines does a 3-to-8 decoder have, and how many are active at once?",
-                    choices: ["8 outputs, exactly one active", "3 outputs, all active", "8 outputs, all active"],
-                    answer: 0,
-                    explanation: "Three input bits name one of eight values, and only the matching output goes high."
-                },
-                {
-                    question: "A full adder gets A = 1, B = 1 and Cin = 1. What are its outputs?",
-                    choices: ["Sum 1, carry-out 1", "Sum 0, carry-out 1", "Sum 1, carry-out 0"],
-                    answer: 0,
-                    explanation: "1 + 1 + 1 = 3, which is binary 11: sum bit 1, carry-out 1."
-                },
-                {
-                    question: "Why is a ripple-carry adder called that?",
-                    choices: [
-                        "It ripples the clock between stages",
-                        "Each stage waits for the carry from the previous stage",
-                        "It only works with two bits"
-                    ],
-                    answer: 1,
-                    explanation: "The carry has to travel stage by stage, which is also why wide ripple-carry adders are slow."
-                }
-            ]
-        },
+        combinationalBuildingBlocks,
         {
             slug: "from-blocks-to-an-alu",
             title: "From blocks to an ALU",
