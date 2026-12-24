@@ -5,7 +5,7 @@ import CourseIcon from "../components/CourseIcon.jsx";
 import { progress } from "../progress.js";
 import NotFoundPage from "./NotFoundPage.jsx";
 import useDocumentTitle from "../useDocumentTitle.js";
-import { countInteractive, findCourse, topicOf } from "../topics.js";
+import { countInteractive, findCourse, plural, topicOf, upcomingOf } from "../topics.js";
 
 // One course: its description and the full lesson path. Lives at /courses/:courseId.
 export default function CoursePage() {
@@ -19,6 +19,7 @@ export default function CoursePage() {
 
     const topic = topicOf(course);
     const interactive = countInteractive(course);
+    const upcoming = upcomingOf(course);
     const { done, total } = progress.summarize(course);
 
     return (
@@ -34,11 +35,26 @@ export default function CoursePage() {
                 <h1 className="course-title"><CourseIcon id={topic.id} />{course.title}</h1>
                 <p>{course.description}</p>
                 <p className="lesson-meta">
-                    {course.subtopics.length} lessons{interactive > 0 ? ` · ${interactive} interactive` : ""}
+                    {plural(course.subtopics.length, "lesson")}{interactive > 0 ? ` · ${interactive} interactive` : ""}
+                    {upcoming.length > 0 ? ` · ${upcoming.length} coming up` : ""}
                 </p>
                 <ProgressBar done={done} total={total} />
             </div>
             <LessonList course={course} visible />
+            {upcoming.length > 0 && (
+                <section className="upcoming" aria-labelledby="upcoming-title">
+                    <h2 id="upcoming-title">Coming up</h2>
+                    <ul>
+                        {upcoming.map((item) => (
+                            <li key={item.title}>
+                                <span className="upcoming-unit">{item.unit}</span>
+                                <strong>{item.title}</strong>
+                                <span>{item.summary}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
         </div>
     );
 }

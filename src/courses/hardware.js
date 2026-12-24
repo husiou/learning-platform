@@ -1,7 +1,7 @@
 export const hardware = {
     id: "hardware",
-    title: "Hardware",
-    description: "Learn about hardware components and how they work",
+    title: "PC basics",
+    description: "What the parts of a computer do, and how they fit together.",
     subtopics: [
         {
             slug: "cpus",
