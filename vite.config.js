@@ -12,7 +12,8 @@ export default defineConfig({
                 tightenPacing: "lessons/tighten-pacing.html",
                 audioLevels: "lessons/audio-levels.html",
                 photoExposure: "lessons/photo-exposure.html",
-                exportSettings: "lessons/export-settings.html"
+                exportSettings: "lessons/export-settings.html",
+                phishing: "lessons/phishing.html"
             }
         }
     }
