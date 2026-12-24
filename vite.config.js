@@ -21,6 +21,7 @@ export default defineConfig({
                 runAlu: "lessons/run-alu.html",
                 latchLab: "lessons/latch-lab.html",
                 counterBench: "lessons/counter-bench.html",
+                stateTable: "lessons/state-table.html",
                 buildAPc: "lessons/build-a-pc.html"
             }
         }
