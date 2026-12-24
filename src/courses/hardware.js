@@ -76,7 +76,8 @@ export const hardware = {
                     answer: 0,
                     explanation: "SSDs have no moving parts. Hard drives cost less per gigabyte."
                 }
-            ]
+            ],
+            lesson: "/lessons/build-a-pc.html"
         },
         {
             slug: "cables-and-ports",
