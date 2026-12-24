@@ -1,3 +1,5 @@
+import { cpus } from "./hardware/cpus.js";
+
 export const hardware = {
     id: "hardware",
     title: "PC basics",
@@ -7,31 +9,7 @@ export const hardware = {
         { title: "Memory and connections", summary: "Where data is kept while you work and when it is saved, and how parts connect.", lessons: ["memory-vs-storage", "cables-and-ports"] }
     ],
     subtopics: [
-        {
-            slug: "cpus",
-            title: "CPUs",
-            summary: "What the processor does, and what cores and clock speed really mean.",
-            body: [
-                "The CPU (central processing unit) is the computer's general-purpose brain. It runs program instructions one after another, very quickly.",
-                "A core is one worker that can run instructions, so more cores let the computer do more things at once. Clock speed, measured in gigahertz (GHz), is how many cycles each core runs per second.",
-                "More isn't always better. Some programs use only one core, so a faster single core can matter more than a high core count."
-            ],
-            takeaway: "Cores are workers; clock speed is how fast each one works.",
-            quiz: [
-                {
-                    question: "What is a core?",
-                    choices: ["One worker that can run instructions", "The CPU's cooling fan", "A type of storage"],
-                    answer: 0,
-                    explanation: "More cores let the computer run more things at once."
-                },
-                {
-                    question: "A program that only uses one core benefits most from:",
-                    choices: ["More cores", "A faster single core", "More storage"],
-                    answer: 1,
-                    explanation: "Extra cores sit idle if the program can't use them."
-                }
-            ]
-        },
+        cpus,
         {
             slug: "gpus",
             title: "GPUs",
