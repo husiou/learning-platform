@@ -239,6 +239,10 @@ export const introElectronics = {
                 "Testing is where you find out if the design matches the specification. Write down the expected result first, then simulate. Cover every operation, some ordinary inputs, and the boundary cases: zero, all ones, a carry-out, and signed overflow. For example, in four bits 0111 + 0001 should set the overflow flag, because 7 + 1 = 8 does not fit. If the simulation disagrees with your prediction, work out which one is wrong."
             ],
             takeaway: "An ALU is an adder, some gates and a mux, steered by a control input. Write the specification first, then test every operation and the boundary cases against your predictions.",
+            figures: [
+                { after: 0, diagram: "alu-block", caption: "An ALU from the outside: two inputs, an operation code, a result and four flags." },
+                { after: 2, diagram: "alu-inside", caption: "An ALU from the inside. The XOR gate and the carry-in let the adder subtract, and the mux picks which result comes out." }
+            ],
             quiz: [
                 {
                     question: "What chooses which operation an ALU performs?",
