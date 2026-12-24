@@ -1009,3 +1009,44 @@ body:has(main.lesson) main.lesson {
     background: var(--accent-soft, var(--surface));
     font-weight: 700;
 }
+
+/* Lab cleanup: the hidden attribute always wins, the coach stays small, and instructions fold away. */
+[hidden] {
+    display: none !important;
+}
+
+.coach-log:empty {
+    display: none;
+}
+
+.coach {
+    padding: 0.5rem 0.75rem;
+}
+
+.coach-title {
+    font-size: 0.9375rem;
+}
+
+.how {
+    margin: 0.5rem 0 0;
+}
+
+.how summary {
+    width: fit-content;
+    color: var(--muted);
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.how summary:hover {
+    color: var(--text);
+}
+
+.how summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.how .steps {
+    margin: 0.5rem 0 0;
+}
