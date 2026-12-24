@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import LessonList from "../components/LessonList.jsx";
 import ProgressBar from "../components/ProgressBar.jsx";
+import CourseIcon from "../components/CourseIcon.jsx";
 import { progress } from "../progress.js";
 import NotFoundPage from "./NotFoundPage.jsx";
 import useDocumentTitle from "../useDocumentTitle.js";
@@ -27,7 +28,7 @@ export default function TopicPage() {
                     <span aria-hidden="true">/</span>
                     <span aria-current="page">{topic.title}</span>
                 </nav>
-                <h1>{topic.title}</h1>
+                <h1 className="course-title"><CourseIcon id={topic.id} />{topic.title}</h1>
                 <p>{topic.description}</p>
                 <p className="lesson-meta">
                     {topic.subtopics.length} lessons{interactive > 0 ? ` · ${interactive} interactive` : ""}
