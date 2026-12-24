@@ -39,6 +39,11 @@ What changed in the code
   uses a normal <a href> instead of <Link>.
 - The CSS and the lesson page are unchanged; only paths became root-relative ("/src/...").
 
+Quizzes: each lesson has a `quiz` list in its course file (question, choices,
+answer = index of the correct choice, explanation). src/quiz/quiz-logic.js scores
+answers and checks the data; src/components/Quiz.jsx is the UI. Progress is not
+saved yet (that comes with the backend).
+
 Adding a lesson: add an object to a course file in src/courses/ (slug, title,
 summary, body paragraphs, takeaway). The tests in tests/topics.test.js check that
 slugs are unique and every lesson has text.

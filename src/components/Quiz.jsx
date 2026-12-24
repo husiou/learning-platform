@@ -1,0 +1,68 @@
+import { useState } from "react";
+import { scoreQuiz } from "../quiz/quiz-logic.js";
+
+// A multiple-choice quiz for one lesson. The scoring lives in quiz-logic.js.
+export default function Quiz({ id, questions }) {
+    const [answers, setAnswers] = useState({}); // question index -> chosen choice index
+    const [checked, setChecked] = useState(false);
+    const score = scoreQuiz(questions, answers);
+
+    function choose(questionIndex, choiceIndex) {
+        setAnswers({ ...answers, [questionIndex]: choiceIndex });
+        setChecked(false); // changing an answer means the old result no longer applies
+    }
+
+    function tryAgain() {
+        setAnswers({});
+        setChecked(false);
+    }
+
+    function check(event) {
+        event.preventDefault();
+        setChecked(true);
+    }
+
+    let summary = "";
+    if (checked) {
+        summary = score.allAnswered
+            ? `${score.correct} of ${score.total} correct${score.perfect ? ". Nice work." : ". Change an answer and check again, or try again."}`
+            : "Answer every question, then check again.";
+    }
+
+    return (
+        <section className="quiz" aria-labelledby={`${id}-quiz-title`}>
+            <h2 id={`${id}-quiz-title`}>Check your understanding</h2>
+            <form onSubmit={check}>
+                {questions.map((q, questionIndex) => {
+                    const result = score.results[questionIndex];
+                    return (
+                        <fieldset key={q.question} className="quiz-question">
+                            <legend>{questionIndex + 1}. {q.question}</legend>
+                            {q.choices.map((choice, choiceIndex) => (
+                                <label key={choice} className="quiz-choice">
+                                    <input
+                                        type="radio"
+                                        name={`${id}-q${questionIndex}`}
+                                        checked={answers[questionIndex] === choiceIndex}
+                                        onChange={() => choose(questionIndex, choiceIndex)}
+                                    />
+                                    <span>{choice}</span>
+                                </label>
+                            ))}
+                            {checked && result.answered && (
+                                <p className={result.correct ? "quiz-feedback is-correct" : "quiz-feedback"}>
+                                    <strong>{result.correct ? "Correct." : "Not quite."}</strong> {q.explanation}
+                                </p>
+                            )}
+                        </fieldset>
+                    );
+                })}
+                <div className="quiz-actions">
+                    <button type="submit" className="quiz-check">Check answers</button>
+                    <button type="button" className="quiz-reset" onClick={tryAgain}>Try again</button>
+                </div>
+                <p className="quiz-summary" role="status">{summary}</p>
+            </form>
+        </section>
+    );
+}
