@@ -5,6 +5,7 @@ export const timingAndAsynchronousInputs = {
     title: "Timing and asynchronous inputs",
     summary: "Setup, hold, propagation delay, the fastest safe clock, and why an input that is not synchronized is dangerous.",
     minutes: 50,
+    lesson: "/lessons/timing-budget.html",
     sections: [
         {
             heading: "Gates take time",
