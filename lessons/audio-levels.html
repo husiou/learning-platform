@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+        <script src="/theme.js"></script>
+        <link rel="stylesheet" href="/src/style.css">
+        <link rel="stylesheet" href="/src/lesson.css">
+        <meta name="description" content="Practice setting the levels of a voice, music and background hum so the voice is clear.">
+        <title>Fix the audio levels - TheLearningTank</title>
+    </head>
+
+    <body>
+        <div class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="/">TheLearningTank</a>
+                <div class="topnav">
+                    <a href="/">Courses</a>
+                    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" hidden>
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"></path></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                </button>
+                </div>
+            </div>
+        </div>
+
+        <header>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Courses</a>
+                <span aria-hidden="true">/</span>
+                <a href="/topics/content-creation">Content Creation</a>
+                <span aria-hidden="true">/</span>
+                <a href="/topics/content-creation/audio-cleanup">Audio cleanup</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Interactive lesson</span>
+            </nav>
+            <h1>Fix the audio levels</h1>
+            <p class="lesson-meta">Interactive lesson &middot; Your edit is checked automatically</p>
+        </header>
+
+        <main class="lesson">
+            <section class="brief">
+                <h2>The goal</h2>
+                <p>This clip has a quiet voice, music that is far too loud, and a steady hum underneath. Mix it so people can hear the voice clearly, without distortion, with the music supporting it and no hum.</p>
+                <p class="steps">Drag the sliders and watch the meters. Turn on <strong>Noise removal</strong> for the hum, then <strong>Check my mix</strong>. Stuck? Ask the coach.</p>
+            </section>
+
+            <section class="editor" aria-labelledby="editor-title">
+                <h2 id="editor-title" class="sr-only">Audio mixer</h2>
+
+                <div class="mixer">
+                    <div class="channel">
+                        <label for="voice">Voice</label>
+                        <div class="meter" id="meter-voice">
+                            <div class="meter-zone" id="zone-voice"><span>Good</span></div>
+                            <div class="meter-zone is-clip" id="zone-clip"><span>Clipping</span></div>
+                            <div class="meter-fill" id="fill-voice"></div>
+                        </div>
+                        <input type="range" id="voice" min="0" max="100" step="1" value="0">
+                        <output id="voice-out" for="voice">0</output>
+                    </div>
+                    <div class="channel">
+                        <label for="music">Music</label>
+                        <div class="meter" id="meter-music">
+                            <div class="meter-mark" id="mark-voice"><span>Voice</span></div>
+                            <div class="meter-fill" id="fill-music"></div>
+                        </div>
+                        <input type="range" id="music" min="0" max="100" step="1" value="0">
+                        <output id="music-out" for="music">0</output>
+                    </div>
+                    <div class="channel">
+                        <label for="hum">Background hum</label>
+                        <div class="meter" id="meter-hum">
+                            <div class="meter-mark" id="mark-hum"><span>Quiet enough</span></div>
+                            <div class="meter-fill" id="fill-hum"></div>
+                        </div>
+                        <input type="range" id="hum" min="0" max="100" step="1" value="0">
+                        <output id="hum-out" for="hum">0</output>
+                        <label class="switch"><input type="checkbox" id="noise-removal"> Noise removal</label>
+                    </div>
+                </div>
+
+                <div class="toolbar" role="toolbar" aria-label="Mixer actions">
+                    <button type="button" id="reset-btn" class="tool" title="Start over">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"></path></svg>
+                        <span>Reset</span>
+                    </button>
+                    <button type="button" id="check-btn" class="check">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                        <span>Check my mix</span>
+                    </button>
+                </div>
+
+                <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+                <section id="coach" aria-label="Coach"></section>
+            </section>
+
+            <noscript>Turn on JavaScript to use this lesson.</noscript>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 TheLearningTank</p>
+        </footer>
+        <script type="module" src="/src/lessons/audio-levels.js"></script>
+    </body>
+</html>
