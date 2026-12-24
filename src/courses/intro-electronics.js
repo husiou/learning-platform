@@ -61,6 +61,7 @@ export const introElectronics = {
             slug: "signed-numbers-and-overflow",
             title: "Signed numbers and overflow",
             summary: "Two's complement, sign extension, and the difference between carry-out and signed overflow.",
+            lesson: "/lessons/overflow-lab.html",
             body: [
                 "A pattern of bits has no meaning until you decide how to read it. The four bits 1010 are 10 if you read them as an unsigned number, and -6 if you read them as a signed two's-complement number. When you work with bits, always ask which reading is intended.",
                 "Two's complement is the usual way to store negative numbers. The leftmost bit has a negative weight. In four bits the weights are -8, 4, 2 and 1, so 1111 is -8 + 4 + 2 + 1 = -1. Four bits still make 16 patterns, but now they cover -8 to +7 instead of 0 to 15. In general, n bits cover -2^(n-1) up to 2^(n-1) - 1.",
