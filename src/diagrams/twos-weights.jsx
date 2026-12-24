@@ -7,9 +7,9 @@ const ROWS = [
 const WEIGHTS = [-8, 4, 2, 1];
 
 function TwosWeights() {
-    const x = (i) => 40 + i * 54;
+    const x = (i) => 90 + i * 54;
     return (
-        <svg className="dg" viewBox="0 0 400 220" aria-hidden="true">
+        <svg className="dg" viewBox="0 0 330 220" aria-hidden="true">
             <text className="muted" x="8" y="16">weights</text>
             {WEIGHTS.map((w, i) => (
                 <text key={w} className={i === 0 ? "accent mid" : "mid"} x={x(i) + 20} y="16">{w}</text>
@@ -24,7 +24,6 @@ function TwosWeights() {
                                 <text className="mid mono big" x={x(i) + 20} y={y + 22}>{bit}</text>
                             </g>
                         ))}
-                        <text className="mono" x={x(3) + 54} y={y + 21}>{`= ${row.total.split("= ")[1]}`}</text>
                         <text className="muted mono" x={x(0)} y={y + 48}>{row.total}</text>
                     </g>
                 );
