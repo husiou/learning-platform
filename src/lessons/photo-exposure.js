@@ -1,6 +1,7 @@
 // DOM for the "Fix the exposure" lesson. The rules live in photo-logic.js.
 import { START, brightness, check, contrast, filterFor, nextStep } from "./photo-logic.js";
 import { createCoach } from "./coach.js";
+import { markInteractiveDone } from "../progress.js";
 
 const $ = (selector) => document.querySelector(selector);
 const edit = { ...START };
@@ -52,6 +53,7 @@ $("#check-btn").addEventListener("click", () => {
     feedbackEl.replaceChildren();
     if (result.passed) {
         feedbackEl.textContent = "Good edit. You can see detail in the shadows and the sky, and the photo has some punch. Your original file is untouched.";
+        markInteractiveDone();
         return;
     }
     const list = document.createElement("ul");

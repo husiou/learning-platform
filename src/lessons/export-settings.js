@@ -1,6 +1,7 @@
 // DOM for the "Export for a short-form app" lesson. The rules live in export-logic.js.
 import { MAX_MB, START, check, nextStep, sizeMB } from "./export-logic.js";
 import { createCoach } from "./coach.js";
+import { markInteractiveDone } from "../progress.js";
 
 const $ = (selector) => document.querySelector(selector);
 const settings = { ...START };
@@ -58,6 +59,7 @@ $("#check-btn").addEventListener("click", () => {
     feedbackEl.replaceChildren();
     if (result.passed) {
         feedbackEl.textContent = `Good export. MP4, ${settings.aspect}, ${settings.resolution}, about ${sizeMB(settings)} MB: it will upload and look sharp.`;
+        markInteractiveDone();
         return;
     }
     const list = document.createElement("ul");

@@ -1,6 +1,7 @@
 // DOM for the "Fix the audio levels" lesson. The rules live in audio-logic.js.
 import { START, VOICE_MAX, VOICE_MIN, HUM_MAX, check, effectiveHum, nextStep } from "./audio-logic.js";
 import { createCoach } from "./coach.js";
+import { markInteractiveDone } from "../progress.js";
 
 const $ = (selector) => document.querySelector(selector);
 const mix = { ...START };
@@ -61,6 +62,7 @@ $("#check-btn").addEventListener("click", () => {
     feedbackEl.replaceChildren();
     if (result.passed) {
         feedbackEl.textContent = "Good mix. The voice is clear and not distorted, the music sits underneath it, and the hum is gone.";
+        markInteractiveDone();
         return;
     }
     const list = document.createElement("ul");

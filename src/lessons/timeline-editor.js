@@ -4,6 +4,7 @@
 
 import * as timeline from "./timeline-logic.js";
 import { createCoach } from "./coach.js";
+import { markInteractiveDone } from "../progress.js";
 
 const PLAY_PATH = "M7 4l13 8-13 8z";
 const PAUSE_PATH = "M6 4h4v16H6zM14 4h4v16h-4z";
@@ -287,6 +288,7 @@ export function mountTimelineEditor(config) {
         feedbackEl.replaceChildren();
         if (result.passed) {
             feedbackEl.textContent = config.success(totalLength());
+            markInteractiveDone();
             return;
         }
         const list = document.createElement("ul");
