@@ -36,3 +36,9 @@ and way down the road could have ads on side from adsense just like miniclip gam
 - `lessons/` and `src/lessons/`: the interactive lessons and the coach
 - `tests/`: Vitest tests
 - `workflow/`: plans, design rules and notes
+
+## Adding a lesson
+
+Add an object to a course file in `src/courses/` (slug, title, summary, body, takeaway and a quiz).
+The tests in `tests/topics.test.js` check that every lesson has text and a valid quiz.
+For an interactive lesson, see `workflow/interactive_lessons.txt`.
