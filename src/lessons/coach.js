@@ -69,7 +69,12 @@ function createCursor(shouldStop) {
             el.classList.add("is-pressed");
             await wait(reduceMotion.matches ? 0 : 160);
             el.classList.remove("is-pressed");
-            target.click();
+            // SVG elements have no click() method, so send them a real click event instead.
+            if (typeof target.click === "function") {
+                target.click();
+            } else {
+                target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+            }
             await wait(reduceMotion.matches ? 0 : 200);
         },
         // Drags a range slider's thumb to `value`, firing real input events along the way.
