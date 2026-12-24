@@ -7,7 +7,7 @@
 //   { type: "note", title?, text }            a callout (use for warnings and common mistakes)
 //   { type: "example", title, steps: [...] }  a worked example, one step per line
 //   { type: "figure", diagram, caption }      a diagram from src/diagrams
-//   { type: "check", id, ... }                a check (see quiz/check-logic.js)
+//   { type: "choice", id, ... } or { type: "fill", id, ... }   a check (see quiz/check-logic.js)
 // Old format: lesson.body (paragraphs) and lesson.figures ({ after, diagram, caption }).
 
 export function lessonSections(lesson) {
@@ -30,8 +30,10 @@ export function blocksOf(lesson) {
     return lessonSections(lesson).flatMap((section) => section.blocks);
 }
 
+export const isCheck = (block) => typeof block === "object" && (block.type === "choice" || block.type === "fill");
+
 export function lessonChecks(lesson) {
-    return blocksOf(lesson).filter((block) => typeof block === "object" && block.type === "check");
+    return blocksOf(lesson).filter(isCheck);
 }
 
 export function lessonFigures(lesson) {

@@ -5,7 +5,7 @@ describe("lesson structure", () => {
     const old = { body: ["one", "two"], figures: [{ after: 0, diagram: "d", caption: "c" }] };
     const next = {
         sections: [
-            { heading: "A", blocks: ["p", { type: "check", id: "x" }, { type: "figure", diagram: "d", caption: "c" }] },
+            { heading: "A", blocks: ["p", { type: "choice", id: "x" }, { type: "figure", diagram: "d", caption: "c" }] },
             { heading: "B", blocks: [{ type: "list", items: ["a b", "c"] }, { type: "note", text: "w x y" }] }
         ]
     };

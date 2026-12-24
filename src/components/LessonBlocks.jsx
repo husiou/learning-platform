@@ -52,7 +52,8 @@ export default function LessonBlocks({ lesson, lessonKey }) {
                                 );
                             case "figure":
                                 return <Figure key={key} figure={block} />;
-                            case "check":
+                            case "choice":
+                            case "fill":
                                 checkNumber += 1;
                                 return (
                                     <Check
