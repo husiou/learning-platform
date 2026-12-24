@@ -9,6 +9,7 @@ import hexNibbles from "./hex-nibbles.jsx";
 import twosWeights from "./twos-weights.jsx";
 import numberRing from "./number-ring.jsx";
 import gates from "./gates.jsx";
+import kmap from "./kmap.jsx";
 import mux from "./mux.jsx";
 import decoder from "./decoder.jsx";
 import halfAdder from "./half-adder.jsx";
@@ -17,6 +18,6 @@ import rippleAdder from "./ripple-adder.jsx";
 import aluBlock from "./alu-block.jsx";
 import aluInside from "./alu-inside.jsx";
 
-const DIAGRAM_LIST = [placeValue, hexNibbles, twosWeights, numberRing, gates, mux, decoder, halfAdder, fullAdder, rippleAdder, aluBlock, aluInside];
+const DIAGRAM_LIST = [placeValue, hexNibbles, twosWeights, numberRing, gates, kmap, mux, decoder, halfAdder, fullAdder, rippleAdder, aluBlock, aluInside];
 
 export const DIAGRAMS = Object.fromEntries(DIAGRAM_LIST.map((diagram) => [diagram.id, diagram]));
