@@ -922,3 +922,40 @@ body:has(main.lesson) main.lesson {
     color: var(--muted);
     font-weight: 400;
 }
+
+/* Truth tables: a small table whose output cells are buttons. */
+.truth {
+    border-collapse: collapse;
+    margin: 0.5rem 0 0;
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+}
+
+.truth th,
+.truth td {
+    min-width: 3.25rem;
+    padding: 0.375rem 0.75rem;
+    text-align: center;
+    border: 1px solid var(--border);
+}
+
+.truth th {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.truth-out {
+    width: 100%;
+    padding: 0.25rem 0.5rem;
+    font: inherit;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.truth-out[aria-pressed="true"] {
+    color: var(--bg);
+    background: var(--accent);
+    border-color: var(--accent);
+}
