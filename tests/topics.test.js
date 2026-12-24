@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { TOPICS, findLesson, findTopic } from "../src/topics.js";
+import { findQuizProblems } from "../src/quiz/quiz-logic.js";
 
 describe("course data", () => {
     it("has unique topic ids", () => {
@@ -26,5 +27,13 @@ describe("course data", () => {
         expect(findLesson(topic, "gpus").title).toBe("GPUs");
         expect(findTopic("nope")).toBeUndefined();
         expect(findLesson(topic, "nope")).toBeUndefined();
+    });
+
+    it("gives every lesson a valid quiz", () => {
+        for (const topic of TOPICS) {
+            for (const sub of topic.subtopics) {
+                expect(findQuizProblems(sub.quiz), `${topic.id}/${sub.slug}`).toEqual([]);
+            }
+        }
     });
 });
