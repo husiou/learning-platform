@@ -16,6 +16,10 @@ export const introElectronics = {
     id: "intro-electronics",
     title: "Intro Electronics",
     description: "Computer engineering from bits to a small CPU, in eight units: logic, memory, circuits and embedded systems.",
+    units: [
+        { title: "Bits, numbers and logic", summary: "How information is represented, and how logic gates and blocks build up to an ALU.", lessons: ["bits-binary-and-hex", "signed-numbers-and-overflow", "boolean-logic", "combinational-building-blocks", "from-blocks-to-an-alu"] },
+        { title: "Sequential logic", summary: "Circuits that remember: latches, flip-flops, registers, counters, state machines and timing.", lessons: ["latches-and-flip-flops", "registers-and-counters", "state-machines", "timing-and-asynchronous-inputs"] }
+    ],
     subtopics: [
         bitsBinaryAndHex,
         signedNumbersAndOverflow,
