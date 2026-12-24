@@ -758,6 +758,7 @@ footer {
 
 /* Course page header: a flat tint of the course color. */
 .page-head.is-course {
+    margin-bottom: 1.5rem;
     padding: 1.5rem;
     background: color-mix(in srgb, var(--accent) 10%, var(--surface));
     border: 1px solid var(--border);
