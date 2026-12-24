@@ -17,6 +17,7 @@ export default defineConfig({
                 bitFlipper: "lessons/bit-flipper.html",
                 overflowLab: "lessons/overflow-lab.html",
                 truthTables: "lessons/truth-tables.html",
+                rippleAdd: "lessons/ripple-add.html",
                 buildAPc: "lessons/build-a-pc.html"
             }
         }
