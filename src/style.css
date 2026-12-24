@@ -833,3 +833,45 @@ footer {
 .topic-card:hover .topic-toggle {
     color: var(--accent);
 }
+
+/* Course cards: same height when closed, a title that stays on one line. */
+.topic-card h2 {
+    font-size: 1.25rem;
+}
+
+.topic-card > p:not(.course-meta):not(.card-more) {
+    min-height: 4.95rem;
+}
+
+.topic-name {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.course-icon {
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.course-title {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.course-title .course-icon {
+    width: 2rem;
+    height: 2rem;
+}
+
+.all-done {
+    color: var(--text);
+    font-weight: 600;
+}
