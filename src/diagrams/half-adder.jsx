@@ -24,7 +24,9 @@ function HalfAdder() {
             <text className="accent" x="216" y="134">Carry</text>
             <text className="muted" x="130" y="88">XOR</text>
             <text className="muted" x="130" y="168">AND</text>
-            <text className="accent" x="290" y="24">A B  Sum Carry</text>
+            {["A", "B", "Sum", "Carry"].map((h, c) => (
+                <text key={h} className="accent" x={[292, 312, 342, 388][c]} y="24">{h}</text>
+            ))}
             {ROWS.map((row, r) => (
                 <g key={r}>
                     {row.map((value, c) => (
