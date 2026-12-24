@@ -58,7 +58,7 @@ export default function LessonPage() {
                 ))}
             </nav>
 
-            <article className="lesson-article">
+            <article className="lesson-article" key={lesson.slug}>
                 <nav className="breadcrumb" aria-label="Breadcrumb">
                     <Link to="/">Topics</Link>
                     <span aria-hidden="true">/</span>
