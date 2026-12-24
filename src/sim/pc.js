@@ -29,3 +29,9 @@ export function copySeconds(gigabytes, megabytesPerSecond) {
 export function transferSeconds(gigabytes, gigabitsPerSecond) {
     return (gigabytes * 8) / gigabitsPerSecond;
 }
+
+// Seconds to do a job when a few big workers (CPU cores) or many small ones (GPU cores) share it.
+// `perItemMs` is how long one worker takes for one item; items are shared out evenly in rounds.
+export function jobMs(items, perItemMs, workers) {
+    return Math.ceil(items / workers) * perItemMs;
+}
