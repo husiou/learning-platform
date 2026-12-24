@@ -47,18 +47,21 @@ export default function CoursePage() {
                 const first = start;
                 start += unit.lessons.length;
                 const unitDone = unit.lessons.filter((sub) => progress.isComplete(`${course.id}/${sub.slug}`, sub)).length;
+                const list = <LessonList course={course} lessons={unit.lessons} start={first} visible />;
+                if (!hasUnits) {
+                    return <section key={unit.number} className="unit">{list}</section>;
+                }
+                // Each unit is a dropdown: the heading is always visible, the lessons open on click.
                 return (
-                    <section key={unit.number} className="unit" aria-labelledby={hasUnits ? `unit-${unit.number}` : undefined}>
-                        {hasUnits && (
-                            <div className="unit-head">
-                                <p className="unit-label">Unit {unit.number}</p>
-                                <h2 id={`unit-${unit.number}`}>{unit.title}</h2>
-                                <p>{unit.summary}</p>
-                                <p className="unit-progress">{unitDone} of {plural(unit.lessons.length, "lesson")} complete</p>
-                            </div>
-                        )}
-                        <LessonList course={course} lessons={unit.lessons} start={first} visible />
-                    </section>
+                    <details key={unit.number} className="unit">
+                        <summary className="unit-head">
+                            <span className="unit-label">Unit {unit.number}</span>
+                            <h2>{unit.title}</h2>
+                            <span className="unit-summary">{unit.summary}</span>
+                            <span className="unit-progress">{unitDone} of {plural(unit.lessons.length, "lesson")} complete</span>
+                        </summary>
+                        {list}
+                    </details>
                 );
             })}
             {upcoming.length > 0 && (

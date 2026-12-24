@@ -1428,10 +1428,48 @@ output,
 }
 
 .unit-head {
+    position: relative;
     display: grid;
     gap: 0.25rem;
-    padding-bottom: 0.5rem;
+    padding: 0.75rem 2.5rem 0.75rem 0;
     border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    list-style: none;
+}
+
+.unit-head::-webkit-details-marker {
+    display: none;
+}
+
+/* The chevron says "this opens". It turns when the unit is open. */
+.unit-head::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: translateY(-75%) rotate(45deg);
+    transition: transform 150ms ease-out;
+}
+
+.unit[open] > .unit-head::after {
+    transform: translateY(-25%) rotate(225deg);
+}
+
+.unit-head:hover h2 {
+    text-decoration: underline;
+}
+
+.unit-head:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.unit[open] > .unit-head {
+    margin-bottom: 0.75rem;
 }
 
 .unit-head h2 {
@@ -1439,8 +1477,14 @@ output,
     font-size: 1.375rem;
 }
 
-.unit-head p {
-    margin: 0;
+.unit-summary {
+    display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .unit-head::after {
+        transition: none;
+    }
 }
 
 .unit-label {
