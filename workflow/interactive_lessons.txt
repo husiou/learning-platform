@@ -1,0 +1,39 @@
+Interactive lessons and the coach
+
+Where they live
+  lessons/*.html          one page per interactive lesson (plain HTML + one module script)
+  src/lessons/*-logic.js  pure rules (no DOM): check(), nextStep(), tested in tests/
+  src/lessons/*.js        the DOM for that lesson
+  src/lessons/coach.js    the hint panel and guide cursor, shared by every lesson
+  src/progress.js         saves lesson/quiz completion in this browser (localStorage)
+
+The five lessons (Content Creation)
+  video-cut.html        cut dead air and a flub          (timeline-editor.js + video-cut-logic.js)
+  tighten-pacing.html   cut the pauses, keep every word  (timeline-editor.js + pacing-logic.js)
+  audio-levels.html     voice, music, hum mixer           (audio-logic.js)
+  photo-exposure.html   exposure and contrast             (photo-logic.js)
+  export-settings.html  format, shape, resolution, bitrate (export-logic.js)
+
+How the coach works
+  It is scripted, not a live AI. A lesson gives createCoach(container, getStep).
+  getStep() looks at the learner's current work and returns the next thing to do:
+    { id, hints: [nudge, specific], demo: async ({ cursor, sleep }) => {...} }
+  Hint 1 is a nudge, hint 2 is specific, then "Show me this step" runs demo():
+  a drawn cursor moves to the controls and really clicks or drags them (the learner's
+  real mouse is never touched). A shield blocks input during a demo; Stop and Escape cancel it.
+  The "what to do next" decision lives in the logic file (nextStep) so it can be tested:
+  the tests follow the planner's advice from several starting points and check it always
+  ends in a passing result.
+  A real AI assistant would need a backend and an API key; this could be added later.
+
+Add a new interactive lesson
+  1. Write xyz-logic.js: START state, check(state) -> { passed, messages }, nextStep(state).
+  2. Write tests/xyz-logic.test.js (include a "follow the hints" test).
+  3. Create lessons/xyz.html (copy an existing page; keep <main data-lesson="topic/slug">),
+     add it to vite.config.js, and write src/lessons/xyz.js (call markInteractiveDone() on a pass,
+     createCoach(...) with a getStep).
+  4. Set `lesson: "/lessons/xyz.html"` on the lesson in src/courses/*.js.
+
+Progress
+  A lesson is complete when its quiz is all correct AND, if it has one, its interactive
+  lesson is passed. Saved in this browser only; "Reset progress" is on the home page.
