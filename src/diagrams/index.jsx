@@ -24,7 +24,9 @@ import shiftRegister from "./shift-register.jsx";
 import counterTiming from "./counter-timing.jsx";
 import fsmTurnstile from "./fsm-turnstile.jsx";
 import setupHold from "./setup-hold.jsx";
+import coreScaling from "./core-scaling.jsx";
+import cpuChip from "./cpu-chip.jsx";
 
-const DIAGRAM_LIST = [placeValue, hexNibbles, twosWeights, numberRing, gates, kmap, mux, decoder, halfAdder, fullAdder, rippleAdder, aluBlock, aluInside, srLatch, dffTiming, latchVsFf, shiftRegister, counterTiming, fsmTurnstile, setupHold];
+const DIAGRAM_LIST = [placeValue, hexNibbles, twosWeights, numberRing, gates, kmap, mux, decoder, halfAdder, fullAdder, rippleAdder, aluBlock, aluInside, srLatch, dffTiming, latchVsFf, shiftRegister, counterTiming, fsmTurnstile, setupHold, coreScaling, cpuChip];
 
 export const DIAGRAMS = Object.fromEntries(DIAGRAM_LIST.map((diagram) => [diagram.id, diagram]));
