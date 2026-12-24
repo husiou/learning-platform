@@ -13,7 +13,8 @@ export default defineConfig({
                 audioLevels: "lessons/audio-levels.html",
                 photoExposure: "lessons/photo-exposure.html",
                 exportSettings: "lessons/export-settings.html",
-                phishing: "lessons/phishing.html"
+                phishing: "lessons/phishing.html",
+                buildAPc: "lessons/build-a-pc.html"
             }
         }
     }

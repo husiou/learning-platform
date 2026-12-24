@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600&display=swap" rel="stylesheet">
+        <script src="/theme.js"></script>
+        <link rel="stylesheet" href="/src/style.css">
+        <link rel="stylesheet" href="/src/lesson.css">
+        <meta name="description" content="Pick compatible parts for a video editing PC: sockets, memory type, power and budget.">
+        <title>Build a PC - TheLearningTank</title>
+    </head>
+
+    <body data-course="hardware">
+        <div class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="/">TheLearningTank</a>
+                <div class="topnav">
+                    <a href="/">Topics</a>
+                    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" hidden>
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"></path></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                </button>
+                </div>
+            </div>
+        </div>
+
+        <header>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Topics</a>
+                <span aria-hidden="true">/</span>
+                <a href="/topics/hardware">Hardware</a>
+                <span aria-hidden="true">/</span>
+                <a href="/courses/hardware/memory-vs-storage">Memory vs. storage</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Interactive lesson</span>
+            </nav>
+            <h1>Build a PC</h1>
+            <p class="lesson-meta">Interactive lesson &middot; Your build is checked automatically</p>
+        </header>
+
+        <main class="lesson" data-lesson="hardware/memory-vs-storage">
+            <section class="brief">
+                <h2>The goal</h2>
+                <p>Build a PC for editing 1080p video and playing games, for <strong>$750 or less</strong>. Every part has to fit together, and the power supply has to handle the load.</p>
+                <p class="steps">Pick one part for each slot. Watch the <strong>cost</strong> and <strong>power</strong> bars, then <strong>Check my build</strong>. Stuck? Ask the coach.</p>
+            </section>
+
+            <section class="editor" aria-labelledby="editor-title">
+                <h2 id="editor-title" class="sr-only">PC builder</h2>
+
+                <div class="export-grid pc-grid">
+                    <div class="export-options" id="slots"></div>
+
+                    <div class="export-preview">
+                        <div class="size">
+                            <p>Cost: <strong id="cost-out">$0</strong> of $750</p>
+                            <div class="meter size-meter">
+                                <div class="meter-fill" id="cost-fill"></div>
+                                <div class="meter-mark" id="cost-limit"><span>Budget</span></div>
+                            </div>
+                        </div>
+                        <div class="size">
+                            <p>Power needed: about <strong id="watts-out">0 W</strong>. Supply gives <strong id="psu-out">0 W</strong></p>
+                            <div class="meter size-meter">
+                                <div class="meter-fill" id="watts-fill"></div>
+                                <div class="meter-mark" id="psu-limit"><span>Supply</span></div>
+                            </div>
+                        </div>
+                        <p class="photo-readout" id="spec"></p>
+                    </div>
+                </div>
+
+                <div class="toolbar" role="toolbar" aria-label="Build actions">
+                    <button type="button" id="reset-btn" class="tool" title="Start over">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"></path></svg>
+                        <span>Reset</span>
+                    </button>
+                    <button type="button" id="check-btn" class="check">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                        <span>Check my build</span>
+                    </button>
+                </div>
+
+                <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+                <section id="coach" aria-label="Coach"></section>
+            </section>
+
+            <noscript>Turn on JavaScript to use this lesson.</noscript>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 TheLearningTank</p>
+        </footer>
+        <script type="module" src="/src/lessons/build-a-pc.js"></script>
+    </body>
+</html>
