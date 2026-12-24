@@ -5,38 +5,39 @@ import { progress } from "../progress.js";
 import Quiz from "../components/Quiz.jsx";
 import NotFoundPage from "./NotFoundPage.jsx";
 import useDocumentTitle from "../useDocumentTitle.js";
-import { findLesson, findTopic } from "../topics.js";
+import { findCourse, findLesson, topicOf } from "../topics.js";
 
 // One lesson: course outline on the side, the text, the key idea, and previous/next links.
-// Lives at /topics/:topicId/:lessonSlug.
+// Lives at /courses/:courseId/:lessonSlug.
 export default function LessonPage() {
-    const { topicId, lessonSlug } = useParams();
+    const { courseId, lessonSlug } = useParams();
     const [, setVersion] = useState(0); // bumped when the quiz is passed, so the checkmarks refresh
-    const topic = findTopic(topicId);
-    const lesson = topic ? findLesson(topic, lessonSlug) : undefined;
+    const course = findCourse(courseId);
+    const lesson = course ? findLesson(course, lessonSlug) : undefined;
     useDocumentTitle(lesson ? lesson.title : "");
 
     if (!lesson) {
         return <NotFoundPage />;
     }
 
-    const index = topic.subtopics.indexOf(lesson);
-    const previous = topic.subtopics[index - 1];
-    const next = topic.subtopics[index + 1];
-    const lessonPath = (sub) => `/topics/${topic.id}/${sub.slug}`;
+    const topic = topicOf(course);
+    const index = course.subtopics.indexOf(lesson);
+    const previous = course.subtopics[index - 1];
+    const next = course.subtopics[index + 1];
+    const lessonPath = (sub) => `/courses/${course.id}/${sub.slug}`;
 
     return (
         <div className="lesson-layout" data-course={topic.id}>
-            <nav className="lesson-nav" aria-label={`${topic.title} lessons`}>
+            <nav className="lesson-nav" aria-label={`${course.title} lessons`}>
                 <p className="lesson-nav-title">
-                    <Link to={`/topics/${topic.id}`}>{topic.title}</Link>
+                    <Link to={`/courses/${course.id}`}>{course.title}</Link>
                 </p>
                 <ol>
-                    {topic.subtopics.map((sub) => (
+                    {course.subtopics.map((sub) => (
                         <li key={sub.slug}>
                             <NavLink to={lessonPath(sub)}>
                                 {sub.title}
-                                {progress.isComplete(`${topic.id}/${sub.slug}`, sub) && (
+                                {progress.isComplete(`${course.id}/${sub.slug}`, sub) && (
                                     <>
                                         <CheckIcon />
                                         <span className="sr-only"> (completed)</span>
@@ -50,15 +51,17 @@ export default function LessonPage() {
 
             <article className="lesson-article">
                 <nav className="breadcrumb" aria-label="Breadcrumb">
-                    <Link to="/">Courses</Link>
+                    <Link to="/">Topics</Link>
                     <span aria-hidden="true">/</span>
                     <Link to={`/topics/${topic.id}`}>{topic.title}</Link>
+                    <span aria-hidden="true">/</span>
+                    <Link to={`/courses/${course.id}`}>{course.title}</Link>
                     <span aria-hidden="true">/</span>
                     <span aria-current="page">{lesson.title}</span>
                 </nav>
                 <p className="lesson-meta">
-                    Lesson {index + 1} of {topic.subtopics.length} · {lesson.lesson ? "Interactive" : "Reading"}
-                    {progress.isComplete(`${topic.id}/${lesson.slug}`, lesson) ? " · Complete" : ""}
+                    Lesson {index + 1} of {course.subtopics.length} · {lesson.lesson ? "Interactive" : "Reading"}
+                    {progress.isComplete(`${course.id}/${lesson.slug}`, lesson) ? " · Complete" : ""}
                 </p>
                 <h1>{lesson.title}</h1>
 
@@ -79,10 +82,10 @@ export default function LessonPage() {
                     key={lesson.slug}
                     id={lesson.slug}
                     questions={lesson.quiz}
-                    lessonKey={`${topic.id}/${lesson.slug}`}
+                    lessonKey={`${course.id}/${lesson.slug}`}
                     onComplete={() => setVersion((v) => v + 1)}
                     perfectNote={
-                        progress.isComplete(`${topic.id}/${lesson.slug}`, lesson)
+                        progress.isComplete(`${course.id}/${lesson.slug}`, lesson)
                             ? "Lesson complete."
                             : "Quiz passed. Finish the interactive lesson to complete this lesson."
                     }

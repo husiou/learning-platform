@@ -1,15 +1,23 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import LessonList from "./LessonList.jsx";
+import CourseList from "./CourseList.jsx";
 import ProgressBar from "./ProgressBar.jsx";
 import CourseIcon from "./CourseIcon.jsx";
 import { progress } from "../progress.js";
+import { countInteractive, countLessons } from "../topics.js";
 
-// One course on the home page. The data arrives as the `topic` prop.
+// One topic on the home page. Opening it shows the courses inside.
 export default function TopicCard({ topic }) {
     const [isOpen, setIsOpen] = useState(false);
-    const interactive = topic.subtopics.filter((sub) => sub.lesson).length;
-    const { done, total } = progress.summarize(topic);
+    const lessons = topic.courses.reduce((sum, course) => sum + countLessons(course), 0);
+    const interactive = topic.courses.reduce((sum, course) => sum + countInteractive(course), 0);
+    const { done, total } = topic.courses.reduce(
+        (sum, course) => {
+            const part = progress.summarize(course);
+            return { done: sum.done + part.done, total: sum.total + part.total };
+        },
+        { done: 0, total: 0 }
+    );
 
     return (
         <section data-course={topic.id} className={isOpen ? "topic-card is-open" : "topic-card"}>
@@ -18,7 +26,7 @@ export default function TopicCard({ topic }) {
                     type="button"
                     className="topic-toggle"
                     aria-expanded={isOpen}
-                    aria-controls={`${topic.id}-lessons`}
+                    aria-controls={`${topic.id}-courses`}
                     onClick={() => setIsOpen(!isOpen)}
                 >
                     <span className="topic-name"><CourseIcon id={topic.id} />{topic.title}</span>
@@ -29,12 +37,13 @@ export default function TopicCard({ topic }) {
             </h2>
             <p>{topic.description}</p>
             <p className="course-meta">
-                {topic.subtopics.length} lessons{interactive > 0 ? ` · ${interactive} interactive` : ""}
+                {topic.courses.length > 1 ? `${topic.courses.length} courses · ` : ""}
+                {lessons} lessons{interactive > 0 ? ` · ${interactive} interactive` : ""}
             </p>
             <ProgressBar done={done} total={total} />
-            <LessonList topic={topic} />
+            <CourseList topic={topic} />
             <p className="card-more">
-                <Link className="course-link" to={`/topics/${topic.id}`}>Open course</Link>
+                <Link className="course-link" to={`/topics/${topic.id}`}>Open topic</Link>
             </p>
         </section>
     );
