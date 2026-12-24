@@ -33,3 +33,16 @@ Layout and restraint
 - Information density and utility over decoration.
 - Border radius subtle: max 6px (circles only for circular elements).
 - Every icon or animation must serve a function.
+
+Feel (how it responds)
+- Every button, card and choice answers hover, focus and press right away: color or border
+  change, a 0.97 scale on press, a 1px lift on hover. Transitions are 150ms ease-out.
+- All motion sits inside prefers-reduced-motion: no-preference. Reduced motion means no motion.
+- Result text (quiz feedback, lesson checks) fades in over 150ms so a change is noticed.
+- Headings use text-wrap: balance, body text uses text-wrap: pretty. Numbers use tabular figures
+  so counters and readouts do not jiggle.
+- Touch screens (pointer: coarse) get 44px tap targets.
+- Radii stay at 6px or less, so nested corners are square-ish; do not round inner boxes more
+  than their container.
+- Not used on purpose: skeleton screens and exit animations (a static site has no loading
+  states or modals), and heavy shadows.
