@@ -111,10 +111,55 @@ export const introElectronics = {
                     explanation: "Inverting 0010 gives 1101. Adding 1 gives 1110, which is -8 + 4 + 2 = -2."
                 }
             ]
+        },
+        {
+            slug: "boolean-logic",
+            title: "Boolean logic",
+            summary: "Gates, truth tables, De Morgan's laws and simplifying logic.",
+            body: [
+                "Boolean logic works with two values, true and false, or 1 and 0. Every digital circuit is built from a few simple operations on these values, called gates. AND gives 1 only when both inputs are 1. OR gives 1 when at least one input is 1. NOT flips its input. Three more are common: NAND (AND, then NOT), NOR (OR, then NOT) and XOR, which gives 1 when its two inputs are different.",
+                "A truth table lists every possible input combination and the output for each. With n inputs there are 2^n rows, so two inputs give 4 rows and three give 8. Truth tables are the plain, complete description of what a logic function does, and a good way to check your thinking.",
+                "A Boolean expression writes the same function with symbols. A AND B is written A·B, A OR B is A + B, and NOT A is A'. You can turn any truth table into an expression and any expression into a table. The two always agree.",
+                "A few identities let you simplify expressions. A·1 = A, A + 0 = A, A·0 = 0, A + 1 = 1, A·A' = 0, A + A' = 1, and NOT NOT A = A. For example, A·B + A·B' = A·(B + B') = A·1 = A, so a circuit with two AND gates and an OR gate can be replaced by a plain wire.",
+                "De Morgan's laws say that NOT (A AND B) = (NOT A) OR (NOT B), and NOT (A OR B) = (NOT A) AND (NOT B). To push a NOT through, flip AND to OR (or OR to AND) and put a NOT on each input. This is why a NAND gate with inverted inputs acts like an OR gate.",
+                "A Karnaugh map (K-map) is a grid that makes simplifying easier. Its rows and columns are ordered so that neighbors differ by only one input. You circle rectangular groups of 1s whose size is a power of two (1, 2, 4, 8), and each group becomes one simpler term. Fewer, larger groups mean a simpler circuit."
+            ],
+            takeaway: "Every logic function can be written as a truth table or an expression, and identities and De Morgan's laws let you replace a circuit with a simpler one that does the same thing.",
+            quiz: [
+                {
+                    question: "What does an XOR gate output when both inputs are 1?",
+                    choices: ["1", "0", "It depends on the gate"],
+                    answer: 1,
+                    explanation: "XOR is 1 only when the inputs are different. Here they are the same, so the output is 0."
+                },
+                {
+                    question: "How many rows does the truth table of a function with three inputs have?",
+                    choices: ["6", "8", "9"],
+                    answer: 1,
+                    explanation: "Each input can be 0 or 1, so there are 2 x 2 x 2 = 8 combinations."
+                },
+                {
+                    question: "By De Morgan's law, NOT (A AND B) equals which expression?",
+                    choices: ["(NOT A) AND (NOT B)", "(NOT A) OR (NOT B)", "NOT A OR B"],
+                    answer: 1,
+                    explanation: "Flip AND to OR and put a NOT on each input."
+                },
+                {
+                    question: "What does A·B + A·B' simplify to?",
+                    choices: ["A", "B", "1"],
+                    answer: 0,
+                    explanation: "Factor out A: A·(B + B') = A·1 = A."
+                },
+                {
+                    question: "What does a NAND gate output when both inputs are 1?",
+                    choices: ["1", "0", "Its inputs flipped"],
+                    answer: 1,
+                    explanation: "NAND is AND followed by NOT. AND gives 1, and NOT turns it into 0."
+                }
+            ]
         }
     ],
     upcoming: [
-        { title: "Boolean logic", summary: "Gates, truth tables, De Morgan's laws and simplifying logic.", unit: "Unit 1" },
         { title: "Combinational building blocks", summary: "Multiplexers, decoders and adders.", unit: "Unit 1" },
         { title: "From blocks to an ALU", summary: "What an ALU does, and how to specify and test one.", unit: "Unit 1" },
         { title: "Sequential logic", summary: "Flip-flops, registers, counters, state machines and timing.", unit: "Unit 2" },
