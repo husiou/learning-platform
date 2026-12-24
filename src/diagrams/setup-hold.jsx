@@ -10,15 +10,15 @@ function SetupHold() {
             <path className="line" d={`M${edge} 14 V184`} style={{ strokeDasharray: "3 3" }} />
             <text className="accent mid" x={edge + 20} y="30" style={{ fontSize: "11px" }}>hold</text>
             {/* clock */}
-            <text className="end" x="60" y="70">Clock</text>
-            <path className="line" d={`M70 80 H${edge} V56 H500`} />
+            <text className="end" x="92" y="70">Clock</text>
+            <path className="line" d={`M100 80 H${edge} V56 H500`} />
             {/* D that is stable: changes well before the window */}
-            <text className="end" x="60" y="130">D (stable)</text>
-            <path className="line" d={`M70 146 H120 L128 126 H500`} />
+            <text className="end" x="92" y="130">D (stable)</text>
+            <path className="line" d={`M100 146 H120 L128 126 H500`} />
             {/* D that changes inside the window */}
-            <text className="end" x="60" y="190">D (too late)</text>
-            <path className="line" d={`M70 206 H${edge - 14} L${edge - 6} 186 H500`} style={{ strokeDasharray: "5 3" }} />
-            <text className="muted" x="70" y="238" style={{ fontSize: "11px" }}>D must be steady from the setup time before the edge to the hold time after it.</text>
+            <text className="end" x="92" y="190">D (too late)</text>
+            <path className="line" d={`M100 206 H${edge - 14} L${edge - 6} 186 H500`} style={{ strokeDasharray: "5 3" }} />
+            <text className="muted" x="100" y="238" style={{ fontSize: "11px" }}>D must be steady from the setup time before the edge to the hold time after it.</text>
             {/* dimension for setup */}
             <path className="line" d={`M${edge - 70} 100 H${edge}`} />
             <text className="mid muted" x={edge - 35} y="96" style={{ fontSize: "10px" }}>t_setup</text>
