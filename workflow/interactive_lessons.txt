@@ -7,12 +7,13 @@ Where they live
   src/lessons/coach.js    the hint panel and guide cursor, shared by every lesson
   src/progress.js         saves lesson/quiz completion in this browser (localStorage)
 
-The five lessons (Content Creation)
+The interactive lessons (Content Creation x5, plus phishing.html in Cybersecurity)
   video-cut.html        cut dead air and a flub          (timeline-editor.js + video-cut-logic.js)
   tighten-pacing.html   cut the pauses, keep every word  (timeline-editor.js + pacing-logic.js)
   audio-levels.html     voice, music, hum mixer           (audio-logic.js)
   photo-exposure.html   exposure and contrast             (photo-logic.js)
   export-settings.html  format, shape, resolution, bitrate (export-logic.js)
+  phishing.html         flag the warning signs in an email (phishing-logic.js), Cybersecurity
 
 How the coach works
   It is scripted, not a live AI. A lesson gives createCoach(container, getStep).

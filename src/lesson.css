@@ -762,3 +762,47 @@ button:focus-visible,
         display: none;
     }
 }
+
+/* Spot the phishing: the email as a list of parts you can flag. */
+.email {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.email-part {
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.email-part:hover {
+    border-color: var(--muted);
+}
+
+.email-part[aria-pressed="true"] {
+    border-color: var(--accent);
+    box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.email-part[aria-pressed="true"]::after {
+    content: "  · flagged";
+    color: var(--accent);
+    font-size: 0.8125rem;
+}
+
+.email-part:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* The editor panel is always dark, so it uses the dark shade of the course color. */
+[data-course="cybersecurity"] .editor { --accent: #4ade80; }
