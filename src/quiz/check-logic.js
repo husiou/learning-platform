@@ -6,6 +6,8 @@
 //   { id, type: "trace",  question, columns: [...], rows: [[cell, ...], ...], rowLabels?, hint, explanation }
 //     A trace is a table to complete, one row per step (for example one row per clock edge).
 //     A cell is either given text, or { answer: "1" } for a blank the learner fills in.
+// A trace can also have finish: { step, of }, which marks it as one of a fading series ("finish the example 2 of 2"):
+// the first has most steps given, and each later one gives fewer, until the learner does a whole one alone.
 // Any check can also have pretest: true, which means "predict before reading" (a guess is fine).
 // `code` is an optional snippet shown above the question (for "what does this print?" questions).
 // `feedback[i]` explains why choice i is wrong (or right); `hint` is shown for a wrong typed answer.
@@ -111,6 +113,16 @@ export function findCheckProblems(checks) {
                 }
             }
         } else if (check.type === "trace") {
+            if (check.finish) {
+                const { step, of } = check.finish;
+                if (!Number.isInteger(step) || !Number.isInteger(of) || step < 1 || step > of) {
+                    problems.push(`${where} has a finish marker that is not step of total`);
+                }
+                const cells = (check.rows || []).flat();
+                if (!cells.some((c) => c && typeof c === "object")) {
+                    problems.push(`${where} is a finish-the-example check with no blanks`);
+                }
+            }
             if (!Array.isArray(check.columns) || check.columns.length < 2) {
                 problems.push(`${where} needs at least two columns`);
                 return;

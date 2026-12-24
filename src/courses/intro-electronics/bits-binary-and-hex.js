@@ -91,6 +91,39 @@ export const bitsBinaryAndHex = {
                 },
                 "A second method needs no table of weights. Divide by 2 again and again, writing down each remainder, until you reach 0. The remainders, read from last to first, are the bits. For 37: 37 / 2 = 18 remainder 1; 18 / 2 = 9 remainder 0; 9 / 2 = 4 remainder 1; 4 / 2 = 2 remainder 0; 2 / 2 = 1 remainder 0; 1 / 2 = 0 remainder 1. Reading the remainders from the bottom up gives 100101 again.",
                 {
+                    type: "trace", id: "finish-div-22",
+                    finish: { step: 1, of: 2 },
+                    question: "Convert 22 to binary with the divide-by-2 method. The quotients are filled in. Write each remainder, then read the remainders from the bottom up to get the binary number.",
+                    columns: ["Step", "Number", "Quotient", "Remainder"],
+                    rowLabels: ["step 1", "step 2", "step 3", "step 4", "step 5"],
+                    rows: [
+                        ["1", "22", "11", { answer: "0" }],
+                        ["2", "11", "5", { answer: "1" }],
+                        ["3", "5", "2", { answer: "1" }],
+                        ["4", "2", "1", "0"],
+                        ["5", "1", "0", "1"]
+                    ],
+                    hint: "The remainder is what is left over after dividing by 2, so it is 0 for an even number and 1 for an odd number.",
+                    explanation: "22 is even (0), 11 is odd (1), 5 is odd (1), 2 is even (0), 1 is odd (1). Reading from the bottom up: 10110."
+                },
+                {
+                    type: "trace", id: "finish-div-45",
+                    finish: { step: 2, of: 2 },
+                    question: "Now one with only the starting number given. Convert 45 to binary: fill in each quotient and remainder.",
+                    columns: ["Step", "Number", "Quotient", "Remainder"],
+                    rowLabels: ["step 1", "step 2", "step 3", "step 4", "step 5", "step 6"],
+                    rows: [
+                        ["1", "45", { answer: "22" }, { answer: "1" }],
+                        ["2", "22", { answer: "11" }, { answer: "0" }],
+                        ["3", "11", { answer: "5" }, { answer: "1" }],
+                        ["4", "5", { answer: "2" }, { answer: "1" }],
+                        ["5", "2", { answer: "1" }, { answer: "0" }],
+                        ["6", "1", { answer: "0" }, { answer: "1" }]
+                    ],
+                    hint: "Each Number is the previous Quotient. Divide it by 2, drop any fraction, and keep what is left over as the Remainder.",
+                    explanation: "The remainders from the bottom up are 1, 0, 1, 1, 0, 1, so 45 is 101101. Check: 32 + 8 + 4 + 1 = 45."
+                },
+                {
                     type: "fill", id: "to-binary-25",
                     question: "Write decimal 25 in binary.",
                     answers: ["11001", "011001", "00011001", "0b11001"],

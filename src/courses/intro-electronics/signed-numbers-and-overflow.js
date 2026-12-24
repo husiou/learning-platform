@@ -94,6 +94,36 @@ export const signedNumbersAndOverflow = {
                     ]
                 },
                 {
+                    type: "trace", id: "finish-negate-6",
+                    finish: { step: 1, of: 2 },
+                    question: "Find -6 in four bits, following the same steps as the example. The first and last rows are filled in.",
+                    columns: ["Step", "Four bits", "Value"],
+                    rowLabels: ["start", "invert", "add 1", "read it"],
+                    rows: [
+                        ["Start with +6", "0110", "6"],
+                        ["Invert every bit", { answer: "1001" }, "-7"],
+                        ["Add 1", { answer: "1010" }, { answer: "-6" }],
+                        ["Read it as signed", "1010", "-6"]
+                    ],
+                    hint: "Flip each bit of 0110 for the second row, then add 1 to that result. A number and its inverted bits make 1111, which is -1, so inverting 6 gives -7.",
+                    explanation: "0110 inverts to 1001, which is -7. Adding 1 gives 1010, which is -6: -8 + 2 = -6."
+                },
+                {
+                    type: "trace", id: "finish-negate-7",
+                    finish: { step: 2, of: 2 },
+                    question: "Now with only the start filled in. Find -7 in four bits.",
+                    columns: ["Step", "Four bits", "Value"],
+                    rowLabels: ["start", "invert", "add 1", "read it"],
+                    rows: [
+                        ["Start with +7", "0111", "7"],
+                        ["Invert every bit", { answer: "1000" }, { answer: "-8" }],
+                        ["Add 1", { answer: "1001" }, { answer: "-7" }],
+                        ["Read it as signed", { answer: "1001" }, { answer: "-7" }]
+                    ],
+                    hint: "Invert 0111 to get 1000, add 1 to get 1001. Inverting x always gives -x - 1, and adding 1 gives -x.",
+                    explanation: "0111 inverts to 1000 (-8), and adding 1 gives 1001: -8 + 1 = -7."
+                },
+                {
                     type: "fill", id: "negate-5",
                     question: "Write -5 as a four-bit two's-complement number.",
                     answers: ["1011", "0b1011"],
