@@ -4,6 +4,7 @@ export const cpus = {
     title: "CPUs",
     summary: "What the processor does, what cores and clock speed really mean, and how to read a spec sheet.",
     minutes: 35,
+    lesson: "/lessons/core-lab.html",
     sections: [
         {
             heading: "What a CPU does",
