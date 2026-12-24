@@ -23,7 +23,8 @@ import latchVsFf from "./latch-vs-ff.jsx";
 import shiftRegister from "./shift-register.jsx";
 import counterTiming from "./counter-timing.jsx";
 import fsmTurnstile from "./fsm-turnstile.jsx";
+import setupHold from "./setup-hold.jsx";
 
-const DIAGRAM_LIST = [placeValue, hexNibbles, twosWeights, numberRing, gates, kmap, mux, decoder, halfAdder, fullAdder, rippleAdder, aluBlock, aluInside, srLatch, dffTiming, latchVsFf, shiftRegister, counterTiming, fsmTurnstile];
+const DIAGRAM_LIST = [placeValue, hexNibbles, twosWeights, numberRing, gates, kmap, mux, decoder, halfAdder, fullAdder, rippleAdder, aluBlock, aluInside, srLatch, dffTiming, latchVsFf, shiftRegister, counterTiming, fsmTurnstile, setupHold];
 
 export const DIAGRAMS = Object.fromEntries(DIAGRAM_LIST.map((diagram) => [diagram.id, diagram]));
