@@ -133,6 +133,9 @@ export const introElectronics = {
                 "A Karnaugh map (K-map) is a grid that makes simplifying easier. Its rows and columns are ordered so that neighbors differ by only one input. You circle rectangular groups of 1s whose size is a power of two (1, 2, 4, 8), and each group becomes one simpler term. Fewer, larger groups mean a simpler circuit."
             ],
             takeaway: "Every logic function can be written as a truth table or an expression, and identities and De Morgan's laws let you replace a circuit with a simpler one that does the same thing.",
+            figures: [
+                { after: 0, diagram: "gates", caption: "The six common gates. The outputs are listed for the inputs 00, 01, 10 and 11, in that order." }
+            ],
             quiz: [
                 {
                     question: "What does an XOR gate output when both inputs are 1?",
