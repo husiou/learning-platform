@@ -4,6 +4,7 @@ export const gpus = {
     title: "GPUs",
     summary: "Why a graphics card does thousands of small jobs at once, and what that is good for.",
     minutes: 35,
+    lesson: "/lessons/processor-sorter.html",
     sections: [
         {
             heading: "Drawing a screen",
