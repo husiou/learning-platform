@@ -8,6 +8,7 @@ import { booleanLogic } from "./intro-electronics/boolean-logic.js";
 import { combinationalBuildingBlocks } from "./intro-electronics/combinational-building-blocks.js";
 import { fromBlocksToAnAlu } from "./intro-electronics/from-blocks-to-an-alu.js";
 import { latchesAndFlipFlops } from "./intro-electronics/latches-and-flip-flops.js";
+import { registersAndCounters } from "./intro-electronics/registers-and-counters.js";
 
 export const introElectronics = {
     id: "intro-electronics",
@@ -19,10 +20,10 @@ export const introElectronics = {
         booleanLogic,
         combinationalBuildingBlocks,
         fromBlocksToAnAlu,
-        latchesAndFlipFlops
+        latchesAndFlipFlops,
+        registersAndCounters
     ],
     upcoming: [
-        { title: "Registers and counters", summary: "Shift registers, counters, enable, reset and rollover, traced cycle by cycle.", unit: "Unit 2" },
         { title: "State machines", summary: "States, transitions, outputs, state diagrams and state tables.", unit: "Unit 2" },
         { title: "Timing and asynchronous inputs", summary: "Setup, hold, propagation delay and metastability.", unit: "Unit 2" },
         { title: "Computer architecture", summary: "Datapath, instruction sets, RISC-V assembly and memory.", unit: "Unit 3" },
