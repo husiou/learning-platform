@@ -1,5 +1,5 @@
 // Lesson 4: a full adder is two half adders and an OR gate.
-import { Gate, Junction, gatePorts } from "./parts.jsx";
+import { Gate, gatePorts } from "./parts.jsx";
 
 function Half({ x, y, n }) {
     return (
@@ -29,7 +29,6 @@ function FullAdder() {
             <path className="line" d="M310 60 H322 V130 H330" />
             <Gate type="or" x={344} y={120} />
             <path className="line" d={`M${or.out[0]} ${or.out[1]} H410`} />
-            <Junction x={205} y={40} />
             <text className="accent" x="418" y="44">Sum</text>
             <text className="accent" x="418" y="144">Cout</text>
             <text className="muted" x="344" y="176">OR</text>
