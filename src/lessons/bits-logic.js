@@ -44,7 +44,7 @@ export function check(state) {
     const goal = GOALS[state.goal];
     const value = valueOf(state.bits);
     if (value === goal.value) {
-        return { passed: true, message: `That is ${goal.value}. ` };
+        return { passed: true, message: `That is ${goal.value}.` };
     }
     const direction = value < goal.value ? "too small" : "too big";
     return { passed: false, message: `Your bits make ${value}, which is ${direction}. The goal is ${goal.value}.` };
