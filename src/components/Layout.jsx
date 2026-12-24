@@ -17,7 +17,7 @@ export default function Layout() {
                 <div className="topbar-inner">
                     <Link className="brand" to="/">TheLearningTank</Link>
                     <div className="topnav">
-                        <Link to="/">Courses</Link>
+                        <Link to="/">Topics</Link>
                         <ThemeToggle />
                     </div>
                 </div>
