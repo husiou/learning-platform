@@ -234,6 +234,7 @@ export const introElectronics = {
             slug: "from-blocks-to-an-alu",
             title: "From blocks to an ALU",
             summary: "What an ALU does, and how to specify and test one.",
+            lesson: "/lessons/run-alu.html",
             body: [
                 "An arithmetic logic unit (ALU) is the part of a processor that does the math and logic. It takes two input values, a control input that says which operation to do, and it produces a result plus a few status flags. Add, subtract, AND, OR and XOR are typical operations.",
                 "Inside, an ALU is the blocks from the last lesson put together. An adder does the arithmetic, simple gates do the logic, and a multiplexer picks which result reaches the output. The control input is the mux's select line.",
