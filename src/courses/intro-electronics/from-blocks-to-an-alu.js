@@ -7,6 +7,9 @@ export const fromBlocksToAnAlu = {
     summary: "What an ALU does, and how to specify and test one.",
     minutes: 45,
     lesson: "/lessons/run-alu.html",
+    extras: [
+        { id: "find-the-fault", title: "Find the fault", blurb: "Debug a full adder with one broken gate: test inputs, probe gates, find the culprit.", href: "/lessons/find-the-fault.html" }
+    ],
     sections: [
         {
             heading: "What an ALU is",
