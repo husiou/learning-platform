@@ -23,6 +23,8 @@ export default defineConfig({
                 counterBench: "lessons/counter-bench.html",
                 stateTable: "lessons/state-table.html",
                 timingBudget: "lessons/timing-budget.html",
+                coreLab: "lessons/core-lab.html",
+                processorSorter: "lessons/processor-sorter.html",
                 buildAPc: "lessons/build-a-pc.html"
             }
         }
