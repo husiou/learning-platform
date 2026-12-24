@@ -5,7 +5,6 @@ export const stateMachines = {
     title: "State machines",
     summary: "Finite-state machines: states, transitions, outputs, state diagrams and tables, and how to trace one.",
     minutes: 55,
-    lesson: "/lessons/state-table.html",
     sections: [
         {
             heading: "Behavior that depends on history",
