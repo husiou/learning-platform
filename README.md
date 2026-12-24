@@ -52,5 +52,3 @@ For an interactive lesson, see `workflow/interactive_lessons.txt`.
 ## More
 
 See DEPLOY.md, CONTRIBUTING.md, CHANGELOG.md and LICENSE.
-
-Deploy steps are in DEPLOY.md.
