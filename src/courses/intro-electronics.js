@@ -10,6 +10,7 @@ import { fromBlocksToAnAlu } from "./intro-electronics/from-blocks-to-an-alu.js"
 import { latchesAndFlipFlops } from "./intro-electronics/latches-and-flip-flops.js";
 import { registersAndCounters } from "./intro-electronics/registers-and-counters.js";
 import { stateMachines } from "./intro-electronics/state-machines.js";
+import { timingAndAsynchronousInputs } from "./intro-electronics/timing-and-asynchronous-inputs.js";
 
 export const introElectronics = {
     id: "intro-electronics",
@@ -23,10 +24,10 @@ export const introElectronics = {
         fromBlocksToAnAlu,
         latchesAndFlipFlops,
         registersAndCounters,
-        stateMachines
+        stateMachines,
+        timingAndAsynchronousInputs
     ],
     upcoming: [
-        { title: "Timing and asynchronous inputs", summary: "Setup, hold, propagation delay and metastability.", unit: "Unit 2" },
         { title: "Computer architecture", summary: "Datapath, instruction sets, RISC-V assembly and memory.", unit: "Unit 3" },
         { title: "Systems programming", summary: "The C memory model, bit operations, caches and debugging.", unit: "Unit 4" },
         { title: "Circuit analysis", summary: "KCL and KVL, nodal analysis, AC behavior, transients and RLC circuits.", unit: "Unit 5" },
