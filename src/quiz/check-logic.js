@@ -1,0 +1,91 @@
+// Pure logic for the checks that sit inside a lesson, right after the idea they test.
+//
+// A check is one of:
+//   { id, type: "choice", question, code?, choices: [...], answer: index, feedback?: [one line per choice], explanation }
+//   { id, type: "fill",   question, code?, answers: ["accepted", ...], hint, explanation }
+// `code` is an optional snippet shown above the question (for "what does this print?" questions).
+// `feedback[i]` explains why choice i is wrong (or right); `hint` is shown for a wrong typed answer.
+
+// Compare typed answers loosely: ignore case and spaces. List each accepted spelling (such as "0b101") in `answers`.
+export function normalise(text) {
+    return String(text).trim().toLowerCase().replace(/\s+/g, "");
+}
+
+export function gradeCheck(check, response) {
+    if (check.type === "choice") {
+        if (!Number.isInteger(response)) {
+            return { answered: false, correct: false, feedback: "Choose an answer first." };
+        }
+        const correct = response === check.answer;
+        const own = check.feedback && check.feedback[response];
+        return {
+            answered: true,
+            correct,
+            feedback: correct ? [own, check.explanation].filter(Boolean).join(" ") : own || "Not quite. Think it through again."
+        };
+    }
+    const typed = normalise(response ?? "");
+    if (typed === "") {
+        return { answered: false, correct: false, feedback: "Type an answer first." };
+    }
+    const correct = check.answers.some((answer) => normalise(answer) === typed);
+    return {
+        answered: true,
+        correct,
+        feedback: correct ? check.explanation : check.hint
+    };
+}
+
+// Returns a list of problems with a lesson's checks (empty means fine).
+export function findCheckProblems(checks) {
+    const problems = [];
+    const ids = new Set();
+    checks.forEach((check, index) => {
+        const where = `check ${index + 1}${check.id ? ` (${check.id})` : ""}`;
+        if (!check.id) {
+            problems.push(`${where} has no id`);
+        } else if (ids.has(check.id)) {
+            problems.push(`${where} repeats an id`);
+        }
+        ids.add(check.id);
+        if (!check.question) {
+            problems.push(`${where} has no question`);
+        }
+        if (!check.explanation) {
+            problems.push(`${where} has no explanation`);
+        }
+        if (check.type === "choice") {
+            if (!Array.isArray(check.choices) || check.choices.length < 2) {
+                problems.push(`${where} needs at least two choices`);
+                return;
+            }
+            if (new Set(check.choices).size !== check.choices.length) {
+                problems.push(`${where} has duplicate choices`);
+            }
+            if (!Number.isInteger(check.answer) || check.answer < 0 || check.answer >= check.choices.length) {
+                problems.push(`${where} has an answer that is not one of its choices`);
+            }
+            if (check.feedback) {
+                if (check.feedback.length !== check.choices.length) {
+                    problems.push(`${where} needs one feedback line per choice`);
+                } else {
+                    check.choices.forEach((_, i) => {
+                        if (i !== check.answer && !check.feedback[i]) {
+                            problems.push(`${where} has no feedback for wrong choice ${i + 1}`);
+                        }
+                    });
+                }
+            }
+        } else if (check.type === "fill") {
+            if (!Array.isArray(check.answers) || check.answers.length === 0) {
+                problems.push(`${where} needs at least one accepted answer`);
+            }
+            if (!check.hint) {
+                problems.push(`${where} has no hint`);
+            }
+        } else {
+            problems.push(`${where} has an unknown type`);
+        }
+    });
+    return problems;
+}
