@@ -19,6 +19,7 @@ for (const which of ["s", "r"]) {
         state = toggle(state, which);
         addLog(`${which.toUpperCase()} = ${state[which]}  (S = ${state.s}, R = ${state.r})  ->  Q = ${state.q}, Q' = ${state.qn}`);
         feedbackEl.textContent = "";
+        settle();
         render();
     });
     const label = document.createElement("span");
@@ -31,6 +32,24 @@ for (const which of ["s", "r"]) {
 
 function addLog(text) {
     log = [text, ...log].slice(0, 6);
+}
+
+// The lab checks itself: reaching the goal moves on at once.
+function settle() {
+    if (isDone(state)) {
+        return;
+    }
+    const result = check(state);
+    if (!result.passed) {
+        return;
+    }
+    state = advance(state);
+    if (isDone(state)) {
+        feedbackEl.textContent = "All goals done. A latch remembers by feeding its outputs back into its inputs. That is the first memory element: every register in a computer is built from this idea.";
+        markInteractiveDone();
+    } else {
+        feedbackEl.textContent = "Got it. Next goal.";
+    }
 }
 
 function render() {
@@ -60,6 +79,7 @@ $("#release-btn").addEventListener("click", () => {
     state = releaseBoth(state);
     addLog("S and R both released together  ->  Q and Q' unpredictable");
     feedbackEl.textContent = "";
+    settle();
     render();
 });
 
