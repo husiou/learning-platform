@@ -2,6 +2,10 @@ export const cybersecurity = {
     id: "cybersecurity",
     title: "Cybersecurity",
     description: "Learn about online safety and encryption",
+    units: [
+        { title: "Protecting your accounts", summary: "Logging in safely and recognising attempts to trick you out of access.", lessons: ["passwords-and-two-factor-login", "spotting-phishing"] },
+        { title: "Protecting your data and devices", summary: "How encryption and updates keep information and devices safe.", lessons: ["encryption", "updates-and-safe-browsing"] }
+    ],
     subtopics: [
         {
             slug: "passwords-and-two-factor-login",

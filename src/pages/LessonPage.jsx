@@ -6,7 +6,7 @@ import Quiz from "../components/Quiz.jsx";
 import LessonBlocks from "../components/LessonBlocks.jsx";
 import NotFoundPage from "./NotFoundPage.jsx";
 import useDocumentTitle from "../useDocumentTitle.js";
-import { findCourse, findLesson, topicOf } from "../topics.js";
+import { findCourse, findLesson, topicOf, unitOf, unitsOf } from "../topics.js";
 import { pickReview } from "../review.js";
 
 // One lesson: course outline on the side, the text, the key idea, and previous/next links.
@@ -27,6 +27,7 @@ export default function LessonPage() {
     const previous = course.subtopics[index - 1];
     const next = course.subtopics[index + 1];
     const review = lesson.sections ? pickReview(course, lesson) : [];
+    const unit = unitOf(course, lesson);
     const lessonPath = (sub) => `/courses/${course.id}/${sub.slug}`;
 
     return (
@@ -35,21 +36,26 @@ export default function LessonPage() {
                 <p className="lesson-nav-title">
                     <Link to={`/courses/${course.id}`}>{course.title}</Link>
                 </p>
-                <ol>
-                    {course.subtopics.map((sub) => (
-                        <li key={sub.slug}>
-                            <NavLink to={lessonPath(sub)}>
-                                {sub.title}
-                                {progress.isComplete(`${course.id}/${sub.slug}`, sub) && (
-                                    <>
-                                        <CheckIcon />
-                                        <span className="sr-only"> (completed)</span>
-                                    </>
-                                )}
-                            </NavLink>
-                        </li>
-                    ))}
-                </ol>
+                {unitsOf(course).map((u) => (
+                    <div key={u.number}>
+                        {course.units && <p className="lesson-nav-unit">Unit {u.number} · {u.title}</p>}
+                        <ol>
+                            {u.lessons.map((sub) => (
+                                <li key={sub.slug}>
+                                    <NavLink to={lessonPath(sub)}>
+                                        {sub.title}
+                                        {progress.isComplete(`${course.id}/${sub.slug}`, sub) && (
+                                            <>
+                                                <CheckIcon />
+                                                <span className="sr-only"> (completed)</span>
+                                            </>
+                                        )}
+                                    </NavLink>
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+                ))}
             </nav>
 
             <article className="lesson-article">
@@ -63,7 +69,7 @@ export default function LessonPage() {
                     <span aria-current="page">{lesson.title}</span>
                 </nav>
                 <p className="lesson-meta">
-                    Lesson {index + 1} of {course.subtopics.length} · {lesson.lesson ? "Interactive" : "Reading"}{lesson.minutes ? ` · About ${lesson.minutes} min` : ""}
+                    {unit ? `Unit ${unit.number} · ${unit.title} · ` : ""}Lesson {index + 1} of {course.subtopics.length} · {lesson.lesson ? "Interactive" : "Reading"}{lesson.minutes ? ` · About ${lesson.minutes} min` : ""}
                     {progress.isComplete(`${course.id}/${lesson.slug}`, lesson) ? " · Complete" : ""}
                 </p>
                 <h1>{lesson.title}</h1>

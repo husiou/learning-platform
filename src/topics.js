@@ -51,3 +51,25 @@ export function plural(count, word) {
 export function countInteractive(course) {
     return course.subtopics.filter((sub) => sub.lesson).length;
 }
+
+// Units group a course's lessons, like the units of an AP course. A course without `units` is one
+// plain list. Each unit is { number, title, summary, lessons: [lesson, ...] }.
+export function unitsOf(course) {
+    if (!course.units) {
+        return [{ number: 1, title: "", summary: "", lessons: course.subtopics }];
+    }
+    return course.units.map((unit, i) => ({
+        number: i + 1,
+        title: unit.title,
+        summary: unit.summary,
+        lessons: unit.lessons.map((slug) => findLesson(course, slug))
+    }));
+}
+
+// The unit a lesson belongs to, or undefined for a course with no units.
+export function unitOf(course, lesson) {
+    if (!course.units) {
+        return undefined;
+    }
+    return unitsOf(course).find((unit) => unit.lessons.includes(lesson));
+}

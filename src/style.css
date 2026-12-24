@@ -1419,3 +1419,46 @@ output,
     margin: 0 0 1rem;
     color: var(--muted);
 }
+
+/* Units: a course outline grouped like the units of an AP course. */
+.unit {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+.unit-head {
+    display: grid;
+    gap: 0.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.unit-head h2 {
+    margin: 0;
+    font-size: 1.375rem;
+}
+
+.unit-head p {
+    margin: 0;
+}
+
+.unit-label {
+    color: var(--accent);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.unit-progress {
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.lesson-nav-unit {
+    margin: 0.5rem 0 0.25rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 700;
+}

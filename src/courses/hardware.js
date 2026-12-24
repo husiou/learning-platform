@@ -2,6 +2,10 @@ export const hardware = {
     id: "hardware",
     title: "PC basics",
     description: "What the parts of a computer do, and how they fit together.",
+    units: [
+        { title: "The processors", summary: "What the CPU and GPU do, and why computers have both.", lessons: ["cpus", "gpus"] },
+        { title: "Memory and connections", summary: "Where data is kept while you work and when it is saved, and how parts connect.", lessons: ["memory-vs-storage", "cables-and-ports"] }
+    ],
     subtopics: [
         {
             slug: "cpus",
