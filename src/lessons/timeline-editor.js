@@ -60,7 +60,7 @@ export function mountTimelineEditor(config) {
             rulerEl.append(tick);
             if (s % 2 === 0 && s < seconds) {
                 const label = document.createElement("span");
-                label.className = "tick-label";
+                label.className = s % 4 === 0 ? "tick-label" : "tick-label alt"; // "alt" labels hide on narrow screens
                 label.style.left = left;
                 label.textContent = `${s}s`;
                 rulerEl.append(label);

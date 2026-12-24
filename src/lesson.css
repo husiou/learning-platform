@@ -755,3 +755,10 @@ button:focus-visible,
     color: var(--text);
     mix-blend-mode: normal;
 }
+
+/* Fewer ruler labels on narrow screens so they don't overlap. */
+@media (max-width: 640px) {
+    .tick-label.alt {
+        display: none;
+    }
+}
