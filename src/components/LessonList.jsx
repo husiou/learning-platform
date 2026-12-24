@@ -3,10 +3,12 @@ import CheckIcon from "./CheckIcon.jsx";
 import { progress } from "../progress.js";
 
 // The numbered path through a course. Each lesson links to its page.
-export default function LessonList({ course, visible = false }) {
+// `lessons` lets a unit show just its own lessons; `start` keeps the numbering running across units.
+export default function LessonList({ course, visible = false, lessons = course.subtopics, start = 0 }) {
     return (
-        <ol className={visible ? "lessons is-visible" : "lessons"} id={`${course.id}-lessons`}>
-            {course.subtopics.map((sub, index) => {
+        <ol className={visible ? "lessons is-visible" : "lessons"} id={`${course.id}-lessons-${start}`}>
+            {lessons.map((sub, offset) => {
+                const index = start + offset;
                 const complete = progress.isComplete(`${course.id}/${sub.slug}`, sub);
                 return (
                 <li key={sub.slug} className={sub.lesson ? "has-lesson" : undefined}>

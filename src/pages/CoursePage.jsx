@@ -5,7 +5,7 @@ import CourseIcon from "../components/CourseIcon.jsx";
 import { progress } from "../progress.js";
 import NotFoundPage from "./NotFoundPage.jsx";
 import useDocumentTitle from "../useDocumentTitle.js";
-import { countInteractive, findCourse, plural, topicOf, upcomingOf } from "../topics.js";
+import { countInteractive, findCourse, plural, topicOf, unitsOf, upcomingOf } from "../topics.js";
 
 // One course: its description and the full lesson path. Lives at /courses/:courseId.
 export default function CoursePage() {
@@ -21,6 +21,9 @@ export default function CoursePage() {
     const interactive = countInteractive(course);
     const upcoming = upcomingOf(course);
     const { done, total } = progress.summarize(course);
+    const units = unitsOf(course);
+    const hasUnits = Boolean(course.units);
+    let start = 0;
 
     return (
         <div data-course={topic.id}>
@@ -35,12 +38,29 @@ export default function CoursePage() {
                 <h1 className="course-title"><CourseIcon id={topic.id} />{course.title}</h1>
                 <p>{course.description}</p>
                 <p className="lesson-meta">
-                    {plural(course.subtopics.length, "lesson")}{interactive > 0 ? ` · ${interactive} interactive` : ""}
+                    {hasUnits ? `${plural(units.length, "unit")} · ` : ""}{plural(course.subtopics.length, "lesson")}{interactive > 0 ? ` · ${interactive} interactive` : ""}
                     {upcoming.length > 0 ? ` · ${upcoming.length} coming up` : ""}
                 </p>
                 <ProgressBar done={done} total={total} />
             </div>
-            <LessonList course={course} visible />
+            {units.map((unit) => {
+                const first = start;
+                start += unit.lessons.length;
+                const unitDone = unit.lessons.filter((sub) => progress.isComplete(`${course.id}/${sub.slug}`, sub)).length;
+                return (
+                    <section key={unit.number} className="unit" aria-labelledby={hasUnits ? `unit-${unit.number}` : undefined}>
+                        {hasUnits && (
+                            <div className="unit-head">
+                                <p className="unit-label">Unit {unit.number}</p>
+                                <h2 id={`unit-${unit.number}`}>{unit.title}</h2>
+                                <p>{unit.summary}</p>
+                                <p className="unit-progress">{unitDone} of {plural(unit.lessons.length, "lesson")} complete</p>
+                            </div>
+                        )}
+                        <LessonList course={course} lessons={unit.lessons} start={first} visible />
+                    </section>
+                );
+            })}
             {upcoming.length > 0 && (
                 <section className="upcoming" aria-labelledby="upcoming-title">
                     <h2 id="upcoming-title">Coming up</h2>
