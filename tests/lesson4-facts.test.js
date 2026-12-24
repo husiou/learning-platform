@@ -90,3 +90,27 @@ describe("lesson 4 facts", () => {
         expect([t.cinTop, t.cout]).toEqual([1, 0]);
     });
 });
+
+describe("lesson 4 trace", () => {
+    it("the ripple-trace answers match the real adder for 0111 + 0001", async () => {
+        const { combinationalBuildingBlocks } = await import("../src/courses/intro-electronics/combinational-building-blocks.js");
+        const block = combinationalBuildingBlocks.sections.flatMap((s) => s.blocks).find((b) => b.id === "ripple-trace");
+        const r = ripple([0, 1, 1, 1], [0, 0, 0, 1]);
+        // rows run from bit 3 down to bit 0; ripple() lists bits left to right, so row i is bit (3 - i)
+        const carryOuts = [];
+        let carry = 0;
+        for (let i = 3; i >= 0; i--) {
+            const f = fullAdder([0, 1, 1, 1][i], [0, 0, 0, 1][i], carry);
+            carryOuts[i] = f.cout;
+            carry = f.cout;
+        }
+        block.rows.forEach((row, i) => {
+            const bit = 3 - i;
+            const cin = bit === 0 ? 0 : carryOuts[i + 1];
+            const answer = (cell) => (typeof cell === "object" ? cell.answer : cell);
+            expect(Number(answer(row[3])), `carry in, bit ${bit}`).toBe(cin);
+            expect(Number(answer(row[4])), `sum, bit ${bit}`).toBe(r.sum[i]);
+            expect(Number(answer(row[5])), `carry out, bit ${bit}`).toBe(carryOuts[i]);
+        });
+    });
+});

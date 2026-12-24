@@ -181,6 +181,22 @@ export const booleanLogic = {
         {
             heading: "Karnaugh maps",
             blocks: [
+                {
+                    type: "choice", id: "pretest-gray", pretest: true,
+                    question: "Before we explain it: a K-map's columns are labeled 00, 01, 11, 10, not 00, 01, 10, 11. What do you guess is the reason?",
+                    choices: [
+                        "Neighboring columns differ in only one input",
+                        "It is alphabetical",
+                        "It was chosen at random"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "Not quite. Look at how many bits change between neighbors.",
+                        "It is not random. Look at how many bits change between neighbors."
+                    ],
+                    explanation: "Each step changes exactly one bit, so neighboring cells differ in one input. That is what lets you read simplifications off the grid."
+                },
                 "Algebra works, but it is easy to miss a simplification. A Karnaugh map (K-map) is a grid that makes the pattern visible. Each cell is one row of the truth table. The rows and columns are ordered so that neighboring cells differ in exactly one input, using the order 00, 01, 11, 10 (not counting order). The grid also wraps around: the left and right edges are neighbors.",
                 { type: "figure", diagram: "kmap", caption: "A K-map for a function of A, B and C that is 1 whenever C is 1. The four cells with C = 1 form one rectangle, so the function simplifies to C." },
                 "To simplify, circle rectangular groups of 1s. The group sizes must be powers of two: 1, 2, 4 or 8. Make each group as large as you can, and cover every 1. Each group becomes one term. Inputs that change inside the group drop out, and inputs that stay constant stay in the term. The fewer and the larger the groups, the simpler the circuit.",

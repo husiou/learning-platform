@@ -3,7 +3,7 @@ import { scoreQuiz } from "../quiz/quiz-logic.js";
 import { progress } from "../progress.js";
 
 // A multiple-choice quiz for one lesson. The scoring lives in quiz-logic.js.
-export default function Quiz({ id, title = "Check your understanding", questions, lessonKey, onComplete, perfectNote }) {
+export default function Quiz({ id, title = "Check your understanding", intro, questions, lessonKey, onComplete, perfectNote }) {
     const [answers, setAnswers] = useState({}); // question index -> chosen choice index
     const [checked, setChecked] = useState(false);
     const score = scoreQuiz(questions, answers);
@@ -21,7 +21,7 @@ export default function Quiz({ id, title = "Check your understanding", questions
     function check(event) {
         event.preventDefault();
         setChecked(true);
-        if (score.perfect) {
+        if (score.perfect && lessonKey) {
             progress.mark(lessonKey, "quiz");
             if (onComplete) {
                 onComplete();
@@ -39,12 +39,16 @@ export default function Quiz({ id, title = "Check your understanding", questions
     return (
         <section className="quiz" aria-labelledby={`${id}-quiz-title`}>
             <h2 id={`${id}-quiz-title`}>{title}</h2>
+            {intro && <p className="quiz-intro">{intro}</p>}
             <form onSubmit={check}>
                 {questions.map((q, questionIndex) => {
                     const result = score.results[questionIndex];
                     return (
                         <fieldset key={q.question} className="quiz-question">
-                            <legend>{questionIndex + 1}. {q.question}</legend>
+                            <legend>
+                                {q.from && <span className="quiz-from">From "{q.from}"</span>}
+                                {questionIndex + 1}. {q.question}
+                            </legend>
                             {q.choices.map((choice, choiceIndex) => (
                                 <label key={choice} className="quiz-choice">
                                     <input

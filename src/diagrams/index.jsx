@@ -17,7 +17,13 @@ import fullAdder from "./full-adder.jsx";
 import rippleAdder from "./ripple-adder.jsx";
 import aluBlock from "./alu-block.jsx";
 import aluInside from "./alu-inside.jsx";
+import srLatch from "./sr-latch.jsx";
+import dffTiming from "./dff-timing.jsx";
+import latchVsFf from "./latch-vs-ff.jsx";
+import shiftRegister from "./shift-register.jsx";
+import counterTiming from "./counter-timing.jsx";
+import fsmTurnstile from "./fsm-turnstile.jsx";
 
-const DIAGRAM_LIST = [placeValue, hexNibbles, twosWeights, numberRing, gates, kmap, mux, decoder, halfAdder, fullAdder, rippleAdder, aluBlock, aluInside];
+const DIAGRAM_LIST = [placeValue, hexNibbles, twosWeights, numberRing, gates, kmap, mux, decoder, halfAdder, fullAdder, rippleAdder, aluBlock, aluInside, srLatch, dffTiming, latchVsFf, shiftRegister, counterTiming, fsmTurnstile];
 
 export const DIAGRAMS = Object.fromEntries(DIAGRAM_LIST.map((diagram) => [diagram.id, diagram]));

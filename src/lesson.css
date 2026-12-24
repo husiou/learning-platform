@@ -961,3 +961,51 @@ body:has(main.lesson) main.lesson {
     background: var(--accent);
     border-color: var(--accent);
 }
+
+/* Latch lab: two switches, readouts and a short log. */
+.bit-row.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 14rem;
+}
+
+.latch-note {
+    margin: 0.75rem 0 0;
+    min-height: 1.5rem;
+    color: var(--muted);
+}
+
+.latch-log {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.25rem;
+    color: var(--muted);
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: 0.8125rem;
+}
+
+/* Counter bench: predict-first row of buttons. */
+.predict {
+    margin: 1rem 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.predict legend {
+    padding: 0;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.predict-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.predict-row .tool[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft, var(--surface));
+    font-weight: 700;
+}

@@ -7,6 +7,7 @@ import LessonBlocks from "../components/LessonBlocks.jsx";
 import NotFoundPage from "./NotFoundPage.jsx";
 import useDocumentTitle from "../useDocumentTitle.js";
 import { findCourse, findLesson, topicOf } from "../topics.js";
+import { pickReview } from "../review.js";
 
 // One lesson: course outline on the side, the text, the key idea, and previous/next links.
 // Lives at /courses/:courseId/:lessonSlug.
@@ -25,6 +26,7 @@ export default function LessonPage() {
     const index = course.subtopics.indexOf(lesson);
     const previous = course.subtopics[index - 1];
     const next = course.subtopics[index + 1];
+    const review = lesson.sections ? pickReview(course, lesson) : [];
     const lessonPath = (sub) => `/courses/${course.id}/${sub.slug}`;
 
     return (
@@ -96,6 +98,16 @@ export default function LessonPage() {
                             : "Quiz passed. Finish the interactive lesson to complete this lesson."
                     }
                 />
+
+                {review.length > 0 && (
+                    <Quiz
+                        key={`${lesson.slug}-review`}
+                        id={`${lesson.slug}-review`}
+                        title="Review from earlier lessons"
+                        intro="Coming back to old material after a while is one of the best ways to remember it. These do not count toward finishing this lesson."
+                        questions={review}
+                    />
+                )}
 
                 <nav className="lesson-pager" aria-label="Previous and next lesson">
                     {previous ? (

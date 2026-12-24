@@ -36,6 +36,13 @@ export const bitsBinaryAndHex = {
         {
             heading: "Reading a binary number",
             blocks: [
+                {
+                    type: "fill", id: "pretest-1101", pretest: true,
+                    question: "Before we explain it: what do you think the binary number 1101 is in everyday decimal? Take a guess.",
+                    answers: ["13"],
+                    hint: "No problem if you are not sure. This section shows how, and you can come back and check your guess afterwards.",
+                    explanation: "1101 is 13. The next paragraphs show where that comes from."
+                },
                 "In everyday decimal we use ten digits, and each place is worth ten times the place to its right: ones, tens, hundreds. Binary works the same way with two digits, so each place is worth two times the place to its right: 1, 2, 4, 8, 16 and so on. These values are called the place values or weights.",
                 { type: "figure", diagram: "place-value", caption: "Each place in a binary number has a weight, and the weights double from right to left. Add up the weights of the places that hold a 1." },
                 {
