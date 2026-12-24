@@ -6,7 +6,9 @@
 // that screen readers read. To add a diagram, write the file and add it to the list below.
 import placeValue from "./place-value.jsx";
 import hexNibbles from "./hex-nibbles.jsx";
+import twosWeights from "./twos-weights.jsx";
+import numberRing from "./number-ring.jsx";
 
-const DIAGRAM_LIST = [placeValue, hexNibbles];
+const DIAGRAM_LIST = [placeValue, hexNibbles, twosWeights, numberRing];
 
 export const DIAGRAMS = Object.fromEntries(DIAGRAM_LIST.map((diagram) => [diagram.id, diagram]));
