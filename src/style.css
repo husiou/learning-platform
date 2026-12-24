@@ -786,3 +786,50 @@ footer {
 .lesson-nav {
     border-top: 4px solid var(--accent);
 }
+
+/* Whole-box clicks: the link or button inside stretches over its box. */
+.topic-card {
+    position: relative;
+}
+
+.topic-toggle::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+}
+
+/* The open lesson list and the "Open course" link sit above the card's click area. */
+.topic-card .lessons,
+.topic-card .card-more {
+    position: relative;
+}
+
+.lessons li {
+    border-radius: var(--radius);
+}
+
+.lesson-title::after {
+    content: "";
+    position: absolute;
+    inset: -0.25rem -0.5rem;
+    border-radius: var(--radius);
+}
+
+.lessons li:hover .lesson-title {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.lessons li:has(.lesson-title:focus-visible) .lesson-title {
+    outline: none;
+}
+
+.lessons li:has(.lesson-title:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.topic-card:hover .topic-toggle {
+    color: var(--accent);
+}
