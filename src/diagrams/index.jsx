@@ -31,7 +31,8 @@ import pixelGrid from "./pixel-grid.jsx";
 import fetchDecodeExecute from "./fetch-decode-execute.jsx";
 import memoryPyramid from "./memory-pyramid.jsx";
 import cacheLines from "./cache-lines.jsx";
+import memoryWords from "./memory-words.jsx";
 
-const DIAGRAM_LIST = [placeValue, hexNibbles, twosWeights, numberRing, gates, kmap, mux, decoder, halfAdder, fullAdder, rippleAdder, aluBlock, aluInside, srLatch, dffTiming, latchVsFf, shiftRegister, counterTiming, fsmTurnstile, setupHold, coreScaling, cpuChip, cpuVsGpu, pixelGrid, memoryPyramid, fetchDecodeExecute, cacheLines];
+const DIAGRAM_LIST = [placeValue, hexNibbles, twosWeights, numberRing, gates, kmap, mux, decoder, halfAdder, fullAdder, rippleAdder, aluBlock, aluInside, srLatch, dffTiming, latchVsFf, shiftRegister, counterTiming, fsmTurnstile, setupHold, coreScaling, cpuChip, cpuVsGpu, pixelGrid, memoryPyramid, fetchDecodeExecute, cacheLines, memoryWords];
 
 export const DIAGRAMS = Object.fromEntries(DIAGRAM_LIST.map((diagram) => [diagram.id, diagram]));
