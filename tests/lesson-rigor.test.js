@@ -39,6 +39,17 @@ describe("section-format lessons", () => {
             expect(checks.some((c) => c.type === "choice"), name).toBe(true);
         });
 
+        it(`${name}: starts at least one section with a "predict first" pretest`, () => {
+            const pretests = lessonChecks(lesson).filter((c) => c.pretest);
+            expect(pretests.length, name).toBeGreaterThanOrEqual(1);
+            for (const section of lessonSections(lesson)) {
+                const first = section.blocks.findIndex((b) => typeof b === "object" && b.pretest);
+                if (first !== -1) {
+                    expect(first, `${name}: a pretest must come before the explanation in "${section.heading}"`).toBe(0);
+                }
+            }
+        });
+
         it(`${name}: has a plausible time estimate`, () => {
             const checks = lessonChecks(lesson).length;
             // About 200 words a minute for careful reading, plus a minute per check, plus a few for practice.
