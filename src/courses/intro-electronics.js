@@ -182,6 +182,13 @@ export const introElectronics = {
                 "Chain full adders and you get a ripple-carry adder. Each stage passes its carry-out to the next stage's carry-in, so a four-bit adder uses four full adders. It is simple, but each stage has to wait for the carry from the one before it, so a wider adder is slower."
             ],
             takeaway: "Muxes choose, decoders select, and full adders chained together add whole numbers, with each stage passing its carry to the next.",
+            figures: [
+                { after: 1, diagram: "mux", caption: "A 2-to-1 mux. The select line S decides which input reaches the output." },
+                { after: 2, diagram: "decoder", caption: "A 3-to-8 decoder. The input 101 is 5, so only output Y5 is on." },
+                { after: 3, diagram: "half-adder", caption: "A half adder is just an XOR gate and an AND gate." },
+                { after: 4, diagram: "full-adder", caption: "A full adder is two half adders and an OR gate. The OR combines the two possible carries." },
+                { after: 5, diagram: "ripple-adder", caption: "Four full adders in a row add two four-bit numbers. The carry ripples from right to left." }
+            ],
             quiz: [
                 {
                     question: "A half adder adds 1 + 1. What are its sum and carry outputs?",
