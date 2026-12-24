@@ -999,3 +999,127 @@ footer {
         grid-row: auto;
     }
 }
+
+/* Feel: quick, small responses to hover, focus and press. Motion is off for people who ask for less. */
+body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+h1,
+h2 {
+    text-wrap: balance;
+}
+
+p,
+li {
+    text-wrap: pretty;
+}
+
+button,
+a,
+label {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button,
+.start-btn,
+.check,
+.tool {
+    touch-action: manipulation;
+}
+
+/* Digits keep one width, so counters and readouts do not jiggle as they change. */
+.progress-text,
+.course-meta,
+.lesson-meta,
+.photo-readout,
+output,
+.upcoming-unit,
+.step {
+    font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .start-btn,
+    .quiz-check,
+    .quiz-reset,
+    .theme-toggle,
+    .topic-card,
+    .course-row,
+    .quiz-choice,
+    .tool,
+    .check,
+    .coach-actions button,
+    .choice-option,
+    .email-part,
+    .lesson-nav li a {
+        transition:
+            background-color 0.15s ease-out,
+            border-color 0.15s ease-out,
+            color 0.15s ease-out,
+            box-shadow 0.15s ease-out,
+            transform 0.15s ease-out,
+            opacity 0.15s ease-out;
+    }
+
+    .start-btn:active,
+    .quiz-check:active,
+    .quiz-reset:active,
+    .theme-toggle:active,
+    .tool:active:not(:disabled),
+    .check:active,
+    .coach-actions button:active:not(:disabled) {
+        transform: scale(0.97);
+    }
+
+    .quiz-choice:active,
+    .choice-option:active,
+    .email-part:active {
+        transform: scale(0.99);
+    }
+
+    .topic-card:not(.is-open):hover,
+    .course-row:hover {
+        transform: translateY(-1px);
+    }
+
+    .progress-fill {
+        transition: width 0.3s ease-out;
+    }
+
+    .quiz-feedback,
+    .feedback:not(:empty),
+    .quiz-summary:not(:empty) {
+        animation: settle-in 0.15s ease-out;
+    }
+}
+
+@keyframes settle-in {
+    from {
+        opacity: 0;
+        transform: translateY(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Bigger tap targets on touch screens. */
+@media (pointer: coarse) {
+    .theme-toggle {
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+
+    .quiz-choice,
+    .choice-option {
+        padding-block: 0.625rem;
+    }
+
+    .lesson-nav li a {
+        padding-block: 0.5rem;
+    }
+}
