@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COURSES, TOPICS, findCourse, findLesson, findTopic, plural, topicOf, upcomingOf } from "../src/topics.js";
+import { COURSES, TOPICS, findCourse, findLesson, findTopic, plural, topicOf, unitOf, unitsOf, upcomingOf } from "../src/topics.js";
 import { findQuizProblems } from "../src/quiz/quiz-logic.js";
 import { lessonSections } from "../src/lesson-structure.js";
 
@@ -70,5 +70,37 @@ describe("course data", () => {
                 expect(findQuizProblems(sub.quiz), `${course.id}/${sub.slug}`).toEqual([]);
             }
         }
+    });
+
+    it("groups lessons into units: every lesson is in exactly one unit, in order", () => {
+        for (const course of COURSES) {
+            if (!course.units) continue;
+            const listed = course.units.flatMap((unit) => unit.lessons);
+            expect(listed, course.id).toEqual(course.subtopics.map((sub) => sub.slug));
+            for (const unit of course.units) {
+                expect(unit.title, course.id).toBeTruthy();
+                expect(unit.summary, unit.title).toBeTruthy();
+                expect(unit.lessons.length, unit.title).toBeGreaterThan(0);
+            }
+        }
+    });
+
+    it("finds a lesson's unit, and treats a course without units as one plain list", () => {
+        const course = findCourse("intro-electronics");
+        const [first, second] = unitsOf(course);
+        expect(first.number).toBe(1);
+        expect(second.title).toBe("Sequential logic");
+        const flipFlops = findLesson(course, "latches-and-flip-flops");
+        expect(unitOf(course, flipFlops).number).toBe(second.number);
+        const plain = { subtopics: [{ slug: "a" }] };
+        expect(unitsOf(plain)).toHaveLength(1);
+        expect(unitOf(plain, plain.subtopics[0])).toBeUndefined();
+    });
+
+    it("keeps Intro Electronics unit numbers in step with its coming-up units", () => {
+        const course = findCourse("intro-electronics");
+        const written = course.units.length;
+        const upcomingUnits = upcomingOf(course).map((item) => Number(item.unit.replace("Unit ", "")));
+        expect(upcomingUnits[0]).toBe(written + 1);
     });
 });
