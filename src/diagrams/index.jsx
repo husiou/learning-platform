@@ -2,9 +2,11 @@
 // light and dark. A lesson places one with a "figure": { after, diagram, caption }, where
 // `after` is the number of the paragraph (starting at 0) it should appear below.
 //
-// Every diagram has a `title` (a plain-words description, read by screen readers).
-export const DIAGRAMS = {};
+// Each diagram file exports { id, title, Component }. `title` is a plain-words description
+// that screen readers read. To add a diagram, write the file and add it to the list below.
+import placeValue from "./place-value.jsx";
+import hexNibbles from "./hex-nibbles.jsx";
 
-export function registerDiagram(id, title, Component) {
-    DIAGRAMS[id] = { title, Component };
-}
+const DIAGRAM_LIST = [placeValue, hexNibbles];
+
+export const DIAGRAMS = Object.fromEntries(DIAGRAM_LIST.map((diagram) => [diagram.id, diagram]));
