@@ -1,4 +1,8 @@
+import { useState } from "react";
 import { Link, NavLink, useParams } from "react-router-dom";
+import CheckIcon from "../components/CheckIcon.jsx";
+import { progress } from "../progress.js";
+import Quiz from "../components/Quiz.jsx";
 import NotFoundPage from "./NotFoundPage.jsx";
 import useDocumentTitle from "../useDocumentTitle.js";
 import { findLesson, findTopic } from "../topics.js";
@@ -7,6 +11,7 @@ import { findLesson, findTopic } from "../topics.js";
 // Lives at /topics/:topicId/:lessonSlug.
 export default function LessonPage() {
     const { topicId, lessonSlug } = useParams();
+    const [, setVersion] = useState(0); // bumped when the quiz is passed, so the checkmarks refresh
     const topic = findTopic(topicId);
     const lesson = topic ? findLesson(topic, lessonSlug) : undefined;
     useDocumentTitle(lesson ? lesson.title : "");
@@ -29,7 +34,15 @@ export default function LessonPage() {
                 <ol>
                     {topic.subtopics.map((sub) => (
                         <li key={sub.slug}>
-                            <NavLink to={lessonPath(sub)}>{sub.title}</NavLink>
+                            <NavLink to={lessonPath(sub)}>
+                                {sub.title}
+                                {progress.isComplete(`${topic.id}/${sub.slug}`, sub) && (
+                                    <>
+                                        <CheckIcon />
+                                        <span className="sr-only"> (completed)</span>
+                                    </>
+                                )}
+                            </NavLink>
                         </li>
                     ))}
                 </ol>
@@ -45,6 +58,7 @@ export default function LessonPage() {
                 </nav>
                 <p className="lesson-meta">
                     Lesson {index + 1} of {topic.subtopics.length} · {lesson.lesson ? "Interactive" : "Reading"}
+                    {progress.isComplete(`${topic.id}/${lesson.slug}`, lesson) ? " · Complete" : ""}
                 </p>
                 <h1>{lesson.title}</h1>
 
@@ -60,6 +74,19 @@ export default function LessonPage() {
                 {lesson.lesson && (
                     <a className="start-btn" href={lesson.lesson}>Start the interactive lesson</a>
                 )}
+
+                <Quiz
+                    key={lesson.slug}
+                    id={lesson.slug}
+                    questions={lesson.quiz}
+                    lessonKey={`${topic.id}/${lesson.slug}`}
+                    onComplete={() => setVersion((v) => v + 1)}
+                    perfectNote={
+                        progress.isComplete(`${topic.id}/${lesson.slug}`, lesson)
+                            ? "Lesson complete."
+                            : "Quiz passed. Finish the interactive lesson to complete this lesson."
+                    }
+                />
 
                 <nav className="lesson-pager" aria-label="Previous and next lesson">
                     {previous ? (

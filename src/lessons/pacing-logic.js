@@ -1,0 +1,35 @@
+// The "Tighten the pacing" lesson: a talking clip with long pauses between the points.
+import * as timeline from "./timeline-logic.js";
+
+export const config = {
+    length: 200,
+    scenes: [
+        { label: "Hook", start: 0, end: 30 },
+        { label: "Pause", start: 30, end: 50 },
+        { label: "Point 1", start: 50, end: 100 },
+        { label: "Pause", start: 100, end: 120 },
+        { label: "Point 2", start: 120, end: 170 },
+        { label: "Pause", start: 170, end: 200 }
+    ],
+    rules: [
+        { kind: "remove", name: "the pause after the hook", start: 30, end: 50, message: "There is still a long pause between the hook and point 1." },
+        { kind: "remove", name: "the pause between the points", start: 100, end: 120, message: "There is still a long pause between point 1 and point 2." },
+        { kind: "remove", name: "the pause at the end", start: 170, end: 200, message: "The video still ends on three seconds of silence." },
+        { kind: "keep", name: "the hook", start: 0, end: 30, message: "You cut into the hook. Keep all of it, because it is what gets people to stay." },
+        { kind: "keep", name: "point 1", start: 50, end: 100, message: "You cut into point 1. Keep all of the talking." },
+        { kind: "keep", name: "point 2", start: 120, end: 170, message: "You cut into point 2. Keep all of the talking." }
+    ],
+    success: (total) => `Much tighter. All three pauses are gone and every word is still there. The video went from 20.0s to ${(total / 10).toFixed(1)}s.`
+};
+
+const PacingLogic = {
+    SOURCE_LENGTH: config.length,
+    initialClips: () => timeline.initialClips(config.length),
+    check: (clips) => timeline.check(clips, config),
+    nextStep: (clips) => timeline.nextStep(clips, config),
+    totalLength: timeline.totalLength,
+    split: timeline.split,
+    deleteClip: timeline.deleteClip
+};
+
+export default PacingLogic;

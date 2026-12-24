@@ -1,5 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import LessonList from "../components/LessonList.jsx";
+import ProgressBar from "../components/ProgressBar.jsx";
+import { progress } from "../progress.js";
 import NotFoundPage from "./NotFoundPage.jsx";
 import useDocumentTitle from "../useDocumentTitle.js";
 import { findTopic } from "../topics.js";
@@ -15,6 +17,7 @@ export default function TopicPage() {
     }
 
     const interactive = topic.subtopics.filter((sub) => sub.lesson).length;
+    const { done, total } = progress.summarize(topic);
 
     return (
         <>
@@ -29,6 +32,7 @@ export default function TopicPage() {
                 <p className="lesson-meta">
                     {topic.subtopics.length} lessons{interactive > 0 ? ` · ${interactive} interactive` : ""}
                 </p>
+                <ProgressBar done={done} total={total} />
             </div>
             <LessonList topic={topic} visible />
         </>

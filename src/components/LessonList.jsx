@@ -1,19 +1,27 @@
 import { Link } from "react-router-dom";
+import CheckIcon from "./CheckIcon.jsx";
+import { progress } from "../progress.js";
 
 // The numbered path through a course. Each lesson links to its page.
 export default function LessonList({ topic, visible = false }) {
     return (
         <ol className={visible ? "lessons is-visible" : "lessons"} id={`${topic.id}-lessons`}>
-            {topic.subtopics.map((sub, index) => (
+            {topic.subtopics.map((sub, index) => {
+                const complete = progress.isComplete(`${topic.id}/${sub.slug}`, sub);
+                return (
                 <li key={sub.slug} className={sub.lesson ? "has-lesson" : undefined}>
-                    <span className="step">{index + 1}</span>
+                    <span className={complete ? "step is-complete" : "step"}>
+                        {complete ? <CheckIcon /> : index + 1}
+                        {complete && <span className="sr-only">Completed</span>}
+                    </span>
                     <Link className="lesson-title" to={`/topics/${topic.id}/${sub.slug}`}>{sub.title}</Link>
                     <span>{sub.summary}</span>
                     <span className={sub.lesson ? "tag tag-accent" : "tag"}>
                         {sub.lesson ? "Interactive" : "Reading"}
                     </span>
                 </li>
-            ))}
+                );
+            })}
         </ol>
     );
 }

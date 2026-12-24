@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+        <script src="/theme.js"></script>
+        <link rel="stylesheet" href="/src/style.css">
+        <link rel="stylesheet" href="/src/lesson.css">
+        <meta name="description" content="Practice tightening a talking video by cutting out the pauses, without losing any of the points.">
+        <title>Tighten the pacing - TheLearningTank</title>
+    </head>
+
+    <body>
+        <div class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="/">TheLearningTank</a>
+                <div class="topnav">
+                    <a href="/">Courses</a>
+                    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" hidden>
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"></path></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                </button>
+                </div>
+            </div>
+        </div>
+
+        <header>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Courses</a>
+                <span aria-hidden="true">/</span>
+                <a href="/topics/content-creation">Content Creation</a>
+                <span aria-hidden="true">/</span>
+                <a href="/topics/content-creation/storytelling-and-pacing">Storytelling and pacing</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Interactive lesson</span>
+            </nav>
+            <h1>Tighten the pacing</h1>
+            <p class="lesson-meta">Interactive lesson &middot; Your edit is checked automatically</p>
+        </header>
+
+        <main class="lesson" data-lesson="content-creation/storytelling-and-pacing">
+            <section class="brief">
+                <h2>The goal</h2>
+                <p>This talking clip has a hook, two points, and a long pause after each. Cut every pause so it keeps moving, and keep every word of the hook and both points.</p>
+                <p class="steps">Drag the playhead to where a pause starts or ends, <strong>Split</strong>, select the pause, <strong>Delete</strong>, then <strong>Check my edit</strong>. Stuck? Ask the coach.</p>
+            </section>
+
+            <section class="editor" aria-labelledby="editor-title">
+                <h2 id="editor-title" class="sr-only">Video editor</h2>
+
+                <div class="preview-area">
+                    <div class="preview" id="preview">
+                        <p class="preview-scene" id="monitor-scene"></p>
+                        <p class="preview-source" id="monitor-source"></p>
+                    </div>
+                    <div class="transport">
+                        <button type="button" id="play-btn" class="icon-btn" aria-label="Play">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon" d="M7 4l13 8-13 8z"></path></svg>
+                        </button>
+                        <span class="timecode" id="monitor-time">00:00.0</span>
+                        <span class="timecode-total" id="monitor-total">/ 00:20.0</span>
+                    </div>
+                </div>
+
+                <div class="toolbar" role="toolbar" aria-label="Editing tools">
+                    <button type="button" id="split-btn" class="tool" title="Split at playhead (S)">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 6H4v12h4M16 6h4v12h-4"></path></svg>
+                        <span>Split</span>
+                    </button>
+                    <button type="button" id="delete-btn" class="tool" title="Delete selected clip (Delete)" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg>
+                        <span>Delete</span>
+                    </button>
+                    <button type="button" id="undo-btn" class="tool" title="Undo (Ctrl+Z)" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"></path></svg>
+                        <span>Undo</span>
+                    </button>
+                    <button type="button" id="reset-btn" class="tool" title="Start over">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"></path></svg>
+                        <span>Reset</span>
+                    </button>
+                    <button type="button" id="check-btn" class="check">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                        <span>Check my edit</span>
+                    </button>
+                </div>
+
+                <div class="timeline" id="timeline">
+                    <div class="gutter">
+                        <div class="gutter-ruler"></div>
+                        <div class="gutter-track">Video</div>
+                    </div>
+                    <div class="lane-area" id="lane-area">
+                        <div class="ruler" id="ruler" role="slider" tabindex="0" aria-label="Playhead position"
+                             aria-valuemin="0" aria-valuemax="200" aria-valuenow="0" aria-valuetext="0.0s"></div>
+                        <div class="track" id="track" role="group" aria-label="Clips on the timeline"></div>
+                        <div class="playhead" id="playhead" aria-hidden="true"><span class="playhead-head"></span></div>
+                    </div>
+                </div>
+
+                <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+                <section id="coach" aria-label="Coach"></section>
+
+                <p class="shortcuts">Shortcuts: Space play/pause, S split, Delete remove, Ctrl+Z undo, arrow keys move the playhead (when the ruler is focused).</p>
+            </section>
+
+            <noscript>Turn on JavaScript to use the timeline.</noscript>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 TheLearningTank</p>
+        </footer>
+        <script type="module" src="/src/lessons/pacing.js"></script>
+    </body>
+</html>

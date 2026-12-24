@@ -15,6 +15,20 @@ export const contentCreation = {
                 "Deleting in the timeline usually closes the gap for you, which editors call a ripple delete. Your original footage is never changed, so you can always undo."
             ],
             takeaway: "Cut the parts that don't earn their time, and keep the ones people came for.",
+            quiz: [
+                {
+                    question: "What does a ripple delete do?",
+                    choices: ["Removes the clip and closes the gap", "Removes the clip and leaves a gap", "Permanently erases the original footage"],
+                    answer: 0,
+                    explanation: "The clips after it slide over to fill the space, and your original footage is never changed."
+                },
+                {
+                    question: "What is the best use of a cut?",
+                    choices: ["Making every clip the same length", "Removing dead air, mistakes and slow parts", "Adding as many cuts as possible"],
+                    answer: 1,
+                    explanation: "Cuts earn their place by removing what slows the video down."
+                }
+            ],
             lesson: "/lessons/video-cut.html"
         },
         {
@@ -26,7 +40,22 @@ export const contentCreation = {
                 "A good rule is to change something every few seconds. That can be a new shot, a closer angle, a caption or a sound. It doesn't mean cutting constantly: a shot should last as long as it still has something to show.",
                 "Start with the most interesting moment, then explain. Viewers decide within the first few seconds whether to stay."
             ],
-            takeaway: "Hold a shot only while it is still giving the viewer something."
+            takeaway: "Hold a shot only while it is still giving the viewer something.",
+            quiz: [
+                {
+                    question: "What is pacing?",
+                    choices: ["How loud the audio is", "How fast the video gives new information", "How long the export takes"],
+                    answer: 1,
+                    explanation: "Pacing is the speed of new information: too slow loses people, too fast loses them too."
+                },
+                {
+                    question: "Where should the most interesting moment usually go?",
+                    choices: ["At the very end", "In the middle", "Near the start"],
+                    answer: 2,
+                    explanation: "Viewers decide within the first few seconds whether to keep watching."
+                }
+            ],
+            lesson: "/lessons/tighten-pacing.html"
         },
         {
             slug: "photo-editing",
@@ -37,7 +66,22 @@ export const contentCreation = {
                 "Edit in layers, or with non-destructive tools, so each change sits on top of the original instead of replacing it. You can then switch a change off or adjust it later.",
                 "Make small changes. Heavy filters hide detail and are hard to undo."
             ],
-            takeaway: "Keep your original safe and edit on top of it."
+            takeaway: "Keep your original safe and edit on top of it.",
+            quiz: [
+                {
+                    question: "Why edit in layers?",
+                    choices: ["The original stays safe and changes can be adjusted later", "It makes the file smaller", "It removes the need to crop"],
+                    answer: 0,
+                    explanation: "Each change sits on top of the original, so you can switch it off or adjust it."
+                },
+                {
+                    question: "What does exposure control?",
+                    choices: ["What is in the frame", "The file format", "How light or dark the image is"],
+                    answer: 2,
+                    explanation: "Cropping changes the frame; exposure sets the brightness."
+                }
+            ],
+            lesson: "/lessons/photo-exposure.html"
         },
         {
             slug: "audio-cleanup",
@@ -48,7 +92,22 @@ export const contentCreation = {
                 "Three basics cover most problems. Set levels so speech is clear but not distorted (distortion from too much volume is called clipping). Remove steady background noise like a fan or hiss. Use EQ to cut low rumble and bring out the voice.",
                 "Always listen on headphones and on a phone speaker, because that is where most people will hear it."
             ],
-            takeaway: "Clear, even sound keeps viewers watching."
+            takeaway: "Clear, even sound keeps viewers watching.",
+            quiz: [
+                {
+                    question: "Which loses viewers faster?",
+                    choices: ["Slightly shaky video", "Hard-to-hear audio", "A short intro"],
+                    answer: 1,
+                    explanation: "People forgive rough video sooner than rough sound."
+                },
+                {
+                    question: "What is clipping?",
+                    choices: ["Distortion from audio that is too loud", "Cutting a video clip in two", "Removing background noise"],
+                    answer: 0,
+                    explanation: "When the signal is louder than the system can hold, it distorts. Lower the level."
+                }
+            ],
+            lesson: "/lessons/audio-levels.html"
         },
         {
             slug: "exporting-and-uploading",
@@ -59,7 +118,22 @@ export const contentCreation = {
                 "Each platform has its own limits and recommended settings, such as maximum file size, length and aspect ratio. Vertical 9:16 suits short-form apps; widescreen 16:9 suits most other places.",
                 "Export a short section first as a test, so you can check quality before waiting for the whole video."
             ],
-            takeaway: "Match your export to where it will be watched."
+            takeaway: "Match your export to where it will be watched.",
+            quiz: [
+                {
+                    question: "What does bitrate describe?",
+                    choices: ["How much data each second of video uses", "How many pixels wide the video is", "Which app made the file"],
+                    answer: 0,
+                    explanation: "Bitrate sets quality and file size together."
+                },
+                {
+                    question: "Which aspect ratio suits vertical short-form apps?",
+                    choices: ["16:9", "9:16", "4:3"],
+                    answer: 1,
+                    explanation: "9:16 is tall and narrow, like a phone held upright."
+                }
+            ],
+            lesson: "/lessons/export-settings.html"
         },
         {
             slug: "how-feed-algorithms-work",
@@ -70,7 +144,21 @@ export const contentCreation = {
                 "It learns from signals such as how long people watch, whether they finish, and whether they like, share, comment or skip. Content that keeps people watching tends to be shown to more people.",
                 "This shapes what creators make: strong openings, clear topics and good pacing all help. It can also nudge everyone toward the same kinds of videos, so it's worth thinking about what you actually want to see."
             ],
-            takeaway: "Algorithms reward what people respond to, so watch time and clarity matter."
+            takeaway: "Algorithms reward what people respond to, so watch time and clarity matter.",
+            quiz: [
+                {
+                    question: "Which of these is a signal a feed algorithm can learn from?",
+                    choices: ["Whether people finish the video", "The weather outside", "The font on the title card"],
+                    answer: 0,
+                    explanation: "Watch time and finishing are strong signals of whether people liked a video."
+                },
+                {
+                    question: "Why can feeds nudge many creators toward similar videos?",
+                    choices: ["Creators are required to copy each other", "Content that keeps people watching tends to be shown to more people", "Videos are picked at random"],
+                    answer: 1,
+                    explanation: "Creators notice what gets shown and make more of it."
+                }
+            ]
         }
     ]
 };
