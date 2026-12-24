@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COURSES, TOPICS, findCourse, findLesson, findTopic, topicOf } from "../src/topics.js";
+import { COURSES, TOPICS, findCourse, findLesson, findTopic, plural, topicOf, upcomingOf } from "../src/topics.js";
 import { findQuizProblems } from "../src/quiz/quiz-logic.js";
 
 describe("course data", () => {
@@ -29,6 +29,28 @@ describe("course data", () => {
                 expect(sub.takeaway, sub.slug).toBeTruthy();
             }
         }
+    });
+
+    it("gives every upcoming item a title, a summary and a unit", () => {
+        for (const course of COURSES) {
+            for (const item of upcomingOf(course)) {
+                expect(item.title, course.id).toBeTruthy();
+                expect(item.summary, item.title).toBeTruthy();
+                expect(item.unit, item.title).toBeTruthy();
+            }
+        }
+    });
+
+    it("puts Intro Electronics in the Hardware topic, next to PC basics", () => {
+        expect(topicOf(findCourse("intro-electronics")).id).toBe("hardware");
+        expect(findTopic("hardware").courses.map((c) => c.id)).toEqual(["hardware", "intro-electronics"]);
+        expect(upcomingOf(findCourse("intro-electronics")).length).toBeGreaterThan(0);
+        expect(upcomingOf(findCourse("hardware"))).toEqual([]);
+    });
+
+    it("writes counts with the right plural", () => {
+        expect(plural(1, "lesson")).toBe("1 lesson");
+        expect(plural(4, "lesson")).toBe("4 lessons");
     });
 
     it("finds topics, courses and lessons, and returns undefined for unknown ones", () => {
