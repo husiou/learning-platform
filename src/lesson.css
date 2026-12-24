@@ -1063,3 +1063,57 @@ body:has(main.lesson) main.lesson {
 .how .steps {
     margin: 0.5rem 0 0;
 }
+
+/* UI pass: the goal reads as a card, progress sits at the top of the panel, switches look pressable. */
+.brief {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.brief h2 {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.brief #goal-prompt {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.editor #goal-count {
+    order: -1;
+    margin: 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--accent);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.bit {
+    border-color: var(--muted);
+    box-shadow: 0 2px 0 var(--border);
+}
+
+.bit:hover {
+    border-color: var(--accent);
+}
+
+.bit:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bit:active {
+        transform: none;
+    }
+}
