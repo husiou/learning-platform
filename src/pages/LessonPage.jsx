@@ -74,6 +74,16 @@ export default function LessonPage() {
                 </p>
                 <h1>{lesson.title}</h1>
 
+                {lesson.lesson && (
+                    <aside className="interactive-callout" aria-label="Interactive lesson">
+                        <div>
+                            <strong>Interactive lab</strong>
+                            <span>Practice this lesson hands-on, with a coach if you get stuck.</span>
+                        </div>
+                        <a className="start-btn" href={lesson.lesson}>Open the interactive</a>
+                    </aside>
+                )}
+
                 <LessonBlocks key={lesson.slug} lesson={lesson} lessonKey={`${course.id}/${lesson.slug}`} />
 
                 <aside className="takeaway">
