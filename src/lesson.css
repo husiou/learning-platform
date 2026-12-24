@@ -848,3 +848,61 @@ body:has(main.lesson) main.lesson {
         grid-template-columns: 1fr 1fr;
     }
 }
+
+/* Flip the bits: a row of bit buttons with their weights underneath. */
+.bit-row {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bit-row li {
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+}
+
+.bit {
+    width: 100%;
+    min-height: 3.25rem;
+    font: inherit;
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: 1.5rem;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.bit[aria-pressed="true"] {
+    color: var(--bg);
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.bit-weight {
+    color: var(--muted);
+    font-size: 0.8125rem;
+}
+
+.bit-readout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin: 1rem 0 0;
+}
+
+.bit-readout dt {
+    color: var(--muted);
+    font-size: 0.8125rem;
+}
+
+.bit-readout dd {
+    margin: 0;
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: 1.25rem;
+}
