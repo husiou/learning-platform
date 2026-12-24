@@ -51,10 +51,69 @@ export const introElectronics = {
                     explanation: "Sixteen digits need exactly four bits, because 2 to the power 4 is 16."
                 }
             ]
+        },
+        {
+            slug: "signed-numbers-and-overflow",
+            title: "Signed numbers and overflow",
+            summary: "Two's complement, sign extension, and the difference between carry-out and signed overflow.",
+            body: [
+                "A pattern of bits has no meaning until you decide how to read it. The four bits 1010 are 10 if you read them as an unsigned number, and -6 if you read them as a signed two's-complement number. When you work with bits, always ask which reading is intended.",
+                "Two's complement is the usual way to store negative numbers. The leftmost bit has a negative weight. In four bits the weights are -8, 4, 2 and 1, so 1111 is -8 + 4 + 2 + 1 = -1. Four bits still make 16 patterns, but now they cover -8 to +7 instead of 0 to 15. In general, n bits cover -2^(n-1) up to 2^(n-1) - 1.",
+                "To negate a number, invert every bit and add 1. For 3 (0011), inverting gives 1100 and adding 1 gives 1101, which is -8 + 4 + 1 = -3.",
+                "Hardware adds a fixed number of bits and keeps only that many. If the sum needs one more bit, the extra bit is the carry-out and the result is cut off. For 1111 + 0001 the full answer is 10000, but the four-bit result is 0000 with a carry-out of 1. The carry-out tells you an unsigned result did not fit.",
+                "Signed overflow is a different thing: the true mathematical answer is outside the signed range. Adding two positive numbers and getting a negative result is overflow, and so is adding two negative numbers and getting a positive result. 0101 + 0011 is 5 + 3 = 8, which does not fit in four signed bits, so the result 1000 reads as -8. There is no carry-out here, but there is signed overflow. And 1100 + 1101 is -4 + -3 = -7: the result 1001 is correct, with a carry-out of 1 and no overflow. So you can have either one without the other, or both, or neither.",
+                "To widen a signed number, copy its leftmost bit into every new position. This is sign extension, and it keeps the value: 1101 (-3) becomes 11111101 (still -3), and 0011 becomes 00000011. Going the other way, truncation, just drops the top bits, and the value may change."
+            ],
+            takeaway: "The same bits can mean different numbers. Carry-out says an unsigned result did not fit; signed overflow says a signed result did not fit. They are separate flags.",
+            quiz: [
+                {
+                    question: "What is 1111 as a four-bit two's-complement number?",
+                    choices: ["15", "-1", "-7"],
+                    answer: 1,
+                    explanation: "The weights are -8, 4, 2, 1: -8 + 4 + 2 + 1 = -1."
+                },
+                {
+                    question: "What range can eight-bit two's complement represent?",
+                    choices: ["0 to 255", "-127 to 127", "-128 to 127"],
+                    answer: 2,
+                    explanation: "n bits cover -2^(n-1) to 2^(n-1) - 1, so eight bits cover -128 to 127."
+                },
+                {
+                    question: "In four bits, 0110 + 0011 gives 1001. What happened?",
+                    choices: [
+                        "Signed overflow: 6 + 3 = 9 does not fit, so 1001 wrongly reads as -7",
+                        "Nothing: 1001 is the correct answer",
+                        "A carry-out of 1"
+                    ],
+                    answer: 0,
+                    explanation: "Two positives gave a negative result. There is no carry-out, because the sum still fits in four bits."
+                },
+                {
+                    question: "What is 1010 sign-extended from four bits to eight bits?",
+                    choices: ["00001010", "11111010", "10100000"],
+                    answer: 1,
+                    explanation: "Copy the leftmost bit (1) into every new position. 1010 is -6, and 11111010 is also -6."
+                },
+                {
+                    question: "Which statement about carry-out and signed overflow is true?",
+                    choices: [
+                        "They are always the same",
+                        "They are different, and one can happen without the other",
+                        "Signed overflow only happens when there is a carry-out"
+                    ],
+                    answer: 1,
+                    explanation: "Carry-out is about an unsigned result not fitting; signed overflow is about a signed result not fitting."
+                },
+                {
+                    question: "What is -2 in four-bit two's complement? (Invert 0010 and add 1.)",
+                    choices: ["1101", "1110", "1010"],
+                    answer: 1,
+                    explanation: "Inverting 0010 gives 1101. Adding 1 gives 1110, which is -8 + 4 + 2 = -2."
+                }
+            ]
         }
     ],
     upcoming: [
-        { title: "Signed numbers and overflow", summary: "Two's complement, sign extension, and the difference between carry-out and signed overflow.", unit: "Unit 1" },
         { title: "Boolean logic", summary: "Gates, truth tables, De Morgan's laws and simplifying logic.", unit: "Unit 1" },
         { title: "Combinational building blocks", summary: "Multiplexers, decoders and adders.", unit: "Unit 1" },
         { title: "From blocks to an ALU", summary: "What an ALU does, and how to specify and test one.", unit: "Unit 1" },
