@@ -19,6 +19,10 @@ export const introElectronics = {
                 "A fixed number of bits can only make a fixed number of patterns. With n bits there are 2 to the power n patterns, so four bits give 16 patterns, which as plain unsigned numbers are 0 to 15."
             ],
             takeaway: "Binary, decimal and hex are three ways to write the same bit pattern, and n bits can make 2 to the power n different patterns.",
+            figures: [
+                { after: 1, diagram: "place-value", caption: "Each place in a binary number has a weight, and the weights double from right to left. Add up the weights of the places that hold a 1." },
+                { after: 3, diagram: "hex-nibbles", caption: "One hex digit covers exactly four bits, so a byte is always two hex digits." }
+            ],
             quiz: [
                 {
                     question: "What is 1010 in binary, as a decimal number?",
