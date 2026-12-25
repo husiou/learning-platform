@@ -33,7 +33,7 @@ describe("Unit 4 lesson 4: every number checked against the call stack simulator
     });
 
     it("the GDB commands in the code block include the ones the questions ask about", () => {
-        const text = blocks.find((b) => b.type === "code").text;
+        const text = blocks.find((b) => b.type === "code" && b.text.includes("backtrace")).text;
         for (const word of ["break", "run", "next", "step", "print", "backtrace", "finish", "continue"]) expect(text, word).toContain(word);
     });
 });
