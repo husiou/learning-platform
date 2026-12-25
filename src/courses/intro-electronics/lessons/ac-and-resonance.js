@@ -71,7 +71,7 @@ export const acAndResonance = {
                 {
                     type: "choice", id: "cap-freq",
                     question: "What happens to a capacitor's reactance as the frequency goes up?",
-                    choices: ["It falls, so the capacitor passes high frequencies more easily", "It rises, so it blocks high frequencies", "It does not change"],
+                    choices: ["It falls, so the capacitor passes high frequencies more easily", "It rises, so it blocks high frequencies more", "It does not change with frequency at all"],
                     answer: 0,
                     feedback: [
                         "",
