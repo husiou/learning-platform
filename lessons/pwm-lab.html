@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600&display=swap" rel="stylesheet">
+        <script src="/theme.js"></script>
+        <link rel="stylesheet" href="/src/style.css">
+        <link rel="stylesheet" href="/src/lesson.css">
+        <link rel="stylesheet" href="/src/lab-widgets.css">
+        <meta name="description" content="Set the prescaler, the top value and the duty cycle of a timer, and read off the PWM frequency and average voltage.">
+        <title>PWM lab - TheLearningTank</title>
+    </head>
+
+    <body data-course="hardware">
+        <div class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="/">TheLearningTank</a>
+                <div class="topnav">
+                    <a href="/">Topics</a>
+                    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" hidden>
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"></path></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                </button>
+                </div>
+            </div>
+        </div>
+
+        <header>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Topics</a>
+                <span aria-hidden="true">/</span>
+                <a href="/topics/hardware">Hardware</a>
+                <span aria-hidden="true">/</span>
+                <a href="/courses/intro-electronics/timers-pwm-and-adc">Intro Electronics: Timers, PWM and ADC</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Interactive lesson</span>
+            </nav>
+            <h1>PWM lab</h1>
+        </header>
+
+        <main class="lesson" data-lesson="intro-electronics/timers-pwm-and-adc">
+            <section class="brief">
+                <h2>The goal</h2>
+                <p id="goal-prompt">Make the PWM run at exactly 1 kHz.</p>
+                <details class="how">
+                    <summary>How this works</summary>
+                    <p class="steps">A 16 MHz clock drives a timer. Use <strong>+</strong> and <strong>&minus;</strong> to choose the <strong>prescaler</strong> (divides the clock), the <strong>top</strong> value (the counter runs 0 to top) and the <strong>duty</strong> cycle (how long the pin stays high). The picture shows two periods of the pin. Press <strong>Check my answer</strong> when the readouts match the goal. Stuck? Ask the coach.</p>
+                </details>
+            </section>
+
+            <section class="editor" aria-labelledby="editor-title">
+                <h2 id="editor-title" class="sr-only">PWM lab</h2>
+                <div class="stepper-row">
+                    <p class="bit-name">Prescaler <span id="val-p"></span></p>
+                    <div class="toolbar" role="group" aria-label="Prescaler">
+                        <button type="button" id="p-down" class="tool" aria-label="Smaller prescaler"><span>&minus;</span></button>
+                        <button type="button" id="p-up" class="tool" aria-label="Bigger prescaler"><span>+</span></button>
+                    </div>
+                </div>
+                <div class="stepper-row">
+                    <p class="bit-name">Top value <span id="val-t"></span></p>
+                    <div class="toolbar" role="group" aria-label="Top value">
+                        <button type="button" id="t-down" class="tool" aria-label="Smaller top value"><span>&minus;</span></button>
+                        <button type="button" id="t-up" class="tool" aria-label="Bigger top value"><span>+</span></button>
+                    </div>
+                </div>
+                <div class="stepper-row">
+                    <p class="bit-name">Duty cycle <span id="val-d"></span></p>
+                    <div class="toolbar" role="group" aria-label="Duty cycle">
+                        <button type="button" id="d-down" class="tool" aria-label="Lower duty cycle"><span>&minus;</span></button>
+                        <button type="button" id="d-up" class="tool" aria-label="Higher duty cycle"><span>+</span></button>
+                    </div>
+                </div>
+                <svg class="curve" viewBox="0 0 520 130" role="img" aria-label="Two periods of the PWM pin">
+                    <text x="44" y="34" text-anchor="end">high</text>
+                    <text x="44" y="94" text-anchor="end">low</text>
+                    <polyline id="wave" class="curve-line" points=""></polyline>
+                    <text x="50" y="122" text-anchor="start">2 periods</text>
+                </svg>
+                <dl class="bit-readout">
+                    <div><dt>Timer ticks at</dt><dd id="out-tick"></dd></div>
+                    <div><dt>PWM frequency</dt><dd id="out-freq"></dd></div>
+                    <div><dt>Compare value</dt><dd id="out-compare"></dd></div>
+                    <div><dt>Average on 5 V</dt><dd id="out-volts"></dd></div>
+                </dl>
+                <p class="photo-readout" id="goal-count" aria-live="polite"></p>
+
+                <div class="toolbar" role="toolbar" aria-label="Actions">
+                    <button type="button" id="reset-btn" class="tool" title="Back to the starting values">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"></path></svg>
+                        <span>Reset</span>
+                    </button>
+                    <button type="button" id="check-btn" class="check">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                        <span>Check my answer</span>
+                    </button>
+                </div>
+
+                <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+                <section id="coach" aria-label="Coach"></section>
+            </section>
+
+            <noscript>Turn on JavaScript to use this lesson.</noscript>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 TheLearningTank</p>
+        </footer>
+        <script type="module" src="/src/lessons/pwm-lab.js"></script>
+    </body>
+</html>
