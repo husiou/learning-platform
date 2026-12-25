@@ -7,6 +7,7 @@ export const gpioAndDebouncing = {
     title: "GPIO, buttons and debouncing",
     summary: "Reading a button and driving an LED from a pin: pull-ups, active-low inputs, contact bounce, and polling versus interrupts.",
     minutes: 50,
+    lesson: "/lessons/debounce-lab.html",
     sections: [
         {
             heading: "Reading a button",

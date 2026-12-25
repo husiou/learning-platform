@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600&display=swap" rel="stylesheet">
+        <script src="/theme.js"></script>
+        <link rel="stylesheet" href="/src/style.css">
+        <link rel="stylesheet" href="/src/lesson.css">
+        <link rel="stylesheet" href="/src/lab-widgets.css">
+        <meta name="description" content="Choose how long to wait before believing a button, and see how one bouncy press gets counted.">
+        <title>Debounce lab - TheLearningTank</title>
+    </head>
+
+    <body data-course="hardware">
+        <div class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="/">TheLearningTank</a>
+                <div class="topnav">
+                    <a href="/">Topics</a>
+                    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" hidden>
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"></path></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                </button>
+                </div>
+            </div>
+        </div>
+
+        <header>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Topics</a>
+                <span aria-hidden="true">/</span>
+                <a href="/topics/hardware">Hardware</a>
+                <span aria-hidden="true">/</span>
+                <a href="/courses/intro-electronics/gpio-and-debouncing">Intro Electronics: GPIO, buttons and debouncing</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Interactive lesson</span>
+            </nav>
+            <h1>Debounce lab</h1>
+        </header>
+
+        <main class="lesson" data-lesson="intro-electronics/gpio-and-debouncing">
+            <section class="brief">
+                <h2>The goal</h2>
+                <p id="goal-prompt">Make the lab count more than one press, even though the button was pressed once.</p>
+                <details class="how">
+                    <summary>How this works</summary>
+                    <p class="steps">The grey line is what the pin reads, one sample per millisecond, for <strong>one</strong> press and release with contact bounce. The blue line is what the program believes. Press <strong>+</strong> and <strong>&minus;</strong> to choose how many equal samples in a row it waits for before believing a change. Press <strong>Check my answer</strong> when the result matches the goal. Stuck? Ask the coach.</p>
+                </details>
+            </section>
+
+            <section class="editor" aria-labelledby="editor-title">
+                <h2 id="editor-title" class="sr-only">Debounce lab</h2>
+                <div class="stepper-row">
+                    <p class="bit-name">Wait for <span id="val-n"></span></p>
+                    <div class="toolbar" role="group" aria-label="Wait">
+                        <button type="button" id="n-down" class="tool" aria-label="Wait for fewer samples"><span>&minus;</span></button>
+                        <button type="button" id="n-up" class="tool" aria-label="Wait for more samples"><span>+</span></button>
+                    </div>
+                </div>
+                <svg class="curve" id="strip" viewBox="0 0 520 150" role="img" aria-label="The pin reading and what the program believes, over 76 milliseconds">
+                    <text x="44" y="34" text-anchor="end">high</text>
+                    <text x="44" y="104" text-anchor="end">low</text>
+                    <polyline id="raw-line" class="raw-line" points=""></polyline>
+                    <polyline id="believed-line" class="curve-line" points=""></polyline>
+                    <text x="50" y="140" text-anchor="start">0</text>
+                    <text x="500" y="140" text-anchor="end">76 ms</text>
+                </svg>
+                <dl class="bit-readout">
+                    <div><dt>Wait</dt><dd id="out-wait"></dd></div>
+                    <div><dt>Presses counted</dt><dd id="out-presses"></dd></div>
+                    <div><dt>Release noticed</dt><dd id="out-released"></dd></div>
+                </dl>
+                <p class="photo-readout" id="goal-count" aria-live="polite"></p>
+
+                <div class="toolbar" role="toolbar" aria-label="Actions">
+                    <button type="button" id="reset-btn" class="tool" title="Back to the starting values">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"></path></svg>
+                        <span>Reset</span>
+                    </button>
+                    <button type="button" id="check-btn" class="check">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                        <span>Check my answer</span>
+                    </button>
+                </div>
+
+                <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+                <section id="coach" aria-label="Coach"></section>
+            </section>
+
+            <noscript>Turn on JavaScript to use this lesson.</noscript>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 TheLearningTank</p>
+        </footer>
+        <script type="module" src="/src/lessons/debounce-lab.js"></script>
+    </body>
+</html>
