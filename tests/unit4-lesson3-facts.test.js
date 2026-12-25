@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bitOperationsInC as lesson } from "../src/courses/intro-electronics/bit-operations-in-c.js";
+import { bitOperationsInC as lesson } from "../src/courses/intro-electronics/lessons/bit-operations-in-c.js";
 import * as b from "../src/sim/cbits.js";
 
 const blocks = lesson.sections.flatMap((s) => s.blocks);
