@@ -16,8 +16,8 @@ export const bitOperationsInC = {
                     question: "Before we explain it: you have a number and want to keep only its lowest 4 bits, and clear all the others. Which idea sounds right?",
                     choices: [
                         "AND it with a pattern that has ones only in the bits you want to keep",
-                        "Add 4 to it",
-                        "Divide it by 4"
+                        "Add 4 to it, then keep the result",
+                        "Divide it by 4 and keep the remainder"
                     ],
                     answer: 0,
                     feedback: [
@@ -207,7 +207,7 @@ export const bitOperationsInC = {
         },
         {
             question: "What is the difference between & and &&?",
-            choices: ["& works on every bit, && on true or false values", "They are the same", "&& works on every bit"],
+            choices: ["& works on every bit, && on true or false values", "They are the same operator written two ways", "&& works on every bit, and & on whole values"],
             answer: 0,
             explanation: "They are different operators with different results."
         }
