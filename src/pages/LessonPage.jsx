@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, NavLink, useParams } from "react-router-dom";
 import CheckIcon from "../components/CheckIcon.jsx";
 import { progress } from "../progress.js";
@@ -17,6 +17,11 @@ export default function LessonPage() {
     const course = findCourse(courseId);
     const lesson = course ? findLesson(course, lessonSlug) : undefined;
     useDocumentTitle(lesson ? lesson.title : "");
+    // Chosen once per visit, so answering in the review never reshuffles the questions under the learner.
+    const review = useMemo(
+        () => (course && lesson && lesson.sections ? pickReview(course, lesson, 4, (slug) => progress.missedQuestions(`${course.id}/${slug}`)) : []),
+        [course, lesson]
+    );
 
     if (!lesson) {
         return <NotFoundPage />;
@@ -26,7 +31,6 @@ export default function LessonPage() {
     const index = course.subtopics.indexOf(lesson);
     const previous = course.subtopics[index - 1];
     const next = course.subtopics[index + 1];
-    const review = lesson.sections ? pickReview(course, lesson) : [];
     const unit = unitOf(course, lesson);
     const lessonPath = (sub) => `/courses/${course.id}/${sub.slug}`;
 
@@ -137,6 +141,7 @@ export default function LessonPage() {
                         title="Review from earlier lessons"
                         intro="Coming back to old material after a while is one of the best ways to remember it. These do not count toward finishing this lesson."
                         questions={review}
+                        courseId={course.id}
                     />
                 )}
 

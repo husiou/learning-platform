@@ -4,7 +4,7 @@ import { shuffleChoices } from "../quiz/shuffle.js";
 import { progress } from "../progress.js";
 
 // A multiple-choice quiz for one lesson. The scoring lives in quiz-logic.js.
-export default function Quiz({ id, title = "Check your understanding", intro, questions: written, lessonKey, onComplete, perfectNote }) {
+export default function Quiz({ id, title = "Check your understanding", intro, questions: written, lessonKey, courseId, onComplete, perfectNote }) {
     const questions = useMemo(() => written.map((q) => shuffleChoices(q, `${lessonKey || id}-quiz`)), [written, lessonKey, id]);
     const [answers, setAnswers] = useState({}); // question index -> chosen choice index
     const [checked, setChecked] = useState(false);
@@ -23,6 +23,12 @@ export default function Quiz({ id, title = "Check your understanding", intro, qu
     function check(event) {
         event.preventDefault();
         setChecked(true);
+        // Remember what was missed, so review brings it back until it is answered correctly.
+        questions.forEach((q, i) => {
+            const key = q.fromSlug && courseId ? `${courseId}/${q.fromSlug}` : lessonKey;
+            const result = score.results[i];
+            if (key && result.answered) progress.setMissed(key, q.question, !result.correct);
+        });
         if (score.perfect && lessonKey) {
             progress.mark(lessonKey, "quiz");
             if (onComplete) {
