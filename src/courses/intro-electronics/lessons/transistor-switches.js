@@ -6,7 +6,7 @@ export const transistorSwitches = {
     slug: "transistor-switches",
     title: "The transistor as a switch",
     summary: "How a small base current switches a much larger load current: saturation, forced beta, the base resistor and power.",
-    minutes: 45,
+    minutes: 60,
     sections: [
         {
             heading: "A small current controls a big one",
@@ -157,6 +157,84 @@ export const transistorSwitches = {
             ]
         },
         {
+            heading: "Turning off cleanly",
+            blocks: [
+                "Turning a switch off should be as certain as turning it on. Two habits help. First, add a pull-down resistor of about 10 kΩ from the base to ground. When the control pin is floating, for example while the chip is resetting, it holds the base at 0 V so that leakage cannot turn the load on. It wastes almost nothing, because the base only sits at about 0.7 V when it is on.",
+                "Second, know that a saturated transistor is slow to turn off. In saturation the base is flooded with stored charge, and that charge has to drain before the collector current starts to fall. This storage time is typically hundreds of nanoseconds, and it grows the harder you overdrive the base. A forced beta of 10 is a compromise: enough base current to stay saturated, not so much that switching becomes slow and the base circuit wastes power.",
+                {
+                    type: "fill", id: "pulldown-current",
+                    question: "A 10 kΩ pull-down sits across the base-emitter junction. With the base at 0.7 V, how much current does it carry, in microamps? (A whole number.)",
+                    answers: ["70"],
+                    hint: "Current = 0.7 V / 10,000 Ω. One microamp is 0.000001 A.",
+                    explanation: "0.7 / 10,000 = 0.00007 A, which is 70 µA. For a base current of several milliamps that is negligible, but it is enough to keep the transistor firmly off when nothing drives the base."
+                },
+                {
+                    type: "choice", id: "storage-time",
+                    question: "Why does driving the base much harder than needed make the transistor slower to turn off?",
+                    choices: [
+                        "Extra charge is stored in the base and must drain before the current falls",
+                        "The base resistor gets hotter, so its value drifts as it heats up",
+                        "A transistor can only switch a limited number of times in its life"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "Resistor heating is not the cause. The delay is inside the transistor.",
+                        "Switching a transistor does not wear it out in this way. The delay is from stored charge."
+                    ],
+                    explanation: "Deep saturation stores extra charge in the base. Turn-off cannot begin until it is removed, so heavier overdrive means a longer storage time."
+                }
+            ]
+        },
+        {
+            heading: "PNP and switching the high side",
+            blocks: [
+                "An NPN switch sits between the load and ground, so it is called a low-side switch. A PNP transistor does the opposite job: the emitter goes to the supply, the load goes between the collector and ground, and it turns on when the base is pulled below the emitter by about 0.7 V, with current flowing out of the base. This is a high-side switch, useful when the load must stay connected to ground.",
+                "There is a catch when the logic runs from a lower voltage than the load. Suppose a PNP's emitter is at 12 V and a 3.3 V microcontroller drives its base. Even with the pin high, the base is 12 - 3.3 = 8.7 V below the emitter, far above the 0.7 V needed, so the transistor never turns off. A level-shifting stage, such as a small NPN pulling the base down through a resistor, solves it.",
+                {
+                    type: "fill", id: "pnp-vbe",
+                    question: "A PNP emitter is at 12 V and its base is held at 3.3 V (a logic high). How many volts is the emitter above the base? (A number.)",
+                    answers: ["8.7"],
+                    hint: "Emitter voltage minus base voltage.",
+                    explanation: "12 - 3.3 = 8.7 V. The transistor needs only about 0.7 V to turn on, so it stays on. The base would have to rise to about 11.3 V to switch it off."
+                },
+                {
+                    type: "choice", id: "high-low-side",
+                    question: "A load must have one side permanently connected to ground. Which switch arrangement do you need?",
+                    choices: [
+                        "A high-side switch, such as a PNP, between the supply and the load",
+                        "A low-side switch, such as an NPN transistor, between the load and ground",
+                        "Either one, since only the direction of the current matters"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "A low-side switch cuts the load off from ground, which is the connection that must stay.",
+                        "The side matters: the switch is placed in the connection that you are allowed to break."
+                    ],
+                    explanation: "If the ground side must stay connected, the switch has to go on the supply side, and that is the high side."
+                }
+            ]
+        },
+        {
+            heading: "How hot does it get?",
+            blocks: [
+                "Power turns into heat in the transistor, and the junction temperature rises above the surrounding air by the power times the thermal resistance: Tj = Ta + P x thetaJA. A small TO-92 package has a thetaJA of about 200 °C per watt. The junction must stay below its maximum, typically 150 °C, and a design should keep well away from it.",
+                {
+                    type: "trace", id: "temp-trace",
+                    question: "Using thetaJA = 200 °C/W and an ambient of 25 °C, find the junction temperature for the lamp switch from earlier, saturated and held half-on. Round to the nearest degree.",
+                    columns: ["Condition", "Power (W)", "Junction (°C)"],
+                    rowLabels: ["saturated", "half on"],
+                    rows: [
+                        ["Saturated, 20 mW", "0.02", { answer: "29" }],
+                        ["Held at VCE = 6 V, 300 mW", "0.3", { answer: "85" }]
+                    ],
+                    hint: "Temperature rise = power x 200. Add 25 °C.",
+                    explanation: "0.02 x 200 = 4 °C of rise, so 29 °C. 0.3 x 200 = 60 °C of rise, so 85 °C. Switching hard on or off keeps the part cool; lingering in between nearly cooks it."
+                }
+            ]
+        },
+        {
             heading: "Inductive loads",
             blocks: [
                 "A relay coil or motor is an inductor. When the transistor switches off, the inductor tries to keep its current flowing, so the voltage across it spikes, easily past the transistor's rating. The standard fix is a flyback diode across the coil, with the cathode towards the supply. While the coil is on, the diode is reverse-biased and does nothing. When the transistor turns off, the diode gives the coil's current a path to circulate, which clamps the spike to about 0.7 V above the supply.",
@@ -204,7 +282,10 @@ export const transistorSwitches = {
         "A small base current switches a much larger collector current. In a low-side switch the emitter is grounded and the load is between the supply and the collector.",
         "Design for saturation with a forced beta of about 10: IB = IC / 10 and RB = (Vin - 0.7) / IB. Round the base current up.",
         "Saturated, the transistor drops about 0.2 V (about 20 mW at 98 mA). Half on, it can dissipate fifteen times as much, so drive it fully on or fully off.",
-        "An inductive load needs a flyback diode across it to clamp the spike at turn-off."
+        "An inductive load needs a flyback diode across it to clamp the spike at turn-off.",
+        "Add a base pull-down (about 10 kΩ) so the load stays off when the control pin floats. Saturation stores charge, so heavy overdrive means a slower turn-off.",
+        "A PNP gives a high-side switch, but with a lower-voltage logic signal it never turns off: check the emitter-to-base voltage, and level-shift.",
+        "Junction temperature is Ta + P x thetaJA. Fully on or fully off keeps P tiny, and half-on is the dangerous case."
     ],
     quiz: [
         {
