@@ -6,7 +6,7 @@ export const uartI2cAndSpi = {
     slug: "uart-i2c-and-spi",
     title: "UART, I2C and SPI",
     summary: "How chips talk with few wires: the signals, the cost in time and the wiring trade-offs of each.",
-    minutes: 50,
+    minutes: 60,
     sections: [
         {
             heading: "Why serial?",
@@ -89,6 +89,14 @@ export const uartI2cAndSpi = {
                     answers: ["5.26"],
                     hint: "0.5 / 9.5 x 100.",
                     explanation: "0.5 / 9.5 = 0.0526, so about 5.26%. In practice, keep it under 2 to 3% to leave a margin for noise and edge timing."
+                },
+                "A UART can add a parity bit before the stop bit to catch a flipped bit. With even parity the sender chooses the parity bit so that the total number of 1s in the data and the parity bit is even. If one bit flips on the wire, the count becomes odd and the receiver knows something is wrong. Parity catches any single flipped bit but misses two, and it cannot say which bit was wrong. The format is then written 8E1: eight data bits, even parity, one stop bit, which is 11 bits per byte.",
+                {
+                    type: "fill", id: "uart-parity",
+                    question: "A UART sends the byte 0x43, which is 01000011 in binary, with even parity. What is the parity bit? (0 or 1.)",
+                    answers: ["1"],
+                    hint: "Count the 1s in 01000011. The parity bit must make the total even.",
+                    explanation: "01000011 has three 1s, which is odd, so the parity bit must be 1 to bring the total to four. For 0x41 (01000001), two 1s, the parity bit would be 0."
                 }
             ]
         },
@@ -136,6 +144,21 @@ export const uartI2cAndSpi = {
                         "Clashing addresses do not speed anything up."
                     ],
                     explanation: "Addresses must be unique on a bus. Many parts have address pins to choose from a few values, or you use a second bus."
+                },
+                "Inside a transaction, two special moments frame everything. A START is SDA falling while SCL is high, and a STOP is SDA rising while SCL is high. At every other time SDA may only change while SCL is low, which is what lets the receiver tell data from a start or stop. The first byte is the 7-bit address shifted left one place, with the read/write bit in the lowest position: 0 means the controller writes, 1 means it reads. The ninth clock is the acknowledge: the receiver pulls SDA low for ACK, or leaves it high for NACK. A NACK on the address means nobody answered. When the controller reads, it ACKs every byte it wants more of and NACKs the last one to say stop.",
+                {
+                    type: "fill", id: "i2c-addr-byte",
+                    question: "A sensor has the 7-bit address 0x48. What is the address byte, in hex, when the controller writes to it? (Two hex digits, such as 0x12.)",
+                    answers: ["0x90", "90"],
+                    hint: "Shift 0x48 left by one place (multiply by 2), then add the read/write bit, which is 0 for a write.",
+                    explanation: "0x48 x 2 = 0x90, and the write bit adds 0. For a read the byte is 0x91."
+                },
+                {
+                    type: "fill", id: "i2c-pullup-current",
+                    question: "A 4.7 kΩ pull-up is connected to 3.3 V. When a device pulls the line low, how much current flows through the pull-up, in milliamps, to two decimal places? (A number.)",
+                    answers: ["0.70"],
+                    hint: "Current = voltage / resistance, with 3.3 V across the full 4.7 kΩ and the line near 0 V.",
+                    explanation: "3.3 / 4700 = 0.70 mA. A smaller pull-up rises faster but draws more current each time the line is low, and the devices can only sink a few milliamps."
                 }
             ]
         },
@@ -160,9 +183,9 @@ export const uartI2cAndSpi = {
                     type: "choice", id: "pick-interface",
                     question: "You need to read a fast display or flash chip that moves many bytes per second. Which interface fits best?",
                     choices: [
-                        "SPI, because it has no per-byte overhead and runs at high clock speeds",
-                        "I2C, because it uses the fewest wires",
-                        "A UART, because it needs no clock"
+                        "SPI, because it has no per-byte overhead and a fast clock",
+                        "I2C, because it uses the fewest wires of the three",
+                        "A UART, because it needs no clock wire at all"
                     ],
                     answer: 0,
                     feedback: [
@@ -171,6 +194,30 @@ export const uartI2cAndSpi = {
                         "A UART at common rates is far slower than SPI."
                     ],
                     explanation: "SPI gives the most throughput of the three. I2C is best for several slow devices on a few wires."
+                },
+                "SPI has no standard for when to read a bit, so each device is built for one of four clock modes. Two settings define a mode. CPOL is the level the clock idles at: 0 is low, 1 is high. CPHA says which clock edge samples the data: 0 means the first edge after the clock leaves idle (the leading edge), 1 means the second one (the trailing edge). The mode number is 2 x CPOL + CPHA. Mode 0, with the clock idling low and data sampled on the rising edge, is the most common. If the controller and the device disagree on the mode, every bit is read at the wrong moment and the data comes out shifted or wrong.",
+                {
+                    type: "fill", id: "spi-mode-number",
+                    question: "A device needs the clock to idle high (CPOL = 1) and samples on the second edge (CPHA = 1). Which SPI mode number is that? (0 to 3.)",
+                    answers: ["3"],
+                    hint: "Mode = 2 x CPOL + CPHA.",
+                    explanation: "2 x 1 + 1 = 3. Mode 3 idles high and samples on the rising edge, which is the second edge when the clock starts high."
+                },
+                {
+                    type: "choice", id: "spi-wrong-mode",
+                    question: "A new SPI sensor returns bytes that look like the right values shifted by one bit. The wiring is correct. What is the most likely cause?",
+                    choices: [
+                        "The controller uses a different SPI mode from the sensor",
+                        "The sensor and controller have been given different addresses",
+                        "The pull-up resistors on the data lines are too small"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "SPI has no addresses. A device is selected by its chip-select wire.",
+                        "SPI lines are driven both high and low, so it has no pull-ups to size."
+                    ],
+                    explanation: "The wrong mode reads each bit on the wrong clock edge, which often shows up as the right data shifted by a bit. Check the sensor's datasheet for its mode."
                 }
             ]
         },
@@ -200,7 +247,8 @@ export const uartI2cAndSpi = {
         "Serial links trade time for wires. UART is point to point with no clock, I2C shares two wires among addressed devices, and SPI uses a clock plus a chip select per device.",
         "A UART 8N1 frame is 10 bits per byte, so 9600 baud is 960 bytes per second, and the baud rates must match within a few percent.",
         "I2C costs 9 clocks per byte, address included, and needs pull-ups whose rise time (about 0.85 x R x C) meets the mode's limit.",
-        "SPI has no per-byte overhead: bytes x 8 / clock. It is the fastest of the three, at the cost of more wires."
+        "SPI has no per-byte overhead: bytes x 8 / clock. It is the fastest of the three, at the cost of more wires.",
+        "Details that cause bugs: UART parity adds a bit (8E1 is 11 bits), the I2C address byte is the 7-bit address shifted left plus the read/write bit, and SPI devices must be set to the same one of four clock modes."
     ],
     quiz: [
         {
