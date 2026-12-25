@@ -63,7 +63,7 @@ export const voltageCurrentAndResistance = {
                     feedback: [
                         "",
                         "The resistance has not changed, so more voltage means more current.",
-                        "Doubling the voltage would halve the current only if the resistance had doubled."
+                        "The resistance has not changed, so doubling the voltage doubles the current. It does not halve it."
                     ],
                     explanation: "The resistor is 3000 ohms. 12 V / 3000 Ω = 4 mA. Current is proportional to voltage."
                 }

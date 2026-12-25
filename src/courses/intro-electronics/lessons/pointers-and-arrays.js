@@ -83,7 +83,7 @@ export const pointersAndArrays = {
             heading: "Arrays and indexing",
             blocks: [
                 "An array is a row of elements of one type, stored next to each other with no gaps. The name of an array, used in an expression, stands for the address of its first element. And a[i] is just shorthand for *(a + i): move i elements along, then dereference. That is why array indexes start at 0. The first element is zero elements along.",
-                "C does not check that an index is in range. a[10] on a 4-element array simply reads whatever sits at that address, which might be another variable, or crash the program. This is a major source of bugs and security problems.",
+                "C does not check that an index is in range. a[10] on a 4-element array is undefined behaviour, which means C makes no promise at all: it might read some other variable, give garbage, crash the program, or seem to work. This is a major source of bugs and security problems.",
                 {
                     type: "choice", id: "index-rule",
                     question: "What does a[3] mean, for an array a?",
@@ -203,7 +203,7 @@ export const pointersAndArrays = {
             explanation: "4096 + 3 x 4 = 4108."
         },
         {
-            question: "A double pointer holds 4096. What is p + 3?",
+            question: "A pointer to double (double *p) holds 4096. What is p + 3?",
             choices: ["4120", "4099", "4108"],
             answer: 0,
             explanation: "4096 + 3 x 8 = 4120."
