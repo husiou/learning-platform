@@ -7,7 +7,9 @@ const KEY = "learning-progress";
 export function createProgress(storage) {
     function read() {
         try {
-            return JSON.parse(storage.getItem(KEY)) || {};
+            const data = JSON.parse(storage.getItem(KEY));
+            // Anything that is not a plain object (a number, a list, null) is damaged data: start fresh.
+            return data && typeof data === "object" && !Array.isArray(data) ? data : {};
         } catch (error) {
             return {};
         }
