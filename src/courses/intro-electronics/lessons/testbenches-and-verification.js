@@ -15,9 +15,9 @@ export const testbenchesAndVerification = {
                     type: "choice", id: "pretest-tb", pretest: true,
                     question: "Before we explain it: you simulate a design for a short time, look at the waveform, and it looks fine. What does that tell you?",
                     choices: [
-                        "It works for the inputs you tried, and nothing about the ones you did not",
-                        "The design is correct",
-                        "The design will work on real hardware"
+                        "It works for the inputs you tried, and says nothing about the rest",
+                        "The design is correct, because the waveform looked right",
+                        "The design will certainly work on real hardware"
                     ],
                     answer: 0,
                     feedback: [
@@ -103,9 +103,9 @@ export const testbenchesAndVerification = {
                     type: "choice", id: "x-meaning",
                     question: "The waveform shows the counter output as x for the whole run. What is the most likely cause?",
                     choices: [
-                        "Reset was never applied, so the register never got a defined value",
-                        "The counter is counting too fast",
-                        "The clock frequency is too low"
+                        "Reset was never applied, so the register never got a value",
+                        "The counter is counting too fast for the clock",
+                        "The clock frequency is set too low for the design"
                     ],
                     answer: 0,
                     feedback: [
@@ -132,9 +132,9 @@ export const testbenchesAndVerification = {
                     type: "choice", id: "what-verified",
                     question: "All your testbenches pass in simulation, and you have no board. What is the honest way to report it?",
                     choices: [
-                        "Verified in simulation against these requirements; not tested on hardware",
-                        "Fully verified",
-                        "Works on real hardware"
+                        "Verified in simulation against the requirements, not on hardware",
+                        "Fully verified and ready to build",
+                        "Works on real hardware, as the simulation showed"
                     ],
                     answer: 0,
                     feedback: [
@@ -177,7 +177,7 @@ export const testbenchesAndVerification = {
     quiz: [
         {
             question: "What is a self-checking testbench?",
-            choices: ["One that compares outputs with expected values and reports pass or fail", "One that only draws a waveform", "One with no clock"],
+            choices: ["One that compares outputs with expected values and reports pass or fail", "One that only draws a waveform for you to inspect", "One that has no clock signal in it at all"],
             answer: 0,
             explanation: "It decides pass or fail itself."
         },
@@ -225,7 +225,7 @@ export const testbenchesAndVerification = {
         },
         {
             question: "A simulation passes. What should you report?",
-            choices: ["Verified in simulation only, with the tests you ran", "Hardware verified", "Always correct"],
+            choices: ["Verified in simulation only, with the tests you ran", "Hardware verified, since the simulation passed", "Always correct, for any input"],
             answer: 0,
             explanation: "State the evidence and its limits."
         }
