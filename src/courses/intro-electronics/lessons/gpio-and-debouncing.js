@@ -40,7 +40,7 @@ export const gpioAndDebouncing = {
                         ["pressed", "45000", "0", { answer: "73 µA" }]
                     ],
                     hint: "Pressed, the whole 3.3 V is across the resistor. I = V / R.",
-                    explanation: "3.3 / 10,000 = 0.33 mA and 3.3 / 45,000 = 73 µA. A bigger pull-up wastes less current while pressed, but responds more slowly to noise."
+                    explanation: "3.3 / 10,000 = 0.33 mA and 3.3 / 45,000 = 73 µA. A bigger pull-up wastes less current while pressed, but it holds the pin less firmly, so it picks up noise more easily and rises more slowly after the button is released."
                 },
                 {
                     type: "choice", id: "active-low",

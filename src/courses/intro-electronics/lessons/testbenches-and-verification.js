@@ -170,7 +170,7 @@ export const testbenchesAndVerification = {
     ],
     recap: [
         "A testbench wraps the design, generates a clock and stimulus, and checks results. A self-checking test compares with an expected value from the requirement.",
-        "Derive tests from each sentence of the requirement and focus on boundaries: the last valid value and one step past it. A wrapping counter passes five of five easy tests.",
+        "Derive tests from each sentence of the requirement and focus on boundaries: the last valid value and one step past it. A wrapping counter passes the three easy tests and fails only the two that go past 15.",
         "An output of x usually means the register was never reset. Reset at the start and in the middle of a run.",
         "A passing simulation covers only the cases tried, in an idealised model. Say so, and say what is not verified on hardware."
     ],
