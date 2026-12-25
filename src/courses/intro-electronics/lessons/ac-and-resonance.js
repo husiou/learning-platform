@@ -1,0 +1,258 @@
+// Unit 5, step 4 of Intro Electronics: AC steady state. Worked numbers only; the learner's own multi-frequency
+// analysis and SPICE comparison are for the unit project.
+export const acAndResonance = {
+    unit: 5,
+    order: 4,
+    slug: "ac-and-resonance",
+    title: "AC, impedance and resonance",
+    summary: "RMS values, reactance, filters and resonance: how circuits behave when the source is a sine wave.",
+    minutes: 50,
+    sections: [
+        {
+            heading: "Sine waves and RMS",
+            blocks: [
+                {
+                    type: "choice", id: "pretest-rms", pretest: true,
+                    question: "Before we explain it: mains outlets are described as '120 V', but the voltage swings up to about 170 V. Which single number do you think '120 V' describes?",
+                    choices: [
+                        "The DC voltage that would heat a resistor equally",
+                        "The average of the wave over a cycle",
+                        "The lowest the wave ever goes"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "The average of a sine wave over a full cycle is zero, so that cannot be it.",
+                        "The wave goes down to about -170 V."
+                    ],
+                    explanation: "The RMS value is the equivalent heating voltage: a 120 V RMS sine heats a resistor as much as 120 V DC does."
+                },
+                "An AC source varies with time as a sine wave, v(t) = Vpeak x sin(2πft). It repeats f times per second (f in hertz), so the period is T = 1 / f. Because it swings both ways, its average is zero, so we describe it by its RMS value instead. For a sine wave, RMS = peak / √2, about 0.707 x peak.",
+                {
+                    type: "trace", id: "rms-trace", finish: { step: 1, of: 1 },
+                    question: "Convert between peak and RMS, and find the period. Give one decimal place. The first row is done.",
+                    columns: ["Peak (V)", "RMS (V)", "Frequency (Hz)", "Period (ms)"],
+                    rowLabels: ["1", "2", "3"],
+                    rows: [
+                        ["170", "120.2", "60", "16.7"],
+                        ["10", { answer: "7.1" }, "1000", { answer: "1" }],
+                        ["5", { answer: "3.5" }, "50", { answer: "20" }]
+                    ],
+                    hint: "RMS = peak / 1.414. Period = 1000 / f milliseconds.",
+                    explanation: "10 / 1.414 = 7.07 V. 1 / 1000 Hz = 1 ms. 5 / 1.414 = 3.54 V. 1 / 50 Hz = 20 ms."
+                },
+                {
+                    type: "fill", id: "peak-of-rms",
+                    question: "A signal is 12 V RMS. What is its peak voltage, to the nearest volt? (A number.)",
+                    answers: ["17"],
+                    hint: "Peak = RMS x 1.414.",
+                    explanation: "12 x 1.414 = 16.97, which is 17 V."
+                }
+            ]
+        },
+        {
+            heading: "Reactance",
+            blocks: [
+                "A resistor opposes current the same way at every frequency. Capacitors and inductors oppose it by an amount that depends on frequency, called reactance, measured in ohms. For a capacitor Xc = 1 / (2πfC): it blocks low frequencies and passes high ones. For an inductor XL = 2πfL: it passes low frequencies and blocks high ones.",
+                {
+                    type: "trace", id: "reactance-trace",
+                    question: "Find each reactance in ohms, to one decimal place.",
+                    columns: ["Component", "Frequency (Hz)", "Reactance (Ω)"],
+                    rowLabels: ["1", "2", "3", "4"],
+                    rows: [
+                        ["1 µF capacitor", "1000", { answer: "159.2" }],
+                        ["1 µF capacitor", "100", { answer: "1591.5" }],
+                        ["10 mH inductor", "1000", { answer: "62.8" }],
+                        ["10 mH inductor", "10000", { answer: "628.3" }]
+                    ],
+                    hint: "Xc = 1 / (6.283 x f x C). XL = 6.283 x f x L.",
+                    explanation: "1 / (6.283 x 1000 x 0.000001) = 159.2. At a tenth of the frequency a capacitor's reactance is ten times bigger. 6.283 x 1000 x 0.01 = 62.8, and ten times the frequency gives ten times the reactance."
+                },
+                {
+                    type: "choice", id: "cap-freq",
+                    question: "What happens to a capacitor's reactance as the frequency goes up?",
+                    choices: ["It falls, so the capacitor passes high frequencies more easily", "It rises, so it blocks high frequencies", "It does not change"],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "That describes an inductor. A capacitor does the opposite.",
+                        "Reactance depends on frequency. Only a resistor is the same at every frequency."
+                    ],
+                    explanation: "Xc = 1 / (2πfC), so a bigger f gives a smaller Xc."
+                }
+            ]
+        },
+        {
+            heading: "Impedance",
+            blocks: [
+                "Resistance and reactance together are called impedance, Z. They are 90 degrees apart, so they combine like the sides of a right triangle, not by plain addition. For a resistor in series with a capacitor, |Z| = √(R² + Xc²), and the voltage lags the current by an angle whose size is arctan(Xc / R).",
+                {
+                    type: "fill", id: "z-rc",
+                    question: "A 1 kΩ resistor is in series with a capacitor whose reactance is 1 kΩ at the chosen frequency. What is |Z|, to the nearest ohm? (A number.)",
+                    answers: ["1414"],
+                    hint: "√(1000² + 1000²).",
+                    explanation: "√2,000,000 = 1414 Ω. It is not 2000 Ω, because the two do not simply add."
+                },
+                {
+                    type: "fill", id: "phase-rc",
+                    question: "For that same circuit, what is the phase angle size in degrees? (A number.)",
+                    answers: ["45"],
+                    hint: "arctan(1000 / 1000).",
+                    explanation: "arctan(1) = 45 degrees. Equal R and X always give 45 degrees."
+                },
+                {
+                    type: "choice", id: "z-vs-sum",
+                    question: "A 300 Ω resistor is in series with a reactance of 400 Ω. What is |Z|?",
+                    choices: ["500 Ω", "700 Ω", "100 Ω"],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "That adds them directly. They are 90 degrees out of step, so they combine as a right triangle.",
+                        "Reactance does not subtract from resistance."
+                    ],
+                    explanation: "√(300² + 400²) = √250,000 = 500 Ω, the classic 3-4-5 triangle."
+                }
+            ]
+        },
+        {
+            heading: "Filters",
+            blocks: [
+                "A resistor and capacitor in series, with the output taken across the capacitor, make a low-pass filter. At low frequency the capacitor's reactance is large, so most of the input appears at the output. At high frequency it is small, so the output falls. The cutoff frequency, fc = 1 / (2πRC), is where the output has dropped to 0.707 of the input (a drop of 3 dB).",
+                { type: "figure", diagram: "lowpass-gain", caption: "The gain is near 1 below the cutoff, 0.707 at it, and keeps falling above it." },
+                {
+                    type: "trace", id: "filter-trace",
+                    question: "For R = 1 kΩ and C = 100 nF, the cutoff is 1591.5 Hz. Find the gain at each frequency, to three decimal places (drop trailing zeros).",
+                    columns: ["Frequency (Hz)", "Gain"],
+                    rowLabels: ["1", "2", "3", "4"],
+                    rows: [
+                        ["159.2", { answer: "0.995" }],
+                        ["1591.5", { answer: "0.707" }],
+                        ["5000", { answer: "0.303" }],
+                        ["15915", { answer: "0.1" }]
+                    ],
+                    hint: "gain = 1 / √(1 + (f / fc)²).",
+                    explanation: "At f = fc the gain is 1 / √2 = 0.707. At ten times the cutoff it is about 0.1, so every tenfold rise in frequency cuts the output tenfold."
+                },
+                {
+                    type: "fill", id: "cutoff",
+                    question: "What is the cutoff frequency, in hertz, of R = 1 kΩ and C = 100 nF, to the nearest hertz? (A number.)",
+                    answers: ["1592"],
+                    hint: "1 / (6.283 x 1000 x 0.0000001).",
+                    explanation: "1 / (6.283 x 0.0001) = 1591.5, about 1592 Hz."
+                }
+            ]
+        },
+        {
+            heading: "Resonance",
+            blocks: [
+                "An inductor and a capacitor in series have reactances that cancel at one frequency, where XL = Xc. That frequency is f0 = 1 / (2π√(LC)). At resonance only the resistance is left, so the impedance is at its smallest and the current at its largest. With L = 10 mH and C = 1 µF, both reactances are 100 Ω at f0.",
+                {
+                    type: "fill", id: "f0",
+                    question: "What is the resonant frequency, in hertz, of L = 10 mH and C = 1 µF, to the nearest hertz? (A number.)",
+                    answers: ["1592"],
+                    hint: "1 / (6.283 x √(0.01 x 0.000001)).",
+                    explanation: "√(1e-8) = 0.0001, so f0 = 1 / (6.283 x 0.0001) = 1591.5 Hz."
+                },
+                {
+                    type: "choice", id: "resonance-z",
+                    question: "At the resonant frequency of a series RLC circuit, what is true of the impedance?",
+                    choices: [
+                        "It is at its smallest, equal to R",
+                        "It is at its largest",
+                        "It is zero whatever R is"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "That is parallel resonance. In series, current peaks at resonance.",
+                        "The resistance remains, so the impedance equals R, not zero."
+                    ],
+                    explanation: "XL and Xc cancel, leaving just R."
+                }
+            ]
+        },
+        {
+            heading: "Common mistakes",
+            blocks: [
+                {
+                    type: "note", title: "Adding resistance and reactance directly",
+                    text: "They are 90 degrees apart. Use the right-triangle rule: |Z| = √(R² + X²)."
+                },
+                {
+                    type: "note", title: "Mixing up peak and RMS",
+                    text: "Meters and mains ratings use RMS. If a formula needs the peak, multiply by 1.414."
+                },
+                {
+                    type: "note", title: "Using hertz where radians per second are needed",
+                    text: "The formulas for reactance use 2πf. Using f alone is off by a factor of 6.28."
+                },
+                {
+                    type: "note", title: "Assuming one frequency tells the whole story",
+                    text: "A filter or resonant circuit behaves differently at every frequency. Check at least a low one, the cutoff and a high one."
+                }
+            ]
+        }
+    ],
+    recap: [
+        "A sine wave has a peak, an RMS value (peak / √2) and a period of 1 / f. RMS is the equivalent heating DC value.",
+        "Reactance depends on frequency: Xc = 1 / (2πfC) falls with frequency, XL = 2πfL rises. Resistance and reactance combine as √(R² + X²).",
+        "An RC low-pass has cutoff fc = 1 / (2πRC), where the gain is 0.707, and falls tenfold for each tenfold above it.",
+        "A series LC circuit resonates at f0 = 1 / (2π√(LC)), where the reactances cancel and the impedance is just R."
+    ],
+    quiz: [
+        {
+            question: "What is the RMS value of a 170 V peak sine wave, to the nearest volt?",
+            choices: ["120 V", "85 V", "240 V"],
+            answer: 0,
+            explanation: "170 / 1.414 = 120."
+        },
+        {
+            question: "What is the period of a 50 Hz wave?",
+            choices: ["20 ms", "50 ms", "2 ms"],
+            answer: 0,
+            explanation: "1 / 50 = 0.02 s."
+        },
+        {
+            question: "What is the reactance of a 1 µF capacitor at 1 kHz?",
+            choices: ["About 159 Ω", "About 1 Ω", "About 6283 Ω"],
+            answer: 0,
+            explanation: "1 / (2π x 1000 x 1e-6) = 159.2."
+        },
+        {
+            question: "What is the reactance of a 10 mH inductor at 1 kHz?",
+            choices: ["About 63 Ω", "About 1.6 Ω", "About 628 Ω"],
+            answer: 0,
+            explanation: "2π x 1000 x 0.01 = 62.8."
+        },
+        {
+            question: "What is |Z| for 300 Ω in series with 400 Ω of reactance?",
+            choices: ["500 Ω", "700 Ω", "100 Ω"],
+            answer: 0,
+            explanation: "√(300² + 400²) = 500."
+        },
+        {
+            question: "What is the gain of an RC low-pass at its cutoff frequency?",
+            choices: ["0.707", "0.5", "1"],
+            answer: 0,
+            explanation: "1 / √2 = 0.707."
+        },
+        {
+            question: "What is the cutoff of a 1 kΩ and 100 nF low-pass?",
+            choices: ["About 1592 Hz", "About 159 Hz", "About 10 kHz"],
+            answer: 0,
+            explanation: "1 / (2π x 1000 x 1e-7) = 1591.5 Hz."
+        },
+        {
+            question: "What is the resonant frequency of 10 mH and 1 µF?",
+            choices: ["About 1592 Hz", "About 159 Hz", "About 15.9 kHz"],
+            answer: 0,
+            explanation: "1 / (2π√(1e-8)) = 1591.5 Hz."
+        },
+        {
+            question: "At series resonance, how large is the impedance compared with the resistor?",
+            choices: ["Equal to R", "Much bigger than R", "Zero"],
+            answer: 0,
+            explanation: "The reactances cancel, leaving R."
+        }
+    ]
+};
