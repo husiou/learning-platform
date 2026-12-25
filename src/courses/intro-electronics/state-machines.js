@@ -159,7 +159,7 @@ export const stateMachines = {
                     type: "choice", id: "fsm-reset",
                     question: "Why does a state machine need a reset?",
                     choices: [
-                        "So it starts in a known state; otherwise the flip-flops power up with unknown values",
+                        "So it starts in a known state, since flip-flops power up unknown",
                         "To make the circuit run faster by clearing old values",
                         "To count how many states the machine has visited"
                     ],
@@ -292,7 +292,7 @@ export const stateMachines = {
         {
             question: "Why define what a machine does in an unused state code?",
             choices: [
-                "A glitch could put it there, and it should recover instead of being stuck",
+                "A glitch could put it there, so it should recover and not get stuck",
                 "To use up all the codes the flip-flops can hold",
                 "To make the output change faster after each edge"
             ],
