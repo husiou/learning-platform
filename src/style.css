@@ -1533,6 +1533,8 @@ output,
 }
 
 .interactive-link {
+    position: relative; /* sits above the title link's full-row click area */
+    z-index: 1;
     justify-self: start;
     padding: 0.25rem 0.625rem;
     background: var(--accent);
