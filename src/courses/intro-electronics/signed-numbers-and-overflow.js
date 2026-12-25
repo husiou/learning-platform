@@ -193,8 +193,8 @@ export const signedNumbersAndOverflow = {
                     question: "In four bits, 0110 + 0110 gives 1100. What happened?",
                     choices: [
                         "Signed overflow: 6 + 6 = 12 does not fit, so 1100 wrongly reads as -4",
-                        "Nothing: 1100 is the correct answer",
-                        "A carry-out of 1 and no overflow"
+                        "Nothing went wrong: 1100 is the correct answer in four bits",
+                        "A carry-out of 1, and no signed overflow at all"
                     ],
                     answer: 0,
                     feedback: [

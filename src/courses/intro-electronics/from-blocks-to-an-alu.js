@@ -73,9 +73,9 @@ export const fromBlocksToAnAlu = {
                     type: "choice", id: "pretest-flags", pretest: true,
                     question: "Before we explain it: an ALU computes 7 + 1 in four bits and gets 1000. Besides the result, what would a program most want to be told?",
                     choices: [
-                        "That the result is zero",
+                        "That the result is exactly zero",
                         "That the answer does not fit as a signed number",
-                        "How many gates were used"
+                        "How many gates were used to compute it"
                     ],
                     answer: 1,
                     feedback: [
@@ -129,8 +129,8 @@ export const fromBlocksToAnAlu = {
                     question: "A four-bit ALU computes 0011 - 0100 as 0011 + 1011 + 1 = 1111. What does C = 0 tell you here?",
                     choices: [
                         "A borrow was needed, because 3 is less than 4",
-                        "The result is zero",
-                        "There was signed overflow"
+                        "The result of the subtraction is exactly zero",
+                        "There was a signed overflow in the subtraction"
                     ],
                     answer: 0,
                     feedback: [
@@ -258,7 +258,7 @@ export const fromBlocksToAnAlu = {
     quiz: [
         {
             question: "What chooses which operation an ALU performs?",
-            choices: ["A control input, often feeding a multiplexer", "The size of the inputs", "The carry flag"],
+            choices: ["A control input, often feeding a multiplexer", "The size of the two input numbers", "The carry flag left by the previous operation"],
             answer: 0,
             explanation: "The operation code selects which result reaches the output."
         },
@@ -288,7 +288,7 @@ export const fromBlocksToAnAlu = {
         },
         {
             question: "After a subtraction done as A + (NOT B) + 1, the carry flag is 0. What does that mean?",
-            choices: ["A was smaller than B as unsigned numbers, so a borrow was needed", "The result is zero", "The subtraction overflowed"],
+            choices: ["A was smaller than B as unsigned numbers, so a borrow was needed", "The result of the subtraction is exactly zero", "The subtraction overflowed as a signed number"],
             answer: 0,
             explanation: "No carry-out on the inverted-B addition means A < B (unsigned). C = 1 means no borrow."
         },
@@ -302,8 +302,8 @@ export const fromBlocksToAnAlu = {
             question: "What should you do before you simulate a test?",
             choices: [
                 "Write down the result you expect, from the specification",
-                "Change the design until it passes",
-                "Skip the boundary cases"
+                "Change the design until every test passes by itself",
+                "Skip the boundary cases and test only typical values"
             ],
             answer: 0,
             explanation: "A prediction written first shows you whether the design or your understanding is off."

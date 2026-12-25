@@ -206,8 +206,8 @@ export const combinationalBuildingBlocks = {
                     question: "Why does a ripple-carry adder get slower as it gets wider?",
                     choices: [
                         "Each stage must wait for the carry from the stage before it",
-                        "Wider numbers need a faster clock",
-                        "The XOR gates get slower with more bits"
+                        "Wider numbers need a faster clock to add them",
+                        "Each XOR gate gets slower the more bits there are"
                     ],
                     answer: 0,
                     feedback: [
@@ -263,7 +263,7 @@ export const combinationalBuildingBlocks = {
                 {
                     type: "choice", id: "mistake-first",
                     question: "Where does the carry in a ripple-carry adder start?",
-                    choices: ["At the leftmost stage", "At the rightmost stage, with a carry-in of 0", "At every stage at once"],
+                    choices: ["At the leftmost stage, with the top bits", "At the rightmost stage, with a carry-in of 0", "At every stage at once, so there is no order"],
                     answer: 1,
                     feedback: [
                         "The leftmost stage is the last to know its carry. It has to wait for every stage on its right.",
@@ -316,9 +316,9 @@ export const combinationalBuildingBlocks = {
         {
             question: "Why is a ripple-carry adder called that?",
             choices: [
-                "It ripples the clock between stages",
+                "It passes the clock signal from stage to stage",
                 "Each stage waits for the carry from the previous stage",
-                "It only works with two bits"
+                "It only works with numbers of two bits"
             ],
             answer: 1,
             explanation: "The carry has to travel stage by stage, which is also why wide ripple-carry adders are slow."

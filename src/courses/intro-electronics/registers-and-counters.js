@@ -143,9 +143,9 @@ export const registersAndCounters = {
                     type: "choice", id: "toggle-when",
                     question: "In a binary up-counter, when does bit 2 (the fours place) toggle?",
                     choices: [
-                        "On every clock edge",
+                        "On every clock edge, like bit 0 does",
                         "When bits 0 and 1 are both 1, just before the edge",
-                        "When bit 3 is 1"
+                        "Whenever bit 3 is 1, just before the edge"
                     ],
                     answer: 1,
                     feedback: [

@@ -258,9 +258,9 @@ export const bitsBinaryAndHex = {
         {
             question: "Why do engineers often write numbers in hex instead of binary?",
             choices: [
-                "Computers store numbers in hex internally",
+                "Computers store all their numbers in hex form internally",
                 "Each hex digit is exactly four bits, so it is short and easy to convert",
-                "Hex numbers are always smaller in value"
+                "Hex numbers are always smaller in value than binary ones"
             ],
             answer: 1,
             explanation: "Computers store bits. Hex is just a compact way for people to write them, and each digit maps to a nibble."
