@@ -12,12 +12,9 @@ const MAX_PER_LESSON = 3;
 const STILL_TO_FIX = {
     "hardware/cpus": 5,
     "hardware/gpus": 5,
-    "intro-electronics/memory-and-locality": 5,
-    "intro-electronics/debugging-and-the-call-stack": 4,
     "intro-electronics/diodes-and-datasheets": 4,
     "intro-electronics/transistor-switches": 6,
     "intro-electronics/mosfet-switches": 4,
-    "intro-electronics/timers-pwm-and-adc": 4,
     "intro-electronics/testbenches-and-verification": 5,
     "intro-electronics/design-and-build-in-increments": 6,
     "intro-electronics/testing-and-presenting": 7
