@@ -16,8 +16,8 @@ export const testingAndPresenting = {
                     question: "Before we explain it: your speed display reads correctly at five ordinary speeds. Is the project tested?",
                     choices: [
                         "Not yet: startup, the edges of the range and failures have not been tried",
-                        "Yes, five passes is plenty",
-                        "Yes, because the display looks good"
+                        "Yes, five passes is plenty for a simple display",
+                        "Yes, because the display looks good at normal speeds"
                     ],
                     answer: 0,
                     feedback: [
@@ -77,8 +77,8 @@ export const testingAndPresenting = {
                     question: "Why is a table of true value, measured value and error better evidence than 'it worked'?",
                     choices: [
                         "Anyone can check the numbers against the criterion and repeat the tests",
-                        "It is longer",
-                        "It hides the failures"
+                        "It is longer, so it looks like more work",
+                        "It hides the failures in a table of averages"
                     ],
                     answer: 0,
                     feedback: [
@@ -119,8 +119,8 @@ export const testingAndPresenting = {
                     question: "In a failure test you unplug the sensor and the display freezes on the last speed. The requirement says it should show 0. What do you record?",
                     choices: [
                         "A failed test, with the cause, and a fix or a stated limitation",
-                        "Nothing, since unplugging is unusual",
-                        "A pass, because it did not crash"
+                        "Nothing, since unplugging a sensor is an unusual case",
+                        "A pass, because the display did not crash"
                     ],
                     answer: 0,
                     feedback: [
@@ -141,8 +141,8 @@ export const testingAndPresenting = {
                     question: "Eight of your nine tests pass and one failure test fails. Which summary is most honest and useful?",
                     choices: [
                         "8 of 9 tests pass. The sensor-unplugged test fails (display freezes); fix planned as the next step.",
-                        "The project works perfectly.",
-                        "The project failed."
+                        "The project works and all the tests pass.",
+                        "The project failed its testing overall."
                     ],
                     answer: 0,
                     feedback: [
@@ -192,7 +192,7 @@ export const testingAndPresenting = {
     quiz: [
         {
             question: "Which test is a boundary test?",
-            choices: ["Running at exactly the lowest allowed speed", "Running at a typical speed", "Switching on"],
+            choices: ["Running at exactly the lowest allowed speed", "Running at a typical speed in the middle of the range", "Switching the device on from cold"],
             answer: 0,
             explanation: "Edges of the stated range."
         },
@@ -234,13 +234,13 @@ export const testingAndPresenting = {
         },
         {
             question: "A failure test fails. What should you do?",
-            choices: ["Report it, with the cause and a plan", "Leave it out", "Mark it as passed"],
+            choices: ["Report it, with the cause and a plan", "Leave it out, since it was only a failure test", "Mark it as passed and move on to the next test"],
             answer: 0,
             explanation: "Honest evidence is the goal."
         },
         {
             question: "What should a report separate clearly?",
-            choices: ["Simulation results and real measurements", "Long and short sentences", "Tables and figures"],
+            choices: ["Simulation results and real measurements", "Long sentences and short sentences", "Tables and figures"],
             answer: 0,
             explanation: "They support different claims."
         }

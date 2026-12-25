@@ -34,8 +34,8 @@ export const designAndBuildInIncrements = {
                     question: "Which of these is a proper interface description between the timer block and the speed block?",
                     choices: [
                         "A count of 1 ms ticks between pulses, as a whole number",
-                        "The timer sends the time somehow",
-                        "They share some variables"
+                        "The timer sends the time to the speed block somehow",
+                        "They share some variables that both blocks can change"
                     ],
                     answer: 0,
                     feedback: [
@@ -98,8 +98,8 @@ export const designAndBuildInIncrements = {
                     question: "The accuracy requirement depends on the timer. What is a good first thing to build and test?",
                     choices: [
                         "The timer measuring a fake, perfectly regular pulse train of known period",
-                        "The display layout",
-                        "Low-power sleep mode"
+                        "The display layout and how the numbers look",
+                        "Low-power sleep mode and the battery life"
                     ],
                     answer: 0,
                     feedback: [
@@ -149,13 +149,13 @@ export const designAndBuildInIncrements = {
     quiz: [
         {
             question: "What is an interface between blocks?",
-            choices: ["The data, units and format passed between them", "A cable", "A drawing style"],
+            choices: ["The data, units and format passed between them", "A cable or connector between the two blocks", "A drawing style for the block diagram"],
             answer: 0,
             explanation: "It defines what crosses the boundary."
         },
         {
             question: "Why build in small increments?",
-            choices: ["A failure is located in the last thing added", "It looks professional", "It uses less code"],
+            choices: ["A failure is located in the last thing added", "It looks more professional to the people who read it", "It uses less code in the finished project"],
             answer: 0,
             explanation: "There is always a working version."
         },
@@ -191,13 +191,13 @@ export const designAndBuildInIncrements = {
         },
         {
             question: "What should be built first?",
-            choices: ["The riskiest, requirement-critical block", "The nicest-looking part", "The write-up"],
+            choices: ["The riskiest, requirement-critical block", "The nicest-looking part, to keep up motivation", "The write-up, while the details are fresh"],
             answer: 0,
             explanation: "Find the problems early."
         },
         {
             question: "What is the problem with testing everything only at the end?",
-            choices: ["You cannot tell which part caused a failure", "It is too slow to compile", "It needs more hardware"],
+            choices: ["You cannot tell which part caused a failure", "It is too slow to compile all at once", "It needs more hardware than building in steps"],
             answer: 0,
             explanation: "Many untested parts hide each other's faults."
         }
