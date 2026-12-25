@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600&display=swap" rel="stylesheet">
+        <script src="/theme.js"></script>
+        <link rel="stylesheet" href="/src/style.css">
+        <link rel="stylesheet" href="/src/lesson.css">
+        <meta name="description" content="Build a voltage divider, hang a load on its output, and see how much the output sags.">
+        <title>Divider lab - TheLearningTank</title>
+    </head>
+
+    <body data-course="hardware">
+        <div class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="/">TheLearningTank</a>
+                <div class="topnav">
+                    <a href="/">Topics</a>
+                    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" hidden>
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"></path></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                </button>
+                </div>
+            </div>
+        </div>
+
+        <header>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Topics</a>
+                <span aria-hidden="true">/</span>
+                <a href="/topics/hardware">Hardware</a>
+                <span aria-hidden="true">/</span>
+                <a href="/courses/intro-electronics/kcl-kvl-and-nodal-analysis">Intro Electronics: KCL, KVL and nodal analysis</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Interactive lesson</span>
+            </nav>
+            <h1>Divider lab</h1>
+        </header>
+
+        <main class="lesson" data-lesson="intro-electronics/kcl-kvl-and-nodal-analysis">
+            <section class="brief">
+                <h2>The goal</h2>
+                <p id="goal-prompt">Make the unloaded output exactly 5 V.</p>
+                <details class="how">
+                    <summary>How this works</summary>
+                    <p class="steps">A 10 V source feeds <strong>R1 = 1 k&Omega;</strong>, then <strong>R2</strong> to ground. The output is the voltage across R2. Use <strong>+</strong> and <strong>&minus;</strong> to choose R2 and a <strong>load</strong> connected across it (or no load). The bars compare the output with and without the load. Press <strong>Check my answer</strong> when the readouts match the goal. Stuck? Ask the coach.</p>
+                </details>
+            </section>
+
+            <section class="editor" aria-labelledby="editor-title">
+                <h2 id="editor-title" class="sr-only">Divider lab</h2>
+                <div class="stepper-row">
+                    <p class="bit-name">Resistor R2 <span id="val-r"></span></p>
+                    <div class="toolbar" role="group" aria-label="Resistor R2">
+                        <button type="button" id="r-down" class="tool" aria-label="Smaller R2"><span>&minus;</span></button>
+                        <button type="button" id="r-up" class="tool" aria-label="Bigger R2"><span>+</span></button>
+                    </div>
+                </div>
+                <div class="stepper-row">
+                    <p class="bit-name">Load across R2 <span id="val-l"></span></p>
+                    <div class="toolbar" role="group" aria-label="Load across R2">
+                        <button type="button" id="l-down" class="tool" aria-label="Smaller load"><span>&minus;</span></button>
+                        <button type="button" id="l-up" class="tool" aria-label="Bigger load"><span>+</span></button>
+                    </div>
+                </div>
+                <svg class="curve" viewBox="0 0 520 130" role="img" aria-label="Bars: the unloaded output and the loaded output, out of 10 volts">
+                    <text x="76" y="38" text-anchor="end">Unloaded</text>
+                    <text x="76" y="88" text-anchor="end">Loaded</text>
+                    <rect x="84" y="22" width="416" height="22" class="bar-bg"></rect>
+                    <rect id="bar-unloaded" x="84" y="22" width="0" height="22" class="bar-fill muted-fill"></rect>
+                    <rect x="84" y="72" width="416" height="22" class="bar-bg"></rect>
+                    <rect id="bar-loaded" x="84" y="72" width="0" height="22" class="bar-fill"></rect>
+                    <text x="84" y="118" text-anchor="start">0 V</text>
+                    <text x="500" y="118" text-anchor="end">10 V</text>
+                </svg>
+                <dl class="bit-readout">
+                    <div><dt>Unloaded output</dt><dd id="out-unloaded"></dd></div>
+                    <div><dt>Output now</dt><dd id="out-loaded"></dd></div>
+                    <div><dt>Sag</dt><dd id="out-sag"></dd></div>
+                    <div><dt>Source current</dt><dd id="out-amps"></dd></div>
+                </dl>
+                <p class="photo-readout" id="goal-count" aria-live="polite"></p>
+
+                <div class="toolbar" role="toolbar" aria-label="Actions">
+                    <button type="button" id="reset-btn" class="tool" title="Back to the starting values">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"></path></svg>
+                        <span>Reset</span>
+                    </button>
+                    <button type="button" id="check-btn" class="check">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                        <span>Check my answer</span>
+                    </button>
+                </div>
+
+                <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+                <section id="coach" aria-label="Coach"></section>
+            </section>
+
+            <noscript>Turn on JavaScript to use this lesson.</noscript>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 TheLearningTank</p>
+        </footer>
+        <script type="module" src="/src/lessons/divider-lab.js"></script>
+    </body>
+</html>

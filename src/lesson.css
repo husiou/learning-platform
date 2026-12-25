@@ -1160,3 +1160,17 @@ body:has(main.lesson) main.lesson {
     stroke: var(--accent);
     stroke-width: 2;
 }
+
+.curve .bar-bg {
+    fill: var(--bg);
+    stroke: var(--border);
+    stroke-width: 1;
+}
+
+.curve .bar-fill {
+    fill: var(--accent);
+}
+
+.curve .bar-fill.muted-fill {
+    fill: var(--muted);
+}
