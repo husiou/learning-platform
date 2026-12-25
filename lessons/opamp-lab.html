@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600&display=swap" rel="stylesheet">
+        <script src="/theme.js"></script>
+        <link rel="stylesheet" href="/src/style.css">
+        <link rel="stylesheet" href="/src/lesson.css">
+        <meta name="description" content="Build inverting and non-inverting amplifiers, and see the gain, the output limit and the bandwidth.">
+        <title>Op-amp lab - TheLearningTank</title>
+    </head>
+
+    <body data-course="hardware">
+        <div class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="/">TheLearningTank</a>
+                <div class="topnav">
+                    <a href="/">Topics</a>
+                    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" hidden>
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"></path></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                </button>
+                </div>
+            </div>
+        </div>
+
+        <header>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Topics</a>
+                <span aria-hidden="true">/</span>
+                <a href="/topics/hardware">Hardware</a>
+                <span aria-hidden="true">/</span>
+                <a href="/courses/intro-electronics/op-amp-circuits">Intro Electronics: Op-amp circuits</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Interactive lesson</span>
+            </nav>
+            <h1>Op-amp lab</h1>
+        </header>
+
+        <main class="lesson" data-lesson="intro-electronics/op-amp-circuits">
+            <section class="brief">
+                <h2>The goal</h2>
+                <p id="goal-prompt">Build an inverting amplifier with a gain of -10.</p>
+                <details class="how">
+                    <summary>How this works</summary>
+                    <p class="steps">An op-amp with negative feedback. <strong>Rg</strong> is fixed at 1 k&Omega;. Use <strong>+</strong> and <strong>&minus;</strong> to pick the <strong>type</strong>, the feedback resistor <strong>Rf</strong> and the <strong>input voltage</strong>. The output stops at &plusmn;10.5 V because of the &plusmn;12 V supplies, and the bandwidth is the part's 1 MHz gain-bandwidth product divided by (1 + Rf / Rg). Press <strong>Check my answer</strong> when the readouts match the goal. Stuck? Ask the coach.</p>
+                </details>
+            </section>
+
+            <section class="editor" aria-labelledby="editor-title">
+                <h2 id="editor-title" class="sr-only">Op-amp lab</h2>
+                <div class="stepper-row">
+                    <p class="bit-name">Type <span id="val-m"></span></p>
+                    <div class="toolbar" role="group" aria-label="Type">
+                        <button type="button" id="m-down" class="tool" aria-label="Previous type"><span>&minus;</span></button>
+                        <button type="button" id="m-up" class="tool" aria-label="Next type"><span>+</span></button>
+                    </div>
+                </div>
+                <div class="stepper-row">
+                    <p class="bit-name">Feedback resistor Rf <span id="val-f"></span></p>
+                    <div class="toolbar" role="group" aria-label="Feedback resistor Rf">
+                        <button type="button" id="f-down" class="tool" aria-label="Previous Rf"><span>&minus;</span></button>
+                        <button type="button" id="f-up" class="tool" aria-label="Next Rf"><span>+</span></button>
+                    </div>
+                </div>
+                <div class="stepper-row">
+                    <p class="bit-name">Input voltage <span id="val-v"></span></p>
+                    <div class="toolbar" role="group" aria-label="Input voltage">
+                        <button type="button" id="v-down" class="tool" aria-label="Previous input voltage"><span>&minus;</span></button>
+                        <button type="button" id="v-up" class="tool" aria-label="Next input voltage"><span>+</span></button>
+                    </div>
+                </div>
+                <svg class="curve" viewBox="0 0 520 110" role="img" aria-label="The output voltage on a scale from minus 12 to plus 12 volts, with the limits at plus and minus 10.5 volts">
+                    <rect x="50" y="30" width="450" height="26" class="bar-bg"></rect>
+                    <rect id="out-bar" x="275" y="30" width="0" height="26" class="bar-fill"></rect>
+                    <path class="axis dashed" d="M91.25 24 V62 M458.75 24 V62"></path>
+                    <path class="axis" d="M275 24 V62"></path>
+                    <text x="91" y="78" text-anchor="middle">-10.5 V</text>
+                    <text x="275" y="78" text-anchor="middle">0</text>
+                    <text x="459" y="78" text-anchor="middle">10.5 V</text>
+                    <text x="50" y="100" text-anchor="start">Output</text>
+                </svg>
+                <dl class="bit-readout">
+                    <div><dt>Gain</dt><dd id="out-gain"></dd></div>
+                    <div><dt>Output</dt><dd id="out-volts"></dd></div>
+                    <div><dt>Bandwidth (1 MHz part)</dt><dd id="out-bw"></dd></div>
+                </dl>
+                <p class="photo-readout" id="goal-count" aria-live="polite"></p>
+
+                <div class="toolbar" role="toolbar" aria-label="Actions">
+                    <button type="button" id="reset-btn" class="tool" title="Back to the starting values">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"></path></svg>
+                        <span>Reset</span>
+                    </button>
+                    <button type="button" id="check-btn" class="check">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                        <span>Check my answer</span>
+                    </button>
+                </div>
+
+                <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+                <section id="coach" aria-label="Coach"></section>
+            </section>
+
+            <noscript>Turn on JavaScript to use this lesson.</noscript>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 TheLearningTank</p>
+        </footer>
+        <script type="module" src="/src/lessons/opamp-lab.js"></script>
+    </body>
+</html>
