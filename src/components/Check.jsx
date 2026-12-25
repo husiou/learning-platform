@@ -111,9 +111,10 @@ export default function Check({ check, lessonKey, number, done, onCorrect }) {
             <div className="check-actions">
                 <button type="submit" className="quiz-check">Check</button>
             </div>
-            <p className={result && result.correct ? "check-feedback is-correct" : "check-feedback"} role="status">
+            <p className={!result || !result.answered ? "check-feedback" : result.correct ? "check-feedback is-correct" : "check-feedback is-wrong"} role="status">
                 {result && (
                     <>
+                        {result.answered && <span className="feedback-mark" aria-hidden="true">{result.correct ? "✓ " : "✗ "}</span>}
                         <strong>{result.answered ? (result.correct ? "Correct. " : "Not quite. ") : ""}</strong>
                         {result.feedback}
                     </>

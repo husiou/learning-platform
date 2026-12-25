@@ -61,8 +61,8 @@ export default function Quiz({ id, title = "Check your understanding", intro, qu
                                 </label>
                             ))}
                             {checked && result.answered && (
-                                <p className={result.correct ? "quiz-feedback is-correct" : "quiz-feedback"}>
-                                    <strong>{result.correct ? "Correct." : "Not quite."}</strong> {q.explanation}
+                                <p className={result.correct ? "quiz-feedback is-correct" : "quiz-feedback is-wrong"}>
+                                    <span className="feedback-mark" aria-hidden="true">{result.correct ? "✓" : "✗"}</span> <strong>{result.correct ? "Correct." : "Not quite."}</strong> {q.explanation}
                                 </p>
                             )}
                         </fieldset>
