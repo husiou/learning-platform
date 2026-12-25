@@ -1640,3 +1640,24 @@ output,
 main:focus {
     outline: none;
 }
+
+/* Touch screens: make the things you press at least 44 px tall, the size fingers need. */
+@media (pointer: coarse) {
+    .theme-toggle {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .tool,
+    .bit,
+    .coach-hint,
+    .quiz-check,
+    .quiz-reset,
+    .start-btn {
+        min-height: 44px;
+    }
+
+    .stepper-row .tool {
+        min-width: 56px;
+    }
+}
