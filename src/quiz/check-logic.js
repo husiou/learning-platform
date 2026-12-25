@@ -17,6 +17,19 @@ export function normalise(text) {
     return String(text).trim().toLowerCase().replace(/\s+/g, "");
 }
 
+// Typed numbers with a decimal point match by value, so "1.0", "1" and "1.00" are the same answer.
+// Whole-number strings are never compared by value, because "0101" and "101" are different bit patterns.
+const DECIMAL = /^-?\d*\.\d+$|^-?\d+\.\d*$/;
+const WHOLE = /^-?\d+$/;
+export function sameAnswer(typed, accepted) {
+    const a = normalise(typed);
+    const b = normalise(accepted);
+    if (a === b) return true;
+    const numeric = (x) => DECIMAL.test(x) || WHOLE.test(x);
+    if ((DECIMAL.test(a) || DECIMAL.test(b)) && numeric(a) && numeric(b)) return Number(a) === Number(b);
+    return false;
+}
+
 // The blank cells of a trace, as { key: "row,col", answer }.
 export function traceBlanks(check) {
     const blanks = [];
@@ -35,7 +48,7 @@ export function gradeCheck(check, response) {
         if (blanks.some((b) => normalise(filled[b.key] ?? "") === "")) {
             return { answered: false, correct: false, feedback: "Fill in every blank first.", wrong: [] };
         }
-        const wrong = blanks.filter((b) => normalise(filled[b.key]) !== normalise(b.answer)).map((b) => b.key);
+        const wrong = blanks.filter((b) => normalise(filled[b.key]) !== normalise(b.answer) && !sameAnswer(filled[b.key], b.answer)).map((b) => b.key);
         if (wrong.length === 0) {
             return { answered: true, correct: true, feedback: check.explanation, wrong };
         }
@@ -64,7 +77,7 @@ export function gradeCheck(check, response) {
     if (typed === "") {
         return { answered: false, correct: false, feedback: "Type an answer first." };
     }
-    const correct = check.answers.some((answer) => normalise(answer) === typed);
+    const correct = check.answers.some((answer) => sameAnswer(typed, answer));
     return {
         answered: true,
         correct,
