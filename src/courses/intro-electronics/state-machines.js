@@ -34,8 +34,8 @@ export const stateMachines = {
                     question: "What is a state?",
                     choices: [
                         "A complete summary of what the machine has to remember about the past",
-                        "An input",
-                        "A copy of every input it has ever seen"
+                        "An input signal that arrives from outside",
+                        "A full recording of every input it has ever seen, in order"
                     ],
                     answer: 0,
                     feedback: [
@@ -160,8 +160,8 @@ export const stateMachines = {
                     question: "Why does a state machine need a reset?",
                     choices: [
                         "So it starts in a known state; otherwise the flip-flops power up with unknown values",
-                        "To make it run faster",
-                        "To count the number of states"
+                        "To make the circuit run faster by clearing old values",
+                        "To count how many states the machine has visited"
                     ],
                     answer: 0,
                     feedback: [
@@ -183,8 +183,8 @@ export const stateMachines = {
                     question: "A machine with 3 states uses 2 flip-flops. What should the design say about the fourth, unused code?",
                     choices: [
                         "Where the machine goes if it ever lands there, usually back to the start state",
-                        "Nothing: it can never happen",
-                        "That the machine needs a third flip-flop"
+                        "Nothing: that code can never happen, so it needs no rule",
+                        "That the machine needs a third flip-flop to cover it"
                     ],
                     answer: 0,
                     feedback: [
@@ -237,8 +237,8 @@ export const stateMachines = {
             question: "What does a finite-state machine do at each clock edge?",
             choices: [
                 "Moves to a next state decided by the current state and the inputs",
-                "Resets itself",
-                "Counts the inputs it has received"
+                "Resets itself back to the start state",
+                "Counts how many inputs it has received so far"
             ],
             answer: 0,
             explanation: "Current state plus inputs decide the next state, which may be the same as the current one."
@@ -277,8 +277,8 @@ export const stateMachines = {
             question: "Why is a table useful for catching missing self-loops?",
             choices: [
                 "It has a row for every state and input, so a gap is visible",
-                "It runs faster than a diagram",
-                "It shows the outputs only"
+                "It runs faster than a diagram does in the simulator",
+                "It shows the outputs only, and leaves out the transitions"
             ],
             answer: 0,
             explanation: "A table forces you to fill in every case. A diagram lets you skip an arrow without noticing."
@@ -293,8 +293,8 @@ export const stateMachines = {
             question: "Why define what a machine does in an unused state code?",
             choices: [
                 "A glitch could put it there, and it should recover instead of being stuck",
-                "To use up all the flip-flop codes",
-                "To make the output faster"
+                "To use up all the codes the flip-flops can hold",
+                "To make the output change faster after each edge"
             ],
             answer: 0,
             explanation: "A defined recovery path, usually to the start state, keeps the design safe."
