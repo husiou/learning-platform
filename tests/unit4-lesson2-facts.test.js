@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pointersAndArrays as lesson } from "../src/courses/intro-electronics/pointers-and-arrays.js";
+import { pointersAndArrays as lesson } from "../src/courses/intro-electronics/lessons/pointers-and-arrays.js";
 import { CHAR, DOUBLE, INT, addressOf, layout } from "../src/sim/cptr.js";
 
 const blocks = lesson.sections.flatMap((s) => s.blocks);

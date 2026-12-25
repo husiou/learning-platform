@@ -1,5 +1,7 @@
 // Unit 4, step 2 of Intro Electronics: pointers, arrays and struct layout. Concepts and worked numbers only.
 export const pointersAndArrays = {
+    unit: 4,
+    order: 2,
     slug: "pointers-and-arrays",
     title: "Pointers, arrays and structs",
     summary: "What a pointer holds, how adding to a pointer moves it, how arrays are laid out, and why structs have padding.",
