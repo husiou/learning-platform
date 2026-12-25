@@ -104,6 +104,7 @@ export const verilogRtlBasics = {
                     type: "code",
                     text: "module decade (input clk, rst, en, output reg [3:0] count);\n    always @(posedge clk) begin\n        if (rst)           count <= 4'd0;\n        else if (en)       count <= (count == 4'd9) ? 4'd0 : count + 4'd1;\n    end\nendmodule"
                 },
+                "Two new pieces of notation here. [3:0] means a bundle of 4 wires, numbered 3 down to 0, so count is a 4-bit number. A number written 4'd9 is a constant with its width in front: 4 bits wide, written in decimal (d), with value 9. Writing 4'd0 instead of a plain 0 keeps every value the same width as count. Also note that == tests whether two values are equal, while a single = is an assignment.",
                 {
                     type: "trace", id: "decade-trace", finish: { step: 1, of: 1 },
                     question: "The counter starts at 0. Give the count after each clock edge. The first row is done.",
