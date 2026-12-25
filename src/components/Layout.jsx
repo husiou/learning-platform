@@ -13,6 +13,7 @@ export default function Layout() {
 
     return (
         <>
+            <a className="skip-link" href="#main">Skip to content</a>
             <div className="topbar">
                 <div className="topbar-inner">
                     <Link className="brand" to="/">TheLearningTank</Link>
@@ -22,7 +23,7 @@ export default function Layout() {
                     </div>
                 </div>
             </div>
-            <main>
+            <main id="main" tabIndex={-1}>
                 <Outlet />
             </main>
             <footer>
