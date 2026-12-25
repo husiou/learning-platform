@@ -1,6 +1,8 @@
 // Unit 5, step 1 of Intro Electronics: DC basics. Concepts and worked numbers only; the learner's own
 // networks, hand analysis and report are for the unit project.
 export const voltageCurrentAndResistance = {
+    unit: 5,
+    order: 1,
     slug: "voltage-current-and-resistance",
     title: "Voltage, current and resistance",
     summary: "Ohm's law, power, resistors in series and parallel, and the voltage divider, with every number worked out.",

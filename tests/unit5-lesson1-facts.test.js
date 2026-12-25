@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { voltageCurrentAndResistance as lesson } from "../src/courses/intro-electronics/voltage-current-and-resistance.js";
+import { voltageCurrentAndResistance as lesson } from "../src/courses/intro-electronics/lessons/voltage-current-and-resistance.js";
 import { current, divider, ledResistor, parallel, power, round, series } from "../src/sim/dc.js";
 
 const blocks = lesson.sections.flatMap((s) => s.blocks);
