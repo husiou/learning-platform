@@ -79,3 +79,20 @@ describe("traces", () => {
         expect(findCheckProblems([{ ...trace, rowLabels: ["a"] }])[0]).toMatch(/row label/);
     });
 });
+
+describe("decimal answers", () => {
+    const fill = { id: "f", type: "fill", question: "q", answers: ["20"], hint: "h", explanation: "e" };
+    it("accepts the same number written with a decimal point", async () => {
+        const { gradeCheck } = await import("../src/quiz/check-logic.js");
+        for (const typed of ["20", "20.0", "20.00", " 20. "]) expect(gradeCheck(fill, typed).correct, typed).toBe(true);
+        expect(gradeCheck(fill, "20.5").correct).toBe(false);
+    });
+    it("never treats different bit patterns as the same number", async () => {
+        const { gradeCheck } = await import("../src/quiz/check-logic.js");
+        const bits = { ...fill, answers: ["0101"] };
+        expect(gradeCheck(bits, "101").correct).toBe(false);
+        expect(gradeCheck(bits, "0101").correct).toBe(true);
+        const trace = { id: "t", type: "trace", question: "q", columns: ["a"], rows: [[{ answer: "3.0" }]], hint: "h", explanation: "e" };
+        expect(gradeCheck(trace, { "0,0": "3" }).correct).toBe(true);
+    });
+});
