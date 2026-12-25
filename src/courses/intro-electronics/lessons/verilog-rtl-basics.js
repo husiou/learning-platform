@@ -36,7 +36,7 @@ export const verilogRtlBasics = {
                 {
                     type: "choice", id: "comb-vs-seq",
                     question: "In the code above, which module remembers a value between clock edges?",
-                    choices: ["chain, because its outputs are registers", "mux2, because it uses assign", "Both of them"],
+                    choices: ["chain, because its outputs are registers", "mux2, because it uses assign", "Both of them remember a value"],
                     answer: 0,
                     feedback: [
                         "",
@@ -168,7 +168,7 @@ export const verilogRtlBasics = {
                     question: "A combinational always @(*) block has an if with no else, so for some inputs the output is never assigned. What does the synthesis tool build?",
                     choices: [
                         "A latch, which holds the old value: usually an accident",
-                        "A plain wire",
+                        "A plain wire, with no memory at all",
                         "Nothing, it removes the block"
                     ],
                     answer: 0,
