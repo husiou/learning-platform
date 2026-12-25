@@ -14,7 +14,7 @@ export const toggleBit = (x, i) => xor(x, 1 << i);
 export const testBit = (x, i) => (x >>> i) & 1;
 
 // Take `width` bits starting at bit `low`: shift down, then mask.
-export const field = (x, low, width) => (x >>> low) & mask(width);
+export const field = (x, low, width) => ((x >>> low) & mask(width)) >>> 0;
 
 export const binary = (x, bits) => x.toString(2).padStart(bits, "0");
 
