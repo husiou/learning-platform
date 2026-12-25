@@ -166,7 +166,7 @@ export const scopingAProject = {
     quiz: [
         {
             question: "What makes an acceptance criterion measurable?",
-            choices: ["A number, a range and a way to check it", "It sounds ambitious", "It is short"],
+            choices: ["A number, a range and a way to check it", "It sounds ambitious and impressive to a reader", "It is short and easy to remember"],
             answer: 0,
             explanation: "It must be able to pass or fail."
         },
@@ -196,7 +196,7 @@ export const scopingAProject = {
         },
         {
             question: "Why check the requirement at 40 km/h and not only at 5 km/h?",
-            choices: ["That is where the error is largest", "It is the middle of the range", "It is easier"],
+            choices: ["That is where the error is largest", "It is the middle of the range", "It is easier to set up and to measure"],
             answer: 0,
             explanation: "Check the worst case."
         },
