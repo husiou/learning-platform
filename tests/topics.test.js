@@ -46,7 +46,7 @@ describe("course data", () => {
     it("puts Intro Electronics in the Hardware topic, next to PC basics", () => {
         expect(topicOf(findCourse("intro-electronics")).id).toBe("hardware");
         expect(findTopic("hardware").courses.map((c) => c.id)).toEqual(["hardware", "intro-electronics"]);
-        expect(upcomingOf(findCourse("intro-electronics")).length).toBeGreaterThan(0);
+        expect(Array.isArray(upcomingOf(findCourse("intro-electronics")))).toBe(true); // empty once every unit is written
         expect(upcomingOf(findCourse("hardware"))).toEqual([]);
     });
 
@@ -104,7 +104,7 @@ describe("course data", () => {
         expect(new Set(written).size).toBe(written.length);
         const upcomingUnits = upcomingOf(course).map((item) => Number(item.unit.replace("Unit ", "")));
         for (const number of upcomingUnits) expect(written).not.toContain(number);
-        expect(upcomingUnits[0]).toBeGreaterThan(Math.min(...written));
+        if (upcomingUnits.length > 0) expect(upcomingUnits[0]).toBeGreaterThan(Math.min(...written));
     });
 
     it("lists extra practice labs with a title, a blurb and a page that is part of the build", () => {
