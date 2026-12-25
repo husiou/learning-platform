@@ -213,7 +213,7 @@ export const machineStateAndTheIsa = {
         },
         {
             question: "What does BNEZ r1, 2 do when r1 is 0?",
-            choices: ["The PC moves to the next instruction", "The PC jumps to instruction 2", "The program halts"],
+            choices: ["The PC moves to the next instruction", "The PC jumps to instruction 2", "The program halts at that instruction"],
             answer: 0,
             explanation: "A branch is taken only when the register is not zero."
         },
