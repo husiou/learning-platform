@@ -1,6 +1,8 @@
 // Unit 5, step 3 of Intro Electronics: first-order transients. Concepts and worked numbers only; the learner's
 // own RC/RL calculations and simulations are for the unit project.
 export const rcAndRlTransients = {
+    unit: 5,
+    order: 3,
     slug: "rc-and-rl-transients",
     title: "RC and RL transients",
     summary: "How capacitors and inductors respond over time: the time constant, the charging curve, and initial and final values.",

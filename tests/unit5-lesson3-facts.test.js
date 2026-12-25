@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rcAndRlTransients as lesson } from "../src/courses/intro-electronics/rc-and-rl-transients.js";
+import { rcAndRlTransients as lesson } from "../src/courses/intro-electronics/lessons/rc-and-rl-transients.js";
 import { fractionDone, response, round, tauRC, tauRL, timeToFraction } from "../src/sim/rc.js";
 
 const blocks = lesson.sections.flatMap((s) => s.blocks);
