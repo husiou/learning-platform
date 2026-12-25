@@ -32,6 +32,7 @@ export const testbenchesAndVerification = {
                     type: "code",
                     text: "module tb;\n    reg clk = 0, rst = 1, en = 0;\n    wire [3:0] count;\n    satcount dut (.clk(clk), .rst(rst), .en(en), .count(count));\n\n    always #5 clk = ~clk;          // half period 5 ns, so a 10 ns period (100 MHz)\n\n    initial begin\n        #12 rst = 0; en = 1;       // release reset away from a clock edge\n        #170;                      // 17 enabled edges\n        if (count !== 4'd15) $display(\"FAIL: expected 15, got %d\", count);\n        else                 $display(\"PASS\");\n        $finish;\n    end\nendmodule"
                 },
+                "Reading the testbench. reg and wire declare signals: a reg is one you drive from inside the testbench, and a wire is one the design drives. The line starting satcount dut connects the design under test, and .clk(clk) means \"the design's pin called clk is joined to my signal called clk\". #5 means wait 5 time units (here nanoseconds). always #5 clk = ~clk; flips the clock every 5 ns, forever. An initial block runs once from time zero, and its #12 and #170 lines are waits. $display prints a message, $finish ends the simulation, and !== compares two values and counts an unknown (x) as a mismatch, which a plain != would not.",
                 {
                     type: "fill", id: "clock-mhz",
                     question: "The testbench toggles the clock every 5 ns. What is the clock frequency in MHz? (A number.)",
