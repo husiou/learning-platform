@@ -37,6 +37,20 @@ export function createProgress(storage) {
             data[lessonKey] = { ...entry, checks: { ...entry.checks, [checkId]: true } };
             write(data);
         },
+        // Remember that a quiz question was answered wrongly (or, once it is right, forget it).
+        // Review puts missed questions first, so they come back until they are answered correctly.
+        setMissed(lessonKey, question, missed) {
+            const data = read();
+            const entry = data[lessonKey] || {};
+            const all = { ...entry.missed };
+            if (missed) all[question] = true;
+            else delete all[question];
+            data[lessonKey] = { ...entry, missed: all };
+            write(data);
+        },
+        missedQuestions(lessonKey) {
+            return Object.keys((read()[lessonKey] || {}).missed || {});
+        },
         checksDone(lessonKey) {
             return Object.keys((read()[lessonKey] || {}).checks || {});
         },
