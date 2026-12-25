@@ -16,8 +16,8 @@ export const debuggingAndTheCallStack = {
                     question: "Before we explain it: function A calls function B, and when B finishes the program carries on in A, exactly where it left off. How does the processor remember where to go back to?",
                     choices: [
                         "It saves the return address somewhere when the call is made",
-                        "It guesses from the instruction before",
-                        "It starts function A again from the top"
+                        "It guesses from the instruction just before the call",
+                        "It starts function A again from the very top"
                     ],
                     answer: 0,
                     feedback: [
@@ -86,8 +86,8 @@ export const debuggingAndTheCallStack = {
                     question: "A recursive function has no stopping case and calls itself forever. What happens?",
                     choices: [
                         "The stack fills up and the program crashes with a stack overflow",
-                        "It runs forever using no memory",
-                        "The compiler fixes it"
+                        "It runs forever, using no extra memory",
+                        "The compiler detects it and fixes it"
                     ],
                     answer: 0,
                     feedback: [
@@ -160,7 +160,7 @@ export const debuggingAndTheCallStack = {
     quiz: [
         {
             question: "What does a stack frame hold?",
-            choices: ["Arguments, locals and the return address", "The whole program", "Only global variables"],
+            choices: ["Arguments, locals and the return address", "A copy of the whole program", "Only the global variables"],
             answer: 0,
             explanation: "A frame has what one call needs."
         },
@@ -184,7 +184,7 @@ export const debuggingAndTheCallStack = {
         },
         {
             question: "What causes a stack overflow?",
-            choices: ["Too many nested calls, such as recursion without a stopping case", "Too many global variables", "A very fast processor"],
+            choices: ["Too many nested calls, such as recursion without a stopping case", "Too many global variables declared", "A processor that runs too fast"],
             answer: 0,
             explanation: "The frames fill the fixed-size stack."
         },
