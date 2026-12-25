@@ -13,6 +13,7 @@ import { latchesAndFlipFlops } from "./intro-electronics/latches-and-flip-flops.
 import { registersAndCounters } from "./intro-electronics/registers-and-counters.js";
 import { stateMachines } from "./intro-electronics/state-machines.js";
 import { timingAndAsynchronousInputs } from "./intro-electronics/timing-and-asynchronous-inputs.js";
+import { debuggingAndTheCallStack } from "./intro-electronics/debugging-and-the-call-stack.js";
 import { machineStateAndTheIsa } from "./intro-electronics/machine-state-and-the-isa.js";
 import { memoryAndLocality } from "./intro-electronics/memory-and-locality.js";
 import { riscVAssemblyBasics } from "./intro-electronics/risc-v-assembly-basics.js";
@@ -25,7 +26,8 @@ export const introElectronics = {
     units: [
         { title: "Bits, numbers and logic", summary: "How information is represented, and how logic gates and blocks build up to an ALU.", lessons: ["bits-binary-and-hex", "signed-numbers-and-overflow", "boolean-logic", "combinational-building-blocks", "from-blocks-to-an-alu"] },
         { title: "Sequential logic", summary: "Circuits that remember: latches, flip-flops, registers, counters, state machines and timing.", lessons: ["latches-and-flip-flops", "registers-and-counters", "state-machines", "timing-and-asynchronous-inputs"] },
-        { title: "Computer architecture", summary: "What a processor remembers, the instruction set, the datapath and memory.", lessons: ["machine-state-and-the-isa", "risc-v-assembly-basics", "datapath-and-control", "memory-and-locality"] }
+        { title: "Computer architecture", summary: "What a processor remembers, the instruction set, the datapath and memory.", lessons: ["machine-state-and-the-isa", "risc-v-assembly-basics", "datapath-and-control", "memory-and-locality"] },
+        { title: "Systems programming", summary: "The C memory model, bit operations, and debugging.", lessons: ["debugging-and-the-call-stack"] }
     ],
     subtopics: [
         bitsBinaryAndHex,
@@ -40,10 +42,10 @@ export const introElectronics = {
         machineStateAndTheIsa,
         riscVAssemblyBasics,
         datapathAndControl,
-        memoryAndLocality
+        memoryAndLocality,
+        debuggingAndTheCallStack
     ],
     upcoming: [
-        { title: "Systems programming", summary: "The C memory model, bit operations, caches and debugging.", unit: "Unit 4" },
         { title: "Circuit analysis", summary: "KCL and KVL, nodal analysis, AC behavior, transients and RLC circuits.", unit: "Unit 5" },
         { title: "Electronics", summary: "Diodes, transistors, MOSFETs and op-amps.", unit: "Unit 6" },
         { title: "Embedded systems and Verilog", summary: "Microcontroller peripherals, protocols, RTL and testbenches.", unit: "Unit 7" },
