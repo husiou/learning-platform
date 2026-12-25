@@ -198,7 +198,7 @@ export const gpus = {
     quiz: [
         {
             question: "What does a GPU do best?",
-            choices: ["Many small, similar jobs at the same time", "One long chain of dependent steps", "Storing files"],
+            choices: ["Many small, similar jobs at the same time", "One long chain of dependent steps", "Storing files on the drive for later use"],
             answer: 0,
             explanation: "A GPU spreads the same kind of work across thousands of simple cores."
         },
@@ -228,7 +228,7 @@ export const gpus = {
         },
         {
             question: "For a single item, which is faster in the example?",
-            choices: ["The CPU, 1 ms against 4 ms", "The GPU, 4 ms against 1 ms", "They tie"],
+            choices: ["The CPU, 1 ms against 4 ms", "The GPU, 4 ms against 1 ms", "They tie, so neither is faster"],
             answer: 0,
             explanation: "Only one GPU worker can be used, and it is slower than a CPU core."
         },
