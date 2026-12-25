@@ -16,7 +16,7 @@ export const transistorSwitches = {
                     question: "Before we explain it: a logic pin can supply only a few milliamps, but a lamp needs 100 mA at 12 V. What do you think lets a tiny signal turn the lamp on and off?",
                     choices: [
                         "A transistor, where a small current into one terminal controls a larger current through two others",
-                        "A bigger resistor",
+                        "A bigger resistor between the pin and the lamp",
                         "A diode in series with the pin"
                     ],
                     answer: 0,
@@ -257,7 +257,7 @@ export const transistorSwitches = {
         },
         {
             question: "What does a flyback diode protect against?",
-            choices: ["The voltage spike when an inductive load is switched off", "Too much base current", "A reversed supply"],
+            choices: ["The voltage spike when an inductive load is switched off", "Too much base current", "A supply connected the wrong way round"],
             answer: 0,
             explanation: "It gives the coil's current a path at turn-off."
         }
