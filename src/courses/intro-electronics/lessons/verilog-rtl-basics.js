@@ -145,6 +145,7 @@ export const verilogRtlBasics = {
                     type: "code",
                     text: "module rise (input clk, d, output pulse);\n    reg prev;\n    always @(posedge clk) prev <= d;\n    assign pulse = d & ~prev;\nendmodule"
                 },
+                "In the last line, & is AND and ~ is NOT, the same gates as in Unit 1. So pulse is 1 only when d is 1 now and prev, the value one clock earlier, was 0: exactly a rise. The line reg prev; declares a one-bit register that the always block fills in.",
                 {
                     type: "trace", id: "edge-trace",
                     question: "The input d over seven clock cycles, with prev starting at 0. Give pulse in each cycle (the value just before each clock edge).",
