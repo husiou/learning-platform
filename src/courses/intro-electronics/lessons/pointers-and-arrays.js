@@ -192,7 +192,7 @@ export const pointersAndArrays = {
         },
         {
             question: "What does *p do?",
-            choices: ["Follows the pointer to the object it points at", "Gives the address of p", "Multiplies p"],
+            choices: ["Follows the pointer to the object it points at", "Gives the address of p", "Multiplies p by the value it holds"],
             answer: 0,
             explanation: "It dereferences the pointer."
         },
