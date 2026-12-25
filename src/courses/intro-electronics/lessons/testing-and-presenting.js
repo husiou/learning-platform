@@ -77,7 +77,7 @@ export const testingAndPresenting = {
                     question: "Why is a table of true value, measured value and error better evidence than 'it worked'?",
                     choices: [
                         "Anyone can check the numbers against the criterion and repeat the tests",
-                        "It is longer",
+                        "It is longer, so it looks like more work",
                         "It hides the failures"
                     ],
                     answer: 0,
@@ -142,7 +142,7 @@ export const testingAndPresenting = {
                     choices: [
                         "8 of 9 tests pass. The sensor-unplugged test fails (display freezes); fix planned as the next step.",
                         "The project works perfectly.",
-                        "The project failed."
+                        "The project failed its testing overall."
                     ],
                     answer: 0,
                     feedback: [
@@ -192,7 +192,7 @@ export const testingAndPresenting = {
     quiz: [
         {
             question: "Which test is a boundary test?",
-            choices: ["Running at exactly the lowest allowed speed", "Running at a typical speed", "Switching on"],
+            choices: ["Running at exactly the lowest allowed speed", "Running at a typical speed", "Switching the device on from cold"],
             answer: 0,
             explanation: "Edges of the stated range."
         },
@@ -234,7 +234,7 @@ export const testingAndPresenting = {
         },
         {
             question: "A failure test fails. What should you do?",
-            choices: ["Report it, with the cause and a plan", "Leave it out", "Mark it as passed"],
+            choices: ["Report it, with the cause and a plan", "Leave it out, since it was only a failure test", "Mark it as passed"],
             answer: 0,
             explanation: "Honest evidence is the goal."
         },

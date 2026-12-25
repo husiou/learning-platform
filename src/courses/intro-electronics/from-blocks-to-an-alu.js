@@ -211,7 +211,7 @@ export const fromBlocksToAnAlu = {
                     choices: [
                         "Change the expected value to 0111 so the test passes",
                         "Work out which one is wrong: your prediction, the specification or the circuit",
-                        "Delete the test"
+                        "Delete the test, since it disagrees with the circuit"
                     ],
                     answer: 1,
                     feedback: [

@@ -152,7 +152,7 @@ export const riscVAssemblyBasics = {
                     choices: [
                         "When x5 and x6 hold different values",
                         "When x5 and x6 hold the same value",
-                        "Always"
+                        "Always, whatever the two registers hold"
                     ],
                     answer: 0,
                     feedback: [

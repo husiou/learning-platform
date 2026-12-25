@@ -325,7 +325,7 @@ export const signedNumbersAndOverflow = {
             choices: [
                 "Only when they have the same sign",
                 "Only when they have different signs",
-                "Any time"
+                "Any time, whatever the signs of the two numbers"
             ],
             answer: 0,
             explanation: "With different signs, the true answer lies between the two operands, so it always fits."

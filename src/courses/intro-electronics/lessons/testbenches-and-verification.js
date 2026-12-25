@@ -134,7 +134,7 @@ export const testbenchesAndVerification = {
                     question: "All your testbenches pass in simulation, and you have no board. What is the honest way to report it?",
                     choices: [
                         "Verified in simulation against these requirements; not tested on hardware",
-                        "Fully verified",
+                        "Fully verified and ready to build",
                         "Works on real hardware"
                     ],
                     answer: 0,
@@ -226,7 +226,7 @@ export const testbenchesAndVerification = {
         },
         {
             question: "A simulation passes. What should you report?",
-            choices: ["Verified in simulation only, with the tests you ran", "Hardware verified", "Always correct"],
+            choices: ["Verified in simulation only, with the tests you ran", "Hardware verified, since the simulation passed", "Always correct, for any input"],
             answer: 0,
             explanation: "State the evidence and its limits."
         }

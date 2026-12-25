@@ -14,8 +14,8 @@ export const datapathAndControl = {
                     question: "Before we explain it: for add x6, x5, x4, which part of the processor supplies the two numbers that are added?",
                     choices: [
                         "The register file, which holds x5 and x4",
-                        "The program counter",
-                        "The instruction memory"
+                        "The program counter, which holds the next address",
+                        "The instruction memory, which holds the program"
                     ],
                     answer: 0,
                     feedback: [
@@ -103,7 +103,7 @@ export const datapathAndControl = {
                     choices: [
                         "Data memory, selected by MemToReg = 1",
                         "The ALU, selected by MemToReg = 0",
-                        "The instruction itself"
+                        "The instruction itself, copied straight across"
                     ],
                     answer: 0,
                     feedback: [
@@ -203,7 +203,7 @@ export const datapathAndControl = {
         },
         {
             question: "What does the ALUSrc signal choose?",
-            choices: ["Whether the ALU's second input is a register or a constant", "Which register to write", "The clock speed"],
+            choices: ["Whether the ALU's second input is a register or a constant", "Which register to write", "The clock speed for the instruction"],
             answer: 0,
             explanation: "0 means a register and 1 means the constant in the instruction."
         },

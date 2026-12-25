@@ -160,7 +160,7 @@ export const debuggingAndTheCallStack = {
     quiz: [
         {
             question: "What does a stack frame hold?",
-            choices: ["Arguments, locals and the return address", "The whole program", "Only global variables"],
+            choices: ["Arguments, locals and the return address", "A copy of the whole program", "Only the global variables"],
             answer: 0,
             explanation: "A frame has what one call needs."
         },
