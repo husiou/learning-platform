@@ -124,7 +124,7 @@ export const timingAndAsynchronousInputs = {
                     type: "code",
                     text: "hold is met when   t_clk-to-q(min) + t_logic(min)  >=  t_hold"
                 },
-                "Notice that a faster clock does not fix a hold violation, since the problem exists at every clock speed. Setup problems are cured by slowing the clock. Hold problems are not, which is why they are feared in real chips: they have to be fixed in the design, for example by adding delay on the fast path.",
+                "Notice that a slower clock does not fix a hold violation, since the problem exists at every clock speed. Setup problems are cured by slowing the clock. Hold problems are not, which is why they are feared in real chips: they have to be fixed in the design, for example by adding delay on the fast path.",
                 {
                     type: "choice", id: "hold-fix",
                     question: "A design fails its hold check. Does lowering the clock frequency fix it?",
@@ -178,7 +178,7 @@ export const timingAndAsynchronousInputs = {
                     question: "How many flip-flops are in the standard simple synchronizer?",
                     answers: ["2", "two"],
                     hint: "The first can go metastable. A second samples it a full period later.",
-                    explanation: "Two flip-flops in a row. The first absorbs the risk and the second passes on a settled value."
+                    explanation: "Two flip-flops in a row. The first absorbs the risk and the second almost always passes on a settled value."
                 },
                 {
                     type: "choice", id: "sim-not-proof",

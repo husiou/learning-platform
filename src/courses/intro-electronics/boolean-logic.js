@@ -199,7 +199,7 @@ export const booleanLogic = {
                 },
                 "Algebra works, but it is easy to miss a simplification. A Karnaugh map (K-map) is a grid that makes the pattern visible. Each cell is one row of the truth table. The rows and columns are ordered so that neighboring cells differ in exactly one input, using the order 00, 01, 11, 10 (not counting order). The grid also wraps around: the left and right edges are neighbors.",
                 { type: "figure", diagram: "kmap", caption: "A K-map for a function of A, B and C that is 1 whenever C is 1. The four cells with C = 1 form one rectangle, so the function simplifies to C." },
-                "To simplify, circle rectangular groups of 1s. The group sizes must be powers of two: 1, 2, 4 or 8. Make each group as large as you can, and cover every 1. Each group becomes one term. Inputs that change inside the group drop out, and inputs that stay constant stay in the term. The fewer and the larger the groups, the simpler the circuit.",
+                "To simplify, circle rectangular groups of 1s. The group sizes must be powers of two: 1, 2, 4 or 8. Make each group as large as you can, and cover every 1. Groups may overlap, so a cell can belong to two groups. Each group becomes one term. Inputs that change inside the group drop out, and inputs that stay constant stay in the term. The fewer and the larger the groups, the simpler the circuit.",
                 {
                     type: "example", title: "Worked example: F is 1 for the rows 3 and 7",
                     steps: [
@@ -222,7 +222,7 @@ export const booleanLogic = {
                     choices: ["A group of 3 cells in a row", "A group of 4 cells in a 2 x 2 square", "A group of 5 cells"],
                     answer: 1,
                     feedback: [
-                        "Group sizes must be powers of two. A group of 3 cannot become a single term. Use a group of 2 and a group of 1 instead, or make a group of 2 with an overlap.",
+                        "Group sizes must be powers of two. A group of 3 cannot become a single term. Three 1s in a row need two groups of 2 that share the middle cell.",
                         "",
                         "Group sizes must be powers of two: 1, 2, 4 or 8. Five is not."
                     ],

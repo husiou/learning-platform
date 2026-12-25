@@ -40,7 +40,7 @@ export const memoryAndLocality = {
             blocks: [
                 "A cache is tiny compared to memory, yet it works well, because programs are predictable. They have locality. Temporal locality means that data used just now is likely to be used again soon: think of a loop counter. Spatial locality means that data near something just used is likely to be used next: think of walking along an array.",
                 "A cache uses both. It keeps what was used recently, and when it fetches a word it brings in the neighbouring words too, as one cache line. In our small example a line holds 4 words.",
-                { type: "figure", diagram: "cache-lines", caption: "Memory is cut into blocks of 4 words, and each block can live in only one cache line. Blocks 0 and 4 compete for line 0." },
+                { type: "figure", diagram: "cache-lines", caption: "Memory is cut into blocks of 4 words, and in our simple cache (called direct-mapped) each block can live in only one cache line. Blocks 0 and 4 compete for line 0." },
                 {
                     type: "choice", id: "locality-kind",
                     question: "A program adds up the numbers in an array, one after another. Which kind of locality does a cache exploit most?",
@@ -164,7 +164,7 @@ export const memoryAndLocality = {
     recap: [
         "Memory is hundreds of times slower than a processor. A small, fast cache keeps recently used data close, so most accesses are quick hits.",
         "Locality makes this work: temporal (used again soon) and spatial (nearby data used next). A cache line brings in neighbouring words together.",
-        "A block can go in only one line. Accesses that keep mapping to the same line miss every time, even with space free elsewhere.",
+        "In our simple direct-mapped cache a block can go in only one line (many real caches give each block a choice of several lines, which reduces these clashes). Accesses that keep mapping to the same line miss every time, even with space free elsewhere.",
         "Average access time = hit time + miss rate x miss penalty. A small drop in hit rate makes memory several times slower."
     ],
     quiz: [

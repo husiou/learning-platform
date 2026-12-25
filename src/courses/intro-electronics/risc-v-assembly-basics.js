@@ -92,7 +92,7 @@ export const riscVAssemblyBasics = {
             heading: "Loading and storing memory",
             blocks: [
                 "Arithmetic works only on registers. To use a value in memory, a program loads it into a register, works on it, and stores the result back. lw (load word) copies a word from memory into a register. sw (store word) copies a register into memory.",
-                "Both name the address as a base register plus a constant: lw x5, 8(x10) reads the word at the address x10 + 8. Addresses count bytes, and a word is 4 bytes, so word addresses go up by 4: 0, 4, 8, 12, and so on. A word load at an address that is not a multiple of 4 is not allowed.",
+                "Both name the address as a base register plus a constant: lw x5, 8(x10) reads the word at the address x10 + 8. Addresses count bytes, and a word is 4 bytes, so word addresses go up by 4: 0, 4, 8, 12, and so on. Keep word addresses multiples of 4. A word load at any other address may be slow or cause an error on real hardware, and our simulator rejects it.",
                 { type: "figure", diagram: "memory-words", caption: "Memory as words. Addresses count bytes, so the next word is 4 further on. The program below reads the word at 8 and writes a doubled copy to 12." },
                 {
                     type: "code",
@@ -169,7 +169,7 @@ export const riscVAssemblyBasics = {
             blocks: [
                 {
                     type: "note", title: "Counting memory in words instead of bytes",
-                    text: "The next word is 4 bytes along, not 1. lw x5, 4(x10) reads the second word, and lw x5, 1(x10) is not a valid word load."
+                    text: "The next word is 4 bytes along, not 1. lw x5, 4(x10) reads the second word, and if x10 is a multiple of 4, then lw x5, 1(x10) is a misaligned word load, which our simulator rejects."
                 },
                 {
                     type: "note", title: "Writing the destination last",
