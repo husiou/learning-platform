@@ -18,7 +18,7 @@ function PwmDuty() {
                 return (
                     <g key={compare}>
                         <path className="line accent" d={d} style={{ fill: "none", strokeWidth: 2 }} />
-                        <text className="mid mono" x="10" y={y1 + 20} style={{ fontSize: "12px" }}>compare {compare}</text>
+                        <text className="mid mono" x="58" y={y1 + 20} style={{ fontSize: "12px" }}>compare {compare}</text>
                         <text className="muted" x={x0 + w + 12} y={y1 + 14} style={{ fontSize: "12px" }}>{Math.round(d2 * 100)}% high</text>
                         <text className="muted" x={x0 + w + 12} y={y1 + 30} style={{ fontSize: "12px" }}>average {(d2 * 3.3).toFixed(2)} V</text>
                     </g>
