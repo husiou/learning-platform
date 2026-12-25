@@ -7,6 +7,7 @@ export const timersPwmAndAdc = {
     title: "Timers, PWM and ADC",
     summary: "Counting clock ticks to measure time, switching an output fast to dim it, and turning a voltage into a number.",
     minutes: 50,
+    lesson: "/lessons/pwm-lab.html",
     sections: [
         {
             heading: "A timer counts ticks",
