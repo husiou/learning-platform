@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { debuggingAndTheCallStack as lesson } from "../src/courses/intro-electronics/debugging-and-the-call-stack.js";
+import { debuggingAndTheCallStack as lesson } from "../src/courses/intro-electronics/lessons/debugging-and-the-call-stack.js";
 import { callsThatFit, factEvents, maxDepth, stackBytes } from "../src/sim/callstack.js";
 
 const blocks = lesson.sections.flatMap((s) => s.blocks);
