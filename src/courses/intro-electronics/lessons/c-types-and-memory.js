@@ -1,6 +1,8 @@
 // Unit 4, step 1 of Intro Electronics: how C stores numbers and where objects live. Concepts and worked
 // numbers only; the learner's own inspection programs and compiler experiments are for the unit project.
 export const cTypesAndMemory = {
+    unit: 4,
+    order: 1,
     slug: "c-types-and-memory",
     title: "C types and memory",
     summary: "Fixed-width integers that wrap, how bytes sit in memory, and whether an object lives in static data, on the stack or on the heap.",
