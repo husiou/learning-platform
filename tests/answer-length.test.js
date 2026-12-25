@@ -7,19 +7,6 @@ import { lessonChecks } from "../src/lesson-structure.js";
 // and at least 15 characters longer than every wrong one. Some questions need a long answer, so a few are fine.
 const MAX_PER_LESSON = 3;
 
-// Lessons not yet balanced, with how many questions they still have. Lower a number as you fix a lesson, and
-// delete the line once it is at 3 or fewer. A lesson must never get worse than its number.
-const STILL_TO_FIX = {
-    "hardware/cpus": 5,
-    "hardware/gpus": 5,
-    "intro-electronics/diodes-and-datasheets": 4,
-    "intro-electronics/transistor-switches": 6,
-    "intro-electronics/mosfet-switches": 4,
-    "intro-electronics/testbenches-and-verification": 5,
-    "intro-electronics/design-and-build-in-increments": 6,
-    "intro-electronics/testing-and-presenting": 7
-};
-
 const givesAway = (q) => {
     const others = q.choices.filter((_, i) => i !== q.answer).map((c) => c.length);
     const right = q.choices[q.answer].length;
@@ -33,8 +20,7 @@ describe("choice questions do not give the answer away by length", () => {
             const name = `${course.id}/${lesson.slug}`;
             it(name, () => {
                 const flagged = questions.filter(givesAway).map((q) => q.question.slice(0, 60));
-                const allowed = STILL_TO_FIX[name] ?? MAX_PER_LESSON;
-                expect(flagged.length, `longest-answer tells: ${flagged.join(" | ")}`).toBeLessThanOrEqual(allowed);
+                expect(flagged.length, `longest-answer tells: ${flagged.join(" | ")}`).toBeLessThanOrEqual(MAX_PER_LESSON);
             });
         }
     }
