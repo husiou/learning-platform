@@ -71,6 +71,14 @@ export const bitsBinaryAndHex = {
                         "The fifth place from the right is worth 16, not 32. The weights are 1, 2, 4, 8, 16."
                     ],
                     explanation: "Only the fifth place from the right holds a 1, and that place is worth 16."
+                },
+                "Two names you will meet all through the course. The leftmost bit has the biggest weight, so it is the most significant bit (MSB). The rightmost bit has the smallest weight, the 1, so it is the least significant bit (LSB). Engineers number the bits starting from 0 at the right, so bit 0 is the LSB, and bit n has the weight 2 to the power n. In an 8-bit byte the MSB is bit 7, worth 128.",
+                {
+                    type: "fill", id: "bit-numbering",
+                    question: "Bits are numbered from 0 at the right. What is the weight of bit 5?",
+                    answers: ["32"],
+                    hint: "Bit n has the weight 2 to the power n. What is 2 to the power 5?",
+                    explanation: "Bit 5 has the weight 2^5 = 32. The weights for bits 0 to 5 are 1, 2, 4, 8, 16 and 32."
                 }
             ]
         },
