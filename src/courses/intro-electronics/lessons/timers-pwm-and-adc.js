@@ -110,7 +110,7 @@ export const timersPwmAndAdc = {
                         ["3.3", "10", { answer: "1023" }]
                     ],
                     hint: "code = floor(input / 3.3 x 2^bits). The highest code is 2^bits - 1.",
-                    explanation: "1 / 3.3 x 1024 = 310.3, so 310. At 12 bits, 1241.5 rounds down to 1241. A full-scale 3.3 V gives 1024 in theory, but the top code is 1023."
+                    explanation: "1 / 3.3 x 1024 = 310.3, so 310. At 12 bits, 1241.2 rounds down to 1241. A full-scale 3.3 V gives 1024 in theory, but the top code is 1023."
                 },
                 {
                     type: "fill", id: "lsb-10",

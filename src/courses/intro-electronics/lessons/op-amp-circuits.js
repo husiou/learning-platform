@@ -103,7 +103,7 @@ export const opAmpCircuits = {
         {
             heading: "Rails and bandwidth",
             blocks: [
-                "No amplifier can output more than its supply allows. With ±12 V supplies, a typical op-amp output swings to within a volt or two of each rail, say ±10.5 V. Beyond that the output clips. The second limit is speed. An op-amp has a roughly fixed gain-bandwidth product (GBW), so the more gain you ask of it, the less bandwidth you get: bandwidth = GBW / gain. For a 1 MHz GBW part, gain 1 gives 1 MHz, gain 11 gives 90.9 kHz, and gain 100 gives 10 kHz.",
+                "No amplifier can output more than its supply allows. With ±12 V supplies, a typical op-amp output swings to within a volt or two of each rail, say ±10.5 V. Beyond that the output clips. The second limit is speed. An op-amp has a roughly fixed gain-bandwidth product (GBW), so the more gain you ask of it, the less bandwidth you get: bandwidth = GBW / gain, for a non-inverting amplifier. (For an inverting one, divide by 1 + Rf / Rin instead, because the feedback network attenuates the same way. An inverting gain of -10 has the same bandwidth as a non-inverting gain of 11.) For a 1 MHz GBW part, gain 1 gives 1 MHz, gain 11 gives 90.9 kHz, and gain 100 gives 10 kHz.",
                 {
                     type: "trace", id: "clip-trace",
                     question: "Non-inverting amplifier of gain 11 with ±12 V supplies and an output swing of ±10.5 V. Give the output in volts for each input.",
@@ -119,16 +119,16 @@ export const opAmpCircuits = {
                 },
                 {
                     type: "trace", id: "bw-trace",
-                    question: "The op-amp has a gain-bandwidth product of 1 MHz. Find the bandwidth in kHz for each gain, to one decimal place.",
+                    question: "The op-amp has a gain-bandwidth product of 1 MHz. Find the bandwidth in kHz of a non-inverting amplifier for each gain, to one decimal place.",
                     columns: ["Gain", "Bandwidth (kHz)"],
                     rowLabels: ["1", "2", "3"],
                     rows: [
                         ["11", { answer: "90.9" }],
                         ["100", { answer: "10" }],
-                        ["4.7", { answer: "212.8" }]
+                        ["2", { answer: "500" }]
                     ],
                     hint: "1000 kHz divided by the gain.",
-                    explanation: "1000 / 11 = 90.9 kHz. 1000 / 100 = 10 kHz. 1000 / 4.7 = 212.8 kHz."
+                    explanation: "1000 / 11 = 90.9 kHz. 1000 / 100 = 10 kHz. 1000 / 2 = 500 kHz."
                 },
                 {
                     type: "fill", id: "max-input",

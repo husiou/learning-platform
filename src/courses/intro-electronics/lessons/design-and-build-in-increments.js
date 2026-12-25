@@ -92,7 +92,7 @@ export const designAndBuildInIncrements = {
         {
             heading: "Build in increments",
             blocks: [
-                "A minimum working version does the core job in the simplest way. Then each increment adds one thing and is tested before moving on. For the example the order is: a fake pulse generator driving the timer (step 3, which sets the accuracy), then speed arithmetic, then the display, then the real sensor, then debouncing, then low-power sleep. At every stage there is a working program, and when a test fails you know the cause is in the last thing added.",
+                "A minimum working version does the core job in the simplest way. Then each increment adds one thing and is tested before moving on. For the example the order is: a fake pulse generator driving the timer (build step 1, which sets the accuracy), then speed arithmetic, then the display, then the real sensor, then debouncing, then low-power sleep. At every stage there is a working program, and when a test fails the first place to look is the last thing added (though a new step can expose an older bug).",
                 {
                     type: "choice", id: "first-step",
                     question: "The accuracy requirement depends on the timer. What is a good first thing to build and test?",
