@@ -124,7 +124,7 @@ export const timersPwmAndAdc = {
                     question: "A sensor gives 10 mV per degree. With a 3.3 V reference, how does the temperature step per code change from a 10-bit to a 12-bit ADC?",
                     choices: [
                         "From about 0.32 °C to about 0.08 °C per code: four times finer",
-                        "It stays the same",
+                        "It stays the same, since the supply did not change",
                         "It becomes about 1.3 °C per code"
                     ],
                     answer: 0,

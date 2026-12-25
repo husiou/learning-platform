@@ -119,8 +119,8 @@ export const rcAndRlTransients = {
                     question: "A capacitor charged to 5 V discharges through a resistor. After one time constant, what has happened?",
                     choices: [
                         "It has fallen to about 37% of 5 V, which is 1.84 V",
-                        "It has fallen to 0 V",
-                        "It has fallen to 2.5 V"
+                        "It has fallen all the way to 0 V",
+                        "It has fallen to half, which is 2.5 V"
                     ],
                     answer: 0,
                     feedback: [

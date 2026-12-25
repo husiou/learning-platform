@@ -101,8 +101,8 @@ export const kclKvlAndNodalAnalysis = {
                     question: "A divider gives 6.67 V with no load. What happens to the output when a load resistor is connected across R2?",
                     choices: [
                         "It falls, because the load draws extra current through R1",
-                        "It rises, because there are more paths",
-                        "It stays the same"
+                        "It rises, because the load adds another path",
+                        "It stays the same, since the supply did not change"
                     ],
                     answer: 0,
                     feedback: [
@@ -222,7 +222,7 @@ export const kclKvlAndNodalAnalysis = {
         },
         {
             question: "Why does a load lower a divider's output?",
-            choices: ["It lowers the resistance to ground, so R1 drops more", "It raises the supply", "It removes R2"],
+            choices: ["It lowers the resistance to ground, so R1 drops more", "It raises the supply voltage", "It removes R2 from the circuit"],
             answer: 0,
             explanation: "The load is in parallel with R2."
         },

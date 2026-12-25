@@ -179,7 +179,7 @@ export const designAndBuildInIncrements = {
         },
         {
             question: "Which speed gives the shortest battery life?",
-            choices: ["The fastest", "The slowest", "They are the same"],
+            choices: ["The fastest", "The slowest", "They are the same operator written two ways"],
             answer: 0,
             explanation: "More pulses mean more active time."
         },

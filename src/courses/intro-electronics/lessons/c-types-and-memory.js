@@ -91,8 +91,8 @@ export const cTypesAndMemory = {
                     question: "What does it mean that a computer is little-endian?",
                     choices: [
                         "A multi-byte number's least significant byte is stored at the lowest address",
-                        "Its numbers are smaller",
-                        "It stores bits in reverse inside each byte"
+                        "Its numbers are stored smaller than on other machines",
+                        "It stores the bits in reverse order inside each byte"
                     ],
                     answer: 0,
                     feedback: [
@@ -123,8 +123,8 @@ export const cTypesAndMemory = {
                     question: "A function declares a local variable int n = 5, and returns the address of n. What is wrong with using that address afterwards?",
                     choices: [
                         "n lived on the stack and is gone once the function returned",
-                        "Addresses of integers cannot be returned",
-                        "n was freed on the heap"
+                        "Addresses of integer variables cannot be returned at all",
+                        "n was already freed on the heap by the caller"
                     ],
                     answer: 0,
                     feedback: [
@@ -226,7 +226,7 @@ export const cTypesAndMemory = {
         },
         {
             question: "Why is returning the address of a local variable a bug?",
-            choices: ["The variable is gone after the function returns", "Addresses cannot be returned", "It makes the variable bigger"],
+            choices: ["The variable is gone after the function returns", "Addresses cannot be returned from a function", "It makes the variable bigger in memory"],
             answer: 0,
             explanation: "The address then points at space that has been reused."
         }
