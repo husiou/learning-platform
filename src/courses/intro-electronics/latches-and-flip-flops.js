@@ -115,7 +115,7 @@ export const latchesAndFlipFlops = {
                     ],
                     explanation: "While E is 1 the latch is transparent, so Q follows every change of D. It only holds when E falls back to 0."
                 },
-                "That transparency causes trouble. If the output of one latch feeds the input of the next and they are all enabled at once, a new value can race through several of them in one clock pulse. We want a circuit that takes exactly one sample per clock tick, no matter how long the clock stays high.",
+                "That transparency causes trouble. A computer needs a way to make all its parts move in step, and the tool for that is the clock: a signal that swings between 0 and 1 again and again at a steady rate, like a metronome. Each swing is one tick, and parts of the circuit are told to act on the ticks. If the output of one latch feeds the input of the next and they are all enabled by the same clock at once, a new value can race through several of them in one clock pulse (the time the clock stays at 1). We want a circuit that takes exactly one sample per clock tick, no matter how long the clock stays high.",
                 {
                     type: "fill", id: "dlatch-hold",
                     question: "A D latch holds Q = 0. Then E = 0 and D changes to 1. What is Q?",
