@@ -118,6 +118,7 @@ export const acAndResonance = {
             heading: "Filters",
             blocks: [
                 "A resistor and capacitor in series, with the output taken across the capacitor, make a low-pass filter. At low frequency the capacitor's reactance is large, so most of the input appears at the output. At high frequency it is small, so the output falls. The cutoff frequency, fc = 1 / (2πRC), is where the output has dropped to 0.707 of the input (a drop of 3 dB).",
+                "A decibel (dB) is a way of writing a voltage ratio on a logarithmic scale: dB = 20 x log10(Vout / Vin). Every factor of 10 in voltage is 20 dB, so a gain of 10 is +20 dB, a gain of 0.1 is -20 dB, and a gain of 1 is 0 dB. The 0.707 at the cutoff works out to about -3 dB. Decibels are useful because a filter's gain can span many factors of ten, and on this scale each one is a step of equal size.",
                 { type: "figure", diagram: "lowpass-gain", caption: "The gain is near 1 below the cutoff, 0.707 at it, and keeps falling above it." },
                 {
                     type: "trace", id: "filter-trace",
