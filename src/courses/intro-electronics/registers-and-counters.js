@@ -79,7 +79,7 @@ export const registersAndCounters = {
                     hint: "Put the new bit on the left, move the old bits one place right, and drop the right-most bit.",
                     explanation: "Each row is the previous row shifted right with the new bit in front. The right-most bit of the old value is lost each time."
                 },
-                "Shift registers do real jobs. They turn a stream of bits arriving one at a time (serial) into a whole word (parallel), and back again, which is how many communication links work. They delay a signal by a fixed number of clock ticks. And shifting right by one place divides a number by 2: 1101 (13) shifted right is 0110 (6), as the trace above showed.",
+                "Shift registers do real jobs. They turn a stream of bits arriving one at a time (serial) into a whole word (parallel), and back again, which is how many communication links work. They delay a signal by a fixed number of clock ticks. And shifting right by one place divides an unsigned number by 2, dropping any fraction, as long as a 0 enters on the left: 1101 (13) shifted right is 0110 (6), because 13 / 2 is 6.5 with the .5 dropped.",
                 {
                     type: "fill", id: "shift-delay",
                     question: "A signal passes through a chain of 5 flip-flops on one clock. How many clock ticks is the output delayed compared with the input?",
@@ -230,7 +230,7 @@ export const registersAndCounters = {
     ],
     recap: [
         "A register is flip-flops sharing a clock, so a multi-bit value loads at once. Enable decides whether it loads, and reset (normally with priority) clears it.",
-        "A shift register passes each bit to its neighbor on every edge. It converts serial to parallel, delays signals, and shifting right divides by 2.",
+        "A shift register passes each bit to its neighbor on every edge. It converts serial to parallel, delays signals, and shifting an unsigned number right divides it by 2, dropping any fraction.",
         "An n-bit counter has 2^n states, counts up by one per edge and rolls over from 2^n - 1 to 0. Each higher bit toggles at half the frequency of the one below.",
         "Read a timing diagram edge by edge: inputs just before the edge plus the old state decide the new state.",
         "A counter specification must state reset polarity and type, enable behavior, direction and what happens at the end of the range."

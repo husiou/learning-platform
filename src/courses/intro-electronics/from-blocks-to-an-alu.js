@@ -120,7 +120,7 @@ export const fromBlocksToAnAlu = {
                     feedback: [
                         "",
                         "The full sum 10000 also has a carry-out, so C is set as well. On a subtraction, C = 1 means no borrow.",
-                        "The result is 0000, whose top bit is 0, so N is not set. Overflow needs same-sign operands giving an opposite-sign result, and this result is 0."
+                        "The result is 0000, whose top bit is 0, so N is not set. This is a subtraction. A - B overflows only when A and B have different signs and the result's sign differs from A's (equivalently, apply the addition rule to A and NOT B). Here A and B are equal, so overflow is impossible, and the result is 0."
                     ],
                     explanation: "The result is 0000 (Z = 1, N = 0). The full sum is 10000, so C = 1 (no borrow). The operands A and NOT B have different signs, so V = 0."
                 },
