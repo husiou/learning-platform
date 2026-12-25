@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { scoreQuiz } from "../quiz/quiz-logic.js";
+import { shuffleChoices } from "../quiz/shuffle.js";
 import { progress } from "../progress.js";
 
 // A multiple-choice quiz for one lesson. The scoring lives in quiz-logic.js.
-export default function Quiz({ id, title = "Check your understanding", intro, questions, lessonKey, onComplete, perfectNote }) {
+export default function Quiz({ id, title = "Check your understanding", intro, questions: written, lessonKey, onComplete, perfectNote }) {
+    const questions = useMemo(() => written.map((q) => shuffleChoices(q, `${lessonKey || id}-quiz`)), [written, lessonKey, id]);
     const [answers, setAnswers] = useState({}); // question index -> chosen choice index
     const [checked, setChecked] = useState(false);
     const score = scoreQuiz(questions, answers);

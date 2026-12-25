@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { gradeCheck, traceBlanks } from "../quiz/check-logic.js";
+import { shuffleChoices } from "../quiz/shuffle.js";
 import { progress } from "../progress.js";
 
 // One check inside a lesson. The learner answers, presses Check, and gets feedback straight away.
 // A wrong answer can be changed and checked again; a right one is remembered.
-export default function Check({ check, lessonKey, number, done, onCorrect }) {
+export default function Check({ check: written, lessonKey, number, done, onCorrect }) {
+    const check = useMemo(() => shuffleChoices(written, lessonKey), [written, lessonKey]);
     const [response, setResponse] = useState(check.type === "fill" ? "" : check.type === "trace" ? {} : undefined);
     const [result, setResult] = useState(null);
     const fieldId = `${lessonKey}-${check.id}`.replace(/[^a-z0-9-]/gi, "-");
