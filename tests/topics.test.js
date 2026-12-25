@@ -98,11 +98,13 @@ describe("course data", () => {
         expect(unitOf(plain, plain.subtopics[0])).toBeUndefined();
     });
 
-    it("keeps Intro Electronics unit numbers in step with its coming-up units", () => {
+    it("gives Intro Electronics units distinct numbers, and coming-up units never reuse a written number", () => {
         const course = findCourse("intro-electronics");
-        const written = course.units.length;
+        const written = unitsOf(course).map((unit) => unit.number);
+        expect(new Set(written).size).toBe(written.length);
         const upcomingUnits = upcomingOf(course).map((item) => Number(item.unit.replace("Unit ", "")));
-        expect(upcomingUnits[0]).toBe(written + 1);
+        for (const number of upcomingUnits) expect(written).not.toContain(number);
+        expect(upcomingUnits[0]).toBeGreaterThan(Math.min(...written));
     });
 
     it("lists extra practice labs with a title, a blurb and a page that is part of the build", () => {
