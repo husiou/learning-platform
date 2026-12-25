@@ -32,6 +32,7 @@ export const verilogRtlBasics = {
                     type: "code",
                     text: "module mux2 (input a, b, sel, output y);   // combinational\n    assign y = sel ? a : b;\nendmodule\n\nmodule chain (input clk, d, output reg q1, q2);   // sequential\n    always @(posedge clk) begin\n        q1 <= d;\n        q2 <= q1;\n    end\nendmodule"
                 },
+                "How to read the code above. A module is one block of hardware, like a chip: the names in the brackets after its name are its pins. Words like input and output say which way a signal goes, and output reg means an output that is stored in a register. Text after // is a comment. assign y = sel ? a : b; keeps y permanently wired to the answer of a choice: if sel is 1 then a, otherwise b. The line always @(posedge clk) begin ... end means \"every time clk rises from 0 to 1, do what is inside\". Here posedge is short for positive edge, which is the rising edge from the flip-flops lesson.",
                 {
                     type: "choice", id: "comb-vs-seq",
                     question: "In the code above, which module remembers a value between clock edges?",
