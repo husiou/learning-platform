@@ -214,7 +214,7 @@ export const scopingAProject = {
         },
         {
             question: "The scaled estimate exceeds the budget. What do you cut first?",
-            choices: ["Extra features", "Testing", "The write-up"],
+            choices: ["Extra features", "Testing", "The write-up, while the details are fresh"],
             answer: 0,
             explanation: "Keep the core and the evidence."
         }
