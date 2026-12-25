@@ -16,8 +16,8 @@ export const diodesAndDatasheets = {
                     question: "Before we explain it: a diode lets current flow in one direction only. A 5 V supply is connected with the diode the wrong way round, with a resistor in series. What do you expect?",
                     choices: [
                         "Almost no current flows, and nearly all 5 V appears across the diode",
-                        "The same current as if the diode were a wire",
-                        "The diode breaks at once"
+                        "The same current as if the diode were just a wire",
+                        "The diode breaks at once, because it is wrong way round"
                     ],
                     answer: 0,
                     feedback: [
@@ -73,8 +73,8 @@ export const diodesAndDatasheets = {
                     question: "Why is a diode almost never connected straight across a supply with no series resistance?",
                     choices: [
                         "Nothing limits the current once it conducts, so it overheats",
-                        "A diode will not conduct without a resistor",
-                        "The diode would drop the whole supply"
+                        "A diode will not conduct unless a resistor is in series",
+                        "The diode would drop the whole supply voltage and stay cool"
                     ],
                     answer: 0,
                     feedback: [
@@ -108,8 +108,8 @@ export const diodesAndDatasheets = {
                     question: "Why does a bridge rectifier lose 1.4 V while a half-wave rectifier loses only 0.7 V?",
                     choices: [
                         "The current passes through two diodes in a bridge, and each drops 0.7 V",
-                        "A bridge uses bigger diodes",
-                        "The bridge uses a higher frequency"
+                        "A bridge uses bigger diodes, which drop more voltage",
+                        "The bridge runs at a higher frequency than the other"
                     ],
                     answer: 0,
                     feedback: [
@@ -130,8 +130,8 @@ export const diodesAndDatasheets = {
                     question: "A diode's datasheet gives an absolute maximum forward current of 200 mA. Your circuit would carry 240 mA. What does this mean?",
                     choices: [
                         "The circuit exceeds the limit, so choose a larger resistor or a different diode",
-                        "It is fine, because 240 is close to 200",
-                        "It is fine for a short time, so it can be ignored"
+                        "It is fine, because 240 mA is close enough to 200 mA",
+                        "It is fine for a short time, so the limit can be ignored"
                     ],
                     answer: 0,
                     feedback: [
