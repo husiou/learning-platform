@@ -41,10 +41,10 @@ export const debuggingAndTheCallStack = {
             heading: "Following a recursive call",
             blocks: [
                 "A function that calls itself is recursive. Here is factorial: fact(n) is n times fact(n - 1), and fact(1) is 1. Calling fact(4) makes four nested calls before anything can finish.",
-                { type: "figure", diagram: "call-stack", caption: "The stack at the deepest point of fact(3). Each unfinished call waits, with its own copy of n." },
+                { type: "figure", diagram: "call-stack", caption: "The stack at the deepest point of fact(3): main at the bottom, then one frame for each unfinished call, each with its own copy of n." },
                 {
                     type: "trace", id: "stack-trace", finish: { step: 1, of: 1 },
-                    question: "Trace fact(4). For each event, fill in how many frames are on the stack afterwards and, for returns, the value returned. The first four are done.",
+                    question: "Trace fact(4). For each event, fill in how many fact frames are on the stack afterwards (not counting main) and, for returns, the value returned. The first four are done.",
                     columns: ["Event", "Frames on stack after", "Value returned"],
                     rowLabels: ["1", "2", "3", "4", "5", "6", "7", "8"],
                     rows: [
@@ -58,14 +58,14 @@ export const debuggingAndTheCallStack = {
                         ["return from fact(4)", { answer: "0" }, { answer: "24" }]
                     ],
                     hint: "A return removes a frame. fact(2) returns 2 x the value of fact(1), and so on.",
-                    explanation: "fact(1) returns 1. Then fact(2) returns 2 x 1 = 2, fact(3) returns 3 x 2 = 6, and fact(4) returns 4 x 6 = 24. The stack is back to empty."
+                    explanation: "fact(1) returns 1. Then fact(2) returns 2 x 1 = 2, fact(3) returns 3 x 2 = 6, and fact(4) returns 4 x 6 = 24. Now only main is left on the stack."
                 },
                 {
                     type: "fill", id: "max-frames",
-                    question: "What is the largest number of frames on the stack at once during fact(4)? (A number.)",
+                    question: "What is the largest number of fact frames on the stack at once during fact(4), not counting main? (A number.)",
                     answers: ["4"],
                     hint: "Look at the deepest point, just before the first return.",
-                    explanation: "Four calls are waiting at the same time, so there are 4 frames."
+                    explanation: "Four calls to fact are waiting at the same time, so there are 4 fact frames (plus main underneath them)."
                 }
             ]
         },
@@ -107,7 +107,7 @@ export const debuggingAndTheCallStack = {
                     type: "code",
                     text: "break main      stop when main starts\nrun             start the program\nnext            run one line, treating a call as one step\nstep            run one line, going into a call\nprint n         show the value of n\nbacktrace       show the call stack\nfinish          run until the current function returns\ncontinue        run until the next breakpoint"
                 },
-                "The backtrace is the call stack from the last lesson, printed. It answers the question every crash raises: what chain of calls led here? A good method is to make the bug happen reliably, narrow down where the program first goes wrong, form a guess about the cause, and use the debugger to test the guess. Print and look, instead of reading the code again and again.",
+                "The backtrace is the call stack from earlier in this lesson, printed. It answers the question every crash raises: what chain of calls led here? A good method is to make the bug happen reliably, narrow down where the program first goes wrong, form a guess about the cause, and use the debugger to test the guess. Print and look, instead of reading the code again and again.",
                 {
                     type: "choice", id: "next-step",
                     question: "You are stopped on a line that calls a function. You want to look inside that function. Which GDB command goes into it?",
@@ -153,7 +153,7 @@ export const debuggingAndTheCallStack = {
     ],
     recap: [
         "Each call pushes a frame on the stack with arguments, locals and the return address. Each return pops it, and the program jumps back.",
-        "fact(4) nests four calls, with at most 4 frames at once, then returns 1, 2, 6 and 24 on the way back.",
+        "fact(4) nests four calls, with at most 4 fact frames at once, then returns 1, 2, 6 and 24 on the way back.",
         "A function with no stopping case fills the stack, which is a stack overflow. The stack is a fixed size.",
         "In GDB, break, run, next, step, print, backtrace and continue let you watch a program run. Compile with -g."
     ],
@@ -171,7 +171,7 @@ export const debuggingAndTheCallStack = {
             explanation: "Returning pops the frame."
         },
         {
-            question: "During fact(4), how many frames are on the stack at the deepest point?",
+            question: "During fact(4), how many fact frames are on the stack at the deepest point (not counting main)?",
             choices: ["4", "1", "24"],
             answer: 0,
             explanation: "fact(4), fact(3), fact(2) and fact(1) are all waiting."

@@ -131,7 +131,7 @@ export const acAndResonance = {
                         ["15915", { answer: "0.1" }]
                     ],
                     hint: "gain = 1 / √(1 + (f / fc)²).",
-                    explanation: "At f = fc the gain is 1 / √2 = 0.707. At ten times the cutoff it is about 0.1, so every tenfold rise in frequency cuts the output tenfold."
+                    explanation: "At f = fc the gain is 1 / √2 = 0.707. At ten times the cutoff it is about 0.1, so well above the cutoff, every tenfold rise in frequency cuts the output about tenfold. Near and below the cutoff the drop is much gentler."
                 },
                 {
                     type: "fill", id: "cutoff",

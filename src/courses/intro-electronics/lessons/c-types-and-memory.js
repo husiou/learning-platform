@@ -152,7 +152,7 @@ export const cTypesAndMemory = {
                 },
                 {
                     type: "note", title: "Expecting unsigned values to go negative",
-                    text: "They wrap around instead. Unsigned 3 - 5 is a large positive number, which is a classic source of bugs in loops that count down."
+                    text: "They wrap around instead. For an unsigned int, 3 - 5 is a very large positive number (4,294,967,294), which is a classic source of bugs: the loop for (unsigned i = n; i >= 0; i--) never ends, because i can never be negative."
                 },
                 {
                     type: "note", title: "Relying on signed overflow",

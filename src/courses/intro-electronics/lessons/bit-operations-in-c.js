@@ -114,7 +114,7 @@ export const bitOperationsInC = {
                     hint: "Octal digits line up with groups of 3 bits. The group is the middle digit.",
                     explanation: "Shifting right by 3 drops the others digit, and & 7 keeps the lowest 3 bits, which is the middle digit: 5, read and execute."
                 },
-                "Another is an IPv4 address, which is four numbers from 0 to 255 packed into one 32-bit number. The address 192.168.1.10 is (192 << 24) | (168 << 16) | (1 << 8) | 10.",
+                "Another is an IPv4 address, which is four numbers from 0 to 255 packed into one 32-bit number. The address 192.168.1.10 is ((uint32_t)192 << 24) | ((uint32_t)168 << 16) | ((uint32_t)1 << 8) | 10. The casts to uint32_t matter: a plain 192 is a signed int, and shifting it left by 24 does not fit in a signed 32-bit number, which is undefined behaviour. Use unsigned types, or a suffix such as 1u, whenever you shift toward the top bit.",
                 {
                     type: "fill", id: "ip-pack",
                     question: "What 32-bit number is 192.168.1.10? (Decimal, a number.)",
@@ -137,7 +137,7 @@ export const bitOperationsInC = {
                 },
                 {
                     type: "note", title: "Shifting by too many places",
-                    text: "Shifting an n-bit value by n or more places is undefined in C. Check the shift amount."
+                    text: "Shifting by the width of the type or more (usually 32 bits for an int, since small types are promoted to int first) is undefined in C. Check the shift amount."
                 },
                 {
                     type: "note", title: "Forgetting the width when using ~",
