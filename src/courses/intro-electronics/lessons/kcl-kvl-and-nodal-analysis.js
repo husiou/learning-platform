@@ -7,6 +7,7 @@ export const kclKvlAndNodalAnalysis = {
     title: "KCL, KVL and nodal analysis",
     summary: "Current in equals current out at a node, voltages around a loop add to zero, and how to turn that into equations and solve them.",
     minutes: 50,
+    lesson: "/lessons/divider-lab.html",
     sections: [
         {
             heading: "Current at a node (KCL)",
