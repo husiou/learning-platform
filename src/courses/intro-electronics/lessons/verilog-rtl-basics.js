@@ -32,6 +32,7 @@ export const verilogRtlBasics = {
                     type: "code",
                     text: "module mux2 (input a, b, sel, output y);   // combinational\n    assign y = sel ? a : b;\nendmodule\n\nmodule chain (input clk, d, output reg q1, q2);   // sequential\n    always @(posedge clk) begin\n        q1 <= d;\n        q2 <= q1;\n    end\nendmodule"
                 },
+                "How to read the code above. A module is one block of hardware, like a chip: the names in the brackets after its name are its pins. Words like input and output say which way a signal goes, and output reg means an output that is stored in a register. Text after // is a comment. assign y = sel ? a : b; keeps y permanently wired to the answer of a choice: if sel is 1 then a, otherwise b. The line always @(posedge clk) begin ... end means \"every time clk rises from 0 to 1, do what is inside\". Here posedge is short for positive edge, which is the rising edge from the flip-flops lesson.",
                 {
                     type: "choice", id: "comb-vs-seq",
                     question: "In the code above, which module remembers a value between clock edges?",
@@ -103,6 +104,7 @@ export const verilogRtlBasics = {
                     type: "code",
                     text: "module decade (input clk, rst, en, output reg [3:0] count);\n    always @(posedge clk) begin\n        if (rst)           count <= 4'd0;\n        else if (en)       count <= (count == 4'd9) ? 4'd0 : count + 4'd1;\n    end\nendmodule"
                 },
+                "Two new pieces of notation here. [3:0] means a bundle of 4 wires, numbered 3 down to 0, so count is a 4-bit number. A number written 4'd9 is a constant with its width in front: 4 bits wide, written in decimal (d), with value 9. Writing 4'd0 instead of a plain 0 keeps every value the same width as count. Also note that == tests whether two values are equal, while a single = is an assignment.",
                 {
                     type: "trace", id: "decade-trace", finish: { step: 1, of: 1 },
                     question: "The counter starts at 0. Give the count after each clock edge. The first row is done.",
@@ -143,6 +145,7 @@ export const verilogRtlBasics = {
                     type: "code",
                     text: "module rise (input clk, d, output pulse);\n    reg prev;\n    always @(posedge clk) prev <= d;\n    assign pulse = d & ~prev;\nendmodule"
                 },
+                "In the last line, & is AND and ~ is NOT, the same gates as in Unit 1. So pulse is 1 only when d is 1 now and prev, the value one clock earlier, was 0: exactly a rise. The line reg prev; declares a one-bit register that the always block fills in.",
                 {
                     type: "trace", id: "edge-trace",
                     question: "The input d over seven clock cycles, with prev starting at 0. Give pulse in each cycle (the value just before each clock edge).",
