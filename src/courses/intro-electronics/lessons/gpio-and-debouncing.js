@@ -6,7 +6,7 @@ export const gpioAndDebouncing = {
     slug: "gpio-and-debouncing",
     title: "GPIO, buttons and debouncing",
     summary: "Reading a button and driving an LED from a pin: pull-ups, active-low inputs, contact bounce, and polling versus interrupts.",
-    minutes: 50,
+    minutes: 60,
     lesson: "/lessons/debounce-lab.html",
     sections: [
         {
@@ -142,6 +142,109 @@ export const gpioAndDebouncing = {
             ]
         },
         {
+            heading: "Thresholds and floating pins",
+            blocks: [
+                "An input pin does not read exactly 0 or 1. It has two thresholds: any voltage below VIL (the highest input still read as low) is a 0, any voltage above VIH (the lowest input still read as high) is a 1, and in between the result is not guaranteed. For a 3.3 V part, typical limits are VIL = 0.8 V and VIH = 2.0 V. The driver also has limits: a low output is at most VOL and a high output is at least VOH, say 0.4 V and 2.8 V. The gaps between them are the noise margins, which say how much noise a signal can pick up and still be read correctly: the high margin is VOH - VIH, and the low margin is VIL - VOL.",
+                {
+                    type: "trace", id: "margin-trace",
+                    question: "Using VIL = 0.8 V, VIH = 2.0 V, VOL = 0.4 V and VOH = 2.8 V, find each noise margin in volts, to one decimal place.",
+                    columns: ["Margin", "Formula", "Volts"],
+                    rowLabels: ["high", "low"],
+                    rows: [
+                        ["High", "VOH - VIH", { answer: "0.8" }],
+                        ["Low", "VIL - VOL", { answer: "0.4" }]
+                    ],
+                    hint: "2.8 - 2.0 for the high margin, and 0.8 - 0.4 for the low margin.",
+                    explanation: "The high margin is 0.8 V and the low margin is 0.4 V. The smaller one, 0.4 V, is the most noise the link can take."
+                },
+                "A pin with nothing connected is said to float, and it is the most common cause of an input that seems to have a mind of its own. A floating pin sits at no particular voltage, so noise from nearby wires, or even your hand, pushes it above and below the thresholds and the reading flickers. A pull-up or pull-down resistor gives the pin a default level. Many microcontrollers have internal pull-ups you can switch on, which saves a part. Some inputs are Schmitt triggers, which have two thresholds close together so that a slow or noisy edge flips the reading once, not many times.",
+                {
+                    type: "choice", id: "floating-pin",
+                    question: "A button wired from a pin to ground, with no pull-up anywhere, reads randomly 0 and 1 when it is not pressed. Why?",
+                    choices: [
+                        "The open button leaves the pin floating, so it picks up noise",
+                        "The button is wired the wrong way round on the board",
+                        "The microcontroller is running too slowly to read it in time"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "A button has no direction. The problem is what the pin sees while it is open.",
+                        "Speed does not matter here. A steady, defined voltage would read fine at any speed."
+                    ],
+                    explanation: "An open button leaves the pin undriven. A pull-up (or the internal one) gives it a definite high."
+                }
+            ]
+        },
+        {
+            heading: "Setting one pin without disturbing the others",
+            blocks: [
+                "Pins are controlled in groups, called ports, through registers. Three are common: a direction register (a 1 makes that pin an output), an output register (what an output drives) and an input register (what the pins read). Each bit is one pin. Setting one pin must not change the others, so you read the register, change only your bit and write it back, using the bit operations from Unit 4. To set bit n, OR with a mask of 1 shifted left n places. To clear it, AND with the inverse of that mask. To toggle it, XOR with the mask.",
+                {
+                    type: "code",
+                    text: "OUT |=  (1 << 3);    // set pin 3 high\nOUT &= ~(1 << 3);    // set pin 3 low\nOUT ^=  (1 << 3);    // flip pin 3"
+                },
+                {
+                    type: "fill", id: "set-one-pin",
+                    question: "The output register holds 0b00100001 (pins 5 and 0 are high). You run OUT |= (1 << 3). What does it hold now, in hex? (Two digits, such as 0x1F.)",
+                    answers: ["0x29", "29"],
+                    hint: "1 << 3 is 0b00001000. OR it into 0b00100001.",
+                    explanation: "0b00100001 OR 0b00001000 is 0b00101001, which is 0x29. Only bit 3 changed."
+                },
+                {
+                    type: "choice", id: "overwrite-port",
+                    question: "To turn on pin 3 you write OUT = (1 << 3); instead of using OR. What goes wrong?",
+                    choices: [
+                        "All the other pins on the port go off, as the register is overwritten",
+                        "Nothing goes wrong: it does the same job as using OR does",
+                        "Pin 3 stays low, because an assignment cannot set one bit"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "OR keeps the other bits. Assignment replaces all eight of them.",
+                        "The assignment does set pin 3. The trouble is what it does to the rest."
+                    ],
+                    explanation: "A plain assignment replaces the whole register, so pins 5 and 0 in the example above would be switched off. Use |= to set one bit and &= ~ to clear one."
+                }
+            ]
+        },
+        {
+            heading: "Debouncing in hardware, and interrupt handlers",
+            blocks: [
+                "Bounce can also be filtered with a resistor and capacitor between the button and the pin. The capacitor cannot change voltage instantly, so the few-millisecond chatter is smoothed into one edge. The time constant is tau = R x C, and the voltage takes about 2.3 tau to travel 90% of the way. Choose tau a little larger than the bounce, but not so large that the button feels slow. Pair the filter with a Schmitt-trigger input, so the slowly moving voltage is read once.",
+                {
+                    type: "trace", id: "rc-debounce-trace",
+                    question: "Find the time constant for each filter, in milliseconds, and the time to reach 90% (2.3 x tau, to one decimal place).",
+                    columns: ["R", "C", "tau (ms)", "90% time (ms)"],
+                    rowLabels: ["1", "2"],
+                    rows: [
+                        ["10 kΩ", "100 nF", { answer: "1" }, { answer: "2.3" }],
+                        ["10 kΩ", "1 µF", { answer: "10" }, { answer: "23" }]
+                    ],
+                    hint: "tau = R x C: 10,000 x 100e-9 is 0.001 s. Multiply tau by 2.3 for the 90% time.",
+                    explanation: "10 kΩ with 100 nF gives 1 ms and 2.3 ms to 90%, too quick to hide a 5 ms bounce. With 1 µF it is 10 ms and 23 ms, which hides the bounce, and a delay of a few tens of milliseconds is not noticeable for a button."
+                },
+                "In an interrupt handler, the main code stops wherever it is, so the handler must be short and must not wait. The usual pattern is to do the least possible: set a flag or note the time, and return. The main loop sees the flag and does the real work. A variable that a handler changes and the main code reads must be declared volatile in C, which tells the compiler it can change at any time and must be read from memory every time, not kept in a register.",
+                {
+                    type: "choice", id: "isr-short",
+                    question: "Why should an interrupt handler be as short as possible?",
+                    choices: [
+                        "The main code is stopped while it runs, and other interrupts may be missed",
+                        "The compiler rejects handlers that are over ten lines long",
+                        "Handlers use more power the longer they run for"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "There is no such limit. It is a design rule, not a compiler rule.",
+                        "Power is not the reason. The problem is what else cannot run meanwhile."
+                    ],
+                    explanation: "A long handler blocks everything else, so a second button press or a timer tick can be missed. Set a flag and get out."
+                }
+            ]
+        },
+        {
             heading: "Common mistakes",
             blocks: [
                 {
@@ -167,7 +270,10 @@ export const gpioAndDebouncing = {
         "A GPIO input needs a defined level: a pull-up makes it read high when released and low (0) when pressed, so the button is active-low.",
         "Mechanical contacts bounce for a few milliseconds. Debounce by accepting a change only after N equal samples: longer than the bounce, shorter than a press.",
         "Polling is simple and gives regular samples. Interrupts react at once but also need debouncing.",
-        "Output pins have a current limit. A series resistor sets an LED current: I = (supply - LED drop) / R."
+        "Output pins have a current limit. A series resistor sets an LED current: I = (supply - LED drop) / R.",
+        "Inputs have thresholds (VIL and VIH) and noise margins (VOH - VIH and VIL - VOL). A floating pin picks up noise, so give every input a pull-up or pull-down.",
+        "Change one pin with |= mask to set, &= ~mask to clear and ^= mask to toggle. Assigning the whole register switches the other pins off.",
+        "An RC filter debounces in hardware (tau = R x C). Keep interrupt handlers short, set a flag, and mark shared variables volatile."
     ],
     quiz: [
         {
