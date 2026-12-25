@@ -16,8 +16,8 @@ export const uartI2cAndSpi = {
                     question: "Before we explain it: you want to send one byte (8 bits) from one chip to another. You could use 8 wires, one per bit, or 1 wire that sends the bits one after another. What do you gain by using one wire?",
                     choices: [
                         "Far fewer wires and pins, at the cost of taking longer per byte",
-                        "Faster transfer",
-                        "Nothing at all"
+                        "Faster transfer, because the wires carry more bits",
+                        "Nothing at all, because the wire alone is enough"
                     ],
                     answer: 0,
                     feedback: [
