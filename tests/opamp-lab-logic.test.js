@@ -11,7 +11,8 @@ describe("Op-amp lab logic", () => {
         expect(clipped(at(1, 10000, 1.5))).toBe(true);
         expect(out(at(0, 10000, -1))).toBeCloseTo(10, 9);
         expect(bandwidthHz(at(1, 10000, 0.5))).toBeCloseTo(90909.09, 1);
-        expect(bandwidthHz(at(0, 100000, 0.5))).toBeCloseTo(10000, 6);
+        expect(bandwidthHz(at(0, 100000, 0.5))).toBeCloseTo(1e6 / 101, 6); // inverting: divide by 1 + Rf / Rg
+        expect(bandwidthHz(at(0, 10000, 0.5))).toBeCloseTo(bandwidthHz(at(1, 10000, 0.5)), 6);
     });
 
     it("the widest-bandwidth goal has exactly the answers the lesson implies", () => {

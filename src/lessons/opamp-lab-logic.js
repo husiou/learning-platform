@@ -15,7 +15,8 @@ export const vin = (s) => VIN_VALUES[s.v];
 export const gain = (s) => (s.m === 0 ? invertingGain(rf(s), RG) : nonInvertingGain(rf(s), RG));
 export const out = (s) => output(vin(s), gain(s), RAIL);
 export const clipped = (s) => Math.abs(vin(s) * gain(s)) > RAIL;
-export const bandwidthHz = (s) => bandwidth(GBW_HZ, gain(s));
+// Bandwidth is GBW divided by the noise gain 1 + Rf / Rg, which is the gain itself for a non-inverting amplifier.
+export const bandwidthHz = (s) => bandwidth(GBW_HZ, 1 + rf(s) / RG);
 
 const near = (a, b) => Math.abs(a - b) < 1e-9;
 
@@ -44,7 +45,7 @@ export function check(state) {
             inv10: `Your gain is ${g}. An inverting amplifier has gain -Rf / Rg, with Rg = 1 kΩ.`,
             non11: `Your output is ${Number(out(state).toFixed(2))} V. A non-inverting amplifier has gain 1 + Rf / Rg, so for 11 you need Rf = 10 kΩ, and the input must be 0.5 V.`,
             clip: `Your output is ${Number(out(state).toFixed(2))} V, still inside the ±10.5 V limit. More gain or a bigger input pushes it past.`,
-            wide: `Your gain is ${g} and your bandwidth is ${hz(bandwidthHz(state))}. Gain times bandwidth is fixed at 1 MHz, so a gain of 10 leaves about 100 kHz, but a gain of 22 leaves only 45 kHz.`
+            wide: `Your gain is ${g} and your bandwidth is ${hz(bandwidthHz(state))}. Bandwidth is 1 MHz divided by (1 + Rf / Rg), so Rf = 10 kΩ leaves about 91 kHz, but 22 kΩ leaves only 43 kHz.`
         };
         return { passed: false, message: hints[goal.id] };
     }
@@ -52,7 +53,7 @@ export function check(state) {
         inv10: "Yes: -10 kΩ / 1 kΩ = -10. The output is upside down compared with the input.",
         non11: "Yes: 1 + 10 kΩ / 1 kΩ = 11, and 11 x 0.5 V = 5.5 V. The output has the same sign as the input.",
         clip: "Yes: the ideal output would be past the rail, so the output flattens at ±10.5 V. Gain cannot beat the supply.",
-        wide: "Yes: bandwidth is 1 MHz divided by the gain. A gain of 10 or 11 leaves about 90 to 100 kHz, but bigger gains lose speed."
+        wide: "Yes: bandwidth is 1 MHz divided by (1 + Rf / Rg), which is 11 here, so about 91 kHz. Bigger gains lose speed."
     };
     return { passed: true, message: messages[goal.id] };
 }
