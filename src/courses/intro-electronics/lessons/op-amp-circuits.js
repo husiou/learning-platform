@@ -7,6 +7,7 @@ export const opAmpCircuits = {
     title: "Op-amp circuits",
     summary: "Negative feedback sets the gain: inverting and non-inverting amplifiers, rail limits and the gain-bandwidth trade-off.",
     minutes: 50,
+    lesson: "/lessons/opamp-lab.html",
     sections: [
         {
             heading: "The ideal op-amp with feedback",
