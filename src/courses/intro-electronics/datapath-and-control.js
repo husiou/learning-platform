@@ -36,6 +36,7 @@ export const datapathAndControl = {
                         "Write back: a result is written into a register."
                     ]
                 },
+                "The register file is the processor's bank of registers (RISC-V has 32), built from the registers of Unit 2 plus a little selection logic. It can read two registers at the same time, which an instruction like add needs, and write one register at the end. Each register is chosen by its number, using the multiplexers and decoders of Unit 1.",
                 { type: "figure", diagram: "datapath", caption: "A single-cycle datapath. The ALU you built in Unit 1 is one box in it. A control unit above decides what each box does for this instruction." },
                 {
                     type: "fill", id: "which-adds",
