@@ -7,6 +7,7 @@ export const rcAndRlTransients = {
     title: "RC and RL transients",
     summary: "How capacitors and inductors respond over time: the time constant, the charging curve, and initial and final values.",
     minutes: 45,
+    lesson: "/lessons/rc-lab.html",
     sections: [
         {
             heading: "Components that remember",
