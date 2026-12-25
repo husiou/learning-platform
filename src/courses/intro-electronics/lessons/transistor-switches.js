@@ -1,0 +1,265 @@
+// Unit 6, step 2 of Intro Electronics: the BJT as a switch. Worked numbers on a 12 V lamp driven from a 5 V signal;
+// the learner's own switch design, calculation and simulation are for the unit project.
+export const transistorSwitches = {
+    unit: 6,
+    order: 2,
+    slug: "transistor-switches",
+    title: "The transistor as a switch",
+    summary: "How a small base current switches a much larger load current: saturation, forced beta, the base resistor and power.",
+    minutes: 45,
+    sections: [
+        {
+            heading: "A small current controls a big one",
+            blocks: [
+                {
+                    type: "choice", id: "pretest-switch", pretest: true,
+                    question: "Before we explain it: a logic pin can supply only a few milliamps, but a lamp needs 100 mA at 12 V. What do you think lets a tiny signal turn the lamp on and off?",
+                    choices: [
+                        "A transistor, where a small current into one terminal controls a larger current through two others",
+                        "A bigger resistor",
+                        "A diode in series with the pin"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "A resistor only limits current. It cannot make a small signal control a bigger one.",
+                        "A diode passes current one way. It cannot amplify or switch a bigger current."
+                    ],
+                    explanation: "A transistor is a current-controlled valve: a small base current lets a much larger collector current flow."
+                },
+                "An NPN bipolar transistor (BJT) has three terminals: base, collector and emitter. Current into the base lets a larger current flow from the collector to the emitter. Used as a switch, the emitter goes to ground, the load sits between the supply and the collector, and the control signal reaches the base through a resistor.",
+                { type: "figure", diagram: "bjt-switch", caption: "A 5 V logic signal switching a 12 V, 98 mA lamp. The load is on the collector side, the emitter is grounded." },
+                {
+                    type: "choice", id: "which-terminal",
+                    question: "In a low-side NPN switch, where does the load go?",
+                    choices: ["Between the supply and the collector", "Between the base and the signal", "Between the emitter and ground, always"],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "That is where the base resistor goes.",
+                        "A low-side switch grounds the emitter directly, so the transistor is the load's connection to ground."
+                    ],
+                    explanation: "Current flows supply, load, collector, emitter, ground. The transistor completes or breaks the path."
+                }
+            ]
+        },
+        {
+            heading: "Saturation and forced beta",
+            blocks: [
+                "In its amplifying region the collector current is the base current times the gain β (typically 100 or more). A switch should not live there. Instead it is driven into saturation: so much base current that the transistor is as fully on as it can be, dropping only about 0.2 V from collector to emitter (VCE(sat)). To guarantee that even for a weak transistor, design with a forced beta, usually 10: the base current is a tenth of the load current.",
+                {
+                    type: "fill", id: "ib-100",
+                    question: "A load needs 100 mA. With a forced beta of 10, what base current, in milliamps, should you supply? (A number.)",
+                    answers: ["10"],
+                    hint: "IB = IC / 10.",
+                    explanation: "100 mA / 10 = 10 mA."
+                },
+                {
+                    type: "choice", id: "why-forced",
+                    question: "The datasheet says the gain is at least 100 at 100 mA. Why design the switch with a forced beta of only 10?",
+                    choices: [
+                        "It gives plenty of margin, so the transistor is fully saturated even for weak parts and warm temperatures",
+                        "A smaller base current wastes less power in the load",
+                        "Beta cannot be more than 10"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "The load current does not depend on the base current once saturated. The extra base current is a margin.",
+                        "Gain can be far higher. A forced beta is a design choice, not a limit."
+                    ],
+                    explanation: "Gain varies between parts and with temperature. Driving a tenth of the load current as base current keeps it saturated whatever the actual gain."
+                }
+            ]
+        },
+        {
+            heading: "Choosing the base resistor",
+            blocks: [
+                "The base-emitter junction behaves like a diode with about 0.7 V across it when on. The base resistor drops the rest of the control voltage: RB = (Vin - 0.7) / IB.",
+                {
+                    type: "trace", id: "rb-trace", finish: { step: 1, of: 1 },
+                    question: "Design the base resistor with a forced beta of 10. Give the base current in mA and the resistor in ohms, for a 5 V control signal. The first row is done.",
+                    columns: ["Load current (mA)", "Base current (mA)", "RB for 5 V in (Ω)"],
+                    rowLabels: ["1", "2", "3"],
+                    rows: [
+                        ["100", "10", "430"],
+                        ["50", { answer: "5" }, { answer: "860" }],
+                        ["20", { answer: "2" }, { answer: "2150" }]
+                    ],
+                    hint: "IB = IC / 10, then RB = (5 - 0.7) / IB.",
+                    explanation: "(5 - 0.7) / 0.005 = 860 Ω and (5 - 0.7) / 0.002 = 2150 Ω."
+                },
+                {
+                    type: "fill", id: "rb-33",
+                    question: "The control signal is only 3.3 V and the load is 100 mA (base current 10 mA). What base resistor, in ohms? (A number, to the nearest ohm.)",
+                    answers: ["260"],
+                    hint: "(3.3 - 0.7) / 0.01.",
+                    explanation: "2.6 V / 10 mA = 260 Ω. A lower control voltage needs a smaller resistor."
+                },
+                {
+                    type: "choice", id: "std-value",
+                    question: "The calculation gives 430 Ω, but the nearest standard values are 390 Ω and 470 Ω. Which is the safer choice for a switch?",
+                    choices: [
+                        "390 Ω, which gives a little more base current than the minimum",
+                        "470 Ω, which gives a little less",
+                        "Either, it makes no difference"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "That gives about 9.1 mA, less than the 10 mA wanted, which cuts into the saturation margin.",
+                        "A switch needs at least the designed base current, so the choice matters."
+                    ],
+                    explanation: "390 Ω gives (5 - 0.7) / 390 = 11 mA. Round the base current up, not down."
+                }
+            ]
+        },
+        {
+            heading: "Power: on, off and in between",
+            blocks: [
+                "A good switch wastes almost no power. Fully on, the transistor drops about 0.2 V while carrying the load current. Fully off, it carries no current. The worst case is halfway, where it drops a lot of voltage and carries a lot of current at once. For the 120 Ω lamp on 12 V, the saturated switch carries (12 - 0.2) / 120 = 98.3 mA and dissipates about 20 mW. Held at VCE = 6 V, it would carry 50 mA and dissipate 300 mW, fifteen times more.",
+                {
+                    type: "trace", id: "switch-power",
+                    question: "For the 120 Ω lamp on 12 V, find the transistor's current and power in each state, to one decimal place.",
+                    columns: ["State", "VCE (V)", "Current (mA)", "Transistor power (mW)"],
+                    rowLabels: ["On (saturated)", "Halfway", "Off"],
+                    rows: [
+                        ["On (saturated)", "0.2", { answer: "98.3" }, { answer: "19.7" }],
+                        ["Halfway", "6", { answer: "50" }, { answer: "300" }],
+                        ["Off", "12", "0", "0"]
+                    ],
+                    hint: "Current is (12 - VCE) / 120. Power is VCE x current.",
+                    explanation: "On: 11.8 / 120 = 98.3 mA, 0.2 x 98.3 = 19.7 mW. Halfway: 6 / 120 = 50 mA, 6 x 50 = 300 mW."
+                },
+                {
+                    type: "fill", id: "lamp-current",
+                    question: "What current, in milliamps, does the saturated switch carry through the 120 Ω lamp on 12 V? (A number, to the nearest milliamp.)",
+                    answers: ["98"],
+                    hint: "(12 - 0.2) / 120.",
+                    explanation: "11.8 / 120 = 0.0983 A, about 98 mA."
+                },
+                {
+                    type: "choice", id: "why-saturate",
+                    question: "Why is it important to drive a switching transistor fully on or fully off?",
+                    choices: [
+                        "In between, it drops a large voltage while carrying current, so it gets hot",
+                        "In between, it makes the load brighter",
+                        "In between, it uses no power"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "Brightness would fall, since the load sees less voltage.",
+                        "It uses the most power in between."
+                    ],
+                    explanation: "Power is VCE x IC. Both are large at once only in the middle."
+                }
+            ]
+        },
+        {
+            heading: "Inductive loads",
+            blocks: [
+                "A relay coil or motor is an inductor. When the transistor switches off, the inductor tries to keep its current flowing, so the voltage across it spikes, easily past the transistor's rating. The standard fix is a flyback diode across the coil, with the cathode towards the supply. While the coil is on, the diode is reverse-biased and does nothing. When the transistor turns off, the diode gives the coil's current a path to circulate, which clamps the spike to about 0.7 V above the supply.",
+                {
+                    type: "choice", id: "flyback",
+                    question: "A flyback diode is placed across a relay coil, cathode to the supply side. While the relay is on, what does the diode do?",
+                    choices: [
+                        "Nothing: it is reverse-biased and carries no current",
+                        "It carries the full coil current",
+                        "It short-circuits the supply"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "That only happens at turn-off, as the coil's current decays through it.",
+                        "The coil's voltage is positive at the supply end, which reverse-biases the diode."
+                    ],
+                    explanation: "Reverse biased, the diode is an open circuit. It only conducts when the coil tries to reverse its voltage."
+                }
+            ]
+        },
+        {
+            heading: "Common mistakes",
+            blocks: [
+                {
+                    type: "note", title: "No base resistor",
+                    text: "The base-emitter junction is a diode. Connect a logic pin straight to it and it draws far too much current."
+                },
+                {
+                    type: "note", title: "Using the datasheet gain as the design value",
+                    text: "Gain varies a lot. Use a forced beta of about 10 to be sure of saturation."
+                },
+                {
+                    type: "note", title: "Leaving the transistor half on",
+                    text: "A slowly rising control signal can leave it in the linear region for a moment, where it dissipates the most power."
+                },
+                {
+                    type: "note", title: "Forgetting the flyback diode",
+                    text: "Any coil needs one. The spike can destroy the transistor without any warning."
+                }
+            ]
+        }
+    ],
+    recap: [
+        "A small base current switches a much larger collector current. In a low-side switch the emitter is grounded and the load is between the supply and the collector.",
+        "Design for saturation with a forced beta of about 10: IB = IC / 10 and RB = (Vin - 0.7) / IB. Round the base current up.",
+        "Saturated, the transistor drops about 0.2 V (about 20 mW at 98 mA). Half on, it can dissipate fifteen times as much, so drive it fully on or fully off.",
+        "An inductive load needs a flyback diode across it to clamp the spike at turn-off."
+    ],
+    quiz: [
+        {
+            question: "Which terminal does the control signal go to in an NPN switch?",
+            choices: ["The base, through a resistor", "The collector", "The emitter"],
+            answer: 0,
+            explanation: "The base controls the larger current."
+        },
+        {
+            question: "About how much does a saturated transistor drop from collector to emitter?",
+            choices: ["About 0.2 V", "About 5 V", "About 0.7 V across the load"],
+            answer: 0,
+            explanation: "VCE(sat) is a few tenths of a volt."
+        },
+        {
+            question: "What base current does a 100 mA load need at a forced beta of 10?",
+            choices: ["10 mA", "1 mA", "100 mA"],
+            answer: 0,
+            explanation: "100 / 10 = 10 mA."
+        },
+        {
+            question: "What is RB for 10 mA of base current from a 5 V signal?",
+            choices: ["430 Ω", "500 Ω", "50 Ω"],
+            answer: 0,
+            explanation: "(5 - 0.7) / 0.01 = 430."
+        },
+        {
+            question: "What is RB for 10 mA of base current from a 3.3 V signal?",
+            choices: ["260 Ω", "330 Ω", "430 Ω"],
+            answer: 0,
+            explanation: "(3.3 - 0.7) / 0.01 = 260."
+        },
+        {
+            question: "What current does the 12 V, 120 Ω lamp carry when the switch is saturated?",
+            choices: ["About 98 mA", "About 100 mA exactly", "About 10 mA"],
+            answer: 0,
+            explanation: "(12 - 0.2) / 120 = 98.3 mA."
+        },
+        {
+            question: "How much power does the saturated transistor dissipate in that circuit?",
+            choices: ["About 20 mW", "About 300 mW", "About 1 W"],
+            answer: 0,
+            explanation: "0.2 V x 98.3 mA = 19.7 mW."
+        },
+        {
+            question: "How much would it dissipate if held at VCE = 6 V?",
+            choices: ["300 mW", "20 mW", "0 mW"],
+            answer: 0,
+            explanation: "6 V x 50 mA = 300 mW."
+        },
+        {
+            question: "What does a flyback diode protect against?",
+            choices: ["The voltage spike when an inductive load is switched off", "Too much base current", "A reversed supply"],
+            answer: 0,
+            explanation: "It gives the coil's current a path at turn-off."
+        }
+    ]
+};
