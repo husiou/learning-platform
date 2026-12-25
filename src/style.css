@@ -10,6 +10,8 @@
     --text: #18181b;
     --muted: #5b5b63;
     --accent: #c2410c;
+    --good: #166534;
+    --bad: #b91c1c;
     --border: #e5e7eb;
 
     /* One color per course, so each course is easy to recognize. */
@@ -31,6 +33,8 @@
     --text: #f4f4f5;
     --muted: #a1a1aa;
     --accent: #fb923c;
+    --good: #4ade80;
+    --bad: #f87171;
     --border: #27272a;
 
     --c-content-creation: #fb923c;
@@ -47,6 +51,8 @@
         --text: #f4f4f5;
         --muted: #a1a1aa;
         --accent: #fb923c;
+        --good: #4ade80;
+        --bad: #f87171;
         --border: #27272a;
 
         --c-content-creation: #fb923c;
@@ -638,7 +644,26 @@ footer {
 }
 
 .quiz-feedback.is-correct {
-    border-left-color: var(--accent);
+    border-left-color: var(--good);
+    background: color-mix(in srgb, var(--good) 10%, var(--bg));
+}
+
+.quiz-feedback.is-wrong {
+    border-left-color: var(--bad);
+    background: color-mix(in srgb, var(--bad) 10%, var(--bg));
+}
+
+/* The mark and the word say right or wrong too, so colour is never the only signal. */
+.feedback-mark {
+    font-weight: 700;
+}
+
+.is-correct .feedback-mark {
+    color: var(--good);
+}
+
+.is-wrong .feedback-mark {
+    color: var(--bad);
 }
 
 .quiz-actions {
@@ -1338,7 +1363,13 @@ output,
 }
 
 .check-feedback.is-correct {
-    border-left-color: var(--accent);
+    border-left-color: var(--good);
+    background: color-mix(in srgb, var(--good) 10%, var(--bg));
+}
+
+.check-feedback.is-wrong {
+    border-left-color: var(--bad);
+    background: color-mix(in srgb, var(--bad) 10%, var(--bg));
 }
 
 .check-count {
@@ -1395,9 +1426,9 @@ output,
 }
 
 .trace-input.is-wrong {
-    border-color: var(--text);
+    border-color: var(--bad);
     border-width: 2px;
-    background: color-mix(in srgb, var(--text) 8%, var(--bg));
+    background: color-mix(in srgb, var(--bad) 10%, var(--bg));
 }
 
 .check-note {
@@ -1533,6 +1564,8 @@ output,
 }
 
 .interactive-link {
+    position: relative; /* sits above the title link's full-row click area */
+    z-index: 1;
     justify-self: start;
     padding: 0.25rem 0.625rem;
     background: var(--accent);
