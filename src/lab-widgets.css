@@ -1,0 +1,48 @@
+/* Parameter steppers and plotted curves, shared by labs that tune values and watch a result. */
+.stepper-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.stepper-row .bit-name {
+    margin: 0;
+}
+
+.curve {
+    width: 100%;
+    max-width: 34rem;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.curve text {
+    fill: var(--muted);
+    font-size: 11px;
+}
+
+.curve .axis {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1;
+}
+
+.curve .axis.dashed {
+    stroke-dasharray: 3 4;
+}
+
+.curve .curve-line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+}
+
+.curve .raw-line {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.5;
+}
