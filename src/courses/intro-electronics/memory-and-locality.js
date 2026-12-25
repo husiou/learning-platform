@@ -100,8 +100,8 @@ export const memoryAndLocality = {
                     question: "A program alternates between word 0 and word 16, over and over. In our cache, what happens?",
                     choices: [
                         "Every access misses, because the two words fight over the same line",
-                        "Every access hits after the first two",
-                        "Half of them hit"
+                        "Every access hits once the first two have loaded",
+                        "About half of the accesses hit, alternating with misses"
                     ],
                     answer: 0,
                     feedback: [
@@ -170,13 +170,13 @@ export const memoryAndLocality = {
     quiz: [
         {
             question: "What is a cache?",
-            choices: ["A small, fast memory that keeps copies of recently used data", "A kind of hard drive", "A register that holds the PC"],
+            choices: ["A small, fast memory that keeps copies of recently used data", "A kind of hard drive that is built into the CPU", "A special register that holds the program counter"],
             answer: 0,
             explanation: "It sits between the processor and main memory."
         },
         {
             question: "What is a cache miss?",
-            choices: ["The data is not in the cache and the processor waits for main memory", "The processor skips an instruction", "The cache is full of data"],
+            choices: ["The data is not in the cache and the processor waits for main memory", "The processor skips the instruction that needed the data", "The cache is completely full of data"],
             answer: 0,
             explanation: "A miss is slow because main memory is slow."
         },
@@ -206,7 +206,7 @@ export const memoryAndLocality = {
         },
         {
             question: "Why does alternating between words 0 and 16 miss every time in our cache?",
-            choices: ["Both blocks map to line 0 and keep evicting each other", "The cache is too slow", "The words are in main memory"],
+            choices: ["Both blocks map to line 0 and keep evicting each other", "The cache is too slow to answer in time", "The words are only stored in main memory"],
             answer: 0,
             explanation: "Blocks 0 and 4 share line 0."
         },
@@ -218,7 +218,7 @@ export const memoryAndLocality = {
         },
         {
             question: "Why can two programs with the same instructions run at very different speeds?",
-            choices: ["Their memory access patterns use the cache differently", "One is written in a different font", "Instructions run at random speeds"],
+            choices: ["Their memory access patterns use the cache differently", "One program is written in a different font or style", "Instructions run at random speeds from one run to the next"],
             answer: 0,
             explanation: "Hit rate depends on the access pattern."
         }
