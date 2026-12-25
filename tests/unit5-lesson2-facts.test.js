@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { kclKvlAndNodalAnalysis as lesson } from "../src/courses/intro-electronics/kcl-kvl-and-nodal-analysis.js";
+import { kclKvlAndNodalAnalysis as lesson } from "../src/courses/intro-electronics/lessons/kcl-kvl-and-nodal-analysis.js";
 import { LOADED, TWO_NODE, UNLOADED, netCurrent, resistorPower, solve, sourceCurrent } from "../src/sim/nodal.js";
 
 const blocks = lesson.sections.flatMap((s) => s.blocks);

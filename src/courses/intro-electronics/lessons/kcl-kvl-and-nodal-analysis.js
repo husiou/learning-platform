@@ -1,6 +1,8 @@
 // Unit 5, step 2 of Intro Electronics: circuit laws, nodal analysis and loading. Concepts and worked numbers only;
 // the learner's own DC networks and power-balance checks are for the unit project.
 export const kclKvlAndNodalAnalysis = {
+    unit: 5,
+    order: 2,
     slug: "kcl-kvl-and-nodal-analysis",
     title: "KCL, KVL and nodal analysis",
     summary: "Current in equals current out at a node, voltages around a loop add to zero, and how to turn that into equations and solve them.",
