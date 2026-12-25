@@ -14,7 +14,7 @@ export const cpus = {
                     question: "Before we explain it: if you opened a program and watched what the CPU spends nearly all of its time doing, what would you guess it is?",
                     choices: [
                         "Following a long list of very small instructions, one after another",
-                        "Storing your files",
+                        "Storing your files on the drive for later use",
                         "Drawing the picture on the screen"
                     ],
                     answer: 0,
