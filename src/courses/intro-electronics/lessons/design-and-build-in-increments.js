@@ -98,8 +98,8 @@ export const designAndBuildInIncrements = {
                     question: "The accuracy requirement depends on the timer. What is a good first thing to build and test?",
                     choices: [
                         "The timer measuring a fake, perfectly regular pulse train of known period",
-                        "The display layout",
-                        "Low-power sleep mode"
+                        "The display layout and how the numbers look",
+                        "Low-power sleep mode and the battery life"
                     ],
                     answer: 0,
                     feedback: [
@@ -149,13 +149,13 @@ export const designAndBuildInIncrements = {
     quiz: [
         {
             question: "What is an interface between blocks?",
-            choices: ["The data, units and format passed between them", "A cable", "A drawing style"],
+            choices: ["The data, units and format passed between them", "A cable or connector between the two blocks", "A drawing style for the block diagram"],
             answer: 0,
             explanation: "It defines what crosses the boundary."
         },
         {
             question: "Why build in small increments?",
-            choices: ["A failure is located in the last thing added", "It looks professional", "It uses less code"],
+            choices: ["A failure is located in the last thing added", "It looks more professional to the people who read it", "It uses less code"],
             answer: 0,
             explanation: "There is always a working version."
         },
