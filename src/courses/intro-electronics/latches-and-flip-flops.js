@@ -29,9 +29,9 @@ export const latchesAndFlipFlops = {
                     type: "choice", id: "combinational-or-not",
                     question: "A circuit's output is 1 now, and its inputs are the same as they were a second ago, when its output was 0. What does that tell you?",
                     choices: [
-                        "It must be broken",
+                        "It must be broken, since the same inputs gave a different output",
                         "It is sequential: its output depends on stored state as well as its inputs",
-                        "It is combinational and the inputs just changed back"
+                        "It is combinational, and the inputs must have changed in between"
                     ],
                     answer: 1,
                     feedback: [
@@ -153,7 +153,7 @@ export const latchesAndFlipFlops = {
                 {
                     type: "choice", id: "latch-or-ff",
                     question: "A circuit's output can only change at the instant the clock goes from 0 to 1. Which is it?",
-                    choices: ["A D latch", "An edge-triggered D flip-flop", "An SR latch"],
+                    choices: ["A gated D latch with its enable held high", "An edge-triggered D flip-flop", "An SR latch with both inputs at 0"],
                     answer: 1,
                     feedback: [
                         "A D latch changes any time the enable is 1, not at a single instant.",
@@ -232,7 +232,7 @@ export const latchesAndFlipFlops = {
                 {
                     type: "choice", id: "enable-hold",
                     question: "A register has enable = 0 at a rising clock edge, and D = 1 while Q = 0. What is Q afterwards?",
-                    choices: ["1, because D = 1", "0, because enable = 0 means hold", "It is undefined"],
+                    choices: ["1, because D = 1", "0, because enable = 0 means hold", "It is undefined, because the clock edge was ignored"],
                     answer: 1,
                     feedback: [
                         "That would happen if enable were 1. Enable decides whether the new value is loaded.",
@@ -315,8 +315,8 @@ export const latchesAndFlipFlops = {
             question: "What is the difference between a latch and a flip-flop?",
             choices: [
                 "A latch reacts for as long as its enable is high; a flip-flop reacts only at a clock edge",
-                "A latch has two outputs and a flip-flop has one",
-                "There is no difference"
+                "A latch has two outputs, Q and its inverse, and a flip-flop has just one",
+                "There is no real difference, just two names for one circuit"
             ],
             answer: 0,
             explanation: "Level-sensitive versus edge-triggered is the difference, and it matters for how reliably chains of them work."
@@ -343,8 +343,8 @@ export const latchesAndFlipFlops = {
             question: "Why is S = R = 1 avoided on a NOR SR latch?",
             choices: [
                 "Both outputs go to 0, and releasing both inputs together makes the result unpredictable",
-                "It uses too much power",
-                "It erases the stored value permanently"
+                "It uses far too much power and overheats the gates",
+                "It erases the stored value so it can never be set again"
             ],
             answer: 0,
             explanation: "The race when S and R are released together can leave the latch in either state."
@@ -359,8 +359,8 @@ export const latchesAndFlipFlops = {
             question: "Why do real designs use flip-flops rather than transparent latches for registers?",
             choices: [
                 "A flip-flop takes exactly one sample per clock tick, so values cannot race through a chain",
-                "Flip-flops are cheaper than latches",
-                "Latches cannot store a bit"
+                "Flip-flops are cheaper and smaller than latches",
+                "Latches cannot store a bit once the enable falls"
             ],
             answer: 0,
             explanation: "Latches do store a bit, but while transparent a new value can race through several stages in one clock pulse. A flip-flop cannot."

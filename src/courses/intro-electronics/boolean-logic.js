@@ -186,8 +186,8 @@ export const booleanLogic = {
                     question: "Before we explain it: a K-map's columns are labeled 00, 01, 11, 10, not 00, 01, 10, 11. What do you guess is the reason?",
                     choices: [
                         "Neighboring columns differ in only one input",
-                        "It is alphabetical",
-                        "It was chosen at random"
+                        "It is alphabetical order, just written in binary",
+                        "It was chosen at random, and any other order would do"
                     ],
                     answer: 0,
                     feedback: [
@@ -250,8 +250,8 @@ export const booleanLogic = {
                     question: "You simplify an expression and want to be sure you did not make a mistake. What is the most reliable check?",
                     choices: [
                         "Compare the truth tables of the original and the simplified expression",
-                        "Check that the new expression is shorter",
-                        "Check that it uses fewer NOTs"
+                        "Check that the new expression is shorter than the old one",
+                        "Check that the new expression uses fewer NOT gates"
                     ],
                     answer: 0,
                     feedback: [

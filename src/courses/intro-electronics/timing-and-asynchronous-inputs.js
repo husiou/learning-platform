@@ -15,8 +15,8 @@ export const timingAndAsynchronousInputs = {
                     question: "Before we explain it: a clock edge arrives at a flip-flop, and its output feeds some logic that feeds the next flip-flop. If you made the clock faster and faster, what would you expect to go wrong first?",
                     choices: [
                         "The signal would not reach the next flip-flop before the next edge arrives",
-                        "The flip-flops would run out of power",
-                        "Nothing: a faster clock is always fine"
+                        "The flip-flops would run out of power and the clock would stop",
+                        "Nothing would go wrong, because a faster clock is always fine"
                     ],
                     answer: 0,
                     feedback: [
@@ -32,9 +32,9 @@ export const timingAndAsynchronousInputs = {
                     type: "choice", id: "delay-unit",
                     question: "A gate has a propagation delay of 2 ns. What does that mean?",
                     choices: [
-                        "Its output takes about 2 billionths of a second to settle after its input changes",
-                        "It can switch 2 times a second",
-                        "It must wait 2 clock cycles"
+                        "Its output takes about 2 ns to settle after an input changes",
+                        "It can switch at most 2 times in every second",
+                        "Its output must wait for 2 whole clock cycles"
                     ],
                     answer: 0,
                     feedback: [
@@ -128,7 +128,7 @@ export const timingAndAsynchronousInputs = {
                 {
                     type: "choice", id: "hold-fix",
                     question: "A design fails its hold check. Does lowering the clock frequency fix it?",
-                    choices: ["No: hold violations are independent of the clock period", "Yes: a slower clock always fixes timing", "Yes, but only by half"],
+                    choices: ["No: hold violations are independent of the clock period", "Yes: a slower clock gives the data more time and fixes timing", "Yes, but only if the clock is at least twice as slow"],
                     answer: 0,
                     feedback: [
                         "",
@@ -161,9 +161,9 @@ export const timingAndAsynchronousInputs = {
                     type: "choice", id: "sync-why",
                     question: "Why is an input from a button wired directly to a state machine's logic a problem?",
                     choices: [
-                        "It can change inside the setup and hold window, so a flip-flop can go metastable or different parts see different values",
-                        "Buttons are too slow",
-                        "Buttons produce voltages that are too high"
+                        "It can change inside the setup and hold window, so a flip-flop may go metastable",
+                        "Buttons are too slow for a clock to read them reliably",
+                        "Buttons produce voltages that are too high for logic gates"
                     ],
                     answer: 0,
                     feedback: [
@@ -185,8 +185,8 @@ export const timingAndAsynchronousInputs = {
                     question: "A circuit works perfectly in a logic simulation with zero delays. What does that tell you about its timing in real hardware?",
                     choices: [
                         "Nothing about timing: it must be checked against real delays",
-                        "That its timing is fine",
-                        "That it has no hold violations"
+                        "That its timing is fine, because the logic passed",
+                        "That it has no setup or hold violations at all"
                     ],
                     answer: 0,
                     feedback: [
@@ -285,15 +285,15 @@ export const timingAndAsynchronousInputs = {
             question: "What is metastability?",
             choices: [
                 "A flip-flop output hovering between 0 and 1 after a setup or hold violation",
-                "A flip-flop that always outputs 1",
-                "A clock that is too fast"
+                "A flip-flop that gets stuck outputting 1 until it is reset",
+                "A clock signal that runs too fast for its flip-flops"
             ],
             answer: 0,
             explanation: "After a violation the output may take an unpredictable time to settle to a clean 0 or 1."
         },
         {
             question: "A zero-delay simulation passes. What can you conclude?",
-            choices: ["The timing is fine", "The logic behaves as intended, and the timing is unchecked", "There are no hold violations"],
+            choices: ["The timing is fine as well, since the logic passed", "The logic behaves as intended, and the timing is unchecked", "There are no setup or hold violations to worry about"],
             answer: 1,
             explanation: "A zero-delay run shows the logic, and says nothing about setup or hold."
         }
