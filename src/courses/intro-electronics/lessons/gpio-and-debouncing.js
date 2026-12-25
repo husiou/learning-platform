@@ -17,8 +17,8 @@ export const gpioAndDebouncing = {
                     question: "Before we explain it: a button connects an input pin to ground when pressed. Nothing is connected to the pin when the button is released. What does the pin read when released?",
                     choices: [
                         "Unpredictable: it floats and can read high or low",
-                        "Always low",
-                        "Always high"
+                        "Always low, since the pin is tied to ground",
+                        "Always high, since the pin is tied to the supply"
                     ],
                     answer: 0,
                     feedback: [
