@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cTypesAndMemory as lesson } from "../src/courses/intro-electronics/c-types-and-memory.js";
+import { cTypesAndMemory as lesson } from "../src/courses/intro-electronics/lessons/c-types-and-memory.js";
 import { bytesOf, range, wrapSigned, wrapUnsigned } from "../src/sim/cmem.js";
 
 const blocks = lesson.sections.flatMap((s) => s.blocks);
