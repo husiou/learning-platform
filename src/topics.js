@@ -59,7 +59,7 @@ export function unitsOf(course) {
         return [{ number: 1, title: "", summary: "", lessons: course.subtopics }];
     }
     return course.units.map((unit, i) => ({
-        number: i + 1,
+        number: unit.number ?? i + 1,
         title: unit.title,
         summary: unit.summary,
         lessons: unit.lessons.map((slug) => findLesson(course, slug))

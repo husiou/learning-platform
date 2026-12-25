@@ -46,7 +46,8 @@ const base = {
     ]
 };
 
-// Planned units 4 to 8: title and summary live here, the lessons come from the files.
+// Planned units 4 to 8: title and summary live here, the lessons come from the files. A unit carries its real
+// number, so one written ahead of its neighbours is still labelled correctly.
 const LATER_UNITS = [
     { number: 4, title: "Systems programming", summary: "The C memory model, bit operations, and debugging." },
     { number: 5, title: "Circuit analysis", summary: "Voltage, current and resistance, KCL and KVL, transients and AC." },
@@ -66,7 +67,7 @@ const upcoming = [];
 for (const later of LATER_UNITS) {
     const lessons = written.filter((lesson) => lesson.unit === later.number).sort((a, b) => a.order - b.order);
     if (lessons.length > 0) {
-        units.push({ title: later.title, summary: later.summary, lessons: lessons.map((lesson) => lesson.slug) });
+        units.push({ number: later.number, title: later.title, summary: later.summary, lessons: lessons.map((lesson) => lesson.slug) });
         subtopics.push(...lessons);
     } else {
         upcoming.push({ title: later.title, summary: later.summary, unit: `Unit ${later.number}` });
