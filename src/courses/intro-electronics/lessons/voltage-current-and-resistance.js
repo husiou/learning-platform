@@ -16,8 +16,8 @@ export const voltageCurrentAndResistance = {
                     question: "Before we explain it: think of water in a pipe. If voltage is like the pressure that pushes the water, what is current like?",
                     choices: [
                         "How much water flows past a point each second",
-                        "The width of the pipe",
-                        "The size of the tank"
+                        "How wide the pipe is",
+                        "How big the tank is"
                     ],
                     answer: 0,
                     feedback: [
