@@ -6,7 +6,7 @@ export const diodesAndDatasheets = {
     slug: "diodes-and-datasheets",
     title: "Diodes and datasheets",
     summary: "A one-way valve for current: the 0.7 V model, rectifiers, and how to tell a datasheet's limits from its operating conditions.",
-    minutes: 45,
+    minutes: 60,
     sections: [
         {
             heading: "A one-way valve",
@@ -122,6 +122,75 @@ export const diodesAndDatasheets = {
             ]
         },
         {
+            heading: "Beyond the 0.7 V model",
+            blocks: [
+                "The 0.7 V model is a simplification of an exponential curve. Over a wide range the current through a diode multiplies by 10 for roughly every 60 mV added to the voltage (for an ideal silicon diode at room temperature). That is why the voltage looks almost fixed: to double the current you only need about 18 mV more. The forward drop also falls by about 2 mV for each degree the diode warms up.",
+                {
+                    type: "fill", id: "diode-exponential",
+                    question: "A diode carries 1 mA at 0.60 V. The voltage is raised by 120 mV. About how many times larger is the current? (A whole number: use 60 mV per factor of 10.)",
+                    answers: ["100"],
+                    hint: "120 mV is two steps of 60 mV, and each step is a factor of 10.",
+                    explanation: "Two factors of 10 is 100, so about 100 mA. A small change in voltage makes a huge change in current, which is why a diode must always have something else limiting the current."
+                },
+                "Different jobs use different diodes. An LED is a diode that gives off light, with a forward drop of about 1.8 to 3.3 V depending on its colour, so it needs a series resistor sized with that drop instead of 0.7 V. A Schottky diode has a lower drop, about 0.3 V, and switches quickly, so it wastes less power in a rectifier. A Zener diode is built to be used in reverse: above its breakdown voltage it conducts and holds the voltage steady, so with a series resistor it can regulate a supply.",
+                {
+                    type: "trace", id: "led-trace",
+                    question: "Size the series resistor for a 10 mA LED on a 5 V supply, then see what the next standard value up gives (rounding up keeps the current at or below the target). Use R = (supply - drop) / current. The LED drop is 2.0 V.",
+                    columns: ["Step", "Value"],
+                    rowLabels: ["exact resistor", "next standard value up", "actual current"],
+                    rows: [
+                        ["Exact resistor (Ω)", { answer: "300" }],
+                        ["Next standard value up (Ω): 270, 330 or 390?", { answer: "330" }],
+                        ["Actual current with it (mA), one decimal place", { answer: "9.1" }]
+                    ],
+                    hint: "(5 - 2) / 0.010 gives the exact value. The standard values near it are 270, 330 and 390. Take the first one that is not smaller than the exact value, then compute (5 - 2) / that resistor.",
+                    explanation: "3 V across 10 mA needs 300 Ω. The next standard value up is 330 Ω, which gives 3 / 330 = 9.1 mA, a little under the target, which is safe. Rounding down to 270 Ω would give 11.1 mA, a little over."
+                },
+                {
+                    type: "fill", id: "zener-resistor",
+                    question: "A 5.1 V Zener regulates a 9 V supply for a load that draws 10 mA. The Zener needs at least 5 mA to regulate. What series resistor, in ohms, do you need? (A whole number.)",
+                    answers: ["260"],
+                    hint: "The resistor carries the load current plus the Zener current, and drops 9 - 5.1 V.",
+                    explanation: "3.9 V across 15 mA (10 + 5) is 260 Ω. If the load is unplugged, all 15 mA flows through the Zener, so it must be rated for 5.1 V x 15 mA = 76.5 mW."
+                }
+            ]
+        },
+        {
+            heading: "Smoothing a rectified supply",
+            blocks: [
+                "A rectifier's output is a string of humps that drop to zero between peaks, which is no good for powering electronics. A smoothing capacitor across the output charges at each peak and supplies the load between peaks. The voltage sags a little before the next peak: this is the ripple. For a load current I, a capacitor C and a ripple frequency f, the ripple is about I / (f x C). A bridge rectifier has two peaks per cycle, so the ripple frequency is double the mains frequency: 100 Hz for 50 Hz mains and 120 Hz for 60 Hz.",
+                {
+                    type: "trace", id: "ripple-trace",
+                    question: "Find the ripple voltage for a 100 mA load on a bridge rectifier on 60 Hz mains (so f = 120 Hz). Use ripple = I / (f x C), with C in farads. Two decimal places.",
+                    columns: ["Capacitor", "Ripple (V)"],
+                    rowLabels: ["1", "2", "3"],
+                    rows: [
+                        ["470 µF", { answer: "1.77" }],
+                        ["1000 µF", { answer: "0.83" }],
+                        ["4700 µF", { answer: "0.18" }]
+                    ],
+                    hint: "0.1 / (120 x 0.000470), and so on. 1000 µF is 0.001 F.",
+                    explanation: "0.1 / (120 x 470e-6) is 1.77 V. 0.1 / (120 x 1e-3) is 0.83 V. 0.1 / (120 x 4.7e-3) is 0.18 V. Ripple falls in proportion as the capacitor grows."
+                },
+                {
+                    type: "choice", id: "ripple-frequency",
+                    question: "Replacing a half-wave rectifier with a bridge rectifier on the same mains and capacitor does what to the ripple?",
+                    choices: [
+                        "It roughly halves it, as the capacitor is topped up twice as often",
+                        "It doubles it, because there are more diodes in the path",
+                        "It makes no difference to the ripple at all"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "More diodes do not add ripple. What counts is how often the capacitor is recharged.",
+                        "A bridge recharges the capacitor twice per cycle, so the gap between peaks is half as long."
+                    ],
+                    explanation: "Ripple is I / (f x C). The bridge doubles f, so the ripple halves for the same capacitor."
+                }
+            ]
+        },
+        {
             heading: "Reading a datasheet",
             blocks: [
                 "A datasheet lists two kinds of numbers that look similar and mean different things. Absolute maximum ratings are limits you must never exceed, even briefly, or the part may be damaged. Recommended operating conditions are the ranges in which the part is guaranteed to work as described. Design for the second, and treat the first as a wall you stay well away from.",
@@ -183,6 +252,8 @@ export const diodesAndDatasheets = {
         "A diode conducts from anode to cathode and blocks the other way. In the constant-drop model, a conducting silicon diode drops about 0.7 V.",
         "A series resistor sets the current: I = (supply - 0.7) / R. Power is I² x R in the resistor and 0.7 x I in the diode.",
         "Rectifiers subtract a drop per diode in the path: 0.7 V for half-wave, 1.4 V for a bridge, from the input peak (RMS x 1.414).",
+        "The real curve is exponential: about 10 times the current for every 60 mV, which is why a series resistor is essential. LEDs, Schottky diodes (about 0.3 V) and Zeners (regulating in reverse) fit different jobs.",
+        "A smoothing capacitor turns rectified humps into a steady supply, with ripple about I / (f x C). A bridge doubles f, so it halves the ripple.",
         "Absolute maximum ratings are walls you never reach. Design inside the recommended operating conditions."
     ],
     quiz: [
