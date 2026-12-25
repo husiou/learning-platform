@@ -192,7 +192,7 @@ export const pointersAndArrays = {
         },
         {
             question: "What does *p do?",
-            choices: ["Follows the pointer to the object it points at", "Gives the address of p", "Multiplies p"],
+            choices: ["Follows the pointer to the object it points at", "Gives the address where p itself is stored", "Multiplies p by the value it holds"],
             answer: 0,
             explanation: "It dereferences the pointer."
         },
@@ -216,7 +216,7 @@ export const pointersAndArrays = {
         },
         {
             question: "What does C guarantee when you read past the end of an array?",
-            choices: ["Nothing: it is undefined behaviour", "An error message", "A value of zero"],
+            choices: ["Nothing: it is undefined behaviour", "An error message from the compiler or the program", "A value of zero for any slot past the end"],
             answer: 0,
             explanation: "C does not check array bounds."
         },
@@ -228,7 +228,7 @@ export const pointersAndArrays = {
         },
         {
             question: "Which order of fields wastes less space: char, int, char or int, char, char?",
-            choices: ["int, char, char", "char, int, char", "They are the same"],
+            choices: ["int, char, char", "char, int, char", "They are the same operator written two ways"],
             answer: 0,
             explanation: "8 bytes against 12."
         }
