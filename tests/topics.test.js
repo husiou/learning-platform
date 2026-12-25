@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { COURSES, TOPICS, findCourse, findLesson, findTopic, plural, topicOf, unitOf, unitsOf, upcomingOf } from "../src/topics.js";
 import { findQuizProblems } from "../src/quiz/quiz-logic.js";
 import { lessonSections } from "../src/lesson-structure.js";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 describe("course data", () => {
     it("has unique topic ids and unique course ids", () => {
@@ -108,7 +108,6 @@ describe("course data", () => {
     });
 
     it("lists extra practice labs with a title, a blurb and a page that is part of the build", () => {
-        const config = readFileSync(new URL("../vite.config.js", import.meta.url), "utf8");
         let count = 0;
         for (const course of COURSES) {
             for (const lesson of course.subtopics) {
@@ -120,7 +119,7 @@ describe("course data", () => {
                     ids.add(extra.id);
                     expect(extra.title && extra.blurb, extra.id).toBeTruthy();
                     expect(extra.href, extra.id).toMatch(/^\/lessons\/[a-z-]+\.html$/);
-                    expect(config.includes(extra.href.slice(1)), `${extra.href} is not in vite.config.js`).toBe(true);
+                    expect(existsSync(new URL(`..${extra.href}`, import.meta.url)), `${extra.href} has no page`).toBe(true);
                     expect(extra.href, "an extra must not be the main interactive").not.toBe(lesson.lesson);
                 }
             }
