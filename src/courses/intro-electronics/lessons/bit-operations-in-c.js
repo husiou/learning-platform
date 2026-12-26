@@ -6,7 +6,7 @@ export const bitOperationsInC = {
     slug: "bit-operations-in-c",
     title: "Bit operations in C",
     summary: "AND, OR, XOR, NOT and shifts; setting, clearing and testing bits with masks; packing and extracting fields.",
-    minutes: 45,
+    minutes: 60,
     sections: [
         {
             heading: "The operators",
@@ -125,6 +125,111 @@ export const bitOperationsInC = {
             ]
         },
         {
+            heading: "Idioms worth knowing",
+            blocks: [
+                "A few short expressions turn up so often that they are worth recognising. The key is x & (x - 1), which clears the lowest 1 bit of x: subtracting 1 turns the lowest 1 into a 0 and every 0 below it into a 1, so the AND removes exactly that bit. Two consequences follow. A number is a power of two (or zero) if x & (x - 1) is 0, because it has only one 1 to clear. And counting the 1 bits (the population count) can be done by clearing the lowest 1 until nothing is left, one pass per 1 bit.",
+                "Another idiom rounds a number up to a multiple of a power of two, as memory allocators do to align addresses. To round x up to a multiple of 8, add 7 and clear the low three bits: (x + 7) & ~7. And in two's complement, negation is flip-and-add-one: -x is ~x + 1.",
+                {
+                    type: "trace", id: "idiom-trace",
+                    question: "Evaluate each expression for the values shown. Give the result as a decimal number.",
+                    columns: ["Expression", "x", "Result"],
+                    rowLabels: ["1", "2", "3", "4"],
+                    rows: [
+                        ["x & (x - 1)", "96", { answer: "64" }],
+                        ["x & (x - 1)", "64", { answer: "0" }],
+                        ["(x + 7) & ~7", "13", { answer: "16" }],
+                        ["(x + 7) & ~7", "17", { answer: "24" }]
+                    ],
+                    hint: "96 is 1100000 and 95 is 1011111. 13 + 7 is 20, which is 10100: clearing the low 3 bits leaves 10000.",
+                    explanation: "96 & 95 clears the lowest 1 and leaves 64. 64 & 63 is 0, so 64 is a power of two. 13 rounds up to 16, and 17 to 24, the next multiples of 8."
+                },
+                {
+                    type: "fill", id: "popcount",
+                    question: "How many 1 bits are in 180, which is 10110100 in binary? (A number. This is how many times x = x & (x - 1) must run before x is 0.)",
+                    answers: ["4"],
+                    hint: "Count the 1s in 10110100.",
+                    explanation: "There are four 1s, so the loop runs four times: 180, then 176, then 160, then 128, then 0."
+                },
+                {
+                    type: "fill", id: "negate-8bit",
+                    question: "In 8 bits, what is ~5 + 1, in decimal as an unsigned number? This is the two's complement pattern for -5. (A number.)",
+                    answers: ["251"],
+                    hint: "5 is 00000101. Flip every bit, then add 1.",
+                    explanation: "~5 is 11111010, which is 250. Adding 1 gives 11111011, which is 251 unsigned and -5 as a signed byte (256 - 5)."
+                }
+            ]
+        },
+        {
+            heading: "Flags and the precedence trap",
+            blocks: [
+                "A common use of single-bit masks is a set of flags in one integer: READ = 1, WRITE = 2, EXEC = 4. Combine them with OR (READ | EXEC is 5), test one with AND, and clear one with AND and NOT. There is a famous trap in the test: in C, == binds more tightly than &. So flags & EXEC == 0 is parsed as flags & (EXEC == 0), which is flags & 0, which is always 0. Always add the brackets: (flags & EXEC) == 0.",
+                {
+                    type: "code",
+                    text: "enum { READ = 1, WRITE = 2, EXEC = 4 };\nint flags = READ | EXEC;           // 5\nif (flags & WRITE) { ... }         // false: bit 1 is 0\nif ((flags & EXEC) == 0) { ... }   // brackets needed\nflags &= ~EXEC;                    // clear EXEC, flags is now 1"
+                },
+                {
+                    type: "choice", id: "precedence",
+                    question: "In C, what does the condition if (flags & EXEC == 0) actually compute?",
+                    choices: [
+                        "flags & (EXEC == 0), which is always 0, so the test is never true",
+                        "(flags & EXEC) == 0, which tests that the EXEC bit is clear",
+                        "flags & EXEC, since the == 0 is ignored in a condition"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "That is what was meant, but == has higher precedence than &, so it is not what C does.",
+                        "The comparison is evaluated, it is not ignored."
+                    ],
+                    explanation: "== is evaluated first, giving 0 (since EXEC is not 0), and anything AND 0 is 0. The condition is always false. Brackets fix it."
+                },
+                {
+                    type: "fill", id: "flags-after-clear",
+                    question: "flags is 5 (READ | EXEC) and the statement flags &= ~EXEC runs. What is flags afterwards? (A number.)",
+                    answers: ["1"],
+                    hint: "~EXEC clears bit 2 and keeps the others. 5 is 101.",
+                    explanation: "5 is 101 in binary, and clearing bit 2 (the 4) leaves 001, which is 1: only READ remains."
+                }
+            ]
+        },
+        {
+            heading: "Writing a field into a register",
+            blocks: [
+                "Extracting a field is shift and mask. Writing one is trickier, because the other bits of the register must stay the same. The recipe has two steps: clear the field's bits with AND and the inverted mask, then OR in the new value shifted into place. In C, reg = (reg & ~(mask << low)) | (value << low), where mask has width 1s, such as 7 for a 3-bit field. This read-modify-write pattern is how almost all hardware configuration registers are changed.",
+                {
+                    type: "trace", id: "field-write-trace",
+                    question: "An 8-bit register holds 0xB5 (10110101). Write the 3-bit value 010 into the field at bits 4 to 2. Follow the steps and give each result in binary.",
+                    columns: ["Step", "Value (binary)"],
+                    rowLabels: ["1", "2", "3", "4", "5"],
+                    rows: [
+                        ["Old register", "10110101"],
+                        ["Field mask 111 << 2", { answer: "00011100" }],
+                        ["Register with the field cleared", { answer: "10100001" }],
+                        ["New value 010 << 2", { answer: "00001000" }],
+                        ["OR the two together", { answer: "10101001" }]
+                    ],
+                    hint: "Clear: 10110101 AND 11100011. Then OR with 00001000.",
+                    explanation: "The old field (bits 4 to 2 of 10110101) was 101 and is cleared to 000, leaving 10100001. ORing 00001000 gives 10101001, which is 0xA9. The bits outside the field were untouched."
+                },
+                {
+                    type: "choice", id: "why-clear-first",
+                    question: "Why must the field be cleared before the new value is ORed in?",
+                    choices: [
+                        "OR can only set bits, so old 1s in the field would remain and corrupt the result",
+                        "OR gives an error if the field is not zero",
+                        "The new value cannot be shifted unless the field is empty"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "OR never raises an error. It just gives the wrong bits.",
+                        "Shifting does not depend on what is in the register."
+                    ],
+                    explanation: "OR cannot turn a 1 into a 0. If the field held 101 and you OR in 010, you would get 111, not 010."
+                }
+            ]
+        },
+        {
             heading: "Common mistakes",
             blocks: [
                 {
@@ -154,7 +259,10 @@ export const bitOperationsInC = {
         "& | ^ ~ work on every bit at once. << n multiplies by 2^n and >> n divides, shifting bits along. Bits pushed off the end are lost.",
         "Set a bit with x | (1 << i), clear with x & ~(1 << i), toggle with x ^ (1 << i), and test with (x >> i) & 1.",
         "A field is a few neighbouring bits. Extract with (x >> low) & mask, and pack by shifting each field into place and ORing.",
-        "Use unsigned types for bit work, and watch the shift amount and the width."
+        "Use unsigned types for bit work, and watch the shift amount and the width.",
+        "x & (x - 1) clears the lowest 1 bit: zero means a power of two, and repeating it counts the 1s. (x + 7) & ~7 rounds up to a multiple of 8, and -x is ~x + 1.",
+        "Flags are single-bit masks: set with |, test with &, clear with & ~. Bracket every test, because == binds tighter than & in C.",
+        "To write a field: clear it with & ~(mask << low), then OR in value << low. The other bits are untouched."
     ],
     quiz: [
         {
