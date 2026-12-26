@@ -5,7 +5,17 @@
 //   getStep() -> null (nothing to do) or
 //     { id, hints: [nudge, specific], demo: async ({ cursor, sleep }) => {...} }
 
+import { createAdaptive } from "./coach-adapt.js";
+
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function safeStorage() {
+    try {
+        return window.localStorage;
+    } catch {
+        return null; // blocked: the coach still works, it just does not remember
+    }
+}
 
 class Cancelled extends Error {}
 
@@ -112,15 +122,42 @@ export function createCoach(container, getStep) {
             <button type="button" class="coach-show" hidden>Show me this step</button>
             <button type="button" class="coach-stop" hidden>Stop</button>
         </div>
-        <p class="coach-note">Hints come from this lesson's rules, not a live AI. The demo cursor is only a picture.</p>
+        <p class="coach-note">Hints come from this lesson's rules, not a live AI. A tiny model on this device learns how much help you usually need and nothing leaves your browser. The demo cursor is only a picture. <button type="button" class="coach-reset">Forget what it has learned</button></p>
     `;
     const log = container.querySelector(".coach-log");
     const hintBtn = container.querySelector(".coach-hint");
     const showBtn = container.querySelector(".coach-show");
     const stopBtn = container.querySelector(".coach-stop");
 
+    const adaptive = createAdaptive(safeStorage());
     let level = 0;
     let lastId = null;
+    let hintsSoFar = 0;
+    let activity = 0; // clicks and edits in the lab since the last hint
+    let markTime = Date.now();
+
+    // The learner's own clicks and typing tell the model whether they are working or idle.
+    const noteActivity = (event) => {
+        if (!container.contains(event.target)) {
+            activity += 1;
+        }
+    };
+    document.addEventListener("click", noteActivity);
+    document.addEventListener("input", noteActivity);
+
+    const context = () => ({ hintsSoFar, activity, seconds: (Date.now() - markTime) / 1000 });
+    let stepContext = null;
+
+    // The step has changed, so we now know the smallest hint that was enough for the last one.
+    function finishStep() {
+        if (lastId !== null && level > 0 && stepContext) {
+            adaptive.record(stepContext, Math.min(level, 3));
+        }
+        lastId = null;
+        level = 0;
+        stepContext = null;
+    }
+
     let running = false;
     let cancelled = false;
     let shield = null;
@@ -143,14 +180,25 @@ export function createCoach(container, getStep) {
         }
         say("you", "Give me a hint");
         const step = getStep();
+        if (lastId !== null && (!step || step.id !== lastId)) {
+            finishStep();
+        }
         if (!step) {
             say("coach", "Nothing left to fix. Press the check button when you're ready.");
             return;
         }
         if (step.id !== lastId) {
             lastId = step.id;
-            level = 0;
+            stepContext = context();
+            const start = adaptive.startLevel(stepContext);
+            level = start - 1;
+            if (start > 1) {
+                say("coach", "A small nudge has not been enough for you so far, so I'll go straight to the specific hint.");
+            }
         }
+        hintsSoFar += 1;
+        activity = 0;
+        markTime = Date.now();
         level += 1;
         if (level === 1) {
             say("coach", step.hints[0]);
@@ -181,6 +229,8 @@ export function createCoach(container, getStep) {
         cursor.show(showBtn);
         try {
             await step.demo({ cursor, sleep: cursor.wait });
+            level = 3; // the demo is the strongest help there is
+            finishStep();
             say("coach", "That's the step. Ask for another hint for what comes next.");
         } catch (error) {
             if (!(error instanceof Cancelled)) {
@@ -196,6 +246,12 @@ export function createCoach(container, getStep) {
             level = 0;
             lastId = null;
         }
+    });
+
+    container.querySelector(".coach-reset").addEventListener("click", () => {
+        adaptive.reset();
+        hintsSoFar = 0;
+        say("coach", "Done. I've forgotten what I learned about you, and I'll start fresh.");
     });
 
     stopBtn.addEventListener("click", () => {
