@@ -6,7 +6,7 @@ export const rcAndRlTransients = {
     slug: "rc-and-rl-transients",
     title: "RC and RL transients",
     summary: "How capacitors and inductors respond over time: the time constant, the charging curve, and initial and final values.",
-    minutes: 45,
+    minutes: 60,
     lesson: "/lessons/rc-lab.html",
     sections: [
         {
@@ -153,6 +153,98 @@ export const rcAndRlTransients = {
             ]
         },
         {
+            heading: "Reading a curve on the bench",
+            blocks: [
+                "On an oscilloscope you rarely see the formula, you see a curve, and you read the time constant from it. One time constant after a step, the voltage has covered 63.2% of the way to its final value (1 - e^-1). So find the time at which the capacitor reaches 63.2% of the swing, and that time is tau. A second common reading is the rise time, the time to go from 10% to 90%. It is about 2.2 x tau, since ln(9) is 2.2.",
+                {
+                    type: "fill", id: "tau-from-scope",
+                    question: "A capacitor charges through a 10 kΩ resistor. On the scope it reaches 63.2% of its final voltage after 4.7 ms. What is the capacitance, in microfarads? (A number.)",
+                    answers: ["0.47"],
+                    hint: "tau = 4.7 ms, and tau = R x C, so C = tau / R. Work in ohms and seconds, then convert to µF.",
+                    explanation: "C = 0.0047 s / 10,000 Ω = 0.00000047 F, which is 0.47 µF."
+                },
+                {
+                    type: "fill", id: "rise-time",
+                    question: "R = 4.7 kΩ and C = 100 nF. What is the 10% to 90% rise time, in milliseconds? Use 2.2 x tau. (To one decimal place.)",
+                    answers: ["1.0", "1"],
+                    hint: "First tau = R x C = 4700 x 0.0000001 s. Then multiply by 2.2.",
+                    explanation: "tau = 0.47 ms, and 2.2 x 0.47 = 1.03 ms, which is 1.0 ms to one decimal place."
+                }
+            ]
+        },
+        {
+            heading: "Current, energy and the first instant",
+            blocks: [
+                "The curve is the voltage, but the current is where the physics is clearer. A capacitor obeys i = C x dv/dt: current flows only while its voltage is changing, and a steady voltage means no current at all. At the moment a switch closes, an uncharged capacitor has 0 V across it, so it behaves like a wire and the whole supply voltage lands on the resistor: the first current is V / R, the largest it will ever be. As the capacitor charges, the current decays along the same exponential, and when fully charged it is zero.",
+                {
+                    type: "trace", id: "charge-current-trace",
+                    question: "A 5 V supply charges a capacitor through 1 kΩ. Find the current at each moment, in milliamps, to two decimal places.",
+                    columns: ["Time", "Capacitor voltage (V)", "Current (mA)"],
+                    rowLabels: ["1", "2", "3"],
+                    rows: [
+                        ["Just after closing", "0", { answer: "5.00" }],
+                        ["After 1 tau", "3.16", { answer: "1.84" }],
+                        ["After 5 tau", "4.97", { answer: "0.03" }]
+                    ],
+                    hint: "Current = (5 - capacitor voltage) / 1000. The resistor carries whatever voltage the capacitor does not.",
+                    explanation: "5 / 1000 = 5 mA. (5 - 3.16) / 1000 = 1.84 mA, which is also 5 x e^-1. (5 - 4.97) / 1000 = 0.03 mA. The current falls as the capacitor fills."
+                },
+                "The energy stored in a capacitor is E = 1/2 x C x V², and in an inductor E = 1/2 x L x I². Notice that charging through a resistor is not efficient: while the capacitor is charging, the supply gives out C x V² of energy, and half of that is lost as heat in the resistor, whatever the value of R.",
+                {
+                    type: "fill", id: "cap-energy",
+                    question: "How much energy does a 100 µF capacitor store at 5 V, in millijoules? (A number.)",
+                    answers: ["1.25"],
+                    hint: "E = 0.5 x 0.0001 x 25, in joules. One millijoule is 0.001 J.",
+                    explanation: "0.5 x 0.0001 x 25 = 0.00125 J, which is 1.25 mJ. Charging it from a 5 V supply takes 2.5 mJ, and the other 1.25 mJ heats the resistor."
+                },
+                {
+                    type: "choice", id: "cap-first-instant",
+                    question: "A discharged capacitor is connected to a supply through a resistor. In the first instant, what does the capacitor act like?",
+                    choices: [
+                        "A wire, because its voltage is still zero and cannot jump",
+                        "An open circuit, because no charge has gone in yet",
+                        "A resistor equal to R, because it matches the circuit"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "That describes a fully charged capacitor, where the current has stopped.",
+                        "A capacitor has no fixed resistance. It acts differently as it charges."
+                    ],
+                    explanation: "A capacitor's voltage cannot change instantly, so it starts at 0 V and looks like a wire. Only at the end, when the current stops, does it look like an open circuit."
+                }
+            ]
+        },
+        {
+            heading: "The inductor's kick",
+            blocks: [
+                "The inductor's law is v = L x di/dt: the voltage across it is proportional to how fast its current changes. A steady current gives no voltage, and a fast change gives a large one. That is why switching an inductor off is dramatic. With the current forced to fall quickly, the voltage can be enormous, since the inductor insists that the current keep flowing. This is the spike that the flyback diode in the transistor lesson absorbs.",
+                {
+                    type: "fill", id: "inductor-kick",
+                    question: "A 10 mH coil carries 0.12 A, and a switch cuts the current to zero in 1 µs. What voltage appears across the coil, in volts? (A whole number.)",
+                    answers: ["1200"],
+                    hint: "v = L x (change in current) / (time). 0.01 x 0.12 / 0.000001.",
+                    explanation: "0.01 x 0.12 / 0.000001 = 1200 V. That is far beyond what a small transistor can survive, which is why a path for the current (the flyback diode) is essential."
+                },
+                {
+                    type: "choice", id: "slow-the-switch",
+                    question: "Which change would shrink the voltage spike when an inductor's current is switched off?",
+                    choices: [
+                        "Let the current fall over a longer time, such as through a diode",
+                        "Switch off faster, to cut the time",
+                        "Use a coil with a larger inductance"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "A faster change makes di/dt bigger, and so the spike bigger.",
+                        "A larger inductance makes v = L x di/dt bigger, not smaller."
+                    ],
+                    explanation: "The spike is L x di/dt. Making the fall slower reduces di/dt, and a diode does it by letting the current circulate instead of stopping at once."
+                }
+            ]
+        },
+        {
             heading: "Common mistakes",
             blocks: [
                 {
@@ -178,7 +270,10 @@ export const rcAndRlTransients = {
         "A capacitor's voltage and an inductor's current cannot jump. The circuit settles smoothly from the old state to the new one.",
         "τ = R x C for RC and L / R for RL. The response is final + (start - final) x e^(-t/τ).",
         "After 1, 2, 3 and 5 time constants, a charging capacitor is 63.2%, 86.5%, 95% and 99.3% of the way. Call it settled after 5τ.",
-        "At the first instant an empty capacitor is a wire and an empty inductor a break. After a long time, a capacitor is a break and an inductor a wire."
+        "At the first instant an empty capacitor is a wire and an empty inductor a break. After a long time, a capacitor is a break and an inductor a wire.",
+        "On a scope, tau is the time to reach 63.2% of the swing, and the 10% to 90% rise time is about 2.2 x tau.",
+        "A capacitor obeys i = C dv/dt: it starts like a wire (current V / R) and ends like an open circuit. Charging through a resistor wastes half the supplied energy as heat, whatever R is.",
+        "An inductor obeys v = L di/dt, so cutting its current quickly gives a huge spike. Give the current a path, such as a flyback diode, to slow the change."
     ],
     quiz: [
         {
