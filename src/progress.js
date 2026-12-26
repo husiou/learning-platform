@@ -3,6 +3,9 @@
 // its interactive lesson is passed. Entries look like { quiz: true, interactive: true }.
 
 const KEY = "learning-progress";
+// When each lesson's entry last changed (milliseconds). Used only by sync, to decide which device's
+// list of missed questions is newer. It lives apart from the progress itself, so entries stay as they were.
+const TIME_KEY = "learning-progress-time";
 
 export function createProgress(storage) {
     function read() {
@@ -13,11 +16,25 @@ export function createProgress(storage) {
         }
     }
 
-    function write(data) {
+    function write(data, changed) {
         try {
             storage.setItem(KEY, JSON.stringify(data));
+            if (changed) {
+                const times = readTimes();
+                times[changed] = Date.now();
+                storage.setItem(TIME_KEY, JSON.stringify(times));
+            }
         } catch (error) {
             // Private mode or full storage: progress just isn't saved.
+        }
+    }
+
+    function readTimes() {
+        try {
+            const parsed = JSON.parse(storage.getItem(TIME_KEY));
+            return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+        } catch (error) {
+            return {};
         }
     }
 
@@ -28,14 +45,14 @@ export function createProgress(storage) {
         mark(lessonKey, part) {
             const data = read();
             data[lessonKey] = { ...data[lessonKey], [part]: true };
-            write(data);
+            write(data, lessonKey);
         },
         // Remember that one check inside a lesson was answered correctly.
         markCheck(lessonKey, checkId) {
             const data = read();
             const entry = data[lessonKey] || {};
             data[lessonKey] = { ...entry, checks: { ...entry.checks, [checkId]: true } };
-            write(data);
+            write(data, lessonKey);
         },
         // Remember that a quiz question was answered wrongly (or, once it is right, forget it).
         // Review puts missed questions first, so they come back until they are answered correctly.
@@ -46,7 +63,7 @@ export function createProgress(storage) {
             if (missed) all[question] = true;
             else delete all[question];
             data[lessonKey] = { ...entry, missed: all };
-            write(data);
+            write(data, lessonKey);
         },
         missedQuestions(lessonKey) {
             return Object.keys((read()[lessonKey] || {}).missed || {});
@@ -54,8 +71,22 @@ export function createProgress(storage) {
         checksDone(lessonKey) {
             return Object.keys((read()[lessonKey] || {}).checks || {});
         },
+        // Everything, for sync: the progress and when each lesson last changed.
+        snapshot() {
+            return { data: read(), times: readTimes() };
+        },
+        // Replaces everything with a merged result from sync.
+        restore(data, times) {
+            try {
+                storage.setItem(KEY, JSON.stringify(data));
+                storage.setItem(TIME_KEY, JSON.stringify(times));
+            } catch (error) {
+                // storage is full or blocked: keep what is there
+            }
+        },
         reset() {
             try {
+                storage.removeItem(TIME_KEY);
                 storage.removeItem(KEY);
             } catch (error) {
                 // ignore
