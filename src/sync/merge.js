@@ -6,14 +6,17 @@
 // correctly), so that list comes from whichever side changed that lesson more recently.
 
 const isPlainObject = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
-const trueKeys = (obj) => (isPlainObject(obj) ? Object.keys(obj).filter((k) => obj[k]) : []);
+const trueKeys = (obj) => safeKeys(obj).filter((k) => obj[k]);
 const asTime = (t) => (Number.isFinite(t) && t > 0 ? t : 0);
+// Saved data can come from anywhere, so never let a key rewrite an object's prototype.
+const UNSAFE = new Set(["__proto__", "constructor", "prototype"]);
+const safeKeys = (obj) => (isPlainObject(obj) ? Object.keys(obj).filter((k) => !UNSAFE.has(k)) : []);
 
 export function mergeEntry(a = {}, b = {}, ta = 0, tb = 0) {
     a = isPlainObject(a) ? a : {};
     b = isPlainObject(b) ? b : {};
     const out = {};
-    for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    for (const key of new Set([...safeKeys(a), ...safeKeys(b)])) {
         if (key === "checks" || key === "missed") continue;
         if (a[key] || b[key]) out[key] = true;
     }
@@ -27,18 +30,23 @@ export function mergeEntry(a = {}, b = {}, ta = 0, tb = 0) {
 }
 
 // local and remote look like { data: { "course/lesson": {...} }, times: { "course/lesson": ms } }.
-export function mergeProgress(local = {}, remote = {}) {
-    const ld = isPlainObject(local.data) ? local.data : {};
-    const rd = isPlainObject(remote.data) ? remote.data : {};
-    const lt = isPlainObject(local.times) ? local.times : {};
-    const rt = isPlainObject(remote.times) ? remote.times : {};
+// A time with no entry still gets an (empty) entry, so that merging stays associative: dropping it would
+// make (a + b) + c differ from a + (b + c) when only b knows when a lesson last changed.
+export function mergeProgress(local, remote) {
+    const l = isPlainObject(local) ? local : {};
+    const r = isPlainObject(remote) ? remote : {};
+    const ld = isPlainObject(l.data) ? l.data : {};
+    const rd = isPlainObject(r.data) ? r.data : {};
+    const lt = isPlainObject(l.times) ? l.times : {};
+    const rt = isPlainObject(r.times) ? r.times : {};
     const data = {};
     const times = {};
-    for (const key of [...new Set([...Object.keys(ld), ...Object.keys(rd)])].sort()) {
+    const keys = new Set([...safeKeys(ld), ...safeKeys(rd), ...safeKeys(lt), ...safeKeys(rt)]);
+    for (const key of [...keys].sort()) {
         data[key] = mergeEntry(ld[key], rd[key], lt[key], rt[key]);
         times[key] = Math.max(asTime(lt[key]), asTime(rt[key]));
     }
     return { data, times };
 }
 
-export const sameProgress = (a, b) => JSON.stringify(mergeProgress(a, {})) === JSON.stringify(mergeProgress(b, {}));
+export const sameProgress = (a, b) => JSON.stringify(mergeProgress(a, null)) === JSON.stringify(mergeProgress(b, null));

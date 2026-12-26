@@ -60,6 +60,15 @@ describe("merging progress", () => {
         expect(mergeEntry({ missed: { q1: true } }, { missed: { q2: true } }, 5, 5).missed).toEqual({ q1: true, q2: true });
     });
 
+    it("a saved copy cannot rewrite prototypes through keys like __proto__", () => {
+        const hostile = JSON.parse('{"data":{"__proto__":{"quiz":true,"polluted":true},"c/a":{"__proto__":{"x":1},"quiz":true}},"times":{"__proto__":5}}');
+        const m = mergeProgress({ data: {}, times: {} }, hostile);
+        expect(Object.getPrototypeOf(m.data)).toBe(Object.prototype);
+        expect({}.polluted).toBeUndefined();
+        expect(Object.keys(m.data)).toEqual(["c/a"]);
+        expect(m.data["c/a"]).toEqual({ quiz: true });
+    });
+
     it("hostile or damaged data cannot break a merge (property)", () => {
         fc.assert(fc.property(fc.anything(), fc.anything(), (a, b) => {
             const m = mergeProgress(a, b);
