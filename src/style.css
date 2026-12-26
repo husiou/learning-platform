@@ -1763,10 +1763,6 @@ main:focus {
     font-size: 1.6rem;
 }
 
-.topic-card.is-featured .topic-toggle {
-    justify-content: flex-start;
-}
-
 .featured-text {
     font-size: 1.05rem;
 }
@@ -1922,15 +1918,6 @@ main:focus {
     }
 }
 
-.topic-card.is-featured .topic-toggle {
-    text-decoration: none;
-}
-
-.topic-card.is-featured .topic-toggle:hover .topic-name {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
 /* ===== Opening and closing a card. The contents live in a wrapper that is always rendered (hidden from
    keyboards and screen readers while closed), so closing can animate too instead of vanishing. ===== */
 .collapse {
@@ -1970,39 +1957,6 @@ main:focus {
     gap: 0.75rem;
 }
 
-.card-collapse {
-    position: relative;
-    z-index: 1;
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    margin: -0.5rem -0.5rem -0.5rem 0;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: none;
-    color: var(--muted);
-    cursor: pointer;
-}
-
-.card-collapse:hover {
-    color: var(--text);
-    background: color-mix(in srgb, var(--accent) 14%, transparent);
-}
-
-.topic-card.is-featured h2 {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-}
-
-.topic-card.is-featured .topic-toggle {
-    width: auto;
-}
-
 @media (prefers-reduced-motion: no-preference) {
     /* Height uses a grid-row change, the one place this site animates layout. It is how a box of unknown
        height can open smoothly without script. The content also fades, and hidden content leaves the tab
@@ -2028,17 +1982,6 @@ main:focus {
         animation: none;
     }
 
-    .card-collapse .chevron {
-        transition: transform 0.2s var(--ease-in-out);
-    }
-}
-
-.topic-card.is-featured:not(.is-open) .card-collapse .chevron {
-    transform: none;
-}
-
-.topic-card.is-featured.is-open .card-collapse .chevron {
-    transform: rotate(180deg);
 }
 
 /* Cards in a row stay the same height only while they are all closed or all open; an open one just grows. */
@@ -2051,4 +1994,9 @@ main:focus {
     border-color: var(--border);
     box-shadow: none;
     border-top-color: var(--accent);
+}
+
+/* The whole card is the button: the invisible layer on the title covers it, and the links inside sit above it. */
+.topic-card {
+    cursor: pointer;
 }

@@ -10,7 +10,7 @@ import { cybersecurity } from "./courses/cybersecurity.js";
 import { coding } from "./courses/coding.js";
 
 export const TOPICS = [
-    { id: "content-creation", title: "Content Creation", description: contentCreation.description, courses: [contentCreation] },
+    { id: "content-creation", title: "Content Creation", description: "Learn about editing, uploading, and algorithms", courses: [contentCreation] },
     { id: "hardware", title: "Hardware", description: "Learn how computers work, from the parts in a PC to the logic and circuits inside them.", courses: [hardware, introElectronics] },
     { id: "cybersecurity", title: "Cybersecurity", description: cybersecurity.description, courses: [cybersecurity] },
     { id: "coding", title: "Coding", description: coding.description, courses: [coding] }
