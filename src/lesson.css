@@ -31,7 +31,9 @@ main.lesson > section + section {
     --text: #f4f4f5;
     --muted: #a1a1aa;
     --accent: #fb923c;
-    --border: #27272a;
+    --border: #44444c;
+    --raised: #2c2c33;
+    --control: #b8b8c2;
 
     display: grid;
     gap: 0.75rem;
@@ -1173,4 +1175,77 @@ body:has(main.lesson) main.lesson {
 
 .curve .bar-fill.muted-fill {
     fill: var(--muted);
+}
+
+/* Dark-on-dark fixes. The editor is always dark, so its layers must step up in
+   lightness: page, then the editor panel, then toolbars, then buttons and fields.
+   Controls get a lighter fill and a border that stands clear of the panel behind
+   them (at least 3:1), so they never read as black on black. */
+.editor {
+    background: #141418;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.editor .toolbar,
+.editor .coach,
+.editor .coach-box {
+    background: #1d1d23;
+    border-color: var(--border);
+}
+
+.tool,
+.bit,
+.coach-actions button,
+.truth-out {
+    background: var(--raised);
+    border: 1.5px solid var(--control);
+    color: var(--text);
+}
+
+.tool:hover:not(:disabled),
+.bit:hover,
+.coach-actions button:hover:not(:disabled),
+.truth-out:hover {
+    background: #3a3a43;
+    border-color: var(--accent);
+}
+
+.bit[aria-pressed="true"],
+.tool[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #111;
+}
+
+.coach-hint {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #111;
+}
+
+.editor .meter,
+.editor .shape-box,
+.editor .track,
+.editor table th,
+.editor table td {
+    border-color: var(--border);
+}
+
+.editor .meter,
+.editor .shape-box,
+.editor .track {
+    background: #0e0e11;
+}
+
+.curve {
+    background: #0e0e11;
+    border-color: var(--border);
+}
+
+.editor button:focus-visible,
+.tool:focus-visible,
+.bit:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
 }
