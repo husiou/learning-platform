@@ -6,7 +6,7 @@ export const acAndResonance = {
     slug: "ac-and-resonance",
     title: "AC, impedance and resonance",
     summary: "RMS values, reactance, filters and resonance: how circuits behave when the source is a sine wave.",
-    minutes: 50,
+    minutes: 65,
     sections: [
         {
             heading: "Sine waves and RMS",
@@ -173,6 +173,106 @@ export const acAndResonance = {
             ]
         },
         {
+            heading: "High-pass filters and roll-off",
+            blocks: [
+                "Swap the two parts of the low-pass filter and you get the opposite. With the output taken across the resistor instead of the capacitor, a series RC is a high-pass filter: a capacitor blocks low frequencies, so little reaches the output, while high frequencies pass. It has the same cutoff frequency, fc = 1 / (2 x pi x R x C), where the gain is 0.707 (-3 dB).",
+                "Far from the cutoff, a first-order filter changes by a fixed amount for each tenfold change in frequency: 20 dB per decade. So a low-pass with fc = 1 kHz has a gain of -20 dB at 10 kHz, -40 dB at 100 kHz, and so on. Close to the cutoff the curve is rounder. The gain of a low-pass filter is 1 / sqrt(1 + (f / fc)^2).",
+                {
+                    type: "trace", id: "rolloff-trace",
+                    question: "A low-pass filter has fc = 1 kHz. Find its gain in decibels at each frequency, to one decimal place.",
+                    columns: ["Frequency", "Gain (ratio)", "Gain (dB)"],
+                    rowLabels: ["1", "2", "3"],
+                    rows: [
+                        ["500 Hz", "0.894", { answer: "-1.0" }],
+                        ["2 kHz", "0.447", { answer: "-7.0" }],
+                        ["10 kHz", "0.0995", { answer: "-20.0" }]
+                    ],
+                    hint: "dB = 20 x log10(gain). 20 x log10(0.894) is about -1.0.",
+                    explanation: "The gain is 1 / sqrt(1 + (f / 1000)^2), which is 0.894, 0.447 and 0.0995. In decibels that is -0.97, -6.99 and -20.04. Past the cutoff the curve falls 20 dB per decade, a factor of 10 in voltage for each factor of 10 in frequency."
+                },
+                {
+                    type: "choice", id: "highpass-use",
+                    question: "A microphone signal has an unwanted 50 Hz hum, and the voice is above 300 Hz. Which filter removes the hum?",
+                    choices: [
+                        "A high-pass filter with its cutoff between them, such as 150 Hz",
+                        "A low-pass filter with its cutoff between them, such as 150 Hz",
+                        "A low-pass filter with its cutoff well above the voice, such as 5 kHz"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "A low-pass keeps the low frequencies, so it would keep the hum and remove the voice.",
+                        "That would pass the hum as well, since 50 Hz is far below 5 kHz."
+                    ],
+                    explanation: "The wanted signal is higher than the unwanted one, so pass the high frequencies and block the low ones: a high-pass filter with a cutoff in the gap."
+                }
+            ]
+        },
+        {
+            heading: "Quality factor and bandwidth",
+            blocks: [
+                "How sharp a resonance is depends on the resistance. The quality factor of a series RLC circuit is Q = X0 / R, where X0 is the reactance of L (or of C) at resonance. A high Q means a sharp, narrow peak. The width of the peak, the bandwidth between the two -3 dB points, is f0 / Q. At resonance the voltage across the capacitor (and the inductor) is Q times the supply voltage, which can be far larger than the supply itself.",
+                "Take L = 10 mH and C = 1 µF with a total series resistance of 10 Ω. The resonant frequency is f0 = 1 / (2 x pi x sqrt(LC)) = 1592 Hz, where each reactance is 100 Ω. So Q = 100 / 10 = 10, the bandwidth is 1592 / 10 = 159 Hz, and with 1 V applied the capacitor sees about 10 V.",
+                {
+                    type: "fill", id: "q-factor",
+                    question: "A series RLC circuit has a reactance of 100 Ω at resonance and a resistance of 5 Ω. What is Q? (A whole number.)",
+                    answers: ["20"],
+                    hint: "Q = X0 / R.",
+                    explanation: "100 / 5 = 20. Halving the resistance doubles the Q, and halves the bandwidth."
+                },
+                {
+                    type: "fill", id: "bandwidth",
+                    question: "A circuit resonates at 1592 Hz with Q = 10. What is its bandwidth, in hertz, to the nearest whole number? (A number.)",
+                    answers: ["159"],
+                    hint: "Bandwidth = f0 / Q.",
+                    explanation: "1592 / 10 = 159.2, so about 159 Hz. A radio tuner uses a high Q to pick one station out of the many close to it."
+                },
+                {
+                    type: "choice", id: "q-voltage",
+                    question: "A series RLC circuit with Q = 10 is driven at resonance by 1 V. Roughly what voltage is across the capacitor?",
+                    choices: [
+                        "About 10 V, which is larger than the supply",
+                        "About 1 V, because it cannot exceed the supply",
+                        "About 0.1 V, since the resistance takes most of it"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "In a resonant circuit the reactive parts can exceed the supply, since their voltages are opposite and cancel across the pair.",
+                        "The resistance takes all of the 1 V. The capacitor and inductor are in the 10x range."
+                    ],
+                    explanation: "At resonance the 1 V is all across the 10 Ω, so the current is 0.1 A, and the capacitor sees 0.1 A x 100 Ω = 10 V. The inductor has 10 V as well, in the opposite direction."
+                }
+            ]
+        },
+        {
+            heading: "Power in AC circuits",
+            blocks: [
+                "With reactance present, the current and voltage are out of step, and the power is no longer simply V times I. The real power, the part that does work and turns into heat, is P = I² x R in watts. The apparent power is S = Vrms x Irms in volt-amperes (VA), what the source must supply. Their ratio, P / S, is the power factor, which also equals cos of the phase angle, or R / |Z|. A power factor of 1 means all of the apparent power does work.",
+                {
+                    type: "trace", id: "power-trace",
+                    question: "A 10 V RMS source drives R = 30 Ω in series with a capacitor of Xc = 40 Ω. Find each quantity, to two decimal places where needed.",
+                    columns: ["Quantity", "Value"],
+                    rowLabels: ["1", "2", "3", "4"],
+                    rows: [
+                        ["Impedance |Z| (Ω)", "50"],
+                        ["Current I (A)", { answer: "0.2" }],
+                        ["Real power P (W)", { answer: "1.2" }],
+                        ["Apparent power S (VA)", { answer: "2" }]
+                    ],
+                    hint: "I = Vrms / |Z|. Real power = I squared x R. Apparent power = Vrms x I.",
+                    explanation: "I = 10 / 50 = 0.2 A. P = 0.04 x 30 = 1.2 W. S = 10 x 0.2 = 2 VA. The power factor is 1.2 / 2 = 0.6, which is R / |Z| = 30 / 50. The capacitor stores and returns the remainder, 1.6 var."
+                },
+                {
+                    type: "fill", id: "power-factor",
+                    question: "For the circuit above, what is the power factor? (To one decimal place.)",
+                    answers: ["0.6"],
+                    hint: "Power factor = real power / apparent power = R / |Z|.",
+                    explanation: "30 / 50 = 0.6, the same as 1.2 W / 2 VA. The phase angle is arctan(40 / 30) = 53.1 degrees, and cos 53.1 is 0.6."
+                }
+            ]
+        },
+        {
             heading: "Common mistakes",
             blocks: [
                 {
@@ -198,7 +298,10 @@ export const acAndResonance = {
         "A sine wave has a peak, an RMS value (peak / √2) and a period of 1 / f. RMS is the equivalent heating DC value.",
         "Reactance depends on frequency: Xc = 1 / (2πfC) falls with frequency, XL = 2πfL rises. Resistance and reactance combine as √(R² + X²).",
         "An RC low-pass has cutoff fc = 1 / (2πRC), where the gain is 0.707, and falls tenfold for each tenfold above it.",
-        "A series LC circuit resonates at f0 = 1 / (2π√(LC)), where the reactances cancel and the impedance is just R."
+        "A series LC circuit resonates at f0 = 1 / (2π√(LC)), where the reactances cancel and the impedance is just R.",
+        "A first-order filter rolls off at 20 dB per decade beyond fc. Taking the output across R instead of C makes a high-pass filter with the same cutoff.",
+        "Q = X0 / R at resonance. Bandwidth = f0 / Q, and the capacitor and inductor voltages are Q times the supply, which can exceed it.",
+        "Real power P = I squared x R, apparent power S = Vrms x Irms, and the power factor is P / S = R / |Z| = cos of the phase angle."
     ],
     quiz: [
         {
