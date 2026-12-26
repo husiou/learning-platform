@@ -24,3 +24,21 @@ export const CACHE = { lines: 4, lineWords: 4 };
 export const SEQUENTIAL = Array.from({ length: 16 }, (_, i) => i);
 export const STRIDED = [0, 4, 8, 12, 0, 4, 8, 12];
 export const CLASH = [0, 16, 0, 16];
+
+// A set-associative cache with least-recently-used replacement. `ways` lines make up one set, and a block may go in
+// any line of its set. With ways = 1 this is the direct-mapped cache above; with ways = lines, any block can go anywhere.
+export function simulateSets({ lines, lineWords, ways }, addresses) {
+    const sets = lines / ways;
+    const table = Array.from({ length: sets }, () => []); // each set lists blocks, least recently used first
+    return addresses.map((a) => {
+        const block = Math.floor(a / lineWords);
+        const set = block % sets;
+        const row = table[set];
+        const at = row.indexOf(block);
+        const hit = at !== -1;
+        if (hit) row.splice(at, 1);
+        else if (row.length === ways) row.shift();
+        row.push(block);
+        return { address: a, set, hit };
+    });
+}
