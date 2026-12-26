@@ -4,7 +4,7 @@ export const machineStateAndTheIsa = {
     slug: "machine-state-and-the-isa",
     title: "Machine state and the instruction set",
     summary: "What a processor remembers, what an instruction is, what an ISA promises, and how the fetch-decode-execute loop runs a program.",
-    minutes: 40,
+    minutes: 55,
     sections: [
         {
             heading: "What a processor remembers",
@@ -13,9 +13,9 @@ export const machineStateAndTheIsa = {
                     type: "choice", id: "pretest-pc", pretest: true,
                     question: "Before we explain it: a processor is running a program, one instruction after another. What small piece of stored state tells it which instruction to run next?",
                     choices: [
-                        "A counter that holds the position of the next instruction",
-                        "The clock, which counts the instructions",
-                        "The ALU, which remembers the last result"
+                        "A counter holding the position of the next instruction",
+                        "The clock, which counts up the instructions as they run",
+                        "The ALU, which remembers the result of its last operation"
                     ],
                     answer: 0,
                     feedback: [
@@ -147,6 +147,108 @@ export const machineStateAndTheIsa = {
             ]
         },
         {
+            heading: "Instructions are just bits",
+            blocks: [
+                "In memory an instruction is a pattern of bits, divided into fields, and the decoder reads the fields to see what to do. Our teaching machine has six instructions, so its operation code (opcode) needs 3 bits, since 2 bits cover only four. With four registers a register number needs 2 bits. So ADD rd, rs, rt needs 3 + 2 + 2 + 2 = 9 bits. A real ISA works the same way at a larger scale. RISC-V uses 32 registers, so a register number takes 5 bits, and every instruction is 32 bits wide.",
+                "The RISC-V add instruction has six fields. From the top bit down: funct7 (7 bits), rs2 (5), rs1 (5), funct3 (3), rd (5) and opcode (7). For add x3, x1, x2 the fields are funct7 = 0000000, rs2 = 2, rs1 = 1, funct3 = 000, rd = 3 and opcode = 0110011. Written out, the 32-bit word is 0000 0000 0010 0000 1000 0001 1011 0011, which is 0x002081B3.",
+                {
+                    type: "trace", id: "field-trace",
+                    question: "The word 0x002081B3 is add x3, x1, x2. Read off each field as a decimal number, using the widths above.",
+                    columns: ["Field", "Bits", "Value"],
+                    rowLabels: ["1", "2", "3", "4"],
+                    rows: [
+                        ["opcode", "bits 6 to 0", { answer: "51" }],
+                        ["rd", "bits 11 to 7", { answer: "3" }],
+                        ["rs1", "bits 19 to 15", { answer: "1" }],
+                        ["rs2", "bits 24 to 20", { answer: "2" }]
+                    ],
+                    hint: "The low 7 bits are 0110011, which is 32 + 16 + 2 + 1. Then rd is the next 5 bits, 00011.",
+                    explanation: "0110011 is 51 (0x33, the opcode for register-register arithmetic). rd is 00011 = 3, rs1 is 00001 = 1 and rs2 is 00010 = 2."
+                },
+                {
+                    type: "fill", id: "opcode-bits",
+                    question: "A new processor has 20 different instructions and needs a fixed-width opcode field. How many bits must the opcode have? (A whole number.)",
+                    answers: ["5"],
+                    hint: "2^4 = 16 is not enough, and 2^5 = 32 is.",
+                    explanation: "5 bits. N bits can distinguish 2^N operations, so you need the smallest N with 2^N at least 20."
+                },
+                {
+                    type: "choice", id: "more-registers",
+                    question: "A designer doubles the number of registers from 32 to 64 but keeps instructions 32 bits wide. What is the cost?",
+                    choices: [
+                        "Each register field needs 6 bits instead of 5, leaving less room for others",
+                        "The processor runs more slowly, because its registers are larger",
+                        "The opcodes must be longer, since there are more registers to name"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "Register count does not change how large each register is. The cost is in the instruction format.",
+                        "The opcode names the operation. It does not depend on how many registers exist."
+                    ],
+                    explanation: "An instruction has three register fields, so one extra bit each costs three bits in all. Those bits come out of the room for the opcode, immediate constants or other fields."
+                }
+            ]
+        },
+        {
+            heading: "Constants inside an instruction",
+            blocks: [
+                "An instruction like ADDI carries a constant (an immediate) in its own bits, so its range is limited by the field width. A RISC-V I-type instruction has a 12-bit signed immediate, in two's complement: from -2048 to 2047. The instruction addi x5, x0, 7 has the fields imm = 000000000111, rs1 = 0, funct3 = 000, rd = 5 and opcode = 0010011, which is the word 0x00700293. A larger constant does not fit in 12 bits, so the program builds it in two steps: one instruction loads the upper 20 bits, and another adds the lower 12.",
+                {
+                    type: "fill", id: "imm-max",
+                    question: "A 12-bit signed immediate (two's complement) can hold values up to what maximum? (A whole number.)",
+                    answers: ["2047"],
+                    hint: "The largest signed N-bit value is 2^(N-1) - 1.",
+                    explanation: "2^11 - 1 = 2047. The range is -2048 to 2047, which is the same as in the signed numbers lesson, with N = 12."
+                },
+                {
+                    type: "choice", id: "big-constant",
+                    question: "A program needs the constant 100,000 in a register. It does not fit in a 12-bit immediate. What does it do?",
+                    choices: [
+                        "Builds it in two instructions: one for the upper bits and one for the lower bits",
+                        "Uses addi anyway, and the processor widens the immediate as needed",
+                        "It cannot, because registers cannot hold such a large number"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "The immediate field has a fixed width. The processor cannot make it bigger.",
+                        "A 32-bit register easily holds 100,000. The limit is only in the instruction."
+                    ],
+                    explanation: "Fixed-width instructions force a trade-off. The assembler splits a big constant between a load-upper instruction and an addi, so large constants cost two instructions."
+                }
+            ]
+        },
+        {
+            heading: "Programs are stored in memory too",
+            blocks: [
+                "The instructions of a program live in the same memory as its data, one after another, and the PC holds the address of the next one. This is the stored-program idea, and it is why the processor can run any program just by loading different bits. In our teaching machine the PC counts instructions: 0, 1, 2. In RISC-V the PC counts bytes, and since each instruction is 4 bytes, it goes up by 4 each time. A program of six instructions starting at address 0 occupies 24 bytes, and the last instruction is at address 20 (0x14).",
+                {
+                    type: "fill", id: "program-bytes",
+                    question: "The loop program has 6 instructions. In RISC-V, with 4 bytes per instruction, how many bytes does it occupy? (A whole number.)",
+                    answers: ["24"],
+                    hint: "6 x 4.",
+                    explanation: "6 x 4 = 24 bytes, at addresses 0 to 23. The HALT, being the sixth, starts at address 20."
+                },
+                {
+                    type: "choice", id: "stored-program",
+                    question: "Because instructions and data share one memory, what is possible that would not be with the program built into the circuit?",
+                    choices: [
+                        "Loading another program so the same processor does a different job",
+                        "Running the program without any clock signal at all",
+                        "Making every instruction take exactly one clock cycle to finish"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "The processor is a clocked circuit either way. The program being in memory does not change that.",
+                        "The number of cycles per instruction is a design choice, not a result of where the program lives."
+                    ],
+                    explanation: "Since a program is only bits in memory, changing the bits changes the behaviour. That is the whole idea of a general-purpose computer."
+                }
+            ]
+        },
+        {
             heading: "Common mistakes",
             blocks: [
                 {
@@ -172,7 +274,10 @@ export const machineStateAndTheIsa = {
         "A processor's state is its registers, the program counter and memory. Running a program changes that state one step at a time.",
         "An instruction is one small command stored as bits. The ISA is the list of instructions and what each does: the contract between software and hardware.",
         "Different chips (microarchitectures) can implement the same ISA, so the same program runs on all of them, at different speeds.",
-        "Fetch, decode, execute, then move the PC. A branch is an instruction that changes the PC, and a loop is a branch back to earlier instructions."
+        "Fetch, decode, execute, then move the PC. A branch is an instruction that changes the PC, and a loop is a branch back to earlier instructions.",
+        "An instruction is bits split into fields. N opcode bits distinguish 2^N operations, and a register field needs enough bits for the number of registers (5 for 32). RISC-V instructions are 32 bits wide.",
+        "A 12-bit signed immediate holds -2048 to 2047, so a larger constant takes two instructions (upper bits, then lower bits).",
+        "Programs are stored in memory as bits, so a different program is just different bits. RISC-V's PC counts bytes and goes up by 4 per instruction."
     ],
     quiz: [
         {
@@ -189,7 +294,7 @@ export const machineStateAndTheIsa = {
         },
         {
             question: "What is an ISA?",
-            choices: ["The list of instructions a processor understands and what each does", "A kind of memory chip", "The speed of the processor"],
+            choices: ["The list of instructions a processor understands and what each does", "A kind of memory chip that stores the program", "The speed of the processor, in instructions per second"],
             answer: 0,
             explanation: "It is the contract that software relies on."
         },
