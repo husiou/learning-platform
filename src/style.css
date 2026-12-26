@@ -1825,7 +1825,7 @@ main:focus {
 }
 
 @keyframes fill-in {
-    from { width: 0; }
+    from { transform: scaleX(0); }
 }
 
 @keyframes pop-in {
@@ -1837,38 +1837,36 @@ main:focus {
 @media (prefers-reduced-motion: no-preference) {
     /* A page's heading and cards ease in, one after another. */
     .page-head {
-        animation: rise-in 0.5s var(--ease-out) both;
+        animation: rise-in 0.3s var(--ease-out) both;
     }
 
     .course-grid > .topic-card,
     .unit {
-        animation: rise-in 0.55s var(--ease-out) both;
+        animation: rise-in 0.3s var(--ease-out) both;
     }
 
-    .course-grid.is-main > .topic-card:nth-child(1) { animation-delay: 0.08s; }
-    .course-grid.is-main > .topic-card:nth-child(2) { animation-delay: 0.16s; }
-    .also-here { animation: rise-in 0.5s var(--ease-out) 0.24s both; }
-    .course-grid.is-minor > .topic-card:nth-child(1) { animation-delay: 0.28s; }
-    .course-grid.is-minor > .topic-card:nth-child(2) { animation-delay: 0.34s; }
-    .course-grid.is-minor > .topic-card:nth-child(3) { animation-delay: 0.4s; }
-    .course-grid.is-minor > .topic-card:nth-child(4) { animation-delay: 0.46s; }
-    .unit:nth-of-type(2) { animation-delay: 0.07s; }
-    .unit:nth-of-type(3) { animation-delay: 0.14s; }
-    .unit:nth-of-type(4) { animation-delay: 0.21s; }
+    .course-grid.is-main > .topic-card:nth-child(1) { animation-delay: 0.04s; }
+    .course-grid.is-main > .topic-card:nth-child(2) { animation-delay: 0.08s; }
+    .also-here { animation: rise-in 0.3s var(--ease-out) 0.12s both; }
+    .course-grid.is-minor > .topic-card:nth-child(1) { animation-delay: 0.14s; }
+    .course-grid.is-minor > .topic-card:nth-child(2) { animation-delay: 0.18s; }
+    .course-grid.is-minor > .topic-card:nth-child(3) { animation-delay: 0.22s; }
+    .course-grid.is-minor > .topic-card:nth-child(4) { animation-delay: 0.26s; }
+    .unit:nth-of-type(2) { animation-delay: 0.04s; }
+    .unit:nth-of-type(3) { animation-delay: 0.08s; }
+    .unit:nth-of-type(4) { animation-delay: 0.12s; }
 
     /* Smoother hover and press than the plain 0.15s fades. */
     .topic-card,
     .course-row {
         transition:
-            transform 0.35s var(--ease-out),
-            box-shadow 0.35s var(--ease-out),
-            border-color 0.25s ease,
-            background-color 0.25s ease;
+            transform 0.15s var(--ease-out),
+            border-color 0.15s var(--ease-out),
+            background-color 0.15s var(--ease-out);
     }
 
     .topic-card:hover {
         transform: translateY(-3px);
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
     }
 
     .topic-card.is-open:hover {
@@ -1884,11 +1882,11 @@ main:focus {
     .quiz-reset,
     .theme-toggle {
         transition:
-            transform 0.2s var(--ease-out),
-            background-color 0.25s ease,
-            border-color 0.25s ease,
-            color 0.25s ease,
-            opacity 0.25s ease;
+            transform 0.12s var(--ease-out),
+            background-color 0.15s var(--ease-out),
+            border-color 0.15s var(--ease-out),
+            color 0.15s var(--ease-out),
+            opacity 0.15s var(--ease-out);
     }
 
     .start-btn:hover {
@@ -1897,30 +1895,31 @@ main:focus {
 
     /* Opening a card: the chevron turns smoothly and the contents unfold in. */
     .chevron {
-        transition: transform 0.35s var(--ease-in-out);
+        transition: transform 0.2s var(--ease-in-out);
     }
 
     .topic-card.is-open .lessons,
     .topic-card.is-open .course-list,
     .topic-card.is-open .card-more {
-        animation: unfold 0.32s var(--ease-out) both;
+        animation: unfold 0.22s var(--ease-out) both;
     }
 
     /* A progress bar fills up when it appears, then follows changes smoothly. */
     .progress-fill {
-        animation: fill-in 0.9s var(--ease-out) 0.15s both;
-        transition: width 0.6s var(--ease-out);
+        transform-origin: left;
+        animation: fill-in 0.4s var(--ease-out) 0.1s both;
+        transition: none;
     }
 
     /* Answers and feedback pop in with a small overshoot instead of appearing flat. */
     .quiz-feedback,
     .feedback:not(:empty),
     .quiz-summary:not(:empty) {
-        animation: pop-in 0.4s var(--ease-out) both;
+        animation: pop-in 0.25s var(--ease-out) both;
     }
 
     .unit-head::after {
-        transition: transform 0.3s var(--ease-in-out);
+        transition: transform 0.2s var(--ease-in-out);
     }
 }
 
