@@ -6,7 +6,7 @@ export const testingAndPresenting = {
     slug: "testing-and-presenting",
     title: "Testing, evidence and presenting",
     summary: "Four kinds of tests, results tables that prove a criterion, and a report that states limits and a next step.",
-    minutes: 50,
+    minutes: 60,
     sections: [
         {
             heading: "Four kinds of tests",
@@ -133,6 +133,114 @@ export const testingAndPresenting = {
             ]
         },
         {
+            heading: "One reading is not evidence",
+            blocks: [
+                "Real measurements wobble. A single reading might be a lucky one, so repeat it and report the spread. Take the mean (the sum divided by the number of readings), and the largest deviation from the true value, which is what a criterion such as within 1% really limits. Five readings of the display at a true speed of 20 km/h are 20.0, 20.1, 19.9, 20.0 and 20.1. Their mean is 20.02, the worst reading is 0.1 km/h off, and that is 0.5% of 20, inside the 1% criterion.",
+                {
+                    type: "trace", id: "repeat-trace",
+                    question: "Using the five readings 20.0, 20.1, 19.9, 20.0 and 20.1 km/h for a true speed of 20 km/h, complete the summary.",
+                    columns: ["Quantity", "Value"],
+                    rowLabels: ["1", "2", "3", "4"],
+                    rows: [
+                        ["Number of readings", "5"],
+                        ["Mean (km/h)", { answer: "20.02" }],
+                        ["Largest deviation from 20 (km/h)", { answer: "0.1" }],
+                        ["Largest error (% of 20)", { answer: "0.5" }]
+                    ],
+                    hint: "The sum is 100.1. The worst reading is the one furthest from 20, which is 19.9 or 20.1.",
+                    explanation: "100.1 / 5 = 20.02. The furthest readings are 20.1 and 19.9, each 0.1 away, and 0.1 / 20 = 0.5%. Reporting only the mean would hide the spread."
+                },
+                {
+                    type: "choice", id: "one-reading",
+                    question: "A test shows 20.0 km/h on the display for a true speed of 20 km/h, and you stop there. What is wrong with that as evidence?",
+                    choices: [
+                        "One reading cannot show the spread, so it could be a lucky one",
+                        "A reading equal to the true value is suspicious and must be rechecked",
+                        "Nothing is wrong, since the reading is within the criterion"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "An exact reading is fine. The trouble is that a single reading is all there is.",
+                        "It passes, but with one sample you cannot tell how often it would."
+                    ],
+                    explanation: "A criterion limits every reading, so you need several, taken more than once and at different times, to see whether the worst one is still inside it."
+                }
+            ]
+        },
+        {
+            heading: "Does every criterion have a test?",
+            blocks: [
+                "A test plan can be long and still leave a hole. A traceability table lists each criterion and the tests that check it, so you can see at a glance which criteria have none. Suppose the project has four: C1, speed within 1%. C2, battery life at least 20 days. C3, the display shows 0 after 3 s with no pulse. C4, the display starts at 0 within 1 s of power-on. The plan has four tests: T1, T2 and T3 measure speed at 5, 20 and 40 km/h, and T4 unplugs the sensor and waits 3 s.",
+                {
+                    type: "trace", id: "trace-matrix",
+                    question: "Match each test to the criterion it checks, then count the criteria with no test.",
+                    columns: ["Test", "Criterion it checks"],
+                    rowLabels: ["1", "2", "3", "4"],
+                    rows: [
+                        ["T1: speed at 5 km/h", { answer: "C1" }],
+                        ["T2: speed at 20 km/h", { answer: "C1" }],
+                        ["T3: speed at 40 km/h", { answer: "C1" }],
+                        ["T4: unplug the sensor and wait 3 s", { answer: "C3" }]
+                    ],
+                    hint: "T1 to T3 measure speed accuracy. T4 checks what the display does when pulses stop.",
+                    explanation: "Three tests check C1 and one checks C3. C2 (battery life) and C4 (start-up) have no test at all."
+                },
+                {
+                    type: "fill", id: "untested-criteria",
+                    question: "In the table above, how many of the four criteria have no test? (A whole number.)",
+                    answers: ["2"],
+                    hint: "Only C1 and C3 appear in the table.",
+                    explanation: "C2 and C4, so only 2 of 4 criteria (50%) are covered. The plan needs a battery-current measurement and a power-on test before anyone can say the project passes."
+                },
+                {
+                    type: "choice", id: "extra-tests",
+                    question: "Three tests check the same criterion and two criteria have none. What should you do first?",
+                    choices: [
+                        "Add tests for the uncovered criteria before adding more for C1",
+                        "Add a fourth test for C1, since it is the most important",
+                        "Remove the uncovered criteria so that the table looks complete"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "C1 already has three tests. More of the same does not close the gaps.",
+                        "Dropping a criterion to hide a gap changes the project's promise. Test it or say it was not tested."
+                    ],
+                    explanation: "A criterion with no test is a claim with no evidence. Cover every criterion at least once before you deepen the ones that are covered."
+                }
+            ]
+        },
+        {
+            heading: "Planning the talk",
+            blocks: [
+                "A presentation has a time limit, and the number of slides should follow from it. Reserve time for questions first, then allow about a minute and a half for each slide and a short demonstration. Each slide carries one message, with the claim as its title (the display is within 1% at 40 km/h) and the evidence underneath, not a list of topics. The order that works is the one the report uses: what it does, the demonstration, the evidence, what does not work, and what is next.",
+                {
+                    type: "fill", id: "slide-count",
+                    question: "A 10-minute slot reserves 2 minutes for questions, and each slide takes about 1.5 minutes. How many slides fit, rounding down? (A whole number.)",
+                    answers: ["5"],
+                    hint: "Speaking time is 8 minutes. 8 / 1.5 = 5.3.",
+                    explanation: "8 minutes of speaking at 1.5 minutes each is 5.3, so 5 slides. Going over time is worse than leaving a slide out."
+                },
+                {
+                    type: "choice", id: "slide-title",
+                    question: "Which is the best title for a slide showing the accuracy table?",
+                    choices: [
+                        "The display is within 1% of the true speed from 5 to 40 km/h",
+                        "Results",
+                        "Accuracy testing, a summary of the measurement tables"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "A topic label tells the audience nothing. They have to work out the message for themselves.",
+                        "It says what the slide is about, not what it shows."
+                    ],
+                    explanation: "A title that states the finding gives the audience the message even if they read nothing else. The table beneath is the evidence."
+                }
+            ]
+        },
+        {
             heading: "Reporting and presenting",
             blocks: [
                 "A short report answers five questions: what was built, what the criteria were, what the evidence shows, what does not work or was not tested, and what comes next. State clearly whether each result came from simulation or from a real measurement, and give enough detail for someone to repeat the tests. A good presentation shows the working demonstration first and the evidence second.",
@@ -187,7 +295,10 @@ export const testingAndPresenting = {
         "Test four kinds of behaviour: normal, boundary (both sides of each limit), startup and reset, and failure. Write the expected result before you run it.",
         "Prove criteria with a table of true value, measured value, error and verdict. With a 1 ms tick the example errors are about ±0.2%, inside ±1%.",
         "Limits come from design choices: a 3 s timeout means nothing below 2.52 km/h can be shown, so say so.",
-        "Report honestly: the counts (8 of 9), the failure and its cause, simulation versus measurement, and a credible next step."
+        "Report honestly: the counts (8 of 9), the failure and its cause, simulation versus measurement, and a credible next step.",
+        "Repeat measurements and report the mean and the worst deviation. One reading cannot show spread.",
+        "A traceability table maps tests to criteria. A criterion with no test is a claim with no evidence, so cover every one before adding more tests to a covered one.",
+        "Plan the talk from its time: take out the question time, allow about 1.5 minutes a slide, and give each slide a title that states its finding."
     ],
     quiz: [
         {
