@@ -2,6 +2,18 @@
     box-sizing: border-box;
 }
 
+/* Everything is sized in rem, so this one setting scales the whole site. A tester found the text small:
+   about half of the home page was 13 to 14px and the labs used 12px. 18px on desktop, 17px on phones. */
+html {
+    font-size: 106.25%;
+}
+
+@media (min-width: 700px) {
+    html {
+        font-size: 112.5%;
+    }
+}
+
 /* Neutrals (background, surface, text, muted, border), a brand accent, and one color per course. */
 :root {
     color-scheme: light;
