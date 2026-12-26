@@ -6,7 +6,7 @@ export const scopingAProject = {
     slug: "scoping-a-project",
     title: "Scoping a project",
     summary: "From a loose idea to a problem statement, measurable acceptance criteria and a time budget that holds up.",
-    minutes: 45,
+    minutes: 60,
     sections: [
         {
             heading: "From idea to problem statement",
@@ -136,6 +136,78 @@ export const scopingAProject = {
             ]
         },
         {
+            heading: "Prioritising: must, should, could, won't",
+            blocks: [
+                "Once the goals are written down there are always more of them than hours. Sort every feature into four groups. Must have: without it the project fails its purpose. Should have: important, but the project still works without it. Could have: nice if time is left over. Won't have (this time): written down on purpose, so that nobody expects it. Only the Must group is guaranteed, and the plan has to fit in the hours with the others left out. This is called MoSCoW prioritising, after the capital letters.",
+                "For the bicycle speed display, the Musts are the ones the acceptance criteria already name: show the speed within 1%, and run from a battery. A trip distance counter is a Should. A backlight is a Could. Wireless upload to a phone is a Won't, and writing it down protects the schedule when someone suggests it halfway through.",
+                {
+                    type: "trace", id: "moscow-trace",
+                    question: "Sort each feature of the bicycle speed display into Must, Should, Could or Won't, given the criteria above.",
+                    columns: ["Feature", "Group"],
+                    rowLabels: ["1", "2", "3", "4"],
+                    rows: [
+                        ["Show the speed to within 1%", { answer: "Must" }],
+                        ["Show the trip distance", { answer: "Should" }],
+                        ["Backlight for night riding", { answer: "Could" }],
+                        ["Upload rides to a phone over Bluetooth", { answer: "Won't" }]
+                    ],
+                    hint: "A Must is something the project fails without. A Won't is excluded deliberately.",
+                    explanation: "The speed is the purpose, so it is a Must. Trip distance and the backlight are useful extras, in that order. Bluetooth is a project of its own, so for 20 hours it is explicitly out of scope."
+                },
+                {
+                    type: "choice", id: "moscow-purpose",
+                    question: "Why write down the Won't-have list instead of just leaving those items off?",
+                    choices: [
+                        "It records them as deliberately excluded, so they do not creep back in later",
+                        "It makes the plan look longer and more impressive to a reader",
+                        "It guarantees that they will be built in a later version"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "The list is there to protect the schedule, not to pad the document.",
+                        "Nothing is promised. The list only says that they are not part of this project."
+                    ],
+                    explanation: "An item that is not written anywhere gets suggested again and again. Written as out of scope, it can be pointed to when the question returns."
+                }
+            ]
+        },
+        {
+            heading: "Risks and a reserve",
+            blocks: [
+                "Some parts of a project are more likely to go wrong than others, and the best time to learn that is at the start. A risk list names each uncertain item, the chance that it goes wrong (a probability from 0 to 1) and the extra hours it would cost. The expected cost, the risk exposure, is probability times hours. Sort the list from largest to smallest and attack the top item first, for instance by building a small test of the riskiest part before designing anything around it.",
+                {
+                    type: "trace", id: "risk-trace",
+                    question: "Calculate the risk exposure of each item, in hours, to one decimal place, then the total.",
+                    columns: ["Risk", "Chance of trouble", "Extra hours if it happens", "Exposure (hours)"],
+                    rowLabels: ["1", "2", "3", "4"],
+                    rows: [
+                        ["Sensor signal is noisy", "0.5", "4", { answer: "2.0" }],
+                        ["Battery life falls short", "0.2", "6", { answer: "1.2" }],
+                        ["Display driver is hard to use", "0.3", "3", { answer: "0.9" }],
+                        ["Total", "", "", { answer: "4.1" }]
+                    ],
+                    hint: "Exposure = chance x hours. Row 1 is 0.5 x 4.",
+                    explanation: "0.5 x 4 = 2.0, 0.2 x 6 = 1.2 and 0.3 x 3 = 0.9, totalling 4.1 hours. The noisy sensor is the biggest, so test it first."
+                },
+                "The expected cost of the risks should not come out of thin air: hold some hours in reserve. A reserve of 15 to 25 percent of the total is a common rule. In a 20-hour project a 20 percent reserve is 4 hours, which leaves 16 hours of planned work, so each part of the plan shrinks by the same factor: 2, 3, 8, 4 and 3 hours become 1.6, 2.4, 6.4, 3.2 and 2.4. If the work will not fit in the smaller plan, it is the scope that must shrink, not the reserve.",
+                {
+                    type: "fill", id: "reserve-hours",
+                    question: "A project has 20 hours in all and keeps a 20% reserve. How many hours are left for planned work? (A whole number.)",
+                    answers: ["16"],
+                    hint: "20% of 20 hours is 4 hours.",
+                    explanation: "20 - 4 = 16 hours for planned work. The reserve is not spare time to spend on extras, it is the buffer that stops one bad surprise from wrecking the plan."
+                },
+                {
+                    type: "fill", id: "scaled-build",
+                    question: "The original plan gave 8 hours to building. After the 20% reserve is taken out, the plan is scaled by 0.8. How many hours does building get? (A number.)",
+                    answers: ["6.4"],
+                    hint: "8 x 0.8.",
+                    explanation: "8 x 0.8 = 6.4 hours. If the build cannot be done in 6.4 hours, move a Should or Could feature out rather than eat the reserve."
+                }
+            ]
+        },
+        {
             heading: "Common mistakes",
             blocks: [
                 {
@@ -161,7 +233,10 @@ export const scopingAProject = {
         "Scoping turns an idea into a bounded problem: what exists at the end, under which limits, and what is deliberately left out.",
         "Acceptance criteria are measurable: what, how accurately, over what range. Turn them into design numbers and check the worst case (a 1.89 ms tick for 1% at 40 km/h).",
         "Split the 20 hours across requirements, design, build, test and write-up, and keep testing and evidence in the plan.",
-        "Estimate from your own past overruns (11.5 h x 1.6 = 18.4 h), and cut scope, not testing, when it does not fit."
+        "Estimate from your own past overruns (11.5 h x 1.6 = 18.4 h), and cut scope, not testing, when it does not fit.",
+        "Sort features into Must, Should, Could and Won't. Only the Musts are guaranteed, and the Won't list is written down so that those items stay out.",
+        "A risk's exposure is its probability times its extra hours. Attack the largest first, and keep a 15 to 25 percent reserve instead of planning every hour.",
+        "If the plan does not fit once the reserve is out, cut scope. Do not spend the reserve."
     ],
     quiz: [
         {
