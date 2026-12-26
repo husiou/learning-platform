@@ -8,6 +8,7 @@ const KEY = "learning-progress";
 const TIME_KEY = "learning-progress-time";
 
 export function createProgress(storage) {
+    const listeners = new Set();
     function read() {
         try {
             return JSON.parse(storage.getItem(KEY)) || {};
@@ -27,6 +28,7 @@ export function createProgress(storage) {
         } catch (error) {
             // Private mode or full storage: progress just isn't saved.
         }
+        if (changed) for (const fn of listeners) fn();
     }
 
     function readTimes() {
@@ -70,6 +72,11 @@ export function createProgress(storage) {
         },
         checksDone(lessonKey) {
             return Object.keys((read()[lessonKey] || {}).checks || {});
+        },
+        // Called after each change made on this device (not after a restore from sync). Returns a stop function.
+        onChange(fn) {
+            listeners.add(fn);
+            return () => listeners.delete(fn);
         },
         // Everything, for sync: the progress and when each lesson last changed.
         snapshot() {
