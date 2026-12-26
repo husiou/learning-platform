@@ -4,7 +4,7 @@ export const riscVAssemblyBasics = {
     slug: "risc-v-assembly-basics",
     title: "RISC-V assembly basics",
     summary: "Registers, arithmetic, loading and storing memory, and branches in the RISC-V instruction set, one small program at a time.",
-    minutes: 45,
+    minutes: 60,
     sections: [
         {
             heading: "Registers and the zero register",
@@ -165,6 +165,106 @@ export const riscVAssemblyBasics = {
             ]
         },
         {
+            heading: "A loop over an array",
+            blocks: [
+                "Branches turn straight-line code into loops. To add up an array of four words, keep a pointer to the current word and an end marker. Each pass loads the word the pointer addresses, adds it to a running sum, moves the pointer on by 4 bytes (a word is 4 bytes, so the next one is 4 further along, not 1), and branches back until the pointer reaches the end. Here x10 is the pointer, x11 the end address (16), and x12 the sum. The memory holds 3, 5, 2 and 6 at addresses 0, 4, 8 and 12.",
+                {
+                    type: "code",
+                    text: "0:  lw   x5, 0(x10)      x5 = the word at the pointer\n1:  add  x12, x12, x5   sum = sum + x5\n2:  addi x10, x10, 4     pointer moves to the next word\n3:  bne  x10, x11, 0    if pointer is not the end, repeat\n4:  halt"
+                },
+                {
+                    type: "trace", id: "loop-array-trace",
+                    question: "Give x10 (the pointer) and x12 (the sum) at the moment each pass reaches the bne on line 3.",
+                    columns: ["Pass", "x10", "x12"],
+                    rowLabels: ["1", "2", "3", "4"],
+                    rows: [
+                        ["1", "4", "3"],
+                        ["2", { answer: "8" }, { answer: "8" }],
+                        ["3", { answer: "12" }, { answer: "10" }],
+                        ["4", { answer: "16" }, { answer: "16" }]
+                    ],
+                    hint: "Each pass adds the next word (3, then 5, then 2, then 6) to the sum, and x10 goes up by 4.",
+                    explanation: "The sums are 3, 3 + 5 = 8, 8 + 2 = 10 and 10 + 6 = 16. On the fourth pass x10 reaches 16, equal to x11, so the bne does not branch and the program halts."
+                },
+                {
+                    type: "fill", id: "loop-instructions",
+                    question: "How many instructions does the loop execute before the halt (4 passes of the 4 lines)? (A whole number.)",
+                    answers: ["16"],
+                    hint: "Lines 0 to 3 run once per pass.",
+                    explanation: "4 instructions x 4 passes = 16, then the halt. The count grows with the length of the array, which is why loops dominate running time."
+                },
+                {
+                    type: "choice", id: "pointer-step",
+                    question: "Why does the loop add 4 to the pointer, and not 1?",
+                    choices: [
+                        "Each word is 4 bytes, and addresses count bytes, so the next word is 4 further on",
+                        "The addi instruction can only add multiples of 4",
+                        "Adding 1 would skip the first word"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "addi accepts any value from -2048 to 2047. The 4 is a property of the data.",
+                        "Adding 1 would land in the middle of a word, and a word load there is misaligned."
+                    ],
+                    explanation: "Memory addresses are byte numbers. A 4-byte word at address 0 is followed by the next one at address 4."
+                }
+            ]
+        },
+        {
+            heading: "Multiplying with shifts and adds",
+            blocks: [
+                "The base instruction set has no multiply, so a program builds products from shifts and adds. Shifting left by k multiplies by 2^k, and any constant is a sum of powers of two. For example 10 = 8 + 2, so x times 10 is (x shifted left by 3) plus (x shifted left by 1). Three instructions do it, and for x = 7 the result is 56 + 14 = 70.",
+                {
+                    type: "code",
+                    text: "slli x6, x5, 3     x6 = x5 x 8\nslli x7, x5, 1     x7 = x5 x 2\nadd  x8, x6, x7    x8 = x5 x 10"
+                },
+                {
+                    type: "fill", id: "times-ten",
+                    question: "x5 holds 7. After the three instructions above, what does x8 hold? (A whole number.)",
+                    answers: ["70"],
+                    hint: "x6 = 7 x 8 = 56 and x7 = 7 x 2 = 14.",
+                    explanation: "56 + 14 = 70, which is 7 x 10. Multiplying by a constant costs one shift for each 1 bit of the constant, plus the adds that combine them."
+                },
+                {
+                    type: "fill", id: "times-six-shifts",
+                    question: "To multiply by 6 (binary 110), how many shift instructions do you need if you add shifted copies of x? (A whole number.)",
+                    answers: ["2"],
+                    hint: "6 = 4 + 2, so one shift for the 4 and one for the 2.",
+                    explanation: "6 = 4 + 2 needs two shifts (by 2 and by 1) and one add. A constant with more 1 bits needs more shifts."
+                }
+            ]
+        },
+        {
+            heading: "Shorthand the assembler provides",
+            blocks: [
+                "Some common operations have a friendlier name. These pseudo-instructions are not real instructions: the assembler rewrites each one into a real instruction, nearly always with x0. mv x6, x5 (copy) is addi x6, x5, 0. li x5, 7 (load an immediate) is addi x5, x0, 7. nop (do nothing) is addi x0, x0, 0, which writes to x0 and so changes nothing. neg x7, x5 (negate) is sub x7, x0, x5. Seeing them in a program listing, you should be able to turn them back into the real instruction.",
+                {
+                    type: "fill", id: "neg-expansion",
+                    question: "The pseudo-instruction neg x7, x5 means x7 = -x5. The real instruction is sub x7, ?, x5. Which register goes in the place of the question mark? (Write it like x3.)",
+                    answers: ["x0", "X0"],
+                    hint: "Zero minus x5 is the negative of x5.",
+                    explanation: "sub x7, x0, x5 computes 0 - x5, which is -x5. This is another use of the zero register."
+                },
+                {
+                    type: "choice", id: "nop-meaning",
+                    question: "Why is addi x0, x0, 0 a safe way to write a do-nothing instruction?",
+                    choices: [
+                        "It writes to x0, and a write to x0 is thrown away, so no register changes",
+                        "It adds 0 to x0, which stores a zero into memory",
+                        "The processor skips any instruction whose immediate is 0"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "It never touches memory. addi works only on registers.",
+                        "The processor does not inspect the immediate. The instruction is executed as normal."
+                    ],
+                    explanation: "The instruction runs but its result goes to x0, which ignores writes. It uses a cycle and changes nothing, exactly what a nop should do."
+                }
+            ]
+        },
+        {
             heading: "Common mistakes",
             blocks: [
                 {
@@ -190,7 +290,10 @@ export const riscVAssemblyBasics = {
         "RISC-V has 32 registers. x0 always reads 0 and ignores writes, which gives a free constant and a free \"throw away\".",
         "Arithmetic names the destination first: add x6, x5, x5 means x6 = x5 + x5. addi holds a 12-bit constant, from -2048 to 2047. slli multiplies by a power of 2.",
         "Memory is touched only by lw and sw, with an address of base register plus constant. Words are 4 bytes, so word addresses go up by 4.",
-        "Branches (beq, bne, blt) compare two registers and either jump or carry on. They are how a program decides."
+        "Branches (beq, bne, blt) compare two registers and either jump or carry on. They are how a program decides.",
+        "A loop keeps a pointer, loads, accumulates, adds 4 to the pointer and branches back until the pointer reaches the end. The instruction count grows with the array length.",
+        "Without a multiply instruction, shifts and adds do the job: x times 10 is (x << 3) + (x << 1), with one shift per 1 bit of the constant.",
+        "Pseudo-instructions such as mv, li, nop and neg are rewritten into real instructions using x0, so you can read them back (li x5, 7 is addi x5, x0, 7)."
     ],
     quiz: [
         {
