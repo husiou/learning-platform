@@ -155,12 +155,12 @@ export const cTypesAndMemory = {
                     rowLabels: ["1", "2", "3", "4"],
                     rows: [
                         ["300 stored in a uint8_t", { answer: "44" }],
-                        ["200 stored in an int8_t", { answer: "-72" }],
+                        ["200 stored in an int8_t", { answer: "-56" }],
                         ["int8_t -1 widened to a uint16_t", { answer: "65535" }],
                         ["uint8_t 200 widened to an int16_t", { answer: "200" }]
                     ],
                     hint: "Narrowing keeps the low bits. Widening a signed value copies the sign bit, so -1 becomes all 1s, 0xFFFF.",
-                    explanation: "300 - 256 = 44 and 200 - 256 = -72. A signed -1 widened to 16 bits is 0xFFFF, which read as unsigned is 65535, while an unsigned 200 gets zeros on top and stays 200."
+                    explanation: "300 - 256 = 44 and 200 - 256 = -56. A signed -1 widened to 16 bits is 0xFFFF, which read as unsigned is 65535, while an unsigned 200 gets zeros on top and stays 200."
                 },
                 {
                     type: "choice", id: "signed-unsigned-compare",
