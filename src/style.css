@@ -1721,3 +1721,214 @@ main:focus {
 .account-panel button { font: inherit; cursor: pointer; min-height: 40px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
 .account-panel button[type="submit"] { background: var(--accent); color: #111; border-color: transparent; font-weight: 600; }
 .account-note { color: var(--muted); font-size: 0.85rem; }
+
+/* ===== Home page: two main courses at the same size, two smaller ones below ===== */
+.course-grid.is-main {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+@media (min-width: 760px) {
+    .course-grid.is-main {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.course-grid.is-minor {
+    margin-top: 0.75rem;
+}
+
+@media (min-width: 1024px) {
+    .course-grid.is-minor {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.also-here {
+    margin-top: 2.5rem;
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.topic-card.is-featured {
+    padding: 1.75rem;
+    gap: 0.65rem;
+    border-top-width: 6px;
+}
+
+.topic-card.is-featured h2 {
+    font-size: 1.6rem;
+}
+
+.topic-card.is-featured .topic-toggle {
+    justify-content: flex-start;
+}
+
+.featured-text {
+    font-size: 1.05rem;
+}
+
+.main-tag {
+    justify-self: start;
+    margin: 0;
+    padding: 0.15rem 0.6rem;
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent) !important;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.topic-card.is-featured .course-list {
+    display: grid;
+}
+
+.topic-card.is-featured .course-row {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+}
+
+.start-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.start-btn.is-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--accent);
+}
+
+/* ===== Motion: smooth curves and keyframes, kept short and subtle. Off for people who ask for less motion. ===== */
+:root {
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes rise-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes unfold {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes fill-in {
+    from { width: 0; }
+}
+
+@keyframes pop-in {
+    0% { opacity: 0; transform: translateY(6px) scale(0.98); }
+    60% { opacity: 1; transform: translateY(-1px) scale(1.005); }
+    100% { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* A page's heading and cards ease in, one after another. */
+    .page-head {
+        animation: rise-in 0.5s var(--ease-out) both;
+    }
+
+    .course-grid > .topic-card,
+    .unit {
+        animation: rise-in 0.55s var(--ease-out) both;
+    }
+
+    .course-grid.is-main > .topic-card:nth-child(1) { animation-delay: 0.08s; }
+    .course-grid.is-main > .topic-card:nth-child(2) { animation-delay: 0.16s; }
+    .also-here { animation: rise-in 0.5s var(--ease-out) 0.24s both; }
+    .course-grid.is-minor > .topic-card:nth-child(1) { animation-delay: 0.28s; }
+    .course-grid.is-minor > .topic-card:nth-child(2) { animation-delay: 0.34s; }
+    .course-grid.is-minor > .topic-card:nth-child(3) { animation-delay: 0.4s; }
+    .course-grid.is-minor > .topic-card:nth-child(4) { animation-delay: 0.46s; }
+    .unit:nth-of-type(2) { animation-delay: 0.07s; }
+    .unit:nth-of-type(3) { animation-delay: 0.14s; }
+    .unit:nth-of-type(4) { animation-delay: 0.21s; }
+
+    /* Smoother hover and press than the plain 0.15s fades. */
+    .topic-card,
+    .course-row {
+        transition:
+            transform 0.35s var(--ease-out),
+            box-shadow 0.35s var(--ease-out),
+            border-color 0.25s ease,
+            background-color 0.25s ease;
+    }
+
+    .topic-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .topic-card.is-open:hover {
+        transform: none;
+    }
+
+    .course-row:hover {
+        transform: translateY(-2px);
+    }
+
+    .start-btn,
+    .quiz-check,
+    .quiz-reset,
+    .theme-toggle {
+        transition:
+            transform 0.2s var(--ease-out),
+            background-color 0.25s ease,
+            border-color 0.25s ease,
+            color 0.25s ease,
+            opacity 0.25s ease;
+    }
+
+    .start-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    /* Opening a card: the chevron turns smoothly and the contents unfold in. */
+    .chevron {
+        transition: transform 0.35s var(--ease-in-out);
+    }
+
+    .topic-card.is-open .lessons,
+    .topic-card.is-open .course-list,
+    .topic-card.is-open .card-more {
+        animation: unfold 0.32s var(--ease-out) both;
+    }
+
+    /* A progress bar fills up when it appears, then follows changes smoothly. */
+    .progress-fill {
+        animation: fill-in 0.9s var(--ease-out) 0.15s both;
+        transition: width 0.6s var(--ease-out);
+    }
+
+    /* Answers and feedback pop in with a small overshoot instead of appearing flat. */
+    .quiz-feedback,
+    .feedback:not(:empty),
+    .quiz-summary:not(:empty) {
+        animation: pop-in 0.4s var(--ease-out) both;
+    }
+
+    .unit-head::after {
+        transition: transform 0.3s var(--ease-in-out);
+    }
+}
+
+.topic-card.is-featured .topic-toggle {
+    text-decoration: none;
+}
+
+.topic-card.is-featured .topic-toggle:hover .topic-name {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
