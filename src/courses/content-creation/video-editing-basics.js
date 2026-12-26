@@ -13,15 +13,15 @@ export const videoEditingBasics = {
                     type: "choice", id: "pretest-original", pretest: true,
                     question: "Before we explain it: you cut a 3-second piece out of the middle of a clip in your editor. What happens to the original video file on your phone or computer?",
                     choices: [
-                        "It is unchanged; only your project changes",
                         "Three seconds are deleted from the file",
-                        "The file is renamed and moved to a new folder"
+                        "The file is renamed and moved to a new folder",
+                        "It is unchanged; only your project changes"
                     ],
-                    answer: 0,
+                    answer: 2,
                     feedback: [
-                        "",
                         "Not in most editors. The file is only read, never rewritten, which is why you can undo later.",
-                        "The editor does not touch your files at all while you cut."
+                        "The editor does not touch your files at all while you cut.",
+                        ""
                     ],
                     explanation: "Editors keep your footage as it was and store a list of instructions instead. This is called non-destructive editing."
                 },
@@ -52,14 +52,14 @@ export const videoEditingBasics = {
                     type: "choice", id: "trim-back",
                     question: "You trim 2 seconds off the end of a clip, then change your mind. What can you do?",
                     choices: [
-                        "Drag the end back out; the footage is still there",
                         "Re-import the file, because the 2 seconds are gone",
+                        "Drag the end back out; the footage is still there",
                         "Nothing, because trimming deletes that part for good"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "You do not need to. The editor never removed the footage from the file.",
+                        "",
                         "Trimming only changes where the clip starts or ends in your project."
                     ],
                     explanation: "A trim moves the clip's edge. The footage beyond it is still in the source, waiting in the handle."
@@ -88,14 +88,14 @@ export const videoEditingBasics = {
                     type: "choice", id: "which-delete",
                     question: "You are removing a stumble in the middle of a talking video and want the rest to flow straight on. Which do you use?",
                     choices: [
-                        "Ripple delete, so the gap closes",
                         "Plain delete, so everything stays in place",
+                        "Ripple delete, so the gap closes",
                         "Trim the clip's end, so only the edge moves"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "That leaves a gap of dead air or black where the stumble was.",
+                        "",
                         "A trim only moves an edge. It cannot remove something from the middle of a clip."
                     ],
                     explanation: "Close the gap so the speaker's next words follow the last good ones. Plain delete is for when something else is going to fill the space."
@@ -159,20 +159,20 @@ export const videoEditingBasics = {
     quiz: [
         {
             question: "What does an editor save in your project file?",
-            choices: ["A list of instructions about your clips", "A full copy of the finished video", "A smaller copy of each clip"],
-            answer: 0,
+            choices: ["A full copy of the finished video", "A smaller copy of each clip", "A list of instructions about your clips"],
+            answer: 2,
             explanation: "The project describes the edit. The finished video is only written when you export."
         },
         {
             question: "What does the playhead show?",
-            choices: ["The moment you are looking at", "The longest clip in the project", "The end point of the video"],
-            answer: 0,
+            choices: ["The longest clip in the project", "The end point of the video", "The moment you are looking at"],
+            answer: 2,
             explanation: "It is a marker that moves along the timeline as the video plays."
         },
         {
             question: "What is the difference between splitting and trimming?",
-            choices: ["Splitting makes two clips, trimming moves an edge", "Splitting deletes footage, trimming copies it", "They are two names for the same move"],
-            answer: 0,
+            choices: ["Splitting deletes footage, trimming copies it", "Splitting makes two clips, trimming moves an edge", "They are two names for the same move"],
+            answer: 1,
             explanation: "A split divides a clip at the playhead. A trim changes where one clip starts or ends."
         },
         {
@@ -189,20 +189,20 @@ export const videoEditingBasics = {
         },
         {
             question: "Clips of 6 s, 4 s and 10 s sit back to back. You ripple delete the middle one. How long is the video now?",
-            choices: ["16 seconds", "20 seconds", "10 seconds"],
-            answer: 0,
+            choices: ["20 seconds", "10 seconds", "16 seconds"],
+            answer: 2,
             explanation: "6 + 10 = 16. With a plain delete it would still be 20 seconds, with a 4-second gap."
         },
         {
             question: "A viewer sees a brief flash of black between two clips. What is the most likely cause?",
-            choices: ["A small gap left between them", "The export frame rate was too high", "The two clips are on the same track"],
-            answer: 0,
+            choices: ["The export frame rate was too high", "A small gap left between them", "The two clips are on the same track"],
+            answer: 1,
             explanation: "A gap plays as nothing. Ripple delete or snapping to the clip before it removes it."
         },
         {
             question: "Where should a sticker go so that it shows on top of your main footage?",
-            choices: ["On a track above the footage", "On a track below the footage", "On the audio track"],
-            answer: 0,
+            choices: ["On a track below the footage", "On a track above the footage", "On the audio track"],
+            answer: 1,
             explanation: "The higher track covers the lower one."
         },
         {

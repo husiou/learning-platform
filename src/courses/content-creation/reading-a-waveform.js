@@ -13,15 +13,15 @@ export const readingAWaveform = {
                     type: "choice", id: "pretest-wave", pretest: true,
                     question: "Before we explain it: on an audio waveform, what does a tall spike usually mean?",
                     choices: [
-                        "A loud moment, such as a drum hit or a clap",
                         "A high-pitched note, whatever its volume",
-                        "A place where the audio has been cut"
+                        "A place where the audio has been cut",
+                        "A loud moment, such as a drum hit or a clap"
                     ],
-                    answer: 0,
+                    answer: 2,
                     feedback: [
-                        "",
                         "Height shows loudness, not pitch. A quiet high note is a small wiggle.",
-                        "A cut shows as an abrupt change, but height itself is volume."
+                        "A cut shows as an abrupt change, but height itself is volume.",
+                        ""
                     ],
                     explanation: "A waveform plots volume over time. Taller means louder."
                 },
@@ -30,14 +30,14 @@ export const readingAWaveform = {
                     type: "choice", id: "find-hit",
                     question: "You see a flat stretch and then a sudden tall spike. What most likely happened in the audio?",
                     choices: [
-                        "Silence, then a sharp sound such as a hit",
                         "A slow fade in from silence",
+                        "Silence, then a sharp sound such as a hit",
                         "Constant background noise"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "A fade in would grow gradually, not jump.",
+                        "",
                         "Constant noise would look like an even band, not a flat stretch."
                     ],
                     explanation: "A sudden jump in height is a sharp sound. The start of the spike is the moment it begins."
@@ -86,14 +86,14 @@ export const readingAWaveform = {
                     type: "choice", id: "zoom-judge",
                     question: "You placed a cut while zoomed in. What should you do next?",
                     choices: [
-                        "Zoom out and play it at normal speed",
                         "Zoom in further and nudge it again",
+                        "Zoom out and play it at normal speed",
                         "Leave it, since the waveform lines up"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "More nudging can overfit to the picture on screen and still sound wrong.",
+                        "",
                         "The waveform is a guide. How it plays is the test."
                     ],
                     explanation: "Normal-speed playback is how viewers will experience the cut."
@@ -126,20 +126,20 @@ export const readingAWaveform = {
         },
         {
             question: "What is a transient?",
-            choices: ["A sudden sharp sound, such as a hit", "A long steady note", "A gap of silence"],
-            answer: 0,
+            choices: ["A long steady note", "A gap of silence", "A sudden sharp sound, such as a hit"],
+            answer: 2,
             explanation: "It shows as a sudden tall spike."
         },
         {
             question: "Where should a cut land to feel caused by a drum hit?",
-            choices: ["On the start of the spike", "On the peak of the spike", "Three frames after the spike"],
-            answer: 0,
+            choices: ["On the peak of the spike", "Three frames after the spike", "On the start of the spike"],
+            answer: 2,
             explanation: "The ear notices when a sound starts."
         },
         {
             question: "How many milliseconds is one frame at 25 fps?",
-            choices: ["40", "33", "25"],
-            answer: 0,
+            choices: ["33", "40", "25"],
+            answer: 1,
             explanation: "1000 / 25 = 40."
         },
         {
@@ -156,20 +156,20 @@ export const readingAWaveform = {
         },
         {
             question: "Why zoom out and play after placing a cut?",
-            choices: ["Your ears are the final judge at normal speed", "Zooming out fixes the cut automatically", "Waveforms are only accurate when zoomed out"],
-            answer: 0,
+            choices: ["Zooming out fixes the cut automatically", "Waveforms are only accurate when zoomed out", "Your ears are the final judge at normal speed"],
+            answer: 2,
             explanation: "The waveform is a guide, not the final test."
         },
         {
             question: "A wide, flat-topped block in a waveform most likely means what?",
-            choices: ["A very loud sound that is clipped", "A quiet room", "A missing audio track"],
-            answer: 0,
+            choices: ["A quiet room", "A very loud sound that is clipped", "A missing audio track"],
+            answer: 1,
             explanation: "Very loud audio is cut off at the maximum, so the top looks flat."
         },
         {
             question: "What does a flat, thin stretch of waveform show?",
-            choices: ["A quiet passage", "A loud passage", "A high-pitched passage"],
-            answer: 0,
+            choices: ["A loud passage", "A quiet passage", "A high-pitched passage"],
+            answer: 1,
             explanation: "Little height means little volume."
         }
     ]

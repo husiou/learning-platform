@@ -14,15 +14,15 @@ export const whereToCut = {
                     type: "choice", id: "pretest-priority", pretest: true,
                     question: "Before we explain it: two possible cut points. One is a perfect match with the hand position in the previous shot, but it lands slightly after the moment the scene turns sad. The other loses a tiny bit of matching but lands right on that moment. Which would many professional editors choose?",
                     choices: [
-                        "The one that lands on the sad moment",
                         "The one with the perfect hand position",
-                        "Whichever one is faster to cut"
+                        "Whichever one is faster to cut",
+                        "The one that lands on the sad moment"
                     ],
-                    answer: 0,
+                    answer: 2,
                     feedback: [
-                        "",
                         "Matching matters, but many editors rank it below what the viewer feels.",
-                        "Effort is not a reason to pick a cut point."
+                        "Effort is not a reason to pick a cut point.",
+                        ""
                     ],
                     explanation: "Editor Walter Murch ranks what the cut does to the viewer's feelings above how neatly the picture matches."
                 },
@@ -38,14 +38,14 @@ export const whereToCut = {
                     type: "choice", id: "give-up-first",
                     question: "A cut cannot satisfy everything. According to Murch's order, which would you give up first?",
                     choices: [
-                        "The 3D space of the scene",
                         "The emotion of the moment",
+                        "The 3D space of the scene",
                         "The story the cut tells"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "Emotion is first on the list, so it is the last thing to give up.",
+                        "",
                         "Story is second, so it is near the end of what you should sacrifice."
                     ],
                     explanation: "The list is also a sacrifice order. Give up the smaller, later items before the earlier ones."
@@ -61,14 +61,14 @@ export const whereToCut = {
                     type: "choice", id: "action-point",
                     question: "A person reaches for a cup. You have a wide shot and a close-up of the same action. Where is the cut least noticeable?",
                     choices: [
-                        "Part of the way through the reach",
                         "After the hand has finished and rested",
+                        "Part of the way through the reach",
                         "Before the person has moved at all"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "Cutting at rest is fine, but it is more noticeable, because the eye has nothing to follow.",
+                        "",
                         "Cutting before any movement gives the eye nothing to carry across the cut."
                     ],
                     explanation: "A cut in the middle of movement hides itself, because the eye is following the motion."
@@ -138,20 +138,20 @@ export const whereToCut = {
     quiz: [
         {
             question: "According to Murch, which of these matters most in a cut?",
-            choices: ["Emotion", "3D space", "Eye trace"],
-            answer: 0,
+            choices: ["3D space", "Eye trace", "Emotion"],
+            answer: 2,
             explanation: "Emotion carries the most weight in his list."
         },
         {
             question: "Murch's weights for emotion, story and rhythm are 51, 23 and 10. How much do those three add up to?",
-            choices: ["84", "74", "94"],
-            answer: 0,
+            choices: ["74", "94", "84"],
+            answer: 2,
             explanation: "51 + 23 + 10 = 84, leaving 16 for the other three."
         },
         {
             question: "What is cutting on action?",
-            choices: ["Cutting during a movement", "Cutting only when everyone is still", "Cutting at the end of every sentence"],
-            answer: 0,
+            choices: ["Cutting only when everyone is still", "Cutting during a movement", "Cutting at the end of every sentence"],
+            answer: 1,
             explanation: "The eye follows the movement and misses the cut."
         },
         {
@@ -168,20 +168,20 @@ export const whereToCut = {
         },
         {
             question: "You remove 15 fillers of 0.3 seconds each. How much shorter is the video?",
-            choices: ["4.5 seconds", "45 seconds", "0.45 seconds"],
-            answer: 0,
+            choices: ["45 seconds", "0.45 seconds", "4.5 seconds"],
+            answer: 2,
             explanation: "15 x 0.3 = 4.5."
         },
         {
             question: "What can a very short audio fade across a cut remove?",
-            choices: ["A faint click from a sudden change in background sound", "The need to cut on action", "The silence between two sentences"],
-            answer: 0,
+            choices: ["The need to cut on action", "A faint click from a sudden change in background sound", "The silence between two sentences"],
+            answer: 1,
             explanation: "The fade is only a few frames long, so the viewer does not notice it."
         },
         {
             question: "Why is it risky to remove every breath from a speaker?",
-            choices: ["The speech starts to sound rushed and robotic", "Breaths are required by the export format", "It makes the file larger"],
-            answer: 0,
+            choices: ["Breaths are required by the export format", "The speech starts to sound rushed and robotic", "It makes the file larger"],
+            answer: 1,
             explanation: "A short natural gap keeps speech sounding human."
         },
         {

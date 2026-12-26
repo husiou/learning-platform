@@ -14,15 +14,15 @@ export const projectsFormatsAndAspectRatios = {
                     type: "choice", id: "pretest-pixels", pretest: true,
                     question: "Before we explain it: a landscape video is 1920 pixels wide and 1080 tall. A vertical video is 1080 wide and 1920 tall. Which has more pixels in each frame?",
                     choices: [
-                        "They have exactly the same number",
                         "The landscape one has more",
-                        "The vertical one has more"
+                        "The vertical one has more",
+                        "They have exactly the same number"
                     ],
-                    answer: 0,
+                    answer: 2,
                     feedback: [
-                        "",
                         "Multiply width by height for each one and compare.",
-                        "Multiply width by height for each one and compare."
+                        "Multiply width by height for each one and compare.",
+                        ""
                     ],
                     explanation: "1920 x 1080 and 1080 x 1920 are the same two numbers multiplied, 2,073,600 pixels either way. Only the shape differs."
                 },
@@ -51,12 +51,12 @@ export const projectsFormatsAndAspectRatios = {
                 {
                     type: "choice", id: "four-k-pixels",
                     question: "How many times more pixels does a 3840 x 2160 frame have than a 1920 x 1080 frame?",
-                    choices: ["4 times", "2 times", "8 times"],
-                    answer: 0,
+                    choices: ["2 times", "8 times", "4 times"],
+                    answer: 2,
                     feedback: [
-                        "",
                         "Both the width and the height double, and the two doublings multiply.",
-                        "Doubling each side gives 2 x 2, not 2 x 2 x 2."
+                        "Doubling each side gives 2 x 2, not 2 x 2 x 2.",
+                        ""
                     ],
                     explanation: "3840 x 2160 is 8,294,400 pixels and 1920 x 1080 is 2,073,600, so the ratio is exactly 4."
                 }
@@ -79,14 +79,14 @@ export const projectsFormatsAndAspectRatios = {
                     type: "choice", id: "slowmo-smooth",
                     question: "You want smooth half-speed slow motion in a 30 fps project. Which clip works best?",
                     choices: [
-                        "One shot at 60 fps",
                         "One shot at 30 fps",
+                        "One shot at 60 fps",
                         "One shot at 24 fps"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "Half speed would show each of its frames twice, which looks steppy.",
+                        "",
                         "It has even fewer frames than 30 fps, so slowing it needs more invented frames."
                     ],
                     explanation: "Slow motion needs spare frames. Shoot at a higher frame rate than you will play back."
@@ -102,14 +102,14 @@ export const projectsFormatsAndAspectRatios = {
                     type: "choice", id: "project-first",
                     question: "You are about to edit a video for vertical phone viewing. When should you set the project to 9:16?",
                     choices: [
-                        "Before you start cutting",
                         "After the last cut, at export",
+                        "Before you start cutting",
                         "Only when the platform rejects it"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "By then every clip, caption and zoom has been placed for the wrong shape.",
+                        "",
                         "Most platforms accept the file and then crop or add bars, with no warning."
                     ],
                     explanation: "The project's shape is the canvas. Build on the right one from the start, and use export settings only for how the file is written."
@@ -173,8 +173,8 @@ export const projectsFormatsAndAspectRatios = {
     quiz: [
         {
             question: "What is an aspect ratio?",
-            choices: ["The width of a frame compared with its height", "The number of frames shown each second", "The amount of detail in each picture"],
-            answer: 0,
+            choices: ["The number of frames shown each second", "The width of a frame compared with its height", "The amount of detail in each picture"],
+            answer: 1,
             explanation: "It describes shape only, like 16:9 or 9:16."
         },
         {
@@ -191,20 +191,20 @@ export const projectsFormatsAndAspectRatios = {
         },
         {
             question: "A 4K frame compared with a 1080p frame has how many times as many pixels?",
-            choices: ["4 times", "2 times", "16 times"],
-            answer: 0,
+            choices: ["2 times", "16 times", "4 times"],
+            answer: 2,
             explanation: "Both sides double, so the pixel count multiplies by 2 x 2."
         },
         {
             question: "You export a 1080p recording as 4K. What changes?",
-            choices: ["The file is bigger but no sharper", "The picture gains real detail", "The frame rate doubles"],
-            answer: 0,
+            choices: ["The picture gains real detail", "The file is bigger but no sharper", "The frame rate doubles"],
+            answer: 1,
             explanation: "Resolution above the source only stretches the same pixels."
         },
         {
             question: "Why does slow motion look smoothest when you shoot at a higher frame rate than you play back?",
-            choices: ["There are spare real frames to fill the extra time", "Higher frame rates are always brighter", "The editor skips the slow parts"],
-            answer: 0,
+            choices: ["Higher frame rates are always brighter", "There are spare real frames to fill the extra time", "The editor skips the slow parts"],
+            answer: 1,
             explanation: "Half speed needs twice as many frames per second of playback."
         },
         {
@@ -215,14 +215,14 @@ export const projectsFormatsAndAspectRatios = {
         },
         {
             question: "What do project settings control?",
-            choices: ["The canvas: shape, size and frame rate", "Only the format of the finished file", "Which clips you imported"],
-            answer: 0,
+            choices: ["Only the format of the finished file", "Which clips you imported", "The canvas: shape, size and frame rate"],
+            answer: 2,
             explanation: "Export settings are separate and describe the file written at the end."
         },
         {
             question: "A landscape clip is filled into a vertical frame. What happens to about two thirds of its width?",
-            choices: ["It is cropped off the sides", "It turns into bars above and below", "It is squeezed into the middle"],
-            answer: 0,
+            choices: ["It turns into bars above and below", "It is squeezed into the middle", "It is cropped off the sides"],
+            answer: 2,
             explanation: "Fill covers the frame, so the overhang is cut off. Fit would leave bars instead."
         }
     ]

@@ -13,15 +13,15 @@ export const musicLicensing = {
                     type: "choice", id: "pretest-license", pretest: true,
                     question: "Before we explain it: you add a popular song to your video and write \"no copyright intended\" in the description. Does that give you permission?",
                     choices: [
-                        "No, the owner still controls the song",
                         "Yes, saying so is enough",
-                        "Yes, if the clip is under 30 seconds"
+                        "Yes, if the clip is under 30 seconds",
+                        "No, the owner still controls the song"
                     ],
-                    answer: 0,
+                    answer: 2,
                     feedback: [
-                        "",
                         "A disclaimer does not grant permission. Only a license or an exception in law does.",
-                        "There is no safe length. People often believe this, but it is a myth."
+                        "There is no safe length. People often believe this, but it is a myth.",
+                        ""
                     ],
                     explanation: "A song is owned by someone. You need a license, or another legal basis, whatever the description says."
                 },
@@ -30,14 +30,14 @@ export const musicLicensing = {
                     type: "choice", id: "credit-enough",
                     question: "You credit the artist in your video description. Does that make using their song allowed?",
                     choices: [
-                        "No, credit does not replace permission",
                         "Yes, credit is the only requirement",
+                        "No, credit does not replace permission",
                         "Yes, but only for monetized videos"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "Credit is sometimes a condition of a license, but it is not a license by itself.",
+                        "",
                         "Monetization makes a problem more likely, it does not create permission."
                     ],
                     explanation: "Permission comes from a license, not from crediting."
@@ -53,14 +53,14 @@ export const musicLicensing = {
                     type: "choice", id: "royalty-free",
                     question: "A track is labeled royalty-free. What can you safely conclude?",
                     choices: [
-                        "No fee per view, but the license terms still apply",
                         "It costs nothing, and no rules apply to its use",
+                        "No fee per view, but the license terms still apply",
                         "You own the song outright after downloading it"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "Many royalty-free tracks are paid, and every license has terms.",
+                        "",
                         "A license lets you use the track. It does not transfer ownership."
                     ],
                     explanation: "Royalty-free is about how you pay, not about whether rules exist."
@@ -99,15 +99,15 @@ export const musicLicensing = {
                     type: "choice", id: "dispute",
                     question: "You get a claim, but you do not have a license for the song. What is the safest step?",
                     choices: [
-                        "Replace the song or accept the claim's outcome",
                         "Dispute it anyway and hope it is dropped",
-                        "Delete the video and re-upload it unchanged"
+                        "Delete the video and re-upload it unchanged",
+                        "Replace the song or accept the claim's outcome"
                     ],
-                    answer: 0,
+                    answer: 2,
                     feedback: [
-                        "",
                         "A baseless dispute can lead to a takedown request, and then a strike.",
-                        "Re-uploading the same audio will usually be matched again."
+                        "Re-uploading the same audio will usually be matched again.",
+                        ""
                     ],
                     explanation: "Without rights, replacing the music avoids escalating the problem."
                 }
@@ -133,14 +133,14 @@ export const musicLicensing = {
     quiz: [
         {
             question: "Does crediting an artist give you permission to use their song?",
-            choices: ["No", "Yes", "Only for 30 seconds"],
-            answer: 0,
+            choices: ["Yes", "Only for 30 seconds", "No"],
+            answer: 2,
             explanation: "Permission comes from a license."
         },
         {
             question: "What does royalty-free usually mean?",
-            choices: ["No fee for each view", "The music costs nothing", "You own the track"],
-            answer: 0,
+            choices: ["The music costs nothing", "No fee for each view", "You own the track"],
+            answer: 1,
             explanation: "You pay once or subscribe, and each license has terms."
         },
         {
@@ -157,20 +157,20 @@ export const musicLicensing = {
         },
         {
             question: "What can cause a strike after a claim?",
-            choices: ["A baseless dispute leading to a takedown", "Accepting the claim as it stands", "Replacing the music in the video"],
-            answer: 0,
+            choices: ["Accepting the claim as it stands", "Replacing the music in the video", "A baseless dispute leading to a takedown"],
+            answer: 2,
             explanation: "A dispute without a reason can lead the owner to file a takedown request."
         },
         {
             question: "Why keep proof of your music license?",
-            choices: ["A claim can still arrive, and proof backs you", "Licenses expire as soon as you upload", "It makes the video load noticeably faster"],
-            answer: 0,
+            choices: ["Licenses expire as soon as you upload", "A claim can still arrive, and proof backs you", "It makes the video load noticeably faster"],
+            answer: 1,
             explanation: "Automatic systems may not know about your license."
         },
         {
             question: "Is fair use a safe plan for background music?",
-            choices: ["No, it is judged case by case", "Yes, always", "Yes, under 30 seconds"],
-            answer: 0,
+            choices: ["Yes, always", "No, it is judged case by case", "Yes, under 30 seconds"],
+            answer: 1,
             explanation: "It is a defense, not a rule you can count on."
         },
         {
@@ -181,8 +181,8 @@ export const musicLicensing = {
         },
         {
             question: "What does a song's composition mean?",
-            choices: ["The notes and words", "One particular recorded performance", "The video using it"],
-            answer: 0,
+            choices: ["One particular recorded performance", "The video using it", "The notes and words"],
+            answer: 2,
             explanation: "The recording is the performance. Both can have owners."
         }
     ]

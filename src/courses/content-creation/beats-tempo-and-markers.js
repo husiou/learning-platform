@@ -13,15 +13,15 @@ export const beatsTempoAndMarkers = {
                     type: "choice", id: "pretest-beat", pretest: true,
                     question: "Before we explain it: a song plays at 120 beats per minute. About how long does one beat last?",
                     choices: [
-                        "Half a second",
                         "Two seconds",
-                        "One second"
+                        "One second",
+                        "Half a second"
                     ],
-                    answer: 0,
+                    answer: 2,
                     feedback: [
-                        "",
                         "That is how many beats fit in one second, upside down: 120 / 60 = 2 beats per second, so each beat is shorter, not longer.",
-                        "One second per beat would be 60 beats per minute."
+                        "One second per beat would be 60 beats per minute.",
+                        ""
                     ],
                     explanation: "There are 60 seconds in a minute. 60 / 120 = 0.5 seconds per beat."
                 },
@@ -58,14 +58,14 @@ export const beatsTempoAndMarkers = {
                     type: "choice", id: "cut-weight",
                     question: "You want a cut that feels like a big change in your video, in time with the music. Where does it fit best?",
                     choices: [
-                        "At the start of a new musical phrase",
                         "On a random beat in the middle of a bar",
+                        "At the start of a new musical phrase",
                         "Between two beats, away from the pulse"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "A cut on a weak beat in the middle of a bar feels minor.",
+                        "",
                         "A cut off the pulse feels like a stumble, not a decision."
                     ],
                     explanation: "A new phrase is where the music itself changes, so a cut there matches the size of the change."
@@ -88,14 +88,14 @@ export const beatsTempoAndMarkers = {
                     type: "choice", id: "marker-check",
                     question: "You placed your markers and want to check them. What is the best test?",
                     choices: [
-                        "Play the song with the markers visible and listen",
                         "Count the markers and compare with the song length",
+                        "Play the song with the markers visible and listen",
                         "Zoom out until they look evenly spaced"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "The count can be right while every marker sits a few frames off.",
+                        "",
                         "Even spacing on screen does not prove they sit on the beats."
                     ],
                     explanation: "Your ears decide whether a marker is on the beat."
@@ -128,20 +128,20 @@ export const beatsTempoAndMarkers = {
         },
         {
             question: "How long is one beat at 60 BPM?",
-            choices: ["1 second", "0.5 seconds", "60 seconds"],
-            answer: 0,
+            choices: ["0.5 seconds", "60 seconds", "1 second"],
+            answer: 2,
             explanation: "60 / 60 = 1."
         },
         {
             question: "How long is one beat at 150 BPM?",
-            choices: ["0.4 seconds", "2.5 seconds", "0.15 seconds"],
-            answer: 0,
+            choices: ["2.5 seconds", "0.15 seconds", "0.4 seconds"],
+            answer: 2,
             explanation: "60 / 150 = 0.4."
         },
         {
             question: "How long is a bar of four beats at 100 BPM?",
-            choices: ["2.4 seconds", "0.6 seconds", "4 seconds"],
-            answer: 0,
+            choices: ["0.6 seconds", "2.4 seconds", "4 seconds"],
+            answer: 1,
             explanation: "One beat is 0.6 s, and four of them are 2.4 s."
         },
         {
@@ -158,20 +158,20 @@ export const beatsTempoAndMarkers = {
         },
         {
             question: "What does a marker on the timeline do?",
-            choices: ["Flags a moment, and clips can snap to it", "Adds a sound effect at that moment", "Changes the project's frame rate"],
-            answer: 0,
+            choices: ["Adds a sound effect at that moment", "Changes the project's frame rate", "Flags a moment, and clips can snap to it"],
+            answer: 2,
             explanation: "For music edits, markers sit on the beats you want to cut to."
         },
         {
             question: "Why can a cut on every beat of a fast song feel frantic?",
-            choices: ["The cuts come very quickly, one every fraction of a second", "Fast songs cannot have markers on them", "The editor skips every other cut"],
-            answer: 0,
+            choices: ["Fast songs cannot have markers on them", "The cuts come very quickly, one every fraction of a second", "The editor skips every other cut"],
+            answer: 1,
             explanation: "At 150 BPM that would be a new shot every 0.4 seconds."
         },
         {
             question: "A bar lasts 2 seconds at 120 BPM. How many bars are in a 30-second song?",
-            choices: ["15", "30", "60"],
-            answer: 0,
+            choices: ["30", "15", "60"],
+            answer: 1,
             explanation: "30 / 2 = 15 bars."
         }
     ]

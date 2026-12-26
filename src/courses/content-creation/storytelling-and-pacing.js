@@ -15,15 +15,15 @@ export const storytellingAndPacing = {
                     type: "choice", id: "pretest-pacing", pretest: true,
                     question: "Before we explain it: a shot of a person talking stays on screen for 20 seconds, but they keep saying new, interesting things the whole time. Is the pacing slow?",
                     choices: [
-                        "Not necessarily; the viewer keeps getting new information",
                         "Yes, because any shot over 10 seconds is slow",
-                        "Yes, because the picture itself is not changing"
+                        "Yes, because the picture itself is not changing",
+                        "Not necessarily; the viewer keeps getting new information"
                     ],
-                    answer: 0,
+                    answer: 2,
                     feedback: [
-                        "",
                         "There is no fixed length. A long shot is fine while it still gives the viewer something.",
-                        "New information can come from the words or the sound, not only from the picture."
+                        "New information can come from the words or the sound, not only from the picture.",
+                        ""
                     ],
                     explanation: "Pacing is how fast the video gives the viewer something new, and that can be a new picture, a new idea in the words, or a new sound."
                 },
@@ -33,14 +33,14 @@ export const storytellingAndPacing = {
                     type: "choice", id: "shot-test",
                     question: "A shot of someone chopping onions has already shown the whole technique. It runs another 6 seconds. What is the problem?",
                     choices: [
-                        "It is no longer giving the viewer anything new",
                         "Any shot over 5 seconds is always too long",
+                        "It is no longer giving the viewer anything new",
                         "Chopping is too boring to show on screen"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "There is no number that is always too long. The test is what the shot still shows.",
+                        "",
                         "The subject is fine. The extra seconds are what slow it down."
                     ],
                     explanation: "Hold a shot while it still gives the viewer something. When it stops, cut."
@@ -91,14 +91,14 @@ export const storytellingAndPacing = {
                     type: "choice", id: "match-feeling",
                     question: "You are editing a quiet video about a grandparent's old house. Which approach fits it best?",
                     choices: [
-                        "Let shots run longer, so the moment can breathe",
                         "Cut every shot to 1 second to keep energy up",
+                        "Let shots run longer, so the moment can breathe",
                         "Add a caption and a sound on every single cut"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "That would feel frantic and fight the feeling of the story.",
+                        "",
                         "Too many changes at once is a loud pace that does not suit a quiet subject."
                     ],
                     explanation: "Pace serves the story. A calm subject asks for calm pacing."
@@ -148,20 +148,20 @@ export const storytellingAndPacing = {
     quiz: [
         {
             question: "What is pacing?",
-            choices: ["How fast the video gives new information", "How loud the audio is in the mix", "How long the export takes to finish"],
-            answer: 0,
+            choices: ["How loud the audio is in the mix", "How long the export takes to finish", "How fast the video gives new information"],
+            answer: 2,
             explanation: "Too slow and viewers drift, too fast and they cannot follow."
         },
         {
             question: "How is average shot length worked out?",
-            choices: ["Running time divided by the number of shots", "The length of the longest shot minus the shortest", "The number of shots divided by the running time"],
-            answer: 0,
+            choices: ["The length of the longest shot minus the shortest", "The number of shots divided by the running time", "Running time divided by the number of shots"],
+            answer: 2,
             explanation: "A 60-second video with 20 shots has an average shot length of 3 seconds."
         },
         {
             question: "A 60-second video has 20 shots. What is the average shot length?",
-            choices: ["3 seconds", "0.33 seconds", "20 seconds"],
-            answer: 0,
+            choices: ["0.33 seconds", "3 seconds", "20 seconds"],
+            answer: 1,
             explanation: "60 / 20 = 3."
         },
         {
@@ -178,20 +178,20 @@ export const storytellingAndPacing = {
         },
         {
             question: "A 90-second clip has four pauses of 2 seconds. You ripple delete them all. How long is it now?",
-            choices: ["82 seconds", "88 seconds", "86 seconds"],
-            answer: 0,
+            choices: ["88 seconds", "86 seconds", "82 seconds"],
+            answer: 2,
             explanation: "4 x 2 = 8 seconds removed, and 90 - 8 = 82."
         },
         {
             question: "Why open with the result or the most interesting moment?",
-            choices: ["It gives viewers a reason to keep watching", "It makes the video shorter overall", "It hides how the thing was made"],
-            answer: 0,
+            choices: ["It makes the video shorter overall", "It gives viewers a reason to keep watching", "It hides how the thing was made"],
+            answer: 1,
             explanation: "The rest of the video can then pay the opening off."
         },
         {
             question: "What does a very low average shot length tell you?",
-            choices: ["The shots are short, so the cutting is fast", "The video is poor quality", "The video has little sound in it"],
-            answer: 0,
+            choices: ["The video is poor quality", "The shots are short, so the cutting is fast", "The video has little sound in it"],
+            answer: 1,
             explanation: "Fewer seconds per shot means faster cutting, which is not good or bad by itself."
         },
         {

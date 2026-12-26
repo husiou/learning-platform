@@ -11,7 +11,8 @@ export function createProgress(storage) {
     const listeners = new Set();
     function read() {
         try {
-            return JSON.parse(storage.getItem(KEY)) || {};
+            const parsed = JSON.parse(storage.getItem(KEY));
+            return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
         } catch (error) {
             return {};
         }

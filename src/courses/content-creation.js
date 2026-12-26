@@ -9,6 +9,14 @@ import { beatsTempoAndMarkers } from "./content-creation/beats-tempo-and-markers
 import { gettingClipsOnTheBeat } from "./content-creation/getting-clips-on-the-beat.js";
 import { readingAWaveform } from "./content-creation/reading-a-waveform.js";
 import { musicLicensing } from "./content-creation/music-licensing.js";
+import { textStylingAndLegibility } from "./content-creation/text-styling-and-legibility.js";
+import { safeZonesForVerticalVideo } from "./content-creation/safe-zones-for-vertical-video.js";
+import { captionsAutoFixingAndTiming } from "./content-creation/captions-auto-fixing-and-timing.js";
+import { captionsAndAccessibility } from "./content-creation/captions-and-accessibility.js";
+import { layersAndPictureInPicture } from "./content-creation/layers-and-picture-in-picture.js";
+import { opacityAndBlendModes } from "./content-creation/opacity-and-blend-modes.js";
+import { stickersAndShapes } from "./content-creation/stickers-and-shapes.js";
+import { lowerThirdsAndWatermarks } from "./content-creation/lower-thirds-and-watermarks.js";
 
 // The first Content Creation course: the basics, start to finish. Each subtopic is one lesson page: `body` is a list of paragraphs,
 // `takeaway` is the one-line key idea, and `lesson` (optional) is an interactive page.
@@ -20,6 +28,8 @@ export const contentCreation = {
         { title: "How editing works", summary: "What an edit is, how to set up a project, and how to bring in and organize your footage.", lessons: ["video-editing-basics", "projects-formats-and-aspect-ratios", "importing-and-organizing-footage"] },
         { title: "Cutting and pacing", summary: "Where to cut, how to hide a cut, how fast to go, and when a transition is worth using.", lessons: ["storytelling-and-pacing", "where-to-cut", "jump-cuts-and-b-roll", "transitions-and-when-to-skip-them"] },
         { title: "Cutting to music", summary: "Beats and tempo as time, landing cuts on the beat, reading a waveform, and using music legally.", lessons: ["beats-tempo-and-markers", "getting-clips-on-the-beat", "reading-a-waveform", "music-licensing"] },
+        { title: "Text and captions", summary: "Readable text, safe zones, and captions that people can read and use.", lessons: ["text-styling-and-legibility", "safe-zones-for-vertical-video", "captions-auto-fixing-and-timing", "captions-and-accessibility"] },
+        { title: "Overlays and graphics", summary: "Layers and picture-in-picture, opacity and blend modes, stickers and shapes, lower thirds and watermarks.", lessons: ["layers-and-picture-in-picture", "opacity-and-blend-modes", "stickers-and-shapes", "lower-thirds-and-watermarks"] },
         { title: "Photo and audio", summary: "Fixing images and cleaning up sound.", lessons: ["photo-editing", "audio-cleanup"] },
         { title: "Publishing", summary: "Exporting your work and understanding how feeds decide who sees it.", lessons: ["exporting-and-uploading", "how-feed-algorithms-work"] }
     ],
@@ -35,6 +45,14 @@ export const contentCreation = {
         gettingClipsOnTheBeat,
         readingAWaveform,
         musicLicensing,
+        textStylingAndLegibility,
+        safeZonesForVerticalVideo,
+        captionsAutoFixingAndTiming,
+        captionsAndAccessibility,
+        layersAndPictureInPicture,
+        opacityAndBlendModes,
+        stickersAndShapes,
+        lowerThirdsAndWatermarks,
         {
             slug: "photo-editing",
             title: "Photo editing",
