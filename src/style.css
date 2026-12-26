@@ -13,6 +13,7 @@
     --good: #166534;
     --bad: #b91c1c;
     --border: #e5e7eb;
+    --field-border: #85858f;
 
     /* One color per course, so each course is easy to recognize. */
     --c-content-creation: #c2410c;
@@ -35,7 +36,8 @@
     --accent: #fb923c;
     --good: #4ade80;
     --bad: #f87171;
-    --border: #27272a;
+    --border: #3a3a42;
+    --field-border: #7a7a85;
 
     --c-content-creation: #fb923c;
     --c-hardware: #60a5fa;
@@ -53,7 +55,8 @@
         --accent: #fb923c;
         --good: #4ade80;
         --bad: #f87171;
-        --border: #27272a;
+        --border: #3a3a42;
+    --field-border: #7a7a85;
 
         --c-content-creation: #fb923c;
         --c-hardware: #60a5fa;
@@ -1660,4 +1663,35 @@ main:focus {
     .stepper-row .tool {
         min-width: 56px;
     }
+}
+
+/* Inputs and answer choices need a border that is clearly visible against the card
+   in both themes (3:1 or better), not the faint divider color. */
+.check-input,
+.trace-input,
+.quiz-choice {
+    border-color: var(--field-border);
+}
+
+.quiz-choice:hover {
+    border-color: var(--text);
+}
+
+.quiz-choice:has(input:checked),
+.trace-input:focus {
+    border-color: var(--accent);
+}
+
+.quiz-choice:has(input:checked) {
+    border-width: 2px;
+    padding: calc(0.375rem - 1px) calc(0.5rem - 1px);
+}
+
+.check-input,
+.trace-input {
+    background: var(--surface);
+}
+
+.trace-input.is-wrong {
+    border-color: var(--bad);
 }
