@@ -1698,3 +1698,14 @@ main:focus {
 .trace-input.is-wrong {
     border-color: var(--bad);
 }
+
+/* Optional account menu (only rendered when accounts are configured) */
+.account { position: relative; }
+.account-btn { font: inherit; color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 8px; padding: 0.35rem 0.7rem; cursor: pointer; min-height: 36px; }
+.account-btn:hover { color: var(--text); }
+.account-panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; width: min(320px, 86vw); display: grid; gap: 0.6rem; padding: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
+.account-panel p { margin: 0; }
+.account-panel input { font: inherit; color: var(--text); background: var(--input, #fff); border: 1.5px solid var(--field-border, var(--border)); border-radius: 8px; padding: 0.5rem 0.6rem; min-height: 40px; }
+.account-panel button { font: inherit; cursor: pointer; min-height: 40px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.account-panel button[type="submit"] { background: var(--accent); color: #111; border-color: transparent; font-weight: 600; }
+.account-note { color: var(--muted); font-size: 0.85rem; }

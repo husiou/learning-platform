@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
+import AccountMenu from "./AccountMenu.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
 
 // The frame around every page: top bar, the current page, footer.
@@ -19,6 +20,7 @@ export default function Layout() {
                     <Link className="brand" to="/">TheLearningTank</Link>
                     <div className="topnav">
                         <Link to="/">Topics</Link>
+                        <AccountMenu />
                         <ThemeToggle />
                     </div>
                 </div>
