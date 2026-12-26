@@ -6,7 +6,7 @@ export const voltageCurrentAndResistance = {
     slug: "voltage-current-and-resistance",
     title: "Voltage, current and resistance",
     summary: "Ohm's law, power, resistors in series and parallel, and the voltage divider, with every number worked out.",
-    minutes: 45,
+    minutes: 60,
     sections: [
         {
             heading: "Voltage and current",
@@ -153,6 +153,63 @@ export const voltageCurrentAndResistance = {
             ]
         },
         {
+            heading: "Measuring: in series or in parallel",
+            blocks: [
+                "A multimeter measures voltage and current in two different ways, and mixing them up is the classic beginner mistake. To measure voltage, you connect the meter across the component, in parallel, because voltage is a difference between two points. A voltmeter has a very high resistance, so it hardly disturbs the circuit. To measure current, you must break the circuit and put the meter in the path, in series, so that all the current flows through it. An ammeter has a very low resistance, almost a wire.",
+                "That low resistance is why connecting a meter set to current directly across a supply is dangerous: it is almost a short circuit, and a huge current flows through the meter, blowing its fuse or damaging it.",
+                {
+                    type: "choice", id: "meter-where",
+                    question: "You want to know the current through an LED. How do you connect the meter, set to measure current?",
+                    choices: [
+                        "In series with the LED, with the circuit opened so the current flows through the meter",
+                        "In parallel with the LED, across its two legs",
+                        "Across the supply, with the LED removed"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "In parallel the meter would act as a short across the LED, which would also stop it lighting.",
+                        "That is the dangerous connection: a current meter directly across a supply is nearly a short circuit."
+                    ],
+                    explanation: "Current is how much flows past a point, so every bit of it has to pass through the meter. Voltage is the opposite: measured across a component without breaking the circuit."
+                }
+            ]
+        },
+        {
+            heading: "Real resistors and real sources",
+            blocks: [
+                "A resistor labelled 1 kΩ is not exactly 1000 Ω. Its tolerance, usually 5% or 1%, says how far it may be off: a 5% resistor of 1 kΩ can be anywhere from 950 to 1050 Ω. Resistors are also sold only in standard values from preferred series (the E12 series has 10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68 and 82 in each decade), so the value you calculate is rarely one you can buy. When a result matters, design for the worst case, not the label.",
+                {
+                    type: "trace", id: "tolerance-trace",
+                    question: "A divider has R1 = 1 kΩ and R2 = 1 kΩ, both 5% resistors, on a 10 V supply. Find the output when the resistors are at their extremes. Round to two decimal places.",
+                    columns: ["Case", "R1 (Ω)", "R2 (Ω)", "Vout (V)"],
+                    rowLabels: ["1", "2", "3"],
+                    rows: [
+                        ["Both exactly 1 kΩ", "1000", "1000", { answer: "5.00" }],
+                        ["R1 low, R2 high", "950", "1050", { answer: "5.25" }],
+                        ["R1 high, R2 low", "1050", "950", { answer: "4.75" }]
+                    ],
+                    hint: "Vout = 10 x R2 / (R1 + R2).",
+                    explanation: "10 x 1050 / 2000 = 5.25 V and 10 x 950 / 2000 = 4.75 V. A 5% tolerance on two resistors can shift the output by 5% of the supply, which can matter if a threshold is close."
+                },
+                "A real battery or supply is not a perfect source of voltage either. It behaves like an ideal voltage source in series with a small internal resistance. When the load draws current, some voltage is lost across that internal resistance, so the terminal voltage sags below the labelled voltage. The more current, the bigger the sag, and a nearly flat battery has a much larger internal resistance than a fresh one.",
+                {
+                    type: "fill", id: "internal-resistance",
+                    question: "A 9 V battery has an internal resistance of 2 Ω. It is connected to an 18 Ω load. What is the voltage across the load, in volts? (A number.)",
+                    answers: ["8.1"],
+                    hint: "The 2 Ω and 18 Ω are in series across 9 V. Find the current, then the voltage across 18 Ω. Or use the divider.",
+                    explanation: "The current is 9 / (2 + 18) = 0.45 A. The load voltage is 0.45 x 18 = 8.1 V. The other 0.9 V was lost inside the battery."
+                },
+                {
+                    type: "fill", id: "battery-life",
+                    question: "A battery holds 2000 mAh (milliamp-hours) and your circuit draws 50 mA steadily. About how many hours will it last? (A number.)",
+                    answers: ["40"],
+                    hint: "Hours = capacity in mAh divided by the current in mA.",
+                    explanation: "2000 / 50 = 40 hours. In practice, the real figure is lower, since capacity falls at higher currents and the battery cannot be drained completely."
+                }
+            ]
+        },
+        {
             heading: "Common mistakes",
             blocks: [
                 {
@@ -178,7 +235,10 @@ export const voltageCurrentAndResistance = {
         "Voltage pushes, current flows, resistance resists. Ohm's law: V = I x R.",
         "Power is P = V x I = I² x R = V² / R. In a resistor it all becomes heat, so check the rating.",
         "Series resistances add. Parallel resistances combine as 1/R = 1/R1 + 1/R2, and the total is below the smallest.",
-        "A voltage divider gives Vout = Vin x R2 / (R1 + R2). An LED resistor is R = (supply - LED drop) / current."
+        "A voltage divider gives Vout = Vin x R2 / (R1 + R2). An LED resistor is R = (supply - LED drop) / current.",
+        "Measure voltage in parallel (across a component) and current in series (in the path). A current meter across a supply is nearly a short circuit.",
+        "Real resistors have a tolerance (5% or 1%) and come in standard values, so design for the worst case. Real sources have an internal resistance, so the terminal voltage sags under load.",
+        "Battery life in hours is capacity in mAh divided by the current in mA."
     ],
     quiz: [
         {
