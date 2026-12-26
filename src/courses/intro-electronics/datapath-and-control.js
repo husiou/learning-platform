@@ -4,7 +4,7 @@ export const datapathAndControl = {
     slug: "datapath-and-control",
     title: "The datapath and control",
     summary: "The stations an instruction passes through, the control signals that steer it, and why the slowest instruction sets the clock.",
-    minutes: 45,
+    minutes: 60,
     sections: [
         {
             heading: "Stations on a path",
@@ -155,6 +155,83 @@ export const datapathAndControl = {
             ]
         },
         {
+            heading: "The program counter and branches",
+            blocks: [
+                "One register in the datapath is easy to forget: the program counter (PC), which holds the address of the instruction being run. Every cycle it must be updated to the address of the next one. Usually that is PC + 4, since each RISC-V instruction is 4 bytes, and a small adder does it. A branch offers a second choice: PC plus the branch offset from the instruction, computed by another adder. A multiplexer picks between the two, and it takes the branch target only if the control signal branch is 1 and the ALU's comparison says the condition holds (for beq, that the two registers are equal, so the ALU's zero flag is set after subtracting them).",
+                {
+                    type: "trace", id: "pc-trace",
+                    question: "The PC is 0x100 and the instruction is beq with a branch offset of +16 bytes. Find the next PC in each case.",
+                    columns: ["Case", "Branch taken?", "Next PC"],
+                    rowLabels: ["1", "2"],
+                    rows: [
+                        ["The two registers are equal", "yes", { answer: "0x110" }],
+                        ["The two registers differ", "no", { answer: "0x104" }]
+                    ],
+                    hint: "Taken: PC + 16. Not taken: PC + 4. 0x100 is 256.",
+                    explanation: "Taken, 0x100 + 16 = 0x110. Not taken, 0x100 + 4 = 0x104, the next instruction in memory."
+                },
+                {
+                    type: "choice", id: "pc-mux",
+                    question: "For a beq, which two things decide whether the PC takes the branch target?",
+                    choices: [
+                        "The branch control signal and whether the ALU found the two registers equal",
+                        "The memory-write signal and the value stored in the first register",
+                        "The clock period and the length of the longest path"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "Those belong to a store. A branch does not write memory.",
+                        "The clock decides when the PC updates, not where it goes."
+                    ],
+                    explanation: "The control unit raises branch for a beq, and the ALU's zero output says the registers were equal. Both must be true for the multiplexer to choose the target."
+                }
+            ]
+        },
+        {
+            heading: "Execution time and a preview of the pipeline",
+            blocks: [
+                "How fast does a program run? The processor performance equation is: time = instructions x cycles per instruction (CPI) x clock period. The single-cycle design has CPI = 1 and an 800 ps period, so 1000 instructions take 1000 x 1 x 800 ps = 800,000 ps = 0.8 µs. Making it faster means lowering one of the three factors.",
+                "The idea of a pipeline is to stop the fast instructions waiting for the slow ones. Cut the datapath at the stations, put registers between them, and let a different instruction occupy each station at once, as in a factory line. The clock now only has to fit the slowest station, 200 ps, and once the line is full one instruction finishes every cycle (CPI near 1). Filling the line costs 4 extra cycles at the start for five stages, so 1000 instructions take (1000 + 4) x 200 ps = 200,800 ps. The speedup is nearly the number of stages, about 4 here, not 5, because the stations are not perfectly balanced.",
+                {
+                    type: "trace", id: "perf-trace",
+                    question: "Compare the single-cycle design with the five-stage pipeline for a program of 1000 instructions. Give times in picoseconds, and the speedup to one decimal place.",
+                    columns: ["Design", "Cycles", "Period (ps)", "Time (ps)"],
+                    rowLabels: ["1", "2", "3"],
+                    rows: [
+                        ["Single cycle", "1000", "800", { answer: "800000" }],
+                        ["Pipelined, five stages", "1004", "200", { answer: "200800" }],
+                        ["Speedup (single / pipelined)", "", "", { answer: "4.0" }]
+                    ],
+                    hint: "Time = cycles x period. The pipeline needs 1000 + 4 cycles to fill and drain.",
+                    explanation: "1000 x 800 = 800,000 ps and 1004 x 200 = 200,800 ps. The ratio is 3.98, so about 4.0. Not the ideal 5, since the 100 ps stations still take a full 200 ps slot."
+                },
+                {
+                    type: "fill", id: "pipeline-period",
+                    question: "With the station times of this lesson (200, 100, 200, 200, 100 ps), what is the clock period of the five-stage pipeline, in picoseconds? (A whole number.)",
+                    answers: ["200"],
+                    hint: "The clock must fit the slowest single station, not the whole path.",
+                    explanation: "The slowest station takes 200 ps, so each stage gets a 200 ps slot. That is a quarter of the 800 ps single-cycle period."
+                },
+                {
+                    type: "choice", id: "load-use",
+                    question: "In the pipeline, an add needs a register that the previous lw has not yet loaded from memory. What must the processor do?",
+                    choices: [
+                        "Stall the add for a cycle so that the loaded value is ready",
+                        "Run the add anyway, using the old value of the register",
+                        "Cancel the load, since it is the slower of the two"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "That gives a wrong answer silently. A dependent instruction must see the new value.",
+                        "The load is part of the program. Dropping it would change what the program does."
+                    ],
+                    explanation: "This is a hazard: an instruction depends on a result that is not ready. The hardware inserts a bubble (a stall) to wait, so dependencies cost cycles and the real CPI is a little above 1."
+                }
+            ]
+        },
+        {
             heading: "Common mistakes",
             blocks: [
                 {
@@ -180,7 +257,10 @@ export const datapathAndControl = {
         "The datapath is the set of stations an instruction passes through: fetch, register read, ALU, data memory and write back.",
         "Different instructions use different stations. Only loads use all five.",
         "Control signals such as RegWrite, ALUSrc, MemRead, MemWrite, MemToReg and Branch are set from the instruction and steer the datapath.",
-        "In a single-cycle design the clock period must fit the slowest instruction. With 800 ps for a load, the clock is at most 1.25 GHz."
+        "In a single-cycle design the clock period must fit the slowest instruction. With 800 ps for a load, the clock is at most 1.25 GHz.",
+        "The PC picks PC + 4 or the branch target by a multiplexer, taking the target only when the branch signal is 1 and the ALU says the condition holds.",
+        "Time = instructions x CPI x clock period. A pipeline fits the clock to the slowest station (200 ps, not 800) and finishes about one instruction per cycle, a speedup near the number of stages.",
+        "Dependencies between instructions cause hazards, such as the load-use stall, so real pipelines have a CPI a little above 1."
     ],
     quiz: [
         {
