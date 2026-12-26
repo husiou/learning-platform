@@ -1249,3 +1249,18 @@ body:has(main.lesson) main.lesson {
     outline: 2px solid #fff;
     outline-offset: 2px;
 }
+
+/* The small "forget what it has learned" control inside the coach note. */
+.coach-reset {
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--accent);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.coach-reset:hover {
+    color: var(--text);
+}
