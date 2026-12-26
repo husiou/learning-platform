@@ -1,6 +1,10 @@
 import { videoEditingBasics } from "./content-creation/video-editing-basics.js";
 import { projectsFormatsAndAspectRatios } from "./content-creation/projects-formats-and-aspect-ratios.js";
 import { importingAndOrganizingFootage } from "./content-creation/importing-and-organizing-footage.js";
+import { storytellingAndPacing } from "./content-creation/storytelling-and-pacing.js";
+import { whereToCut } from "./content-creation/where-to-cut.js";
+import { jumpCutsAndBRoll } from "./content-creation/jump-cuts-and-b-roll.js";
+import { transitionsAndWhenToSkipThem } from "./content-creation/transitions-and-when-to-skip-them.js";
 
 // The first Content Creation course: the basics, start to finish. Each subtopic is one lesson page: `body` is a list of paragraphs,
 // `takeaway` is the one-line key idea, and `lesson` (optional) is an interactive page.
@@ -10,7 +14,7 @@ export const contentCreation = {
     description: "Editing video, fixing photos and audio, exporting, and how feeds decide who sees your work.",
     units: [
         { title: "How editing works", summary: "What an edit is, how to set up a project, and how to bring in and organize your footage.", lessons: ["video-editing-basics", "projects-formats-and-aspect-ratios", "importing-and-organizing-footage"] },
-        { title: "Cutting and pacing", summary: "Editing video and telling a story with pacing.", lessons: ["storytelling-and-pacing"] },
+        { title: "Cutting and pacing", summary: "Where to cut, how to hide a cut, how fast to go, and when a transition is worth using.", lessons: ["storytelling-and-pacing", "where-to-cut", "jump-cuts-and-b-roll", "transitions-and-when-to-skip-them"] },
         { title: "Photo and audio", summary: "Fixing images and cleaning up sound.", lessons: ["photo-editing", "audio-cleanup"] },
         { title: "Publishing", summary: "Exporting your work and understanding how feeds decide who sees it.", lessons: ["exporting-and-uploading", "how-feed-algorithms-work"] }
     ],
@@ -18,32 +22,10 @@ export const contentCreation = {
         videoEditingBasics,
         projectsFormatsAndAspectRatios,
         importingAndOrganizingFootage,
-        {
-            slug: "storytelling-and-pacing",
-            title: "Storytelling and pacing",
-            summary: "Where to cut, how long to hold a shot, and how rhythm keeps people watching.",
-            body: [
-                "Pacing is how fast a video gives the viewer new information. Cut too late and people drift away; cut too early and they can't follow.",
-                "A good rule is to change something every few seconds. That can be a new shot, a closer angle, a caption or a sound. It doesn't mean cutting constantly: a shot should last as long as it still has something to show.",
-                "Start with the most interesting moment, then explain. Viewers decide within the first few seconds whether to stay."
-            ],
-            takeaway: "Hold a shot only while it is still giving the viewer something.",
-            quiz: [
-                {
-                    question: "What is pacing?",
-                    choices: ["How loud the audio is", "How fast the video gives new information", "How long the export takes"],
-                    answer: 1,
-                    explanation: "Pacing is the speed of new information: too slow loses people, too fast loses them too."
-                },
-                {
-                    question: "Where should the most interesting moment usually go?",
-                    choices: ["At the very end", "In the middle", "Near the start"],
-                    answer: 2,
-                    explanation: "Viewers decide within the first few seconds whether to keep watching."
-                }
-            ],
-            lesson: "/lessons/tighten-pacing.html"
-        },
+        storytellingAndPacing,
+        whereToCut,
+        jumpCutsAndBRoll,
+        transitionsAndWhenToSkipThem,
         {
             slug: "photo-editing",
             title: "Photo editing",
