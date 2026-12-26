@@ -26,14 +26,14 @@ main.lesson > section + section {
 /* The editor is always dark, like a video editor. These are the site's dark
    values, so the page still uses only the five colors. */
 .editor {
-    --bg: #0c0c0d;
-    --surface: #141416;
-    --text: #f4f4f5;
-    --muted: #a1a1aa;
-    --accent: #fb923c;
-    --border: #44444c;
-    --raised: #2c2c33;
-    --control: #b8b8c2;
+    --bg: #1e1f22;
+    --surface: #2b2d31;
+    --text: #f2f3f5;
+    --muted: #b5bac1;
+    --accent: #949cf7;
+    --border: #4a4d55;
+    --raised: #404249;
+    --control: #aeb3bc;
 
     display: grid;
     gap: 0.75rem;
@@ -473,8 +473,8 @@ button:focus-visible,
 .coach-cursor svg {
     width: 100%;
     height: 100%;
-    fill: #fb923c;
-    stroke: #0c0c0d;
+    fill: #949cf7;
+    stroke: #1e1f22;
     stroke-width: 1.5;
     stroke-linejoin: round;
     filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.5));
@@ -1182,7 +1182,7 @@ body:has(main.lesson) main.lesson {
    Controls get a lighter fill and a border that stands clear of the panel behind
    them (at least 3:1), so they never read as black on black. */
 .editor {
-    background: #141418;
+    background: #2b2d31;
     border: 1px solid var(--border);
     border-radius: var(--radius);
 }
@@ -1190,7 +1190,7 @@ body:has(main.lesson) main.lesson {
 .editor .toolbar,
 .editor .coach,
 .editor .coach-box {
-    background: #1d1d23;
+    background: #232428;
     border-color: var(--border);
 }
 
@@ -1207,7 +1207,7 @@ body:has(main.lesson) main.lesson {
 .bit:hover,
 .coach-actions button:hover:not(:disabled),
 .truth-out:hover {
-    background: #3a3a43;
+    background: #4e5058;
     border-color: var(--accent);
 }
 
@@ -1235,11 +1235,11 @@ body:has(main.lesson) main.lesson {
 .editor .meter,
 .editor .shape-box,
 .editor .track {
-    background: #0e0e11;
+    background: #1e1f22;
 }
 
 .curve {
-    background: #0e0e11;
+    background: #1e1f22;
     border-color: var(--border);
 }
 

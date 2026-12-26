@@ -14,6 +14,7 @@
     --bad: #b91c1c;
     --border: #e5e7eb;
     --field-border: #85858f;
+    --input: #ffffff;
 
     /* One color per course, so each course is easy to recognize. */
     --c-content-creation: #c2410c;
@@ -29,15 +30,16 @@
 /* theme.js sets data-theme. Without JavaScript the OS setting still applies. */
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #0c0c0d;
-    --surface: #141416;
-    --text: #f4f4f5;
-    --muted: #a1a1aa;
-    --accent: #fb923c;
+    --bg: #313338;
+    --surface: #2b2d31;
+    --text: #f2f3f5;
+    --muted: #b5bac1;
+    --accent: #949cf7;
     --good: #4ade80;
     --bad: #f87171;
-    --border: #3a3a42;
-    --field-border: #7a7a85;
+    --border: #44474e;
+    --field-border: #80848e;
+    --input: #1e1f22;
 
     --c-content-creation: #fb923c;
     --c-hardware: #60a5fa;
@@ -48,15 +50,16 @@
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
         color-scheme: dark;
-        --bg: #0c0c0d;
-        --surface: #141416;
-        --text: #f4f4f5;
-        --muted: #a1a1aa;
-        --accent: #fb923c;
+        --bg: #313338;
+        --surface: #2b2d31;
+        --text: #f2f3f5;
+        --muted: #b5bac1;
+        --accent: #949cf7;
         --good: #4ade80;
         --bad: #f87171;
-        --border: #3a3a42;
-    --field-border: #7a7a85;
+        --border: #44474e;
+        --field-border: #80848e;
+        --input: #1e1f22;
 
         --c-content-creation: #fb923c;
         --c-hardware: #60a5fa;
@@ -1689,7 +1692,7 @@ main:focus {
 
 .check-input,
 .trace-input {
-    background: var(--surface);
+    background: var(--input);
 }
 
 .trace-input.is-wrong {
