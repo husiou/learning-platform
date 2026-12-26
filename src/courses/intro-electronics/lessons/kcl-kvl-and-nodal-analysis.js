@@ -6,7 +6,7 @@ export const kclKvlAndNodalAnalysis = {
     slug: "kcl-kvl-and-nodal-analysis",
     title: "KCL, KVL and nodal analysis",
     summary: "Current in equals current out at a node, voltages around a loop add to zero, and how to turn that into equations and solve them.",
-    minutes: 50,
+    minutes: 65,
     lesson: "/lessons/divider-lab.html",
     sections: [
         {
@@ -101,8 +101,8 @@ export const kclKvlAndNodalAnalysis = {
                     question: "A divider gives 6.67 V with no load. What happens to the output when a load resistor is connected across R2?",
                     choices: [
                         "It falls, because the load draws extra current through R1",
-                        "It rises, because there are more paths",
-                        "It stays the same"
+                        "It rises, because there are more paths for the current",
+                        "It stays the same, since the supply voltage has not changed"
                     ],
                     answer: 0,
                     feedback: [
@@ -150,6 +150,90 @@ export const kclKvlAndNodalAnalysis = {
             ]
         },
         {
+            heading: "Thevenin: hiding a circuit in two parts",
+            blocks: [
+                "Any network of resistors and sources, seen from two terminals, behaves exactly like a single voltage source Vth in series with a single resistor Rth. This is Thevenin's theorem. To find Vth, leave the terminals open and compute the voltage between them. To find Rth, turn every voltage source off (replace it with a wire) and find the resistance seen between the terminals. Then any load you attach sees only Vth and Rth, so you can calculate its effect in one step instead of re-solving the whole circuit.",
+                "Take the divider again: 10 V, R1 = 1 kΩ, R2 = 2 kΩ, with the output at A. Open circuit, Vth = 10 x 2000 / 3000 = 6.67 V. With the source replaced by a wire, R1 and R2 are in parallel as seen from A, so Rth = 1 kΩ in parallel with 2 kΩ = 667 Ω.",
+                {
+                    type: "fill", id: "thevenin-load",
+                    question: "Attach the 2 kΩ load to the Thevenin equivalent (6.67 V in series with 667 Ω). What voltage appears across the load, in volts? (To one decimal place.)",
+                    answers: ["5.0", "5"],
+                    hint: "A divider again: Vth x 2000 / (667 + 2000).",
+                    explanation: "6.67 x 2000 / 2667 = 5.0 V, the same as nodal analysis of the loaded divider. The equivalent reproduces the whole circuit's behaviour at the terminals."
+                },
+                {
+                    type: "choice", id: "rth-sources-off",
+                    question: "When you find Rth, what do you do with an ideal voltage source in the circuit?",
+                    choices: [
+                        "Replace it with a wire, since a perfect source has no resistance",
+                        "Remove it and leave a gap where it was, with nothing across it",
+                        "Leave it in place and measure across the whole circuit"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "A gap would be an open circuit. That would change which paths the current can take.",
+                        "Rth is about the resistances alone, so the source must be turned off."
+                    ],
+                    explanation: "An ideal voltage source holds its voltage whatever the current, so with the voltage set to zero it is a wire. Only the resistors then remain to be combined."
+                }
+            ]
+        },
+        {
+            heading: "Choosing the load: maximum power",
+            blocks: [
+                "With a Thevenin source you can ask what load takes the most power. Too small a load and the voltage across it collapses. Too large and the current collapses. The best is in between: power is greatest when the load resistance equals Rth, giving Vth² / (4 x Rth). Half of the power is then lost inside the source, so this matching is used for signals (radio, audio) where getting the signal out matters more than efficiency, and not for power supplies.",
+                {
+                    type: "trace", id: "max-power-trace",
+                    question: "The equivalent is 6.67 V in series with 667 Ω. Find the power in each load, in milliwatts, to one decimal place.",
+                    columns: ["Load (Ω)", "Current (mA)", "Power (mW)"],
+                    rowLabels: ["1", "2", "3"],
+                    rows: [
+                        ["200", "7.7", { answer: "11.8" }],
+                        ["667", "5.0", { answer: "16.7" }],
+                        ["2000", "2.5", { answer: "12.5" }]
+                    ],
+                    hint: "Power = I squared x R, with I in amps. Row 2: 0.005 x 0.005 x 667.",
+                    explanation: "0.00769² x 200 = 11.8 mW, 0.005² x 667 = 16.7 mW and 0.0025² x 2000 = 12.5 mW. The load that equals Rth takes the most, a quarter of Vth² / Rth."
+                }
+            ]
+        },
+        {
+            heading: "Superposition: one source at a time",
+            blocks: [
+                "When a circuit is linear, as resistors and ideal sources are, you can solve it one source at a time and add the results. This is superposition. For each source in turn, replace every other voltage source by a wire, find the effect, and sum. Take a 10 V source and a 4 V source, each through 1 kΩ to node A, with 2 kΩ from A to ground. Nodal analysis gives VA = 5.6 V. Superposition should agree.",
+                {
+                    type: "trace", id: "superposition-trace",
+                    question: "Find VA with each source acting alone (the other replaced by a wire), then the total, to one decimal place.",
+                    columns: ["Case", "Resistance to ground at A (Ω)", "VA (V)"],
+                    rowLabels: ["1", "2", "3"],
+                    rows: [
+                        ["10 V alone", "667", { answer: "4.0" }],
+                        ["4 V alone", "667", { answer: "1.6" }],
+                        ["Both together", "", { answer: "5.6" }]
+                    ],
+                    hint: "With the 4 V source off, 1 kΩ and 2 kΩ are in parallel to ground (667 Ω), then divide: 10 x 667 / (1000 + 667).",
+                    explanation: "10 x 667 / 1667 = 4.0 V and 4 x 667 / 1667 = 1.6 V. The sum is 5.6 V, matching nodal analysis. Superposition does not work for power, which is not linear in the sources."
+                },
+                {
+                    type: "choice", id: "superposition-power",
+                    question: "Can you find the power in a resistor by adding the powers from each source acting alone?",
+                    choices: [
+                        "No, since power depends on the voltage squared, so it does not add",
+                        "Yes, because every other law adds up in the same way",
+                        "Yes, as long as there are only two sources in the circuit"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "Voltages and currents add, but power does not. Add those first, then work out the power.",
+                        "The number of sources does not matter. The squaring is the problem."
+                    ],
+                    explanation: "Add the voltages (or currents) from each source and then compute the power. Two 3 V contributions give 6 V and 36/R, not 9/R + 9/R."
+                }
+            ]
+        },
+        {
             heading: "Common mistakes",
             blocks: [
                 {
@@ -175,7 +259,10 @@ export const kclKvlAndNodalAnalysis = {
         "KCL: currents into a node equal currents out. KVL: voltages around a loop add to zero.",
         "Nodal analysis: choose ground, write KCL at each unknown node using (Vnode - Vother) / R, and solve.",
         "Check every answer: KCL at the nodes, and power delivered equals power dissipated (50 mW in the loaded divider).",
-        "A load across a divider's output lowers it (6.67 V became 5 V). Keep the load much larger than R2."
+        "A load across a divider's output lowers it (6.67 V became 5 V). Keep the load much larger than R2.",
+        "Thevenin: seen from two terminals, a circuit is Vth (the open-circuit voltage) in series with Rth (the resistance with sources off). A load then sees only those two.",
+        "A load takes the most power when it equals Rth, giving Vth squared over 4 Rth, but half the power is lost in the source.",
+        "Superposition: for linear circuits, solve with one source at a time (others replaced by wires) and add the voltages or currents, never the powers."
     ],
     quiz: [
         {
@@ -222,7 +309,7 @@ export const kclKvlAndNodalAnalysis = {
         },
         {
             question: "Why does a load lower a divider's output?",
-            choices: ["It lowers the resistance to ground, so R1 drops more", "It raises the supply", "It removes R2"],
+            choices: ["It lowers the resistance to ground, so R1 drops more", "It raises the supply voltage a little", "It removes R2 from the circuit"],
             answer: 0,
             explanation: "The load is in parallel with R2."
         },
