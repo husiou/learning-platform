@@ -1,3 +1,7 @@
+import { videoEditingBasics } from "./content-creation/video-editing-basics.js";
+import { projectsFormatsAndAspectRatios } from "./content-creation/projects-formats-and-aspect-ratios.js";
+import { importingAndOrganizingFootage } from "./content-creation/importing-and-organizing-footage.js";
+
 // The first Content Creation course: the basics, start to finish. Each subtopic is one lesson page: `body` is a list of paragraphs,
 // `takeaway` is the one-line key idea, and `lesson` (optional) is an interactive page.
 export const contentCreation = {
@@ -5,37 +9,15 @@ export const contentCreation = {
     title: "Basics",
     description: "Editing video, fixing photos and audio, exporting, and how feeds decide who sees your work.",
     units: [
-        { title: "Video", summary: "Editing video and telling a story with pacing.", lessons: ["video-editing-basics", "storytelling-and-pacing"] },
+        { title: "How editing works", summary: "What an edit is, how to set up a project, and how to bring in and organize your footage.", lessons: ["video-editing-basics", "projects-formats-and-aspect-ratios", "importing-and-organizing-footage"] },
+        { title: "Cutting and pacing", summary: "Editing video and telling a story with pacing.", lessons: ["storytelling-and-pacing"] },
         { title: "Photo and audio", summary: "Fixing images and cleaning up sound.", lessons: ["photo-editing", "audio-cleanup"] },
         { title: "Publishing", summary: "Exporting your work and understanding how feeds decide who sees it.", lessons: ["exporting-and-uploading", "how-feed-algorithms-work"] }
     ],
     subtopics: [
-        {
-            slug: "video-editing-basics",
-            title: "Video editing basics",
-            summary: "Cuts, trims, the timeline and layers: how existing footage becomes an edit people enjoy watching.",
-            body: [
-                "Editing starts with footage you already have. A timeline lays your clips out in order, left to right, and you decide what stays, what goes and what comes next.",
-                "The most useful move is the cut: split a clip at the playhead, then delete the piece you don't want. Most edits are a series of small cuts that remove dead air, mistakes and anything that slows the video down.",
-                "Deleting in the timeline usually closes the gap for you, which editors call a ripple delete. Your original footage is never changed, so you can always undo."
-            ],
-            takeaway: "Cut the parts that don't earn their time, and keep the ones people came for.",
-            quiz: [
-                {
-                    question: "What does a ripple delete do?",
-                    choices: ["Removes the clip and closes the gap", "Removes the clip and leaves a gap", "Permanently erases the original footage"],
-                    answer: 0,
-                    explanation: "The clips after it slide over to fill the space, and your original footage is never changed."
-                },
-                {
-                    question: "What is the best use of a cut?",
-                    choices: ["Making every clip the same length", "Removing dead air, mistakes and slow parts", "Adding as many cuts as possible"],
-                    answer: 1,
-                    explanation: "Cuts earn their place by removing what slows the video down."
-                }
-            ],
-            lesson: "/lessons/video-cut.html"
-        },
+        videoEditingBasics,
+        projectsFormatsAndAspectRatios,
+        importingAndOrganizingFootage,
         {
             slug: "storytelling-and-pacing",
             title: "Storytelling and pacing",
