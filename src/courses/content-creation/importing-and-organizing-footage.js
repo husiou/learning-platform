@@ -14,15 +14,15 @@ export const importingAndOrganizingFootage = {
                     type: "choice", id: "pretest-moved-file", pretest: true,
                     question: "Before we explain it: you import a clip into a desktop editor, edit for an hour, quit, and then move the clip's folder somewhere else on your computer. What do you most likely see when you reopen the project?",
                     choices: [
-                        "A warning that the clip is missing",
                         "Everything opens exactly as you left it",
-                        "The clip, but at lower quality"
+                        "The clip, but at lower quality",
+                        "A warning that the clip is missing"
                     ],
-                    answer: 0,
+                    answer: 2,
                     feedback: [
-                        "",
                         "Only if the editor copied the clip into its own storage. Many desktop editors link to the original file by default instead.",
-                        "Quality does not change. The clip is either found or it is not."
+                        "Quality does not change. The clip is either found or it is not.",
+                        ""
                     ],
                     explanation: "Many editors link to your files instead of copying them. If the files move, the link breaks and the clip shows as missing or offline until you point the project at the new place."
                 },
@@ -46,14 +46,14 @@ export const importingAndOrganizingFootage = {
                     type: "choice", id: "sort-names",
                     question: "Clips were filmed on 9 March 2026, 2 November 2026 and 15 January 2027, in that order. Which set of file names sorts into that order when the list is sorted by name?",
                     choices: [
-                        "2026-03-09_a, 2026-11-02_b, 2027-01-15_c",
                         "03-09-2026_a, 11-02-2026_b, 01-15-2027_c",
+                        "2026-03-09_a, 2026-11-02_b, 2027-01-15_c",
                         "Mar9_a, Nov2_b, Jan15_c"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "The year comes last here, so 01-15-2027 sorts before 03-09-2026 and the order is wrong.",
+                        "",
                         "Month names sort alphabetically, so Jan comes before Mar and Nov."
                     ],
                     explanation: "Year, month, day with leading zeros sorts alphabetically in exactly the order of time."
@@ -109,14 +109,14 @@ export const importingAndOrganizingFootage = {
                     type: "choice", id: "backup-which",
                     question: "Your footage is on your laptop, and you copy it to an external drive that stays in the same bag. What does the 3-2-1 rule say is still missing?",
                     choices: [
-                        "A third copy, kept somewhere else",
                         "A second laptop to edit on",
+                        "A third copy, kept somewhere else",
                         "A higher resolution for the backup"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "The rule is about copies of the data, not about the machines you work on.",
+                        "",
                         "Backups are exact copies. Changing their quality is not part of the rule."
                     ],
                     explanation: "You have two copies, both in the same bag. A third copy in another place covers loss of the whole bag."
@@ -165,20 +165,20 @@ export const importingAndOrganizingFootage = {
     quiz: [
         {
             question: "What does a project usually store when you import a clip into a desktop editor?",
-            choices: ["A link to where the file is", "A smaller copy of the file", "Only the clip's audio"],
-            answer: 0,
+            choices: ["A smaller copy of the file", "Only the clip's audio", "A link to where the file is"],
+            answer: 2,
             explanation: "Many editors link rather than copy, which is why moving files can break a project."
         },
         {
             question: "What is relinking?",
-            choices: ["Pointing a project at files that moved", "Making a backup of the project", "Joining two clips into one"],
-            answer: 0,
+            choices: ["Making a backup of the project", "Joining two clips into one", "Pointing a project at files that moved"],
+            answer: 2,
             explanation: "It reconnects missing clips to the files."
         },
         {
             question: "Which naming style keeps files in time order across several years?",
-            choices: ["Year-month-day, like 2026-05-14_park_01", "Day-month-year, like 14-05-2026_park_01", "Month name and day, like May14_park_01"],
-            answer: 0,
+            choices: ["Day-month-year, like 14-05-2026_park_01", "Year-month-day, like 2026-05-14_park_01", "Month name and day, like May14_park_01"],
+            answer: 1,
             explanation: "Year first, then month, then day, sorts in time order."
         },
         {
@@ -195,20 +195,20 @@ export const importingAndOrganizingFootage = {
         },
         {
             question: "How big is 60 seconds of footage at 80 Mbit/s?",
-            choices: ["600 MB", "4800 MB", "60 MB"],
-            answer: 0,
+            choices: ["4800 MB", "60 MB", "600 MB"],
+            answer: 2,
             explanation: "80 x 60 / 8 = 600 MB."
         },
         {
             question: "How big is 30 minutes of footage at 50 Mbit/s?",
-            choices: ["11,250 MB", "1,500 MB", "90,000 MB"],
-            answer: 0,
+            choices: ["1,500 MB", "11,250 MB", "90,000 MB"],
+            answer: 1,
             explanation: "30 minutes is 1800 s, and 50 x 1800 / 8 = 11,250 MB, about 11 GB."
         },
         {
             question: "What does the 3-2-1 rule ask for?",
-            choices: ["Three copies, two kinds of storage, one offsite", "Three drives, two clouds, one laptop", "One copy, two folders, three names"],
-            answer: 0,
+            choices: ["Three drives, two clouds, one laptop", "Three copies, two kinds of storage, one offsite", "One copy, two folders, three names"],
+            answer: 1,
             explanation: "The original counts as one copy, and one copy lives somewhere else."
         },
         {

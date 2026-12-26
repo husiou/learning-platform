@@ -13,15 +13,15 @@ export const transitionsAndWhenToSkipThem = {
                     type: "choice", id: "pretest-transition", pretest: true,
                     question: "Before we explain it: a video has 12 cuts. Which approach do most editors recommend for most of them?",
                     choices: [
-                        "A plain cut, with no effect",
                         "A different fancy transition on each one",
-                        "A dissolve on every single cut"
+                        "A dissolve on every single cut",
+                        "A plain cut, with no effect"
                     ],
-                    answer: 0,
+                    answer: 2,
                     feedback: [
-                        "",
                         "Effects on every cut draw attention to the editing instead of the story.",
-                        "If every cut dissolves, none of them stands out and the video feels slow."
+                        "If every cut dissolves, none of them stands out and the video feels slow.",
+                        ""
                     ],
                     explanation: "A plain cut is invisible, and that is what you want most of the time."
                 },
@@ -37,14 +37,14 @@ export const transitionsAndWhenToSkipThem = {
                     type: "choice", id: "which-transition",
                     question: "You are ending a video about a long day, and want a calm, final feeling. Which transition fits?",
                     choices: [
-                        "A fade to black",
                         "A fast wipe",
+                        "A fade to black",
                         "A hard cut to a title"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "A wipe is playful and draws attention to itself, which does not suit a calm ending.",
+                        "",
                         "A hard cut is abrupt, which works against a calm, final feeling."
                     ],
                     explanation: "A fade to black says that something has ended."
@@ -93,14 +93,14 @@ export const transitionsAndWhenToSkipThem = {
                     type: "choice", id: "consistency",
                     question: "Which plan for a 5-minute video makes the most sense?",
                     choices: [
-                        "Mostly cuts, and one dissolve each time the scene moves forward in time",
                         "A different transition on every cut, to keep it exciting",
+                        "Mostly cuts, and one dissolve each time the scene moves forward in time",
                         "No cuts, only dissolves, so it flows smoothly throughout"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "Constant variety looks busy, and none of it carries a meaning.",
+                        "",
                         "Dissolves everywhere make the pacing feel slow and dreamy, whatever the content."
                     ],
                     explanation: "A small set of transitions, used for the same job every time, reads as a language."
@@ -133,20 +133,20 @@ export const transitionsAndWhenToSkipThem = {
         },
         {
             question: "What does a dissolve often suggest?",
-            choices: ["Time passing", "An error in the footage", "Music starting"],
-            answer: 0,
+            choices: ["An error in the footage", "Music starting", "Time passing"],
+            answer: 2,
             explanation: "It blends one shot gradually into the next, which feels like a soft change."
         },
         {
             question: "What does a fade to black usually signal?",
-            choices: ["An ending or a big break", "A fast, playful moment", "A close-up coming next"],
-            answer: 0,
+            choices: ["A fast, playful moment", "A close-up coming next", "An ending or a big break"],
+            answer: 2,
             explanation: "The picture darkens until nothing is left."
         },
         {
             question: "Why can too many transitions hurt a video?",
-            choices: ["The effects stop meaning anything and distract", "They make the file smaller", "They change the frame rate"],
-            answer: 0,
+            choices: ["They make the file smaller", "The effects stop meaning anything and distract", "They change the frame rate"],
+            answer: 1,
             explanation: "If everything has an effect, nothing stands out."
         },
         {
@@ -163,20 +163,20 @@ export const transitionsAndWhenToSkipThem = {
         },
         {
             question: "Why might a dissolve fail on a tightly trimmed clip?",
-            choices: ["There is no spare footage to blend with", "Tight clips cannot have audio", "Dissolves only work on long clips"],
-            answer: 0,
+            choices: ["Tight clips cannot have audio", "Dissolves only work on long clips", "There is no spare footage to blend with"],
+            answer: 2,
             explanation: "The clip has nothing beyond its edge to keep playing during the blend."
         },
         {
             question: "What question should you ask before adding a transition?",
-            choices: ["What does it say to the viewer?", "How long is the effect?", "Is it available in this app?"],
-            answer: 0,
+            choices: ["How long is the effect?", "What does it say to the viewer?", "Is it available in this app?"],
+            answer: 1,
             explanation: "If it only looks cool, a cut is usually better."
         },
         {
             question: "Which plan helps a viewer learn what your transitions mean?",
-            choices: ["Use each style for the same job every time", "Use a new style on every cut", "Avoid cuts completely"],
-            answer: 0,
+            choices: ["Use a new style on every cut", "Use each style for the same job every time", "Avoid cuts completely"],
+            answer: 1,
             explanation: "A small, consistent set becomes a language."
         }
     ]

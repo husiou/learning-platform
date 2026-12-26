@@ -14,15 +14,15 @@ export const jumpCutsAndBRoll = {
                     type: "choice", id: "pretest-jump", pretest: true,
                     question: "Before we explain it: you cut out a stumble in the middle of a talking-head shot, and the person seems to twitch slightly forward at the cut. What is that effect called?",
                     choices: [
-                        "A jump cut",
                         "A match cut",
-                        "A fade"
+                        "A fade",
+                        "A jump cut"
                     ],
-                    answer: 0,
+                    answer: 2,
                     feedback: [
-                        "",
                         "A match cut links two different shots by something they share, such as a shape or a movement.",
-                        "A fade gradually brightens or darkens the picture. This is an instant skip."
+                        "A fade gradually brightens or darkens the picture. This is an instant skip.",
+                        ""
                     ],
                     explanation: "A jump cut is a cut inside one continuous shot, so the subject seems to leap forward in time."
                 },
@@ -61,14 +61,14 @@ export const jumpCutsAndBRoll = {
                     type: "choice", id: "broll-pick",
                     question: "A speaker says: \"We tested three different brake pads on the same bike.\" Which B-roll is best?",
                     choices: [
-                        "Close shots of the bike and the brake pads being fitted",
                         "A sunset timelapse that looks impressive",
+                        "Close shots of the bike and the brake pads being fitted",
                         "A logo animation from the start of the video"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "It looks nice, but it shows nothing about what was said.",
+                        "",
                         "A logo has no link to the sentence, and it interrupts the point."
                     ],
                     explanation: "B-roll earns its place by showing what the voice is talking about."
@@ -97,14 +97,14 @@ export const jumpCutsAndBRoll = {
                     type: "choice", id: "which-hide",
                     question: "You have one camera angle and no spare footage. You must hide a jump cut. What do you do?",
                     choices: [
-                        "Scale the picture up on one side of the cut",
                         "Add a long dissolve across the cut",
+                        "Scale the picture up on one side of the cut",
                         "Move the clips to a lower track"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "A dissolve between two nearly identical frames looks like a ghost, not a fix.",
+                        "",
                         "A lower track changes nothing that the viewer can see."
                     ],
                     explanation: "A punch-in turns the jump into a change of shot, with no extra footage needed."
@@ -137,20 +137,20 @@ export const jumpCutsAndBRoll = {
         },
         {
             question: "When is a jump cut usually a problem?",
-            choices: ["When it looks accidental", "When it is used in a short video", "When it removes a pause"],
-            answer: 0,
+            choices: ["When it is used in a short video", "When it removes a pause", "When it looks accidental"],
+            answer: 2,
             explanation: "Deliberate jump cuts are common. Accidental ones look sloppy."
         },
         {
             question: "What does a rule of thumb suggest between two shots of one subject?",
-            choices: ["Change the camera angle by at least 30 degrees", "Keep the camera exactly where it was", "Change the lens by less than 5 mm"],
-            answer: 0,
+            choices: ["Keep the camera exactly where it was", "Change the lens by less than 5 mm", "Change the camera angle by at least 30 degrees"],
+            answer: 2,
             explanation: "A bigger change of angle makes the two shots look different enough."
         },
         {
             question: "What is a punch-in?",
-            choices: ["Scaling a clip up to fake a closer shot", "Deleting a clip and closing the gap", "Adding a sound effect on a cut"],
-            answer: 0,
+            choices: ["Deleting a clip and closing the gap", "Scaling a clip up to fake a closer shot", "Adding a sound effect on a cut"],
+            answer: 1,
             explanation: "Alternating wide and punched-in clips hides jump cuts on a single angle."
         },
         {
@@ -167,20 +167,20 @@ export const jumpCutsAndBRoll = {
         },
         {
             question: "What is A-roll?",
-            choices: ["The main footage, like the interview", "The cutaway footage placed on top", "The audio recorded afterwards"],
-            answer: 0,
+            choices: ["The cutaway footage placed on top", "The audio recorded afterwards", "The main footage, like the interview"],
+            answer: 2,
             explanation: "B-roll is the footage laid over it."
         },
         {
             question: "A 30-second A-roll has B-roll clips of 4, 3 and 5 seconds over it. What share of the video shows B-roll?",
-            choices: ["40%", "12%", "60%"],
-            answer: 0,
+            choices: ["12%", "40%", "60%"],
+            answer: 1,
             explanation: "4 + 3 + 5 = 12 seconds, and 12 / 30 = 40%."
         },
         {
             question: "What is the best B-roll for the sentence \"I sanded the table before painting\"?",
-            choices: ["Close shots of the sanding", "A shot of a mountain view", "A moving title card"],
-            answer: 0,
+            choices: ["A shot of a mountain view", "Close shots of the sanding", "A moving title card"],
+            answer: 1,
             explanation: "B-roll should show what the voice is describing."
         }
     ]

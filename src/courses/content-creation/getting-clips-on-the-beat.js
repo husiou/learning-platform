@@ -13,15 +13,15 @@ export const gettingClipsOnTheBeat = {
                     type: "choice", id: "pretest-length", pretest: true,
                     question: "Before we explain it: you want a new shot every 2 beats in a song at 120 BPM. How long should each shot be?",
                     choices: [
-                        "1 second",
                         "2 seconds",
-                        "0.5 seconds"
+                        "0.5 seconds",
+                        "1 second"
                     ],
-                    answer: 0,
+                    answer: 2,
                     feedback: [
-                        "",
                         "That would be 4 beats at 120 BPM, since each beat is 0.5 seconds.",
-                        "That is only one beat."
+                        "That is only one beat.",
+                        ""
                     ],
                     explanation: "A beat at 120 BPM is 0.5 s, so two beats is 1 second."
                 },
@@ -71,14 +71,14 @@ export const gettingClipsOnTheBeat = {
                     type: "choice", id: "marker-vs-add",
                     question: "How do you keep a long music edit in step with the beats?",
                     choices: [
-                        "Snap each cut to a marker on its beat",
                         "Make every clip the same rounded length",
+                        "Snap each cut to a marker on its beat",
                         "Place cuts by eye and fix them at the end"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "Equal rounded lengths add their rounding errors together, so they drift.",
+                        "",
                         "That is slow, and you can miss small errors that add up."
                     ],
                     explanation: "Each cut is rounded to its own nearest frame, so the error never accumulates."
@@ -119,8 +119,8 @@ export const gettingClipsOnTheBeat = {
     quiz: [
         {
             question: "How long is a shot of 4 beats at 120 BPM?",
-            choices: ["2 seconds", "4 seconds", "0.5 seconds"],
-            answer: 0,
+            choices: ["4 seconds", "2 seconds", "0.5 seconds"],
+            answer: 1,
             explanation: "A beat is 0.5 s, and 4 x 0.5 = 2."
         },
         {
@@ -131,20 +131,20 @@ export const gettingClipsOnTheBeat = {
         },
         {
             question: "At 30 fps, what is the largest error when a cut is rounded to the nearest frame?",
-            choices: ["Half a frame", "One full frame", "Two frames"],
-            answer: 0,
+            choices: ["One full frame", "Two frames", "Half a frame"],
+            answer: 2,
             explanation: "The nearest frame is never more than half a frame away."
         },
         {
             question: "At 30 fps, about how many milliseconds is half a frame?",
-            choices: ["17", "33", "8"],
-            answer: 0,
+            choices: ["33", "8", "17"],
+            answer: 2,
             explanation: "A frame is 33.3 ms, so half is about 17 ms."
         },
         {
             question: "Why does making every shot a fixed rounded length drift off the beat?",
-            choices: ["The small rounding errors add up", "The editor changes the tempo", "Longer clips are always slower"],
-            answer: 0,
+            choices: ["The editor changes the tempo", "The small rounding errors add up", "Longer clips are always slower"],
+            answer: 1,
             explanation: "Each shot is a little short, and the shortfalls accumulate."
         },
         {
@@ -161,14 +161,14 @@ export const gettingClipsOnTheBeat = {
         },
         {
             question: "What can happen when you speed a clip up by a very large amount?",
-            choices: ["Movement starts to look unnatural", "The audio gets longer", "The clip gains more detail"],
-            answer: 0,
+            choices: ["The audio gets longer", "The clip gains more detail", "Movement starts to look unnatural"],
+            answer: 2,
             explanation: "A small speed-up is fine, but a large one can look like a time-lapse."
         },
         {
             question: "At 128 BPM and 30 fps, 16 shots of exactly 14 frames drift by how many frames?",
-            choices: ["1", "4", "16"],
-            answer: 0,
+            choices: ["4", "1", "16"],
+            answer: 1,
             explanation: "16 x 0.0625 = 1 frame."
         }
     ]
