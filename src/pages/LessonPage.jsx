@@ -121,7 +121,7 @@ export default function LessonPage() {
                 )}
 
                 <Quiz
-                    key={lesson.slug}
+                    key={`${lesson.slug}-quiz`}
                     id={lesson.slug}
                     title={lesson.sections ? "Practice" : "Check your understanding"}
                     questions={lesson.quiz}
