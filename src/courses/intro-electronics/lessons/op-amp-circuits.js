@@ -6,7 +6,7 @@ export const opAmpCircuits = {
     slug: "op-amp-circuits",
     title: "Op-amp circuits",
     summary: "Negative feedback sets the gain: inverting and non-inverting amplifiers, rail limits and the gain-bandwidth trade-off.",
-    minutes: 50,
+    minutes: 65,
     lesson: "/lessons/opamp-lab.html",
     sections: [
         {
@@ -140,6 +140,75 @@ export const opAmpCircuits = {
             ]
         },
         {
+            heading: "Why the virtual short is a good approximation",
+            blocks: [
+                "The two rules are not magic, they follow from the op-amp's enormous open-loop gain A: the output is A times the difference between the inputs, and A is typically 100,000 or more. With negative feedback the output settles where that tiny difference produces exactly the output voltage needed. So the difference is the output divided by A, which is almost nothing.",
+                {
+                    type: "fill", id: "virtual-short-size",
+                    question: "An op-amp with an open-loop gain of 100,000 produces a 5 V output. How big is the voltage difference between its two inputs, in microvolts? (A whole number.)",
+                    answers: ["50"],
+                    hint: "Difference = output / A = 5 / 100,000 volts. One microvolt is 0.000001 V.",
+                    explanation: "5 / 100,000 = 0.00005 V, which is 50 µV. That is so small next to volts of signal that treating the two inputs as equal is an excellent approximation."
+                },
+                "Without feedback the same gain is a problem, not a help. Used open loop, even a difference of a fraction of a millivolt drives the output to one of the rails. That is the basis of a comparator: it tells you which input is higher, rather than amplifying. A comparator output only ever sits at one rail or the other.",
+                {
+                    type: "choice", id: "open-loop",
+                    question: "An op-amp has no feedback, its + input is at 1.001 V and its − input at 1.000 V. Its open-loop gain is 100,000. What is the output?",
+                    choices: [
+                        "Stuck at the positive rail, since 1 mV x 100,000 is far beyond what it can output",
+                        "1 mV, since the difference is 1 mV",
+                        "0 V, since the inputs are almost equal"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "That ignores the gain. The output is A times the difference.",
+                        "Only negative feedback forces the difference to zero. Without it, even a tiny difference is multiplied enormously."
+                    ],
+                    explanation: "The ideal result would be 100 V, which is impossible, so the output saturates at the positive rail. This is how a comparator works."
+                }
+            ]
+        },
+        {
+            heading: "Summing signals",
+            blocks: [
+                "The virtual ground in the inverting amplifier lets you add several signals. Each input goes through its own resistor to the − input, which sits at 0 V, so each contributes the current Vk / Rk, and all of the currents add up and flow through Rf. The output is Vout = −Rf x (V1 / R1 + V2 / R2 + ...). With equal resistors it is simply the negative of the sum. This summing amplifier is the basis of audio mixers and of a digital-to-analogue converter.",
+                {
+                    type: "trace", id: "sum-trace",
+                    question: "A summing amplifier has Rf = 10 kΩ. Find the output for each case, in volts.",
+                    columns: ["R1", "R2", "V1", "V2", "Vout (V)"],
+                    rowLabels: ["1", "2", "3"],
+                    rows: [
+                        ["10 kΩ", "10 kΩ", "1", "2", { answer: "-3" }],
+                        ["10 kΩ", "20 kΩ", "1", "2", { answer: "-2" }],
+                        ["5 kΩ", "10 kΩ", "0.5", "-1", { answer: "0" }]
+                    ],
+                    hint: "Vout = -Rf x (V1 / R1 + V2 / R2). Row 3: 10 / 5 x 0.5 is 1, and 10 / 10 x -1 is -1.",
+                    explanation: "Row 1: -(1 + 2) = -3 V. Row 2: -(1 + 2 / 2) = -2 V. Row 3: -(1 - 1) = 0 V. The weights of the inputs are Rf / Rk, so a smaller resistor means a louder input."
+                }
+            ]
+        },
+        {
+            heading: "More real limits: offset and slew rate",
+            blocks: [
+                "A real op-amp has a small input offset voltage, typically 1 mV or less: even with both inputs tied together the output is not zero, as if a tiny battery sat at one input. The amplifier multiplies it by the same gain as the signal, so offset matters most in high-gain circuits. It also has a slew rate: the fastest the output can change, in volts per microsecond. A sine wave of amplitude Vp at frequency f has a steepest slope of 2 x pi x f x Vp, so a large, fast signal can ask for a slope the amplifier cannot deliver, and the output turns into a triangle.",
+                {
+                    type: "fill", id: "offset-error",
+                    question: "An op-amp with a 1 mV input offset is used in a non-inverting amplifier of gain 101. How big is the resulting error at the output, in millivolts? (A whole number.)",
+                    answers: ["101"],
+                    hint: "The offset is amplified by the same gain as the signal.",
+                    explanation: "1 mV x 101 = 101 mV, about a tenth of a volt of error with no signal at all. Precision circuits choose low-offset parts or use a lower gain."
+                },
+                {
+                    type: "fill", id: "slew-limit",
+                    question: "An op-amp has a slew rate of 0.5 V/µs. What is the highest frequency, in kHz, at which it can output a 10 V amplitude sine wave? Use f = slew rate / (2 x pi x Vp). (To one decimal place.)",
+                    answers: ["8.0", "7.96", "8"],
+                    hint: "Convert the slew rate to 500,000 V/s, then divide by 2 x pi x 10.",
+                    explanation: "500,000 / (2 x pi x 10) = 7958 Hz, about 8.0 kHz. Above that the output cannot keep up and the sine wave turns into a triangle, even though the small-signal bandwidth may be much higher."
+                }
+            ]
+        },
+        {
             heading: "Common mistakes",
             blocks: [
                 {
@@ -165,7 +234,10 @@ export const opAmpCircuits = {
         "With negative feedback, an ideal op-amp draws no input current and holds its − input equal to its + input. The resistors then set the gain.",
         "Non-inverting gain is 1 + Rf / Rg (11 for 10 kΩ and 1 kΩ). Inverting gain is −Rf / Rin (−4.7 for 47 kΩ and 10 kΩ).",
         "The output clips near the supply rails, so the biggest undistorted input is the swing divided by the gain.",
-        "Bandwidth is about GBW / gain: more gain means less bandwidth."
+        "Bandwidth is about GBW / gain: more gain means less bandwidth.",
+        "The virtual short follows from the huge open-loop gain: with 5 V out and a gain of 100,000, the input difference is only 50 µV. Without feedback the same gain makes a comparator.",
+        "A summing amplifier gives Vout = -Rf x (V1 / R1 + V2 / R2 + ...), using the virtual ground. Smaller input resistors weigh louder.",
+        "Real limits: input offset is multiplied by the gain, and the slew rate caps the frequency of large signals at slew rate / (2 x pi x Vp)."
     ],
     quiz: [
         {
