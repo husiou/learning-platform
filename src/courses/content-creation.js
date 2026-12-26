@@ -1,9 +1,9 @@
-// One course. Each subtopic is one lesson page: `body` is a list of paragraphs,
+// The first Content Creation course: the basics, start to finish. Each subtopic is one lesson page: `body` is a list of paragraphs,
 // `takeaway` is the one-line key idea, and `lesson` (optional) is an interactive page.
 export const contentCreation = {
     id: "content-creation",
-    title: "Content Creation",
-    description: "Learn about editing, uploading, and algorithms",
+    title: "Basics",
+    description: "Editing video, fixing photos and audio, exporting, and how feeds decide who sees your work.",
     units: [
         { title: "Video", summary: "Editing video and telling a story with pacing.", lessons: ["video-editing-basics", "storytelling-and-pacing"] },
         { title: "Photo and audio", summary: "Fixing images and cleaning up sound.", lessons: ["photo-editing", "audio-cleanup"] },
