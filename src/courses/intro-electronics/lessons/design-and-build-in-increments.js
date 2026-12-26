@@ -6,7 +6,7 @@ export const designAndBuildInIncrements = {
     slug: "design-and-build-in-increments",
     title: "Design and build in increments",
     summary: "Block diagrams, interfaces, power and processing budgets, and growing a minimum working version one tested step at a time.",
-    minutes: 50,
+    minutes: 60,
     sections: [
         {
             heading: "Blocks and interfaces",
@@ -90,6 +90,89 @@ export const designAndBuildInIncrements = {
             ]
         },
         {
+            heading: "An error budget",
+            blocks: [
+                "A requirement such as speed within 1% has to be shared among the things that cause error. List each source, work out its size as a percentage of the reading, and combine them. Three sources matter for the speed display at its fastest, 40 km/h, with a pulse every 189 ms. First, the 1 ms timer tick can misplace the period by one tick: 1 / 189 = 0.53%. Second, the rider enters the wheel circumference to the nearest 10 mm out of 2100 mm: 10 / 2100 = 0.48%. Third, a 50 ppm crystal clock: 50 parts per million is 0.005%.",
+                "The pessimistic way to combine them is to add them, which assumes every error is at its worst in the same direction at once. Here that gives 0.53 + 0.48 + 0.005 = 1.01%, just over the limit. Independent errors rarely line up, so engineers also combine them as the root of the sum of squares (RSS): sqrt(0.53² + 0.48² + 0.005²) = 0.71%, comfortably inside. Which to trust depends on the stakes: for a safety limit, use the sum, and for a typical-performance claim, RSS is fair if you say so.",
+                {
+                    type: "trace", id: "error-trace",
+                    question: "Complete the error budget at 40 km/h (a 189 ms period), in percent, to two decimal places.",
+                    columns: ["Source", "Size", "Error (%)"],
+                    rowLabels: ["1", "2", "3", "4", "5"],
+                    rows: [
+                        ["Timer tick", "1 ms in 189 ms", { answer: "0.53" }],
+                        ["Wheel circumference entry", "10 mm in 2100 mm", { answer: "0.48" }],
+                        ["Crystal clock", "50 ppm", { answer: "0.01" }],
+                        ["Worst case (the sum of the three above)", "", { answer: "1.01" }],
+                        ["Root sum of squares", "", { answer: "0.71" }]
+                    ],
+                    hint: "50 ppm = 50 / 1,000,000 = 0.005%, which rounds to 0.01 to two places. The sum uses the unrounded values: 0.529 + 0.476 + 0.005.",
+                    explanation: "0.529 + 0.476 + 0.005 = 1.010%, so the worst case just misses the 1% criterion. The RSS is sqrt(0.280 + 0.227 + 0.000025) = 0.71%, which meets it."
+                },
+                {
+                    type: "fill", id: "finer-tick",
+                    question: "To bring the worst case well under 1%, the timer tick is made 0.5 ms. What is the tick error at the 189 ms period, in percent, to two decimal places? (A number.)",
+                    answers: ["0.26"],
+                    hint: "0.5 / 189 x 100.",
+                    explanation: "0.5 / 189 = 0.265%, so 0.26 to two decimals. The new worst case is 0.265 + 0.476 + 0.005 = 0.75%, so a design change that costs almost nothing fixes the budget."
+                },
+                {
+                    type: "choice", id: "biggest-error",
+                    question: "Which error source should you reduce first to improve the budget?",
+                    choices: [
+                        "The largest one, since it contributes most to the total",
+                        "The smallest one, since it is the easiest to remove",
+                        "The one that was found last, since it is the freshest"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "Removing a tiny error barely changes the total. It is the large ones that count.",
+                        "The order in which a source was found has no bearing on its size."
+                    ],
+                    explanation: "The budget shows where the money is. Halving the 0.005% crystal error changes nothing, while halving the 0.53% tick error changes everything."
+                }
+            ]
+        },
+        {
+            heading: "Commits as checkpoints",
+            blocks: [
+                "Building in increments only works if you can return to the last good step. Version control gives you that. Make a commit each time an increment passes its test, with a message that says what was added, such as Add speed arithmetic and test it at 5, 20 and 40 km/h. Small commits have three payoffs. If a new step breaks something, you can compare against the last commit and see exactly what changed. If it is a mess, you can go back to the last working commit and try again. And the history is the story of the project that a reader, or you in a month, can follow.",
+                {
+                    type: "choice", id: "when-to-commit",
+                    question: "When is the best time to make a commit in an incremental build?",
+                    choices: [
+                        "After each increment passes its test, so every commit is a working state",
+                        "Once at the very end, when everything is finished and tidy",
+                        "Whenever the code compiles, even if the tests are failing"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "A single commit gives no way back and no story. A failure at the end has nowhere to return to.",
+                        "A commit that fails its tests is a poor place to return to, and hides which step broke it."
+                    ],
+                    explanation: "Each commit should be a state that you trust. Then when step 5 breaks, step 4 is one command away."
+                },
+                {
+                    type: "choice", id: "broke-last-step",
+                    question: "After adding the debouncing step, the speed readings are wrong at every speed. What is the most useful first move?",
+                    choices: [
+                        "Compare with the previous commit and look at what the debouncing step changed",
+                        "Rewrite the speed arithmetic, since the numbers are wrong",
+                        "Start the project again from the first step"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "The arithmetic passed its tests before. The new step is the likely culprit, though not the only possibility.",
+                        "A restart throws away all the work that was known to be good."
+                    ],
+                    explanation: "The last increment is the first suspect, since everything before it passed. Reviewing the difference narrows the search to a few lines (and if they look fine, suspect that the new step exposed an older bug)."
+                }
+            ]
+        },
+        {
             heading: "Build in increments",
             blocks: [
                 "A minimum working version does the core job in the simplest way. Then each increment adds one thing and is tested before moving on. For the example the order is: a fake pulse generator driving the timer (build step 1, which sets the accuracy), then speed arithmetic, then the display, then the real sensor, then debouncing, then low-power sleep. At every stage there is a working program, and when a test fails the first place to look is the last thing added (though a new step can expose an older bug).",
@@ -144,7 +227,9 @@ export const designAndBuildInIncrements = {
         "A block diagram splits the project into blocks with testable interfaces: named data, units and format.",
         "Budget power and processing early, at the worst case: at 40 km/h the example uses 10.6% of the CPU and the battery lasts 21.7 days, not 63.",
         "Build a minimum working version, then add one tested increment at a time, riskiest and requirement-critical blocks first.",
-        "Use fake inputs of known value (a 378 ms pulse train means 20 km/h) so a wrong result is the block's own fault."
+        "Use fake inputs of known value (a 378 ms pulse train means 20 km/h) so a wrong result is the block's own fault.",
+        "An error budget lists each source as a percentage and combines them: the plain sum is the pessimistic case, the root sum of squares the typical one. Reduce the largest source first.",
+        "Commit after each increment passes its test, so each commit is a trusted state. When a step breaks things, compare with the last commit first."
     ],
     quiz: [
         {
