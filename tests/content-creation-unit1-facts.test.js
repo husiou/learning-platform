@@ -174,7 +174,7 @@ describe("importing lesson: the numbers", () => {
 
     it("zero-padded year-month-day always sorts in calendar order (property)", () => {
         const pad = (n) => String(n).padStart(2, "0");
-        fc.assert(fc.property(fc.date({ min: new Date("2000-01-01"), max: new Date("2099-12-31") }), fc.date({ min: new Date("2000-01-01"), max: new Date("2099-12-31") }), (a, b) => {
+        fc.assert(fc.property(fc.date({ min: new Date("2000-01-01"), max: new Date("2099-12-31"), noInvalidDate: true }), fc.date({ min: new Date("2000-01-01"), max: new Date("2099-12-31"), noInvalidDate: true }), (a, b) => {
             const name = (d) => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
             const byName = name(a) < name(b);
             const day = (d) => Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
