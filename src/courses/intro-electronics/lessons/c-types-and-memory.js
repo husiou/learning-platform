@@ -6,7 +6,7 @@ export const cTypesAndMemory = {
     slug: "c-types-and-memory",
     title: "C types and memory",
     summary: "Fixed-width integers that wrap, how bytes sit in memory, and whether an object lives in static data, on the stack or on the heap.",
-    minutes: 45,
+    minutes: 60,
     sections: [
         {
             heading: "Fixed widths",
@@ -91,8 +91,8 @@ export const cTypesAndMemory = {
                     question: "What does it mean that a computer is little-endian?",
                     choices: [
                         "A multi-byte number's least significant byte is stored at the lowest address",
-                        "Its numbers are smaller",
-                        "It stores bits in reverse inside each byte"
+                        "Its numbers are stored using fewer bits than usual",
+                        "It stores the bits in reverse order inside each byte"
                     ],
                     answer: 0,
                     feedback: [
@@ -122,9 +122,9 @@ export const cTypesAndMemory = {
                     type: "choice", id: "local-lifetime",
                     question: "A function declares a local variable int n = 5, and returns the address of n. What is wrong with using that address afterwards?",
                     choices: [
-                        "n lived on the stack and is gone once the function returned",
-                        "Addresses of integers cannot be returned",
-                        "n was freed on the heap"
+                        "n lived on the stack and is gone once the function ended",
+                        "Addresses of integers cannot be returned from a function",
+                        "n was freed on the heap by an earlier call"
                     ],
                     answer: 0,
                     feedback: [
@@ -140,6 +140,99 @@ export const cTypesAndMemory = {
                     answers: ["heap", "the heap"],
                     hint: "Not the stack, and not static data.",
                     explanation: "malloc gives memory from the heap, and it stays until it is freed."
+                }
+            ]
+        },
+        {
+            heading: "Changing type: narrowing, widening and mixing",
+            blocks: [
+                "Numbers are often converted from one type to another, and each direction has its own rule. Narrowing to a smaller type keeps only the low bits, so the value wraps: 300 stored in a uint8_t becomes 300 - 256 = 44. Widening to a larger type keeps the value, but how the new top bits are filled depends on the source: an unsigned value is padded with zeros (zero extension), and a signed value is padded with copies of its sign bit (sign extension), so that a negative number stays negative. The byte 0xFF is 255 as a uint8_t but -1 as an int8_t, and widening each to 16 bits gives 0x00FF (255) and 0xFFFF (-1).",
+                "The most dangerous case is mixing signed and unsigned in one expression. C converts the signed value to unsigned first. So with int a = -1 and unsigned b = 1, the test a < b converts a to 4,294,967,295 and is false. The fix is to keep the types the same, or to compare after an explicit cast.",
+                {
+                    type: "trace", id: "convert-trace",
+                    question: "Give the value after each conversion, as a decimal number.",
+                    columns: ["Conversion", "Result"],
+                    rowLabels: ["1", "2", "3", "4"],
+                    rows: [
+                        ["300 stored in a uint8_t", { answer: "44" }],
+                        ["200 stored in an int8_t", { answer: "-72" }],
+                        ["int8_t -1 widened to a uint16_t", { answer: "65535" }],
+                        ["uint8_t 200 widened to an int16_t", { answer: "200" }]
+                    ],
+                    hint: "Narrowing keeps the low bits. Widening a signed value copies the sign bit, so -1 becomes all 1s, 0xFFFF.",
+                    explanation: "300 - 256 = 44 and 200 - 256 = -72. A signed -1 widened to 16 bits is 0xFFFF, which read as unsigned is 65535, while an unsigned 200 gets zeros on top and stays 200."
+                },
+                {
+                    type: "choice", id: "signed-unsigned-compare",
+                    question: "int a = -1; unsigned b = 1; What does the test (a < b) give, and why?",
+                    choices: [
+                        "False, since a becomes the unsigned 4,294,967,295",
+                        "True, because -1 is always less than 1 in any type",
+                        "It does not compile, since the two types differ here"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "That is what you would expect, but C converts the signed operand to unsigned first.",
+                        "It compiles without any error, which is part of the danger. Some compilers only warn."
+                    ],
+                    explanation: "Mixed signed and unsigned operands are both converted to unsigned. -1 becomes 0xFFFFFFFF, far above 1, so the test is false."
+                }
+            ]
+        },
+        {
+            heading: "Floating point is not exact",
+            blocks: [
+                "The types so far hold whole numbers exactly. Floating point holds a wide range of values, but only approximately. A 32-bit float has 1 sign bit, 8 exponent bits and 23 fraction bits, which gives about 7 significant decimal digits. A 64-bit double has 11 exponent bits and 52 fraction bits, about 15 to 16 digits. Most decimal fractions, 0.1 among them, have no exact binary form, just as 1/3 has no exact decimal form, so a float holds the nearest one it can: 0.1 becomes about 0.1000000015.",
+                "Precision also runs out for large numbers. A float has 24 bits of precision in all, counting the hidden leading 1, so it can represent every integer only up to 2^24 = 16,777,216. Past that, the gaps between neighbours grow to 2, and adding 1 to 16,777,216 changes nothing. Two consequences follow. Never test floats for exact equality, since 0.1 + 0.2 is not quite 0.3: compare the difference against a small tolerance. And never use a float as a loop counter or an exact count.",
+                {
+                    type: "fill", id: "float-limit",
+                    question: "A float has 24 bits of precision. What is the largest integer N such that every whole number from 0 to N can be stored exactly? Give it as a power of two, such as 2^10. (Write 2^ and the exponent.)",
+                    answers: ["2^24", "2**24", "16777216"],
+                    hint: "24 bits can hold the integers up to 2 to the power 24.",
+                    explanation: "2^24 = 16,777,216. At 16,777,217 a float has no room for the last bit, so it rounds to 16,777,216 or 16,777,218."
+                },
+                {
+                    type: "choice", id: "float-equality",
+                    question: "How should you test whether two floating-point results are equal?",
+                    choices: [
+                        "Check that their difference is smaller than a small tolerance",
+                        "Compare them with == since the computer is exact",
+                        "Convert both to integers by dropping the fraction first"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "Floating point rounds nearly every result, so == is rarely reliable.",
+                        "Dropping the fraction throws away information and still gives wrong answers near whole numbers."
+                    ],
+                    explanation: "Rounding errors are tiny but real, so equal-in-theory results can differ in the last bit. Compare with a tolerance that suits the size of the numbers."
+                }
+            ]
+        },
+        {
+            heading: "Reading a memory dump",
+            blocks: [
+                "Debuggers and tools show memory as a row of bytes in hexadecimal, in increasing address order, and you will need to turn them back into numbers. On a little-endian machine, the first byte is the least significant, so you read the bytes right to left. The four bytes E8 03 00 00 hold a uint32_t whose value is 0x000003E8, which is 3 x 256 + 232 = 1000. The same two bytes 00 01 are 0x0100 = 256 as a little-endian uint16_t but 0x0001 = 1 as a big-endian one, which is exactly the confusion that arises when sending numbers between computers, and why network protocols fix a byte order (network byte order is big-endian).",
+                {
+                    type: "trace", id: "dump-trace",
+                    question: "Each row shows bytes in increasing address order. Decode them as a decimal number, using the byte order and width given.",
+                    columns: ["Bytes", "Type and order", "Value"],
+                    rowLabels: ["1", "2", "3"],
+                    rows: [
+                        ["E8 03 00 00", "uint32_t, little-endian", { answer: "1000" }],
+                        ["00 01", "uint16_t, little-endian", { answer: "256" }],
+                        ["00 01", "uint16_t, big-endian", { answer: "1" }]
+                    ],
+                    hint: "Little-endian: reverse the bytes before reading. E8 03 00 00 reversed is 00 00 03 E8.",
+                    explanation: "0x03E8 = 1000. For the 2-byte rows the same bytes give 0x0100 = 256 read as little-endian and 0x0001 = 1 read as big-endian."
+                },
+                {
+                    type: "fill", id: "int16-bytes",
+                    question: "On a little-endian machine, an int16_t holds -2. Its bytes in memory are FE and one other byte. Which is the first byte (the lowest address), as two hex digits? (Such as 3A.)",
+                    answers: ["FE", "fe"],
+                    hint: "-2 in 16 bits is 0xFFFE. The least significant byte comes first.",
+                    explanation: "-2 is 0xFFFE. The least significant byte, FE, is at the lowest address, followed by FF, so memory shows FE FF."
                 }
             ]
         },
@@ -173,7 +266,10 @@ export const cTypesAndMemory = {
         "C integers have a fixed width. uint8_t is 0 to 255, int8_t is -128 to 127, and uint16_t is 0 to 65535. Plain int is usually 32 bits but not guaranteed.",
         "Unsigned arithmetic wraps around (3 - 5 in a uint8_t is 254). Signed overflow is not defined by C, even though hardware usually wraps.",
         "Multi-byte values occupy consecutive bytes. Little-endian stores the least significant byte first, so 0x12345678 sits as 78 56 34 12.",
-        "Static data lives for the whole run, stack variables until the function returns, and heap memory until freed. Using an object after its lifetime is a bug."
+        "Static data lives for the whole run, stack variables until the function returns, and heap memory until freed. Using an object after its lifetime is a bug.",
+        "Narrowing keeps the low bits, widening pads with zeros (unsigned) or the sign bit (signed), and mixing signed with unsigned converts to unsigned, so -1 < 1u is false.",
+        "Floats are approximate: 0.1 has no exact binary form, a float counts integers exactly only up to 2^24, and results should be compared with a tolerance, not ==.",
+        "Read a dump as bytes in address order: little-endian means the first byte is the least significant, so reverse the bytes before reading the number."
     ],
     quiz: [
         {
@@ -226,7 +322,7 @@ export const cTypesAndMemory = {
         },
         {
             question: "Why is returning the address of a local variable a bug?",
-            choices: ["The variable is gone after the function returns", "Addresses cannot be returned", "It makes the variable bigger"],
+            choices: ["The variable is gone once the function returns", "Addresses cannot be returned from functions", "It makes the variable bigger in memory"],
             answer: 0,
             explanation: "The address then points at space that has been reused."
         }
