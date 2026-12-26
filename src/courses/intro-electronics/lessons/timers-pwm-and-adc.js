@@ -6,7 +6,7 @@ export const timersPwmAndAdc = {
     slug: "timers-pwm-and-adc",
     title: "Timers, PWM and ADC",
     summary: "Counting clock ticks to measure time, switching an output fast to dim it, and turning a voltage into a number.",
-    minutes: 50,
+    minutes: 65,
     lesson: "/lessons/pwm-lab.html",
     sections: [
         {
@@ -145,6 +145,123 @@ export const timersPwmAndAdc = {
             ]
         },
         {
+            heading: "Timer limits and interrupts",
+            blocks: [
+                "A timer has a fixed width. A 16-bit counter can only count 65,536 ticks before it wraps, so the longest period you can time is 65,536 ticks times the tick length. With the 16 MHz clock and the largest prescaler, 1024, a tick is 64 µs and the longest period is about 4.19 seconds. To time something longer, you count several wraps in software.",
+                "Rather than make the processor watch the counter, you let the timer raise an interrupt when it wraps (an overflow) or when it reaches a chosen value (a compare match). The processor stops what it was doing, runs a short handler, and returns. That is how a program keeps exact time while doing other work. To get one interrupt per second from a 16 MHz clock with a 16-bit timer, a prescaler of 256 gives 62,500 ticks per second, so counting up to 62,500 takes exactly one second.",
+                {
+                    type: "fill", id: "longest-period",
+                    question: "A 16-bit timer runs from a 16 MHz clock with a prescaler of 1024. What is the longest period it can time before wrapping, in seconds? (To two decimal places.)",
+                    answers: ["4.19"],
+                    hint: "Tick = 1024 / 16,000,000 s. Multiply by 65,536 ticks.",
+                    explanation: "65,536 x 1024 / 16,000,000 = 4.194 s, so 4.19 s to two decimals. That is the most you can time without counting wraps in software."
+                },
+                {
+                    type: "fill", id: "one-second-top",
+                    question: "With a prescaler of 256 on a 16 MHz clock, the timer ticks 62,500 times a second. Counting from 0, what top value makes the timer wrap once per second? (A whole number.)",
+                    answers: ["62499"],
+                    hint: "A period lasts top + 1 ticks, and you want 62,500 ticks.",
+                    explanation: "The period is top + 1 ticks, so top = 62,500 - 1 = 62,499. Forgetting the plus one is a classic off-by-one error that gives a timer slightly too fast."
+                },
+                {
+                    type: "choice", id: "why-interrupt",
+                    question: "Why use a timer interrupt instead of a loop that keeps checking the counter?",
+                    choices: [
+                        "The processor can do other work and still be called at exactly the right moment",
+                        "The timer cannot be read by a program, so an interrupt is the only way",
+                        "Interrupts make the timer count faster than a loop would allow"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "A program can read a timer register. The point of an interrupt is not wasting time doing so.",
+                        "The timer counts at the same rate either way. An interrupt only changes who watches it."
+                    ],
+                    explanation: "Polling occupies the processor. An interrupt lets it work on something else and be called exactly when needed."
+                }
+            ]
+        },
+        {
+            heading: "PWM in practice",
+            blocks: [
+                "Two numbers define PWM: how often it repeats and how finely the duty cycle can be set. The resolution is the number of distinct duty steps, which is top + 1: an 8-bit timer (top = 255) has 256 steps. The frequency is the tick rate divided by those steps. With a 16 MHz clock, a prescaler of 64 and top = 255 the PWM runs at 16,000,000 / 64 / 256 = 976.6 Hz. Fast enough that an LED does not visibly flicker, but within hearing range, which is why some motors whine.",
+                "Servo motors use PWM as a signal rather than as power. A hobby servo expects a pulse every 20 ms (50 Hz) and reads its width as the position: 1 ms is one end, 1.5 ms is the centre, and 2 ms is the other end. With a prescaler of 8 on 16 MHz, a tick is 0.5 µs, so top = 39,999 gives the 20 ms period, and a compare value of 3,000 gives a 1.5 ms pulse.",
+                {
+                    type: "trace", id: "servo-trace",
+                    question: "A servo timer uses a 0.5 µs tick and top = 39,999 (a 20 ms period). Find the compare value and the duty cycle for each pulse width.",
+                    columns: ["Pulse width", "Compare value (ticks)", "Duty cycle (%)"],
+                    rowLabels: ["1", "2", "3"],
+                    rows: [
+                        ["1.0 ms", { answer: "2000" }, { answer: "5" }],
+                        ["1.5 ms", "3000", "7.5"],
+                        ["2.0 ms", { answer: "4000" }, { answer: "10" }]
+                    ],
+                    hint: "Compare = pulse width / 0.5 µs. Duty = compare / 40,000, as a percentage.",
+                    explanation: "1.0 ms is 2000 ticks (5%) and 2.0 ms is 4000 ticks (10%). The whole sweep of a servo uses only 5% to 10% of the duty cycle, so a timer with finer resolution gives smoother positioning."
+                },
+                {
+                    type: "choice", id: "pwm-frequency",
+                    question: "A PWM at 30 Hz dims an LED, and a slow wave of the hand across it shows flicker. What is the best fix?",
+                    choices: [
+                        "Raise the PWM frequency to several hundred hertz or more, keeping the duty cycle",
+                        "Raise the duty cycle to 100%, since a brighter LED flickers less",
+                        "Use a smaller resistor so that the LED draws more current"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "At 100% there is no dimming at all. The flicker comes from the repetition rate, not the duty cycle.",
+                        "More current changes the brightness but does not change how often the light switches."
+                    ],
+                    explanation: "The eye sees flicker when the pulses repeat slowly. The average brightness depends on the duty cycle and the flicker on the frequency, so raise the frequency without changing the duty."
+                }
+            ]
+        },
+        {
+            heading: "ADC in practice: error, aliasing and noise",
+            blocks: [
+                "An ADC rounds, so it always has a quantisation error of up to half an LSB: with 10 bits and 3.3 V, the LSB is 3.22 mV, so the error is within about 1.6 mV. A code of 775 means the input was between 775 and 776 steps, so the voltage it reports is a little below the middle of that interval. Real converters also add noise, so the last bit or two are not trustworthy.",
+                "Sampling in time has its own trap. A signal must be sampled at more than twice its highest frequency, the Nyquist rate. If not, it shows up as a false lower frequency, an alias: a 900 Hz tone sampled at 1000 Hz appears as 1000 - 900 = 100 Hz, and nothing in the samples can tell the two apart. The fix is an analogue low-pass filter before the ADC.",
+                {
+                    type: "fill", id: "adc-code-2v5",
+                    question: "A 10-bit ADC has a 3.3 V reference. What code does it give for an input of 2.5 V? Round down. (A whole number.)",
+                    answers: ["775"],
+                    hint: "Code = 2.5 / 3.3 x 1024, rounded down.",
+                    explanation: "2.5 / 3.3 x 1024 = 775.76, and the code is rounded down to 775. Converting back gives 775 x 3.223 mV = 2.4975 V, a quarter of an LSB or so below the true value."
+                },
+                {
+                    type: "fill", id: "alias-freq",
+                    question: "A 900 Hz tone is sampled at 1000 Hz. At what frequency does it appear in the samples, in hertz? (A whole number.)",
+                    answers: ["100"],
+                    hint: "The alias is the distance from the tone to the nearest multiple of the sample rate.",
+                    explanation: "1000 - 900 = 100 Hz. The sample rate of 1000 Hz can only represent frequencies up to 500 Hz, so the 900 Hz tone folds down to 100 Hz."
+                },
+                {
+                    type: "choice", id: "adc-noise",
+                    question: "The last two bits of your ADC readings jump around. How can you get a steadier value from a signal that is not moving?",
+                    choices: [
+                        "Take many readings and average them, which averages the random noise down",
+                        "Use a larger resistor in the circuit, which removes the noise",
+                        "Read once and wait, since the converter needs time to settle"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "A bigger resistor usually adds noise. It does not remove it.",
+                        "Waiting does not average anything. The noise changes from reading to reading."
+                    ],
+                    explanation: "Random noise averages out: sixteen readings cut it by a factor of four (the square root of 16). The cost is speed, since the readings take time."
+                },
+                {
+                    type: "fill", id: "divider-12v",
+                    question: "A 12 V battery is measured through a divider of 10 kΩ on top and 3.3 kΩ on the bottom, into a pin that tolerates 3.3 V. What voltage reaches the pin, in volts? (To two decimal places.)",
+                    answers: ["2.98"],
+                    hint: "Vout = 12 x 3.3 / (10 + 3.3).",
+                    explanation: "12 x 3.3 / 13.3 = 2.977 V, safely below 3.3 V. The program multiplies the reading by 13.3 / 3.3 to recover the battery voltage. A voltage above the pin's limit can damage it."
+                }
+            ]
+        },
+        {
             heading: "Common mistakes",
             blocks: [
                 {
@@ -170,7 +287,10 @@ export const timersPwmAndAdc = {
         "A timer counts clock ticks divided by a prescaler. A counter running 0 to top has top + 1 counts per period: 16 MHz, prescaler 64, top 249 gives 1 ms.",
         "PWM switches a pin fast. The duty cycle is compare / (top + 1) and a slow load sees the average, duty x supply.",
         "An N-bit ADC has 2^N steps of Vref / 2^N. The code is the input divided by one step, rounded down, with a top code of 2^N - 1.",
-        "More bits means finer steps (10 mV per degree: 0.32 °C per code at 10 bits, 0.08 °C at 12) but not less noise."
+        "More bits means finer steps (10 mV per degree: 0.32 °C per code at 10 bits, 0.08 °C at 12) but not less noise.",
+        "A timer is limited by its width: 16 bits at 16 MHz with prescaler 1024 times at most 4.19 s. Interrupts let the processor do other work and still be called on time. A period of N ticks needs top = N - 1.",
+        "PWM has a frequency (tick rate / steps) and a resolution (top + 1 steps). A servo reads the pulse width, 1 to 2 ms every 20 ms, so it uses only 5% to 10% duty.",
+        "ADC error is up to half an LSB. Sample above twice the signal frequency or it aliases (900 Hz at 1000 Hz appears as 100 Hz), average readings to cut noise, and divide down any input above the reference."
     ],
     quiz: [
         {
