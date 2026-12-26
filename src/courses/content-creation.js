@@ -17,6 +17,10 @@ import { layersAndPictureInPicture } from "./content-creation/layers-and-picture
 import { opacityAndBlendModes } from "./content-creation/opacity-and-blend-modes.js";
 import { stickersAndShapes } from "./content-creation/stickers-and-shapes.js";
 import { lowerThirdsAndWatermarks } from "./content-creation/lower-thirds-and-watermarks.js";
+import { filtersAndPresets } from "./content-creation/filters-and-presets.js";
+import { basicColorCorrection } from "./content-creation/basic-color-correction.js";
+import { colorConsistency } from "./content-creation/color-consistency.js";
+import { photoEditing } from "./content-creation/photo-editing.js";
 
 // The first Content Creation course: the basics, start to finish. Each subtopic is one lesson page: `body` is a list of paragraphs,
 // `takeaway` is the one-line key idea, and `lesson` (optional) is an interactive page.
@@ -30,7 +34,8 @@ export const contentCreation = {
         { title: "Cutting to music", summary: "Beats and tempo as time, landing cuts on the beat, reading a waveform, and using music legally.", lessons: ["beats-tempo-and-markers", "getting-clips-on-the-beat", "reading-a-waveform", "music-licensing"] },
         { title: "Text and captions", summary: "Readable text, safe zones, and captions that people can read and use.", lessons: ["text-styling-and-legibility", "safe-zones-for-vertical-video", "captions-auto-fixing-and-timing", "captions-and-accessibility"] },
         { title: "Overlays and graphics", summary: "Layers and picture-in-picture, opacity and blend modes, stickers and shapes, lower thirds and watermarks.", lessons: ["layers-and-picture-in-picture", "opacity-and-blend-modes", "stickers-and-shapes", "lower-thirds-and-watermarks"] },
-        { title: "Photo and audio", summary: "Fixing images and cleaning up sound.", lessons: ["photo-editing", "audio-cleanup"] },
+        { title: "Look", summary: "Filters and presets, basic colour correction, matching shots, and editing photos safely.", lessons: ["filters-and-presets", "basic-color-correction", "color-consistency", "photo-editing"] },
+        { title: "Sound", summary: "Cleaning up audio.", lessons: ["audio-cleanup"] },
         { title: "Publishing", summary: "Exporting your work and understanding how feeds decide who sees it.", lessons: ["exporting-and-uploading", "how-feed-algorithms-work"] }
     ],
     subtopics: [
@@ -53,32 +58,10 @@ export const contentCreation = {
         opacityAndBlendModes,
         stickersAndShapes,
         lowerThirdsAndWatermarks,
-        {
-            slug: "photo-editing",
-            title: "Photo editing",
-            summary: "Cropping, exposure and color correction, and why editing in layers keeps your original safe.",
-            body: [
-                "Most photo fixes come from three controls. Cropping changes what is in the frame. Exposure sets how light or dark the image is. Color correction makes whites look white and skin look natural.",
-                "Edit in layers, or with non-destructive tools, so each change sits on top of the original instead of replacing it. You can then switch a change off or adjust it later.",
-                "Make small changes. Heavy filters hide detail and are hard to undo."
-            ],
-            takeaway: "Keep your original safe and edit on top of it.",
-            quiz: [
-                {
-                    question: "Why edit in layers?",
-                    choices: ["The original stays safe and changes can be adjusted later", "It makes the file smaller", "It removes the need to crop"],
-                    answer: 0,
-                    explanation: "Each change sits on top of the original, so you can switch it off or adjust it."
-                },
-                {
-                    question: "What does exposure control?",
-                    choices: ["What is in the frame", "The file format", "How light or dark the image is"],
-                    answer: 2,
-                    explanation: "Cropping changes the frame; exposure sets the brightness."
-                }
-            ],
-            lesson: "/lessons/photo-exposure.html"
-        },
+        filtersAndPresets,
+        basicColorCorrection,
+        colorConsistency,
+        photoEditing,
         {
             slug: "audio-cleanup",
             title: "Audio cleanup",
