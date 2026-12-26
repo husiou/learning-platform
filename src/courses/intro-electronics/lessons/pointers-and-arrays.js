@@ -5,7 +5,7 @@ export const pointersAndArrays = {
     slug: "pointers-and-arrays",
     title: "Pointers, arrays and structs",
     summary: "What a pointer holds, how adding to a pointer moves it, how arrays are laid out, and why structs have padding.",
-    minutes: 45,
+    minutes: 60,
     sections: [
         {
             heading: "A pointer holds an address",
@@ -150,6 +150,89 @@ export const pointersAndArrays = {
             ]
         },
         {
+            heading: "Pointers as function arguments",
+            blocks: [
+                "C passes arguments by value: the function gets copies. A function that changes its own parameter changes only the copy. To let a function change the caller's variable, pass its address, and the function follows the pointer. This is also how a function hands back more than one result.",
+                {
+                    type: "code",
+                    text: "void add_one_copy(int v) { v = v + 1; }     // changes the copy only\nvoid add_one(int *p)     { *p = *p + 1; }   // changes the caller's variable\n\nint x = 4;\nadd_one_copy(x);   // x is still 4\nadd_one(&x);       // x is now 5"
+                },
+                {
+                    type: "choice", id: "swap-by-value",
+                    question: "A function void swap(int a, int b) swaps its two parameters using a temporary. After swap(x, y) is called, what are x and y in the caller?",
+                    choices: [
+                        "Unchanged, because the function swapped copies",
+                        "Swapped, because the function ran",
+                        "Both set to zero"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "The function swapped its own copies. The caller never sees the change.",
+                        "Nothing sets them to zero. They simply keep their values."
+                    ],
+                    explanation: "Parameters are copies. To swap the caller's variables the function must take pointers, void swap(int *a, int *b), and be called as swap(&x, &y)."
+                },
+                {
+                    type: "fill", id: "out-param",
+                    question: "x holds 4. After the call add_one(&x) from the code above, what does x hold? (A number.)",
+                    answers: ["5"],
+                    hint: "The function follows the pointer and adds 1 to the variable it points at.",
+                    explanation: "5. add_one received the address of x and changed x itself. add_one_copy(x) would have left it at 4."
+                }
+            ]
+        },
+        {
+            heading: "Strings are arrays of char",
+            blocks: [
+                "C has no string type. A string is an array of char that ends with a byte whose value is 0, written \"\\0\" and called the terminator. The text \"hello\" takes 6 bytes: the five letters and the terminator. Functions such as strlen find the end by walking along until they meet the 0, so the length does not include it, but the storage must. A string is always handled as a pointer to its first char. Each char is a small number in a code, usually ASCII: A is 65 and a is 97, so a lowercase letter is its uppercase letter plus 32.",
+                {
+                    type: "fill", id: "string-bytes",
+                    question: "How many bytes of storage does a string of 10 characters need? (A number.)",
+                    answers: ["11"],
+                    hint: "Don't forget the terminator.",
+                    explanation: "10 characters plus the terminating 0 is 11 bytes. Storing it in a 10-byte array writes one byte past the end, an out-of-range bug."
+                },
+                {
+                    type: "fill", id: "ascii-math",
+                    question: "The letter a has the code 97. What is the code of the letter c? (A number.)",
+                    answers: ["99"],
+                    hint: "Letters are in alphabetical order with consecutive codes. c is two letters after a.",
+                    explanation: "97 + 2 = 99. Because the codes are in order, \"c\" - \"a\" is 2, which is a handy way to turn a letter into a position from 0."
+                }
+            ]
+        },
+        {
+            heading: "Arrays decay into pointers",
+            blocks: [
+                "When you pass an array to a function, only the address of its first element is passed. Inside the function the parameter is just a pointer, so it no longer knows how long the array is: sizeof of the parameter is the size of a pointer (8 bytes on a 64-bit computer), not the size of the array. The function cannot work out the length for itself, so you pass the length as another argument. This is why so many C functions take a pointer and a count.",
+                "Pointers into the same array can also be subtracted. The result counts elements, not bytes: if p and q are int pointers, p - q is the number of ints between them, which is the byte difference divided by the element size.",
+                {
+                    type: "fill", id: "pointer-difference",
+                    question: "Two int pointers hold the addresses 0x1010 and 0x1000. What is the first minus the second, in elements? (A number. An int is 4 bytes.)",
+                    answers: ["4"],
+                    hint: "The byte difference is 0x10, which is 16. Divide by the size of an int.",
+                    explanation: "16 bytes / 4 bytes per int = 4 elements. Pointer subtraction counts in elements, just as adding 1 moves by one element."
+                },
+                {
+                    type: "choice", id: "array-parameter",
+                    question: "A function void show(int a[], int n) is called with an array of 10 ints. Why is n needed?",
+                    choices: [
+                        "The function receives only an address and cannot tell how long the array is",
+                        "The array is copied into the function, and n says how many are copied",
+                        "C needs n to allocate memory for the parameter"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "Arrays are not copied. Only the address of the first element is passed.",
+                        "No memory is allocated for it. The parameter is just a pointer."
+                    ],
+                    explanation: "Passing an array passes a pointer, and a pointer carries no length. The length has to be handed over separately."
+                }
+            ]
+        },
+        {
             heading: "Common mistakes",
             blocks: [
                 {
@@ -175,7 +258,10 @@ export const pointersAndArrays = {
         "A pointer holds an address. & gives the address of an object, and * follows a pointer to the object.",
         "Adding n to a pointer moves it n elements, which is n times the element size in bytes.",
         "An array is a row of equal elements. a[i] means *(a + i). C does not check the bounds, so out-of-range access is undefined behaviour.",
-        "Struct fields are aligned, so the compiler adds padding. The order of the fields changes the size: char, int, char is 12 bytes and int, char, char is 8."
+        "Struct fields are aligned, so the compiler adds padding. The order of the fields changes the size: char, int, char is 12 bytes and int, char, char is 8.",
+        "C passes arguments by value. To let a function change the caller's variable, pass its address and dereference it in the function.",
+        "A string is a char array ending in a 0 terminator, so n characters need n + 1 bytes. Letters have consecutive codes (a is 97).",
+        "An array passed to a function becomes a pointer and loses its length, so pass the length too. Subtracting two pointers counts elements, not bytes."
     ],
     quiz: [
         {
