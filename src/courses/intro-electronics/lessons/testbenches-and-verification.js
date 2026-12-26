@@ -6,7 +6,7 @@ export const testbenchesAndVerification = {
     slug: "testbenches-and-verification",
     title: "Testbenches and verification",
     summary: "Writing tests from requirements, checking boundaries, reading waveforms, and why a passing simulation is not proof.",
-    minutes: 50,
+    minutes: 65,
     sections: [
         {
             heading: "What a testbench is",
@@ -15,9 +15,9 @@ export const testbenchesAndVerification = {
                     type: "choice", id: "pretest-tb", pretest: true,
                     question: "Before we explain it: you simulate a design for a short time, look at the waveform, and it looks fine. What does that tell you?",
                     choices: [
-                        "It works for the inputs you tried, and nothing about the ones you did not",
-                        "The design is correct",
-                        "The design will work on real hardware"
+                        "It works for the inputs you tried, and says nothing about others",
+                        "The design is correct for every input it will ever see",
+                        "The design will also work correctly on real hardware"
                     ],
                     answer: 0,
                     feedback: [
@@ -104,9 +104,9 @@ export const testbenchesAndVerification = {
                     type: "choice", id: "x-meaning",
                     question: "The waveform shows the counter output as x for the whole run. What is the most likely cause?",
                     choices: [
-                        "Reset was never applied, so the register never got a defined value",
-                        "The counter is counting too fast",
-                        "The clock frequency is too low"
+                        "Reset was never applied, so the register has no defined value",
+                        "The counter is counting too fast to show a value",
+                        "The clock frequency is too low to see any change"
                     ],
                     answer: 0,
                     feedback: [
@@ -133,9 +133,9 @@ export const testbenchesAndVerification = {
                     type: "choice", id: "what-verified",
                     question: "All your testbenches pass in simulation, and you have no board. What is the honest way to report it?",
                     choices: [
-                        "Verified in simulation against these requirements; not tested on hardware",
-                        "Fully verified and ready to build",
-                        "Works on real hardware"
+                        "Verified in simulation against these requirements, but not on hardware",
+                        "Fully verified, so it is certain to be ready to build",
+                        "It works on real hardware, since the simulation passed"
                     ],
                     answer: 0,
                     feedback: [
@@ -144,6 +144,99 @@ export const testbenchesAndVerification = {
                         "Nothing has been tried on hardware."
                     ],
                     explanation: "Report the evidence you have and its limits. That is what makes the result trustworthy."
+                }
+            ]
+        },
+        {
+            heading: "Why you cannot test everything",
+            blocks: [
+                "The cleanest test is exhaustive: try every possible input and check every output. For a small design it works. An 8-bit adder has two 8-bit inputs, 2^16 = 65,536 combinations, which a simulator finishes in an instant. But the count doubles with every added input bit. A 32-bit adder has 2^64, about 1.8 x 10^19, combinations. Even at a billion tests per second that takes about 585 years. So real verification mixes directed tests (the boundaries and corner cases you chose from the requirement) with random tests (many inputs picked by chance, checked against a reference model), and then asks how much of the design they exercised.",
+                {
+                    type: "fill", id: "exhaustive-adder",
+                    question: "How many input combinations does an exhaustive test of a 4-bit adder need, with two 4-bit inputs and no carry in? (A whole number.)",
+                    answers: ["256"],
+                    hint: "Two inputs of 4 bits each is 8 input bits in all. 2 to the power 8.",
+                    explanation: "2^8 = 256. Small enough to test exhaustively, which is the best you can do. Each added input bit doubles the work."
+                },
+                {
+                    type: "choice", id: "random-vs-directed",
+                    question: "Why are random tests not enough on their own?",
+                    choices: [
+                        "A rare corner case, such as the very top value, may never be picked by chance",
+                        "Random tests cannot be repeated, so a failure cannot be investigated",
+                        "Random inputs are not allowed in a simulator"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "Random tests are repeatable if the seed is recorded, which good testbenches do.",
+                        "Simulators can generate random numbers. The weakness is coverage of rare cases."
+                    ],
+                    explanation: "Chance rarely lands on a specific boundary, so you add directed tests for the corners you know matter, and use random tests for the interactions you did not think of."
+                }
+            ]
+        },
+        {
+            heading: "Coverage: how much did the tests touch?",
+            blocks: [
+                "Coverage measures what the tests exercised. Code coverage asks whether every line and branch of the design ran. Functional coverage asks whether every situation in the requirement was seen, such as each value of the counter and the saturation. A passing test run with low coverage tells you little, since the untouched parts could be broken. But high coverage does not prove the design correct either, as the saturating counter shows.",
+                {
+                    type: "trace", id: "coverage-trace",
+                    question: "Consider the 4-bit saturating counter, and the buggy copy that wraps to 0 after 15. A test starts with a reset and then applies enabled clock edges. How much of the counter's 16 values does each test visit, and does the wrapping bug make the final value wrong? Give the percentage as a number.",
+                    columns: ["Test", "Values visited (of 16)", "Value coverage (%)", "Bug detected by the final value?"],
+                    rowLabels: ["1", "2", "3"],
+                    rows: [
+                        ["Reset, then 5 edges", { answer: "6" }, { answer: "37.5" }, { answer: "no" }],
+                        ["Reset, then 15 edges", { answer: "16" }, { answer: "100" }, { answer: "no" }],
+                        ["Reset, then 16 edges", { answer: "16" }, { answer: "100" }, { answer: "yes" }]
+                    ],
+                    hint: "After 5 edges the counter has been at 0, 1, 2, 3, 4 and 5. The buggy copy only differs once it has been asked to count past 15.",
+                    explanation: "5 edges visit 6 values (37.5%) and 15 edges visit all 16 (100%), yet the buggy copy still ends on 15 in both, so it passes. Only the 16th edge, which asks a counter at 15 to move, shows the difference (15 against 0). Full value coverage missed the bug, which sits in a transition."
+                },
+                {
+                    type: "choice", id: "coverage-lesson",
+                    question: "All 16 values of the counter were visited and the tests passed. What can you conclude?",
+                    choices: [
+                        "Every value was seen, but a bug in a transition could still be hiding",
+                        "The design is fully correct, since there is nothing left to visit",
+                        "The testbench is wrong, since a buggy design must always fail it"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "Seeing every value is not the same as seeing every change between values.",
+                        "A testbench that passes only shows that it did not catch anything, not that nothing is wrong."
+                    ],
+                    explanation: "Coverage of states is not coverage of transitions. Add tests for the moves that matter, especially at boundaries, and then re-run the whole set after every change (a regression)."
+                }
+            ]
+        },
+        {
+            heading: "Assertions: checking every cycle",
+            blocks: [
+                "A directed test usually checks the final value. An assertion checks a rule about the design on every clock edge, so a bug is caught on the cycle where it happens, not far later. For the saturating counter the rule is: when reset is low, the count never goes down. In a testbench it is a comparison of the new count with the previous one after each edge. Run on the buggy copy, it fires at the exact edge where the counter wraps, and points straight at the cause, while a final-value check only says the end result is wrong.",
+                {
+                    type: "fill", id: "assertion-edge",
+                    question: "Reset, then enabled edges 1, 2, 3 and onward. On which enabled edge does the rule \"the count never goes down\" first fail for the buggy counter that wraps to 0 after 15? (A whole number.)",
+                    answers: ["16"],
+                    hint: "The count after edge k is k up to 15. Find the first edge where it drops.",
+                    explanation: "The counts after edges 1 to 15 are 1 to 15. Edge 16 sends the counter from 15 to 0, a drop, so the rule fails on edge 16, exactly where the bug is."
+                },
+                {
+                    type: "choice", id: "assert-vs-final",
+                    question: "What is the main advantage of an assertion over a check of the final value?",
+                    choices: [
+                        "It catches the failure on the very cycle where it happens",
+                        "It makes the simulation run faster than a final-value check does",
+                        "It removes the need to write any directed tests at all"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "Assertions add a little work to a simulation, not remove it.",
+                        "Assertions complement tests. They do not replace the stimulus that drives the design into each case."
+                    ],
+                    explanation: "A final-value check tells you something went wrong at some point. An assertion names the cycle, which saves a long search through the waveform."
                 }
             ]
         },
@@ -173,7 +266,10 @@ export const testbenchesAndVerification = {
         "A testbench wraps the design, generates a clock and stimulus, and checks results. A self-checking test compares with an expected value from the requirement.",
         "Derive tests from each sentence of the requirement and focus on boundaries: the last valid value and one step past it. A wrapping counter passes the three easy tests and fails only the two that go past 15.",
         "An output of x usually means the register was never reset. Reset at the start and in the middle of a run.",
-        "A passing simulation covers only the cases tried, in an idealised model. Say so, and say what is not verified on hardware."
+        "A passing simulation covers only the cases tried, in an idealised model. Say so, and say what is not verified on hardware.",
+        "Exhaustive testing doubles with every input bit (a 32-bit adder has 2^64 cases), so mix directed corner-case tests with random tests checked against a reference model.",
+        "Coverage shows what the tests touched. Visiting every value is not visiting every transition, so a bug at a boundary can survive 100% value coverage.",
+        "An assertion checks a rule on every clock edge, so a failure is caught on the cycle that causes it. Re-run all tests after every change."
     ],
     quiz: [
         {
