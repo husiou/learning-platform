@@ -6,7 +6,7 @@ export const verilogRtlBasics = {
     slug: "verilog-rtl-basics",
     title: "Verilog RTL basics",
     summary: "Describing hardware, not a program: combinational and clocked blocks, blocking versus nonblocking assignment, and common traps.",
-    minutes: 55,
+    minutes: 70,
     sections: [
         {
             heading: "Hardware, not a program",
@@ -182,6 +182,119 @@ export const verilogRtlBasics = {
             ]
         },
         {
+            heading: "Widths, concatenation and carry",
+            blocks: [
+                "Every Verilog signal has a width, and the width of a result is a design decision. Adding two 4-bit numbers into a 4-bit result keeps only the low 4 bits, so 9 + 9 gives 18 - 16 = 2, and the carry is silently lost. To keep it, make the result one bit wider. The concatenation operator { } glues signals together, leftmost first: {carry, sum} = a + b puts the extra bit on the top of a 5-bit result. The same operator builds values, for example {4'b1010, 4'b0011} is the 8-bit number 10100011.",
+                {
+                    type: "code",
+                    text: "wire [3:0] a, b;\nwire [3:0] sum;\nwire       carry;\nassign {carry, sum} = a + b;     // 5-bit result split into carry and sum\nwire [7:0] packed = {a, b};      // a in the top 4 bits, b in the bottom 4"
+                },
+                {
+                    type: "trace", id: "width-trace",
+                    question: "Give each result as a decimal number. (a and b are 4-bit unsigned values.)",
+                    columns: ["Expression", "Result"],
+                    rowLabels: ["1", "2", "3", "4"],
+                    rows: [
+                        ["a + b into 4 bits, with a = 9 and b = 9", { answer: "2" }],
+                        ["{carry, sum} = a + b, with a = 9 and b = 9 (the whole 5-bit value)", { answer: "18" }],
+                        ["carry in that last case", { answer: "1" }],
+                        ["{4'b1010, 4'b0011}", { answer: "163" }]
+                    ],
+                    hint: "18 needs 5 bits (10010), so a 4-bit sum keeps 0010. 10100011 in binary is 128 + 32 + 2 + 1.",
+                    explanation: "In 4 bits, 18 wraps to 18 - 16 = 2. In 5 bits it is 10010, so the carry is 1 and the sum is 0010. And {1010, 0011} is 10100011, which is 163 (0xA3)."
+                },
+                {
+                    type: "fill", id: "clock-divider-bits",
+                    question: "A counter must count from 0 to 49,999,999 to turn a 50 MHz clock into a once-per-second tick. How many bits wide must it be? (A whole number.)",
+                    answers: ["26"],
+                    hint: "2^25 = 33,554,432 is too small, and 2^26 = 67,108,864 is large enough.",
+                    explanation: "26 bits. A counter of N bits holds 0 to 2^N - 1, so 25 bits stops at 33,554,431, short of 49,999,999."
+                }
+            ]
+        },
+        {
+            heading: "A shift register",
+            blocks: [
+                "A shift register is a row of flip-flops where each passes its value to the next on every clock edge. It turns a stream of bits arriving one per clock into a parallel number, which is how serial data from a UART or SPI line becomes a byte. In Verilog the whole thing is one line, using concatenation: the new register is the old one without its top bit, with the input appended at the bottom.",
+                {
+                    type: "code",
+                    text: "reg [3:0] sr;\nalways @(posedge clk) sr <= {sr[2:0], d};   // shift left, d enters at bit 0"
+                },
+                {
+                    type: "trace", id: "shift-trace",
+                    question: "The register starts at 0000. The input d is 1, 0, 1, 1 on four successive clock edges. Give sr in binary after each edge.",
+                    columns: ["Edge", "d", "sr (binary)"],
+                    rowLabels: ["1", "2", "3", "4"],
+                    rows: [
+                        ["1", "1", { answer: "0001" }],
+                        ["2", "0", { answer: "0010" }],
+                        ["3", "1", { answer: "0101" }],
+                        ["4", "1", { answer: "1011" }]
+                    ],
+                    hint: "Each edge: drop the top bit, shift the rest up, and put d at the bottom. Start 0000.",
+                    explanation: "After four edges the first bit received (1) has moved to the top, so sr is 1011, the bits in the order they arrived. That is 11 in decimal."
+                },
+                {
+                    type: "choice", id: "shift-nonblocking",
+                    question: "The shift register uses <= . What would go wrong if each stage used blocking assignments (=) in sequence?",
+                    choices: [
+                        "The new value would race through every stage in one clock edge instead of moving one stage",
+                        "It would not compile, since = is only for wires",
+                        "It would shift in the opposite direction"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "It compiles. Blocking assignment is legal in a clocked block, it just describes the wrong hardware.",
+                        "The direction is set by how the bits are arranged, not by the operator."
+                    ],
+                    explanation: "A blocking assignment updates at once, so the next line sees the new value, and the input would reach the last stage in a single edge. Nonblocking reads all the old values first."
+                }
+            ]
+        },
+        {
+            heading: "A state machine in Verilog",
+            blocks: [
+                "A finite state machine, from Unit 3, maps neatly onto Verilog: a register holds the state, a case statement lists what each state does next, and the output is a function of the state. This one watches a stream of bits and raises out once it has seen two 1s in a row. The localparam lines give names to the state numbers, and default sends any unused pattern back to the start, which makes the unused fourth value of the 2-bit register safe.",
+                {
+                    type: "code",
+                    text: "module det11 (input clk, rst, d, output out);\n    reg [1:0] state;\n    localparam S0 = 2'd0, S1 = 2'd1, S2 = 2'd2;\n    always @(posedge clk) begin\n        if (rst) state <= S0;\n        else case (state)\n            S0:      state <= d ? S1 : S0;\n            S1:      state <= d ? S2 : S0;\n            S2:      state <= d ? S2 : S0;\n            default: state <= S0;\n        endcase\n    end\n    assign out = (state == S2);\nendmodule"
+                },
+                {
+                    type: "trace", id: "det-trace",
+                    question: "After a reset the state is S0. The input d is 1, 1, 1, 0, 1, 1 on six successive clock edges. Give the state and out after each edge.",
+                    columns: ["Edge", "d", "State", "out"],
+                    rowLabels: ["1", "2", "3", "4", "5", "6"],
+                    rows: [
+                        ["1", "1", "S1", "0"],
+                        ["2", "1", { answer: "S2" }, { answer: "1" }],
+                        ["3", "1", { answer: "S2" }, { answer: "1" }],
+                        ["4", "0", { answer: "S0" }, { answer: "0" }],
+                        ["5", "1", { answer: "S1" }, { answer: "0" }],
+                        ["6", "1", { answer: "S2" }, { answer: "1" }]
+                    ],
+                    hint: "From S0 a 1 goes to S1. From S1 a 1 goes to S2, and a 0 goes back to S0. From S2 a 1 stays in S2, and a 0 returns to S0.",
+                    explanation: "out is high exactly when the state is S2, that is, after two or more 1s in a row. The 0 on edge 4 resets the count, so two more 1s are needed to get back to S2."
+                },
+                {
+                    type: "choice", id: "default-case",
+                    question: "Why does the case statement include a default branch even though the three states are all listed?",
+                    choices: [
+                        "A 2-bit register can hold a fourth value, and default makes it recover safely",
+                        "Verilog requires a default in every case statement or it will not compile",
+                        "The default is the branch that runs on every clock edge"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "It is not required by the language. It is good practice, and avoids unintended latches and stuck states.",
+                        "Only the branch that matches the current state runs. Default covers the values with no branch of their own."
+                    ],
+                    explanation: "Two bits give four values but only three are used. A glitch or a bad power-up state could land in the fourth, and default sends the machine back to a known state."
+                }
+            ]
+        },
+        {
             heading: "Common mistakes",
             blocks: [
                 {
@@ -207,7 +320,10 @@ export const verilogRtlBasics = {
         "Verilog describes hardware that all exists at once. assign and always @(*) describe combinational logic. always @(posedge clk) describes flip-flops.",
         "Use nonblocking (<=) in clocked blocks: all right sides are read first, so a two-flop chain delays by two edges. Blocking (=) would collapse it to one.",
         "A decade counter is a register with a wrap at 9. Reset is checked first and enable holds the count.",
-        "An edge detector is a register plus pulse = d & ~prev. A combinational block with a missing branch builds a latch."
+        "An edge detector is a register plus pulse = d & ~prev. A combinational block with a missing branch builds a latch.",
+        "Widths are design decisions: a 4-bit sum drops the carry, so use {carry, sum} = a + b. A counter that reaches N needs ceil(log2(N + 1)) bits.",
+        "A shift register is sr <= {sr[2:0], d}. Nonblocking assignment makes each bit move one stage per clock.",
+        "An FSM is a state register plus a case statement for the next state and an output from the state. List every state, and add a default so unused patterns recover."
     ],
     quiz: [
         {
