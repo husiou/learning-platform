@@ -40,6 +40,18 @@ Off by default: with no settings the site is exactly as before, and no account c
 - Free projects pause after about a week with no use; the first sign-in after that can be slow.
 - If you turn this on, update the site's privacy note: it stores an email and progress for signed-in learners.
 
+## Search and analytics (optional)
+- **Search:** every lab page has its own title, description, canonical link and structured data
+  (see `seo/labs.js`). On Netlify the build reads the site address from the `URL` variable, writes
+  `sitemap.xml` and points `robots.txt` at it. On another host, set `SITE_URL` (for example
+  `https://yourname.netlify.app`) in the build settings. With no address, those two files are left alone
+  rather than guessed. Then submit `/sitemap.xml` in Google Search Console.
+- **Page views:** nothing is counted by default. To count visits without cookies or accounts, make a free
+  GoatCounter site and set `ANALYTICS_GOATCOUNTER` to its code (the part before `.goatcounter.com`), or
+  set `ANALYTICS_PLAUSIBLE` to your domain if you use Plausible. Redeploy, and the script is added to
+  every page. Only page views are counted, with no personal data. If you add analytics, mention it in
+  the privacy note on the site.
+
 ## Other hosts
 `vercel.json` is kept in case Vercel is used later: it sets the Vite build and sends every path to
 `index.html`. Cloudflare Pages also works with the same `public/_redirects` and `public/_headers`
