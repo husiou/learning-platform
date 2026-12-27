@@ -9,6 +9,7 @@ import NotFoundPage from "./NotFoundPage.jsx";
 import useDocumentTitle from "../useDocumentTitle.js";
 import { findCourse, findLesson, topicOf, unitOf, unitsOf } from "../topics.js";
 import { pickReview } from "../review.js";
+import { afterLesson } from "../continue.js";
 
 // One lesson: course outline on the side, the text, the key idea, and previous/next links.
 // Lives at /courses/:courseId/:lessonSlug.
@@ -128,11 +129,12 @@ export default function LessonPage() {
                     title={lesson.sections ? "Practice" : "Check your understanding"}
                     questions={lesson.quiz}
                     lessonKey={`${course.id}/${lesson.slug}`}
+                    next={progress.isComplete(`${course.id}/${lesson.slug}`, lesson) ? afterLesson(course, lesson) : undefined}
                     onComplete={() => setVersion((v) => v + 1)}
                     perfectNote={
                         progress.isComplete(`${course.id}/${lesson.slug}`, lesson)
                             ? "Lesson complete."
-                            : "Quiz passed. Finish the interactive lesson to complete this lesson."
+                            : lesson.format === "task" ? "Quiz passed. Finish the first task above to complete this lesson." : "Quiz passed. Finish the interactive lesson to complete this lesson."
                     }
                 />
 

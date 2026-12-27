@@ -1,10 +1,11 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { scoreQuiz } from "../quiz/quiz-logic.js";
 import { shuffleChoices } from "../quiz/shuffle.js";
 import { progress } from "../progress.js";
 
 // A multiple-choice quiz for one lesson. The scoring lives in quiz-logic.js.
-export default function Quiz({ id, title = "Check your understanding", intro, questions: written, lessonKey, courseId, onComplete, perfectNote }) {
+export default function Quiz({ id, title = "Check your understanding", intro, questions: written, lessonKey, courseId, onComplete, perfectNote, next }) {
     const questions = useMemo(() => written.map((q) => shuffleChoices(q, `${lessonKey || id}-quiz`)), [written, lessonKey, id]);
     const [answers, setAnswers] = useState({}); // question index -> chosen choice index
     const [checked, setChecked] = useState(false);
@@ -84,6 +85,11 @@ export default function Quiz({ id, title = "Check your understanding", intro, qu
                     {summary}
                     {checked && score.perfect && perfectNote ? ` ${perfectNote}` : ""}
                 </p>
+                {checked && score.perfect && next && (
+                    <p className="quiz-next">
+                        <Link className="start-btn" to={next.to}>{next.label} &rarr;</Link>
+                    </p>
+                )}
             </form>
         </section>
     );
