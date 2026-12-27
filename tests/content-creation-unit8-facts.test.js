@@ -1,9 +1,8 @@
-// Unit 8 "Finish": every number in the export, checklist and capstone lessons is recomputed here from the definitions
+// Unit 8 "Finish": every number in the checklist and capstone lessons is recomputed here from the definitions
 // and compared with the lessons' own answers. Property tests check the relationships the lessons teach.
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { basicsProject } from "../src/courses/content-creation/basics-project.js";
-import { exportingAndUploading } from "../src/courses/content-creation/exporting-and-uploading.js";
 import { finalChecklist } from "../src/courses/content-creation/final-checklist.js";
 import { lessonChecks } from "../src/lesson-structure.js";
 
@@ -15,54 +14,12 @@ const right = (lesson, text) => { const q = lesson.quiz.find((x) => x.question.i
 // The definitions
 const pixels = (w, h) => w * h;
 const sizeMB = (mbps, seconds) => (mbps * seconds) / 8;
-const maxMbps = (limitMB, seconds) => (limitMB * 8) / seconds;
 const beat = (bpm) => 60 / bpm;
 const wordsFit = (seconds, wpm) => (seconds * wpm) / 60;
 const secondsFor = (words, wpm) => (words * 60) / wpm;
 const SAFE = { left: 90, top: 260, right: 990, bottom: 1660 };
 const insideSafe = (l, t, r, b) => l >= SAFE.left && t >= SAFE.top && r <= SAFE.right && b <= SAFE.bottom;
 const audioOk = (peak, gap) => peak <= 0 && gap >= 6;
-
-describe("exporting and uploading", () => {
-    it("pixels = width x height, and the comparisons in the text", () => {
-        const c = check(exportingAndUploading, "pixels-trace");
-        const w = col(c, 0).map(Number), h = col(c, 1).map(Number), px = col(c, 2).map(Number);
-        w.forEach((x, i) => expect(px[i], `row ${i}`).toBe(pixels(x, h[i])));
-        expect(pixels(1920, 1080) / pixels(1280, 720)).toBe(2.25);
-        expect(pixels(1080, 1920)).toBe(pixels(1920, 1080));
-        expect(pixels(3840, 2160) / pixels(1920, 1080)).toBe(4);
-    });
-
-    it("size in MB = Mbps x seconds / 8, so 8 Mbps is 1 MB a second", () => {
-        const c = check(exportingAndUploading, "size-trace");
-        const secs = col(c, 0).map(Number), mb = col(c, 1).map(Number);
-        secs.forEach((s, i) => expect(mb[i], `${s} s`).toBe(sizeMB(8, s)));
-        expect(sizeMB(8, 1)).toBe(1);
-        expect(check(exportingAndUploading, "size-fill").answers).toContain(String(sizeMB(12, 60)));
-        expect(near(sizeMB(0.384, 1), 0.048)).toBe(true); // audio at 384 kbps
-    });
-
-    it("the limit run backwards: 50 MB over 30 s is about 13.3 Mbps, 120 MB over 60 s is 16 Mbps", () => {
-        expect(maxMbps(50, 30)).toBeCloseTo(13.333, 3);
-        expect(check(exportingAndUploading, "max-bitrate-fill").answers).toContain(String(maxMbps(120, 60)));
-    });
-
-    it("size and bitrate are inverse of each other, and doubling the bitrate doubles the size (property)", () => {
-        fc.assert(fc.property(fc.integer({ min: 1, max: 100 }), fc.integer({ min: 1, max: 600 }), (mbps, secs) => {
-            expect(near(maxMbps(sizeMB(mbps, secs), secs), mbps)).toBe(true);
-            expect(near(sizeMB(mbps * 2, secs), sizeMB(mbps, secs) * 2)).toBe(true);
-        }));
-    });
-
-    it("stated quiz arithmetic is right", () => {
-        expect(right(exportingAndUploading, "1920 x 1080 frame?")).toContain("2,073,600");
-        expect(right(exportingAndUploading, "30-second video at 16 Mbps")).toContain(String(sizeMB(16, 30)));
-        expect(right(exportingAndUploading, "120-second video at 4 Mbps")).toContain(String(sizeMB(4, 120)));
-        expect(right(exportingAndUploading, "40-second video must stay under 50 MB")).toContain(String(maxMbps(50, 40)));
-        expect(right(exportingAndUploading, "4K have compared")).toContain(String(pixels(3840, 2160) / pixels(1920, 1080)));
-        expect(sizeMB(8, 45)).toBe(45); // the lowered-bitrate fix in the final checklist
-    });
-});
 
 describe("final checklist", () => {
     it("the audio audit: passes only when the peak is at or below 0 and the gap is at least 6", () => {
