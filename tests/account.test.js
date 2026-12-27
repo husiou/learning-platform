@@ -356,6 +356,9 @@ describe("account controller", () => {
             expect(authMessage({ code: "reauthentication_needed" }, "x")).toMatch(/Sign in again/);
             expect(authMessage({ code: "over_email_send_rate_limit" }, "x")).toMatch(/Too many/);
             expect(authMessage({ status: 429 }, "x")).toMatch(/Too many/);
+            expect(authMessage({ name: "AuthRetryableFetchError", status: 0, message: "Failed to fetch" }, "x")).toMatch(/Cannot reach the server/);
+            expect(authMessage(new TypeError("Failed to fetch"), "x")).toMatch(/Cannot reach the server/);
+            expect(authMessage({ message: "Invalid login credentials" }, "x")).toBe("That email and password do not match.");
             expect(authMessage({ code: "unexpected_failure", message: "pg: relation auth.users at 10.0.0.5" }, "plain")).toBe("plain");
             expect(authMessage(null, "plain")).toBe("plain");
         });
@@ -388,6 +391,20 @@ describe("account controller", () => {
             await wrong.start();
             await wrong.signInWithPassword("a@b.co", "bad");
             expect(wrong.state.message).toBe("That email and password do not match.");
+        });
+
+        it("with no internet, sign-in says so instead of blaming the password", async () => {
+            for (const offline of [{ name: "AuthRetryableFetchError", status: 0, message: "Failed to fetch" }, new TypeError("Failed to fetch")]) {
+                const a = make(fakeSupabase({ authError: offline }), createProgress(memory()));
+                await a.start();
+                await a.signInWithPassword("a@b.co", "secret-pass");
+                expect(a.state.message).toMatch(/Cannot reach the server/);
+                expect(a.state.message).not.toMatch(/do not match/);
+            }
+            const unknown = make(fakeSupabase({ authError: { code: "unexpected_failure", message: "boom" } }), createProgress(memory()));
+            await unknown.start();
+            await unknown.signInWithPassword("a@b.co", "secret-pass");
+            expect(unknown.state.message).toBe("Could not sign in. Try again in a minute.");
         });
 
         it("a weak password or reusing the old one is explained when saving a password", async () => {
