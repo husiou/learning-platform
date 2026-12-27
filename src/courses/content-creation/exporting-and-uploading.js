@@ -1,4 +1,4 @@
-// Basics, unit 8, lesson 1 (task-first): set the export yourself, then the idea behind each setting. No arithmetic:
+// Basics, unit 8, lesson 1 (task-first): the idea behind each setting, then set the export yourself. No arithmetic:
 // what a creator needs is which setting to choose and why, and the practice page lets them see the effect.
 // Source to check: YouTube Help, "Recommended upload encoding settings" (MP4, H.264, AAC). Platforms change these.
 export const exportingAndUploading = {
@@ -10,21 +10,11 @@ export const exportingAndUploading = {
     lesson: "/lessons/export-settings.html",
     sections: [
         {
-            heading: "Try it first",
-            blocks: [
-                {
-                    type: "task", id: "task-export", title: "Export for a short-form app",
-                    goal: "You are posting a 30 second vertical video to an app that only takes MP4, shows videos tall, and rejects files that are too big. Pick settings that follow its rules and still look sharp.",
-                    page: "/lessons/export-settings.html"
-                }
-            ]
-        },
-        {
             heading: "What each setting does",
             blocks: [
                 "MP4 with H.264 video is the safe format: nearly every app and phone plays it. Match the shape to the app: a tall app wants a tall video, or it adds black bars or crops you.",
                 "Resolution is how much detail the picture holds. Higher looks sharper, up to the point where the app shows less than you sent. After that the extra detail is thrown away and you only made the file bigger, so there is no reason to export 4K for a phone feed that shows 1080p.",
-                "Bitrate is how much data each second of video gets. Too low and fast motion turns blocky. Too high and the file is too big to upload. The slider you moved is that trade-off.",
+                "Bitrate is how much data each second of video gets. Too low and fast motion turns blocky. Too high and the file is too big to upload. The bitrate slider in the practice below is that trade-off.",
                 {
                     type: "choice", id: "res-concept",
                     question: "The app shows videos at 1080p. You export 4K. What do you get?",
@@ -78,6 +68,16 @@ export const exportingAndUploading = {
                         "Settings change the result, most of all on fast motion."
                     ],
                     explanation: "A short test shows the real result in seconds."
+                }
+            ]
+        },
+        {
+            heading: "Try it",
+            blocks: [
+                {
+                    type: "task", id: "task-export", title: "Export for a short-form app",
+                    goal: "You are posting a 30 second vertical video to an app that only takes MP4, shows videos tall, and rejects files that are too big. Pick settings that follow its rules and still look sharp.",
+                    page: "/lessons/export-settings.html"
                 }
             ]
         }

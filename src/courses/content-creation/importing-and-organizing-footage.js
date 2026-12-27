@@ -1,4 +1,4 @@
-// Basics, unit 1, lesson 3 (make-first): set up a project for real footage, then the habits that stop you losing it.
+// Basics, unit 1, lesson 3 (practice last): set up a project for real footage, then the habits that stop you losing it.
 export const importingAndOrganizingFootage = {
     slug: "importing-and-organizing-footage",
     title: "Importing and organizing footage",
@@ -6,30 +6,6 @@ export const importingAndOrganizingFootage = {
     minutes: 8,
     format: "task",
     sections: [
-        {
-            heading: "Make it first",
-            blocks: [
-                {
-                    type: "make", id: "make-selects", title: "Your first selects",
-                    brief: "Film about ten short clips of one subject, such as a place you like. Import them, watch them all, and pick the few you would actually cut from. Arrange those into a rough order on the timeline.",
-                    rules: [
-                        "Put all the clips in one folder with names you will recognise next month",
-                        "Watch every clip before you cut anything",
-                        "Keep between 3 and 5 clips as your selects",
-                        "Do not trim yet. Choose, then arrange"
-                    ],
-                    push: "Arrange the same selects in two different orders and decide which tells a better story.",
-                    reflect: {
-                        question: "How did you choose?",
-                        options: [
-                            { label: "The best looking shots", next: "Good start. Also look for shots that work together, because a great shot that fits nothing is hard to use." },
-                            { label: "The ones that fit a story I imagined", next: "That is how editors usually work. Keep a loose idea of the story in mind while you watch and let the footage change it." },
-                            { label: "I was not sure, so I kept my gut feeling", next: "Gut feeling is a real tool. Name what made you keep each one afterwards, so you can repeat it." }
-                        ]
-                    }
-                }
-            ]
-        },
         {
             heading: "Habits that save you",
             blocks: [
@@ -67,6 +43,30 @@ export const importingAndOrganizingFootage = {
                         "Both copies can be lost together if the computer is."
                     ],
                     explanation: "Three copies, two kinds of storage, one somewhere else."
+                }
+            ]
+        },
+        {
+            heading: "Make it",
+            blocks: [
+                {
+                    type: "make", id: "make-selects", title: "Your first selects",
+                    brief: "Film about ten short clips of one subject, such as a place you like. Import them, watch them all, and pick the few you would actually cut from. Arrange those into a rough order on the timeline.",
+                    rules: [
+                        "Put all the clips in one folder with names you will recognise next month",
+                        "Watch every clip before you cut anything",
+                        "Keep between 3 and 5 clips as your selects",
+                        "Do not trim yet. Choose, then arrange"
+                    ],
+                    push: "Arrange the same selects in two different orders and decide which tells a better story.",
+                    reflect: {
+                        question: "How did you choose?",
+                        options: [
+                            { label: "The best looking shots", next: "Good start. Also look for shots that work together, because a great shot that fits nothing is hard to use." },
+                            { label: "The ones that fit a story I imagined", next: "That is how editors usually work. Keep a loose idea of the story in mind while you watch and let the footage change it." },
+                            { label: "I was not sure, so I kept my gut feeling", next: "Gut feeling is a real tool. Name what made you keep each one afterwards, so you can repeat it." }
+                        ]
+                    }
                 }
             ]
         }

@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { findCheckProblems } from "../src/quiz/check-logic.js";
 import { findQuizProblems } from "../src/quiz/quiz-logic.js";
 import { COURSES } from "../src/topics.js";
-import { blocksOf, lessonChecks, lessonSections, wordCount } from "../src/lesson-structure.js";
+import { blocksOf, firstPracticeSection, isPractice, lessonChecks, lessonSections, wordCount } from "../src/lesson-structure.js";
 
 const taskLessons = COURSES.flatMap((course) => course.subtopics.filter((l) => l.format === "task").map((lesson) => ({ course, lesson })));
 const tasksOf = (lesson) => blocksOf(lesson).filter((b) => typeof b === "object" && b.type === "task");
@@ -19,9 +19,14 @@ describe("task-first lessons", () => {
     for (const { course, lesson } of taskLessons) {
         const name = `${course.id}/${lesson.slug}`;
 
-        it(`${name}: opens with something to do, before any reading`, () => {
-            const first = lessonSections(lesson)[0].blocks[0];
-            expect(typeof first === "object" && (first.type === "task" || first.type === "make"), `${name}: the first block must be a task or a make challenge`).toBe(true);
+        it(`${name}: keeps the practice at the end, after the reading, and has some practice`, () => {
+            const sections = lessonSections(lesson);
+            const first = firstPracticeSection(lesson);
+            expect(first, `${name}: needs a task or make challenge`).toBeGreaterThanOrEqual(0);
+            expect(first, `${name}: some reading must come before the practice`).toBeGreaterThan(0);
+            for (const section of sections.slice(first)) {
+                expect(section.blocks.some(isPractice), `${name}: "${section.heading}" is reading placed after the practice`).toBe(true);
+            }
         });
 
         it(`${name}: has a main task, and any later tasks are practice, each with a goal and a page that exists`, () => {

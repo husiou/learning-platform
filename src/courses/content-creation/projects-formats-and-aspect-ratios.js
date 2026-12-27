@@ -1,4 +1,4 @@
-// Basics, unit 1, lesson 2 (make-first): choose a shape, resolution and frame rate for a real purpose. The ideas, not the arithmetic.
+// Basics, unit 1, lesson 2 (practice last): choose a shape, resolution and frame rate for a real purpose. The ideas, not the arithmetic.
 export const projectsFormatsAndAspectRatios = {
     slug: "projects-formats-and-aspect-ratios",
     title: "Projects, formats and aspect ratios",
@@ -6,30 +6,6 @@ export const projectsFormatsAndAspectRatios = {
     minutes: 8,
     format: "task",
     sections: [
-        {
-            heading: "Make it first",
-            blocks: [
-                {
-                    type: "make", id: "make-two-shapes", title: "One idea, two shapes",
-                    brief: "Pick one simple idea, like a 10 second tour of your room. Shoot it twice: once tall for a phone feed, once wide for a computer screen. Edit both however you like, then look at them side by side.",
-                    rules: [
-                        "One idea, two versions: 9:16 tall and 16:9 wide",
-                        "Each between 8 and 15 seconds",
-                        "Set the project to the shape before you cut, not after",
-                        "Do not simply crop one to make the other"
-                    ],
-                    push: "Make a third, square version (1:1) and decide which of the three suits the idea best.",
-                    reflect: {
-                        question: "What did you have to change the most between the shapes?",
-                        options: [
-                            { label: "Where I put the subject", next: "Tall frames have little width, so the subject usually sits in the middle and close. Wide frames let you place things off to the side." },
-                            { label: "How I filmed it", next: "Shooting in the shape you will post saves you from cropping away your picture later. Try holding the phone the way the video will be watched." },
-                            { label: "Almost nothing, the idea worked in both", next: "That is a sign of a strong idea. Try one that only works in one shape and ask why." }
-                        ]
-                    }
-                }
-            ]
-        },
         {
             heading: "The three settings",
             blocks: [
@@ -83,6 +59,30 @@ export const projectsFormatsAndAspectRatios = {
                         "Higher is not better if the footage does not have those frames."
                     ],
                     explanation: "Match the project to the footage."
+                }
+            ]
+        },
+        {
+            heading: "Make it",
+            blocks: [
+                {
+                    type: "make", id: "make-two-shapes", title: "One idea, two shapes",
+                    brief: "Pick one simple idea, like a 10 second tour of your room. Shoot it twice: once tall for a phone feed, once wide for a computer screen. Edit both however you like, then look at them side by side.",
+                    rules: [
+                        "One idea, two versions: 9:16 tall and 16:9 wide",
+                        "Each between 8 and 15 seconds",
+                        "Set the project to the shape before you cut, not after",
+                        "Do not simply crop one to make the other"
+                    ],
+                    push: "Make a third, square version (1:1) and decide which of the three suits the idea best.",
+                    reflect: {
+                        question: "What did you have to change the most between the shapes?",
+                        options: [
+                            { label: "Where I put the subject", next: "Tall frames have little width, so the subject usually sits in the middle and close. Wide frames let you place things off to the side." },
+                            { label: "How I filmed it", next: "Shooting in the shape you will post saves you from cropping away your picture later. Try holding the phone the way the video will be watched." },
+                            { label: "Almost nothing, the idea worked in both", next: "That is a sign of a strong idea. Try one that only works in one shape and ask why." }
+                        ]
+                    }
                 }
             ]
         }

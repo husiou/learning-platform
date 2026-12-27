@@ -72,7 +72,7 @@ export default function CoursePage() {
                             <span className="unit-progress">{unitDone} of {plural(unit.lessons.length, "lesson")} complete</span>
                         </summary>
                         {list}
-                        <p className="unit-review-link"><Link to={`/courses/${course.id}/unit/${unit.number}`}>Review this unit</Link></p>
+                        <p className="unit-review-link"><Link className="start-btn is-secondary" to={`/courses/${course.id}/unit/${unit.number}`}>Review this unit &rarr;</Link></p>
                     </details>
                 );
             })}

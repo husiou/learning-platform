@@ -1,4 +1,4 @@
-// Basics, unit 1, lesson 1 (task-first): cut a clip yourself, then make something of your own with the same moves.
+// Basics, unit 1, lesson 1: the moves, then cut a clip yourself, then make something of your own.
 // The ideas apply to any editor. Where apps differ (does a plain delete close the gap?), the lesson says so.
 export const videoEditingBasics = {
     slug: "video-editing-basics",
@@ -9,17 +9,7 @@ export const videoEditingBasics = {
     lesson: "/lessons/video-cut.html",
     sections: [
         {
-            heading: "Try it first",
-            blocks: [
-                {
-                    type: "task", id: "task-cut", title: "Cut out the dead air and the flub",
-                    goal: "Trim the silence at the start, then cut out the mistake in the middle. Keep both highlights whole.",
-                    page: "/lessons/video-cut.html"
-                }
-            ]
-        },
-        {
-            heading: "What you just did",
+            heading: "The moves",
             blocks: [
                 "An edit is a list of instructions, not a new video. The editor remembers which clip, which part of it, and where it goes on the timeline, the strip that runs from earlier on the left to later on the right. Your original file is never changed, which is why you can undo almost anything.",
                 "Splitting cuts a clip in two at the playhead. To trim is to drag an end inward so the clip starts later or ends earlier. The footage you trimmed away is still there, and dragging the edge back out brings it back.",
@@ -59,7 +49,17 @@ export const videoEditingBasics = {
             ]
         },
         {
-            heading: "Now make something",
+            heading: "Try it",
+            blocks: [
+                {
+                    type: "task", id: "task-cut", title: "Cut out the dead air and the flub",
+                    goal: "Trim the silence at the start, then cut out the mistake in the middle. Keep both highlights whole.",
+                    page: "/lessons/video-cut.html"
+                }
+            ]
+        },
+        {
+            heading: "Make it",
             blocks: [
                 {
                     type: "make", id: "make-feeling", title: "Same footage, your feeling",

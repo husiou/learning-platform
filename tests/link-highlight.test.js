@@ -33,8 +33,17 @@ describe("link and button highlighting", () => {
         expect(focus[1]).toMatch(/outline:\s*2px solid/);
     });
 
-    it("lifts the buttons that had no hover cue, and respects reduced motion", () => {
-        expect(rule("\\.quiz-check:hover,")).toMatch(/translateY\(-1px\)/);
-        expect(css).toMatch(/prefers-reduced-motion: reduce\)\s*\{\s*\.quiz-check:hover/);
+    it("gives every button the same states: hover shadow, pressed, focus ring, disabled, busy, reduced motion", () => {
+        expect(css).toMatch(/box-shadow: 0 4px 12px/);
+        expect(css).toMatch(/:active:not\(:disabled[^{]*\{[^}]*translateY\(1px\)/);
+        expect(css).toMatch(/:focus-visible \{[^}]*outline: 2px solid/);
+        expect(css).toMatch(/:is\(:disabled, \[aria-disabled="true"\]\) \{[^}]*cursor: not-allowed/);
+        expect(css).toMatch(/\[aria-busy="true"\]::after/);
+        expect(css).toMatch(/prefers-reduced-motion: reduce\)\s*\{\s*:is\(/);
+    });
+
+    it("never underlines a button on hover (underlines are for text links only)", () => {
+        const buttonHover = css.match(/:is\(\.start-btn[^{]*\):hover[^{]*\{[^}]*\}/g) || [];
+        for (const rule of buttonHover) expect(rule).not.toMatch(/text-decoration/);
     });
 });
