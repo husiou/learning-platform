@@ -21,6 +21,9 @@ import { filtersAndPresets } from "./content-creation/filters-and-presets.js";
 import { basicColorCorrection } from "./content-creation/basic-color-correction.js";
 import { colorConsistency } from "./content-creation/color-consistency.js";
 import { photoEditing } from "./content-creation/photo-editing.js";
+import { audioCleanup } from "./content-creation/audio-cleanup.js";
+import { levelsAndDucking } from "./content-creation/levels-and-ducking.js";
+import { voiceover } from "./content-creation/voiceover.js";
 
 // The first Content Creation course: the basics, start to finish. Each subtopic is one lesson page: `body` is a list of paragraphs,
 // `takeaway` is the one-line key idea, and `lesson` (optional) is an interactive page.
@@ -35,7 +38,7 @@ export const contentCreation = {
         { title: "Text and captions", summary: "Readable text, safe zones, and captions that people can read and use.", lessons: ["text-styling-and-legibility", "safe-zones-for-vertical-video", "captions-auto-fixing-and-timing", "captions-and-accessibility"] },
         { title: "Overlays and graphics", summary: "Layers and picture-in-picture, opacity and blend modes, stickers and shapes, lower thirds and watermarks.", lessons: ["layers-and-picture-in-picture", "opacity-and-blend-modes", "stickers-and-shapes", "lower-thirds-and-watermarks"] },
         { title: "Look", summary: "Filters and presets, basic colour correction, matching shots, and editing photos safely.", lessons: ["filters-and-presets", "basic-color-correction", "color-consistency", "photo-editing"] },
-        { title: "Sound", summary: "Cleaning up audio.", lessons: ["audio-cleanup"] },
+        { title: "Sound", summary: "Clipping and noise, levels and ducking, and recording a clean voiceover.", lessons: ["audio-cleanup", "levels-and-ducking", "voiceover"] },
         { title: "Publishing", summary: "Exporting your work and understanding how feeds decide who sees it.", lessons: ["exporting-and-uploading", "how-feed-algorithms-work"] }
     ],
     subtopics: [
@@ -62,32 +65,9 @@ export const contentCreation = {
         basicColorCorrection,
         colorConsistency,
         photoEditing,
-        {
-            slug: "audio-cleanup",
-            title: "Audio cleanup",
-            summary: "Levels, noise removal and EQ, and why bad audio loses viewers faster than bad video.",
-            body: [
-                "Viewers forgive rough video much sooner than rough sound. If they can't hear or understand the speaker, they leave.",
-                "Three basics cover most problems. Set levels so speech is clear but not distorted (distortion from too much volume is called clipping). Remove steady background noise like a fan or hiss. Use EQ to cut low rumble and bring out the voice.",
-                "Always listen on headphones and on a phone speaker, because that is where most people will hear it."
-            ],
-            takeaway: "Clear, even sound keeps viewers watching.",
-            quiz: [
-                {
-                    question: "Which loses viewers faster?",
-                    choices: ["Slightly shaky video", "Hard-to-hear audio", "A short intro"],
-                    answer: 1,
-                    explanation: "People forgive rough video sooner than rough sound."
-                },
-                {
-                    question: "What is clipping?",
-                    choices: ["Distortion from audio that is too loud", "Cutting a video clip in two", "Removing background noise"],
-                    answer: 0,
-                    explanation: "When the signal is louder than the system can hold, it distorts. Lower the level."
-                }
-            ],
-            lesson: "/lessons/audio-levels.html"
-        },
+        audioCleanup,
+        levelsAndDucking,
+        voiceover,
         {
             slug: "exporting-and-uploading",
             title: "Exporting and uploading",
