@@ -1,188 +1,105 @@
-// Basics, unit 5, lesson 3: stickers and shapes as overlays. Transparency (alpha) in PNG images; scale and sharpness.
-// Numbers checked in tests/content-creation-unit5-facts.test.js.
+// Basics, unit 5, lesson 3 (practice last): stickers and shapes. The idea of sharpness and restraint, with no scale-factor arithmetic.
 export const stickersAndShapes = {
     slug: "stickers-and-shapes",
     title: "Stickers and shapes",
-    summary: "How to use transparent stickers and simple shapes well: sharpness when scaling, shapes as backing, and restraint.",
-    minutes: 26,
+    summary: "Use transparent stickers and simple shapes well: keep them sharp, use shapes as backing, and show restraint, then place a few yourself.",
+    minutes: 11,
+    format: "task",
     sections: [
         {
-            heading: "Stickers carry their own transparency",
+            heading: "Stickers and shapes",
             blocks: [
+                "A sticker is a small image placed over the video: an arrow, an emoji, a logo. Most are PNG images, a format that keeps transparency, so only the artwork shows and the video shows through the rest. JPEG cannot do that, because every pixel has a colour, so it brings a white box. A sticker is just another layer, so it has scale, position, rotation and opacity, and many apps can animate it in and out with a pop or a fade.",
                 {
-                    type: "choice", id: "pretest-sticker", pretest: true,
-                    question: "Before we explain it: you add a logo image to your video and it comes with a white rectangle around it. Which kind of file avoids that?",
+                    type: "choice", id: "png-vs-jpeg",
+                    question: "You add a sticker and it comes with an ugly white box around it. What is the likely cause?",
                     choices: [
-                        "A JPEG saved at higher quality",
-                        "The same image at a larger size",
-                        "A PNG with a transparent background"
+                        "It is a PNG",
+                        "The track is too high",
+                        "It is a JPEG, which cannot keep transparency"
                     ],
                     answer: 2,
                     feedback: [
-                        "JPEG has no transparency, so the background is always filled with a colour.",
-                        "A larger image still has the same white background.",
+                        "PNG keeps transparency, so it would not bring a box.",
+                        "Track height does not add a box.",
                         ""
                     ],
-                    explanation: "PNG can store an alpha channel, which marks each pixel as visible, partly visible or fully see-through."
+                    explanation: "JPEG has no transparency, so the background shows as a white box."
                 },
-                "A sticker is a small image you place over the video: an arrow, an emoji, a logo, a shape. Most stickers are PNG images, a format that can keep transparency, so only the artwork shows and the rest of the rectangle lets the video through. JPEG cannot do that, because every pixel has a colour.",
-                "Because the sticker is just another layer, it has the same transform controls as any clip: scale, position, rotation and opacity. Many apps also let you animate it in and out with a short pop or fade.",
+                "A sticker image has a fixed number of pixels. Show it larger than its own size and the editor has to invent the missing detail, so it goes soft or blocky. Keep stickers at their own size or smaller, and use a bigger file if you need a bigger sticker.",
+                "Shapes, such as rectangles, circles and lines, are the simplest overlays. They have no resolution to run out of, because the editor draws them. Use one as a backing box behind text to guarantee contrast, an underline to draw the eye, or a circle or arrow to point at something.",
+                "Stickers and shapes should help the viewer, not decorate every second. A few well-placed ones beat many. Keep a consistent style, align them to the same margins, keep them away from faces and the app's buttons, and remove each one when it has done its job.",
                 {
-                    type: "choice", id: "format-pick",
-                    question: "You need a sticker whose edges are soft, such as a drop shadow, over any footage. Which is best?",
+                    type: "choice", id: "sticker-restraint",
+                    question: "Your video has a sticker on almost every shot. What is the usual fix?",
                     choices: [
-                        "A JPEG with a white edge",
-                        "A PNG with partial transparency",
-                        "A GIF with a solid background"
+                        "Make every sticker bigger",
+                        "Keep only the few that help the viewer",
+                        "Add more variety of style"
                     ],
                     answer: 1,
                     feedback: [
-                        "The white edge would show as a halo over anything that is not white.",
+                        "Bigger ones cover more of the picture.",
                         "",
-                        "A solid background shows as a box, and GIF transparency is on or off only."
+                        "A mix of styles makes it look less designed."
                     ],
-                    explanation: "PNG supports partial transparency, so soft edges blend with whatever is behind."
+                    explanation: "Restraint makes each one count."
                 }
             ]
         },
         {
-            heading: "Do not blow a sticker up",
+            heading: "Try it",
             blocks: [
-                "A sticker image has a fixed number of pixels. If you show it larger than its own size, the editor has to invent the missing pixels, and the sticker goes soft or blocky. The scale factor is the size you show divided by the size of the file: a 250-pixel sticker shown 500 pixels wide is at 2.0 times.",
-                "Because the sticker grows in both directions, the number of pixels you display grows with the square of the factor. At 2 times, only 1 in 4 of the displayed pixels is real detail. As a guide, try to keep stickers at 1 times or less, and use a bigger file if you need a bigger sticker.",
                 {
-                    type: "trace", id: "sticker-trace",
-                    question: "For each sticker, work out the scale factor and the share of displayed pixels that are original detail. The first row is done.",
-                    columns: ["File width (px)", "Shown width (px)", "Scale factor", "Real detail (%)"],
-                    rowLabels: ["1", "2", "3", "4"],
-                    rows: [
-                        ["500", "500", "1", "100"],
-                        ["250", "500", { answer: "2" }, { answer: "25" }],
-                        ["200", "600", { answer: "3" }, { answer: "11.1" }],
-                        ["600", "300", { answer: "0.5" }, { answer: "100" }]
-                    ],
-                    hint: "Scale factor = shown / file. Real detail = 100 / factor squared, up to 100 percent.",
-                    explanation: "250 to 500 is 2 times, so 1 / 4 = 25 percent. 200 to 600 is 3 times, so 1 / 9 = 11.1 percent. Shrinking never invents pixels, so it stays at 100 percent."
+                    type: "make", id: "make-sticker-sharp", title: "Find where it goes soft",
+                    brief: "Place a small PNG sticker at its own size. Then make it bigger a little at a time and stop at the first point you notice it going soft.",
+                    rules: ["A PNG with a transparent background", "Enlarge a little at a time", "Note the size where you first see softness"]
                 },
                 {
-                    type: "fill", id: "scale-fill",
-                    question: "A 400-pixel-wide sticker is shown 1000 pixels wide. What is the scale factor?",
-                    answers: ["2.5"],
-                    hint: "1000 divided by 400.",
-                    explanation: "1000 / 400 = 2.5. Only 1 / 6.25 = 16 percent of the shown pixels would be original detail, so the sticker will look soft."
-                }
-            ]
-        },
-        {
-            heading: "Shapes, and using them with restraint",
-            blocks: [
-                "Shapes, such as rectangles, circles and lines, are the simplest overlays. They have no resolution to run out of, because the editor draws them. Use them as a backing box behind text to guarantee contrast, an underline to draw the eye, or a circle or arrow to point at something.",
-                "Stickers and shapes should help the viewer, not decorate every second. A few well-placed ones are better than many. Keep them consistent in style, so the video looks designed, align them to the same margins, and keep them away from the subject's face and from the app's buttons. Remove each one when it has done its job.",
-                {
-                    type: "choice", id: "shape-job",
-                    question: "A shape is placed behind some white text to keep it readable on a bright shot. What is it doing?",
-                    choices: [
-                        "Making the text larger",
-                        "Controlling the background so contrast stays high",
-                        "Increasing the video's resolution"
+                    type: "make", id: "make-point-at-it", title: "Point at the thing",
+                    brief: "Take a short clip where there is something the viewer should notice, like a button, an object or a detail. Use a shape or sticker to point at it, with a backing box behind any text. Remove each overlay as soon as it has done its job.",
+                    rules: [
+                        "No more than three overlays in the whole clip",
+                        "At least one shape, and one transparent PNG sticker if you can find one",
+                        "Keep everything off faces and the app's buttons",
+                        "Each overlay leaves the screen once it has done its job"
                     ],
-                    answer: 1,
-                    feedback: [
-                        "The text size is unchanged. Only the surroundings change.",
-                        "",
-                        "A shape has no effect on the video's resolution."
-                    ],
-                    explanation: "A backing shape gives the text a known background, whatever the footage does."
-                },
-                {
-                    type: "choice", id: "too-many",
-                    question: "A 20-second clip has 12 stickers popping in, so something is on screen almost the whole time. What is the likely effect?",
-                    choices: [
-                        "The viewer finds it busy and the key point gets lost",
-                        "The video loads faster",
-                        "Viewers pay closer attention to every sticker"
-                    ],
-                    answer: 0,
-                    feedback: [
-                        "",
-                        "Stickers do not change loading speed in a way viewers notice.",
-                        "Too many competing things split attention, so each one gets less."
-                    ],
-                    explanation: "A few stickers placed on purpose do more than a constant flurry."
-                }
-            ]
-        },
-        {
-            heading: "Common mistakes",
-            blocks: [
-                {
-                    type: "note", title: "Watch for these",
-                    text: "Using a JPEG that brings a white box. Enlarging a small sticker until it goes soft. Putting a sticker over a face. Mixing many styles of sticker in one video. Leaving a sticker up long after its moment. Covering the app's buttons."
+                    push: "Animate one overlay in and out with a short pop or fade, and see if it reads better.",
+                    reflect: {
+                        question: "What made the biggest difference?",
+                        options: [
+                            { label: "Using fewer overlays", next: "Restraint is the skill. Try removing one more and see if the video is clearer." },
+                            { label: "Removing each one at the right moment", next: "Timing is half of it. Try ending each overlay just as the viewer has seen it." },
+                            { label: "A backing box behind text", next: "A box guarantees contrast. Try making it semi-transparent so the picture still shows." }
+                        ]
+                    }
                 }
             ]
         }
     ],
     recap: [
-        "PNG images can keep transparency, so only the artwork shows. JPEG cannot.",
-        "Scale factor = shown size / file size. Above 1 times, the editor invents pixels and the sticker goes soft.",
-        "Real detail falls with the square of the factor: 2 times leaves 25 percent, and 3 times leaves about 11 percent.",
-        "Shapes are drawn by the editor, so they stay sharp. Use them as backing boxes, underlines and pointers.",
-        "Use stickers sparingly and consistently, and remove them when they have done their job."
+        "Use a PNG for a transparent sticker. A JPEG brings a white box.",
+        "Do not enlarge a sticker much past its own size, or it goes soft. Shapes never run out of detail.",
+        "Use a few overlays that help the viewer, and remove each one when it has done its job."
     ],
     quiz: [
         {
-            question: "Which image format can keep a transparent background?",
-            choices: ["JPEG", "A low-quality photo", "PNG"],
-            answer: 2,
-            explanation: "JPEG fills every pixel with a colour."
-        },
-        {
-            question: "A 300-pixel sticker is shown 600 pixels wide. What is the scale factor?",
-            choices: ["0.5", "300", "2"],
-            answer: 2,
-            explanation: "600 / 300 = 2."
-        },
-        {
-            question: "At a scale factor of 2, what share of displayed pixels is original detail?",
-            choices: ["50 percent", "25 percent", "75 percent"],
-            answer: 1,
-            explanation: "Both width and height double, so 1 in 4 pixels is original."
-        },
-        {
-            question: "A 100-pixel sticker is shown 400 pixels wide. How much of what is shown is original detail?",
-            choices: ["6.25 percent", "25 percent", "12.5 percent"],
+            question: "Which format keeps a sticker's transparency?",
+            choices: ["PNG", "JPEG", "Text"],
             answer: 0,
-            explanation: "The factor is 4, so 1 / 16 = 6.25 percent."
+            explanation: "A JPEG gives every pixel a colour."
         },
         {
-            question: "Which sticker size shows no loss of sharpness?",
-            choices: ["Shown smaller than the file", "Shown at three times the file size", "Shown at twice the file size"],
-            answer: 0,
-            explanation: "Shrinking does not invent any pixels."
-        },
-        {
-            question: "Why do shapes stay sharp at any size?",
-            choices: ["They are always very large files", "They use JPEG compression", "The editor draws them, so they have no fixed pixels"],
+            question: "Why does an enlarged sticker go soft?",
+            choices: ["The colours fade", "The file gets smaller", "The editor has to invent the missing detail"],
             answer: 2,
-            explanation: "Drawn shapes are recalculated at each size."
+            explanation: "A fixed number of pixels stretches over a bigger area."
         },
         {
-            question: "What is a good use of a rectangle shape behind text?",
-            choices: ["To make the video longer", "To keep contrast high on any background", "To reduce the frame rate"],
-            answer: 1,
-            explanation: "A known background gives a known contrast."
-        },
-        {
-            question: "Why avoid covering a speaker's face with a sticker?",
-            choices: ["Faces cannot have layers over them", "Viewers want to see the face and the expression", "Stickers disappear over faces"],
-            answer: 1,
-            explanation: "Place stickers where they do not hide key information."
-        },
-        {
-            question: "What is the best way to use stickers?",
-            choices: ["A few, in a consistent style, only when needed", "As many as will fit in the frame", "A different style for each one"],
-            answer: 0,
-            explanation: "Restraint keeps attention on the key point."
+            question: "Why use a shape as a backing box behind text?",
+            choices: ["It makes the file smaller", "It adds sound", "It guarantees the text is readable"],
+            answer: 2,
+            explanation: "A box controls the background behind the text."
         }
     ]
 };
