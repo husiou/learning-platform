@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { getAccount } from "../sync/instance.js";
 
 // A small sign-in control in the top bar. Renders nothing when accounts are not set up.
@@ -120,7 +121,7 @@ export default function AccountMenu() {
                         {mode !== "link" && <button type="button" className="account-link" onClick={() => switchTo("link")}>Email me a link instead</button>}
                         {mode === "signin" && <button type="button" className="account-link" onClick={() => acct.resetPassword(email)}>Forgot password?</button>}
                     </div>
-                    <p className="account-note">We only store your email and your progress. Everything still works without an account.</p>
+                    <p className="account-note">We store your email, username, progress and comments. Everything still works without an account. <Link to="/privacy" onClick={() => setOpen(false)}>Privacy</Link></p>
                 </form>
             )}
         </div>
