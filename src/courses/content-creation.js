@@ -21,6 +21,12 @@ import { filtersAndPresets } from "./content-creation/filters-and-presets.js";
 import { basicColorCorrection } from "./content-creation/basic-color-correction.js";
 import { colorConsistency } from "./content-creation/color-consistency.js";
 import { photoEditing } from "./content-creation/photo-editing.js";
+import { audioCleanup } from "./content-creation/audio-cleanup.js";
+import { levelsAndDucking } from "./content-creation/levels-and-ducking.js";
+import { voiceover } from "./content-creation/voiceover.js";
+import { exportingAndUploading } from "./content-creation/exporting-and-uploading.js";
+import { finalChecklist } from "./content-creation/final-checklist.js";
+import { basicsProject } from "./content-creation/basics-project.js";
 
 // The first Content Creation course: the basics, start to finish. Each subtopic is one lesson page: `body` is a list of paragraphs,
 // `takeaway` is the one-line key idea, and `lesson` (optional) is an interactive page.
@@ -35,8 +41,8 @@ export const contentCreation = {
         { title: "Text and captions", summary: "Readable text, safe zones, and captions that people can read and use.", lessons: ["text-styling-and-legibility", "safe-zones-for-vertical-video", "captions-auto-fixing-and-timing", "captions-and-accessibility"] },
         { title: "Overlays and graphics", summary: "Layers and picture-in-picture, opacity and blend modes, stickers and shapes, lower thirds and watermarks.", lessons: ["layers-and-picture-in-picture", "opacity-and-blend-modes", "stickers-and-shapes", "lower-thirds-and-watermarks"] },
         { title: "Look", summary: "Filters and presets, basic colour correction, matching shots, and editing photos safely.", lessons: ["filters-and-presets", "basic-color-correction", "color-consistency", "photo-editing"] },
-        { title: "Sound", summary: "Cleaning up audio.", lessons: ["audio-cleanup"] },
-        { title: "Publishing", summary: "Exporting your work and understanding how feeds decide who sees it.", lessons: ["exporting-and-uploading", "how-feed-algorithms-work"] }
+        { title: "Sound", summary: "Clipping and noise, levels and ducking, and recording a clean voiceover.", lessons: ["audio-cleanup", "levels-and-ducking", "voiceover"] },
+        { title: "Finish", summary: "Exporting your video, a final checklist, how feeds decide who sees it, and a capstone project that uses the whole course.", lessons: ["exporting-and-uploading", "final-checklist", "how-feed-algorithms-work", "basics-project"] }
     ],
     subtopics: [
         videoEditingBasics,
@@ -62,58 +68,11 @@ export const contentCreation = {
         basicColorCorrection,
         colorConsistency,
         photoEditing,
-        {
-            slug: "audio-cleanup",
-            title: "Audio cleanup",
-            summary: "Levels, noise removal and EQ, and why bad audio loses viewers faster than bad video.",
-            body: [
-                "Viewers forgive rough video much sooner than rough sound. If they can't hear or understand the speaker, they leave.",
-                "Three basics cover most problems. Set levels so speech is clear but not distorted (distortion from too much volume is called clipping). Remove steady background noise like a fan or hiss. Use EQ to cut low rumble and bring out the voice.",
-                "Always listen on headphones and on a phone speaker, because that is where most people will hear it."
-            ],
-            takeaway: "Clear, even sound keeps viewers watching.",
-            quiz: [
-                {
-                    question: "Which loses viewers faster?",
-                    choices: ["Slightly shaky video", "Hard-to-hear audio", "A short intro"],
-                    answer: 1,
-                    explanation: "People forgive rough video sooner than rough sound."
-                },
-                {
-                    question: "What is clipping?",
-                    choices: ["Distortion from audio that is too loud", "Cutting a video clip in two", "Removing background noise"],
-                    answer: 0,
-                    explanation: "When the signal is louder than the system can hold, it distorts. Lower the level."
-                }
-            ],
-            lesson: "/lessons/audio-levels.html"
-        },
-        {
-            slug: "exporting-and-uploading",
-            title: "Exporting and uploading",
-            summary: "Formats, resolution and bitrate, and how each platform's upload limits change what you export.",
-            body: [
-                "Exporting turns your timeline into a single video file. Three choices matter: the format (MP4 with H.264 plays almost everywhere), the resolution (1080p is a safe default) and the bitrate, which is how much data each second of video uses and sets both quality and file size.",
-                "Each platform has its own limits and recommended settings, such as maximum file size, length and aspect ratio. Vertical 9:16 suits short-form apps; widescreen 16:9 suits most other places.",
-                "Export a short section first as a test, so you can check quality before waiting for the whole video."
-            ],
-            takeaway: "Match your export to where it will be watched.",
-            quiz: [
-                {
-                    question: "What does bitrate describe?",
-                    choices: ["How much data each second of video uses", "How many pixels wide the video is", "Which app made the file"],
-                    answer: 0,
-                    explanation: "Bitrate sets quality and file size together."
-                },
-                {
-                    question: "Which aspect ratio suits vertical short-form apps?",
-                    choices: ["16:9", "9:16", "4:3"],
-                    answer: 1,
-                    explanation: "9:16 is tall and narrow, like a phone held upright."
-                }
-            ],
-            lesson: "/lessons/export-settings.html"
-        },
+        audioCleanup,
+        levelsAndDucking,
+        voiceover,
+        exportingAndUploading,
+        finalChecklist,
         {
             slug: "how-feed-algorithms-work",
             title: "How feed algorithms work",
@@ -138,6 +97,7 @@ export const contentCreation = {
                     explanation: "Creators notice what gets shown and make more of it."
                 }
             ]
-        }
+        },
+        basicsProject
     ]
 };

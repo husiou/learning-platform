@@ -27,6 +27,11 @@ export function authMessage(error, fallback, { emailTaken = "That email already 
     const code = (error && error.code) || "";
     const text = (error && error.message) || "";
     if (code === "user_already_exists" || code === "email_exists" || /already (been )?registered/i.test(text)) return emailTaken;
+    // No connection: the request never reached the server.
+    if ((error && error.name === "AuthRetryableFetchError") || (error && error.status === 0) || /failed to fetch|network ?error|load failed|networkerror/i.test(text)) {
+        return "Cannot reach the server. Check your internet connection and try again.";
+    }
+    if (code === "invalid_credentials" || /invalid login credentials/i.test(text)) return "That email and password do not match.";
     if (code === "user_banned") return "This account is suspended.";
     if (code === "email_not_confirmed") return "Confirm your email first. Check your inbox for the link.";
     if (code === "weak_password") return "That password is too easy to guess. Try a longer or less common one.";
@@ -188,7 +193,7 @@ export function createAccount({ progress, loadSupabase, delay = 3000, setTimer =
                 return true;
             } catch (error) {
                 // The same wording whether the email or the password was wrong, so it does not reveal which accounts exist.
-                set({ message: authMessage(error, "That email and password do not match.") });
+                set({ message: authMessage(error, "Could not sign in. Try again in a minute.") });
                 return false;
             }
         },

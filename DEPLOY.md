@@ -24,21 +24,51 @@ Open a pull request from `main` into `release` and merge it. That is one product
 - To disconnect later: GitHub > Settings > Applications, remove Netlify (Installed GitHub Apps
   and Authorized OAuth Apps). The repository is not affected.
 
-## Optional accounts (save progress across devices)
+## Optional accounts, usernames and lesson comments
 Off by default: with no settings the site is exactly as before, and no account code is even loaded.
-1. Make a free project at supabase.com. In it, open SQL Editor, paste `supabase/schema.sql`, and run it once.
-2. Authentication > Sign In / Providers: leave Email on (it sends a sign-in link, no passwords).
-   Authentication > URL Configuration: set Site URL to your live address and add it under Redirect URLs.
+
+**Set up**
+1. Make a free project at supabase.com. In it, open SQL Editor, paste all of `supabase/schema.sql`, and run it.
+   It is safe to run again whenever the file changes (it upgrades in place).
+2. Authentication > Sign In / Providers > Email: leave Email on, set the minimum password length to 8, and
+   decide on "Confirm email" (on = people must click a link before first sign-in; off = less friction, but
+   nobody verifies that an address is real).
+   Authentication > URL Configuration: set Site URL to your live address and add it, and any preview or
+   Codespaces address, under Redirect URLs. Sign-in, reset and email-change links return there.
 3. Project Settings > API: copy the Project URL and the `anon` (publishable) key. In the host's build
    settings set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to them, then redeploy.
    Those two are meant to be public. **Never** put the `service_role` key anywhere: the build refuses it,
    but keep it off your host entirely.
-- What is stored: the learner's email and their progress (a small JSON), one row each. The database's
-  row rules let a signed-in learner read and change only their own row.
-- Merging: passed quizzes, labs and checks only ever add up across devices. The list of missed questions
-  comes from whichever device changed that lesson last. Signing out leaves progress on the device.
-- Free projects pause after about a week with no use; the first sign-in after that can be slow.
-- If you turn this on, update the site's privacy note: it stores an email and progress for signed-in learners.
+
+**What is stored** (also described to visitors on the Privacy page; update both together)
+- Email and password (the password is handled and hashed by Supabase Auth), a unique public username,
+  saved progress (small JSON), comments, and private votes and reports.
+- The database's row rules, tested in `tests/schema.test.js`, decide who can read and change what. Signed-out
+  visitors can read usernames and comments and nothing else.
+- Deleting an account removes the email, username, progress, votes and reports. Comments stay and show as
+  [deleted account].
+
+**Moderating** (all in the Supabase dashboard; ordinary users cannot see any of it)
+- Three different learners reporting a comment hides it. Table Editor > `comments`: set `hidden` back to
+  false to restore it, or delete the row.
+- Suspend someone: Table Editor > `suspensions` > Insert row (their `user_id`, optional `until`, optional
+  `reason`). Delete the row to lift it. Banning in Authentication > Users also works. Either stops
+  commenting, voting and reporting immediately, not only at their next sign-in.
+- Hides and suspensions are recorded in `moderation_log`.
+- Limits you can rely on: 3 comments a minute and 50 a day per person, 1000 characters, identical repeats refused.
+
+**Know the limits**
+- Free projects pause after about a week with no use; the first visit after that can be slow.
+- The free plan has no automatic backups or point-in-time recovery. To keep a copy, use Table Editor >
+  Export, or `pg_dump` against the connection string in Project Settings > Database.
+- Free-plan email sending is rate limited (a few messages an hour). Sign-up confirmation, reset and
+  email-change messages all count. Add your own SMTP server under Authentication > Emails if it becomes a
+  problem.
+- Someone suspended can still make a new account with another email. There is no reliable free way to
+  stop that; the rate limits and the report-and-hide rule keep the damage small.
+- Passwords are not checked against leaked-password lists (a paid-plan feature).
+- Merging progress: passed quizzes, labs and checks only ever add up across devices. The list of missed
+  questions comes from whichever device changed that lesson last. Signing out leaves progress on the device.
 
 ## Search and analytics (optional)
 - **Search:** every lab page has its own title, description, canonical link and structured data

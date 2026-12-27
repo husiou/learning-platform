@@ -11,6 +11,8 @@ export const DELETED = "[deleted account]";
 // Anything else becomes a plain sentence, so server details never reach the page.
 export function friendlyError(error) {
     if (!error) return "";
+    // The Supabase client reports a lost connection as an ordinary error whose text mentions the failed fetch.
+    if (/failed to fetch|network ?error|load failed|networkerror/i.test(String(error.message || ""))) return "Comments are not reachable. Check your internet connection and try again.";
     if (error.code === "P0001" && error.message) return error.message;
     if (error.code === "23514") return `Comments need 1 to ${MAX_COMMENT} characters.`;
     if (error.code === "23503") return "Choose a username in Edit account before commenting.";

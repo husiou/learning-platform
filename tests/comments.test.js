@@ -45,6 +45,7 @@ describe("friendlyError", () => {
         expect(friendlyError({ code: "23514" })).toMatch(/1 to 1000/);
         expect(friendlyError({ code: "23503" })).toMatch(/username/);
         expect(friendlyError({ code: "42501" })).toMatch(/Sign in/);
+        expect(friendlyError({ message: "TypeError: Failed to fetch", code: "" })).toMatch(/internet connection/);
         const hidden = friendlyError({ code: "XX000", message: "relation \"x\" at 10.0.0.5 exploded" });
         expect(hidden).not.toMatch(/relation|10\.0/);
         expect(friendlyError(null)).toBe("");

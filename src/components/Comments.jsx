@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getAccount } from "../sync/instance.js";
 import { buildThreads, commentProblem, createCommentStore, MAX_COMMENT, PAGE, timeAgo } from "../sync/comments.js";
 
@@ -14,9 +14,19 @@ export default function Comments({ lessonKey }) {
     const [draft, setDraft] = useState("");
     const [notice, setNotice] = useState("");
     const [busy, setBusy] = useState(false);
+    const [slow, setSlow] = useState(false);
+    const latest = useRef(0); // only the newest request may update the screen
 
     useEffect(() => (acct ? acct.subscribe(setAuth) : undefined), [acct]);
-    useEffect(() => { setOpen(false); setLoad({ status: "idle", rows: [], mine: new Set(), total: 0, more: false, message: "" }); setLimit(PAGE); setDraft(""); setNotice(""); }, [lessonKey]);
+    useEffect(() => { latest.current += 1; setOpen(false); setLoad({ status: "idle", rows: [], mine: new Set(), total: 0, more: false, message: "" }); setLimit(PAGE); setDraft(""); setNotice(""); }, [lessonKey]);
+
+    // A lost connection takes several seconds to report (failed reads are retried), so say what is happening.
+    const loading = open && (load.status === "idle" || load.status === "loading");
+    useEffect(() => {
+        if (!loading) { setSlow(false); return undefined; }
+        const timer = setTimeout(() => setSlow(true), 3000);
+        return () => clearTimeout(timer);
+    }, [loading]);
 
     const signedIn = auth && auth.status === "signed-in";
     const userId = signedIn ? auth.userId : null;
@@ -25,7 +35,9 @@ export default function Comments({ lessonKey }) {
     const refresh = useCallback(async () => {
         const s = store();
         if (!s) { setLoad((l) => ({ ...l, status: "error", message: "Comments are not reachable right now." })); return; }
+        const request = ++latest.current;
         const out = await s.list(lessonKey, userId, { order, limit });
+        if (request !== latest.current) return; // a newer load has started; this answer is out of date
         setLoad((old) => out.ok
             ? { status: "ready", rows: out.rows, mine: out.mine, total: out.total, more: out.more, message: "" }
             : { ...old, status: old.rows.length ? "ready" : "error", message: out.message });
@@ -89,7 +101,7 @@ export default function Comments({ lessonKey }) {
 
                     <p className="comments-note" role="status">{notice}</p>
 
-                    {load.status === "idle" || load.status === "loading" ? <p className="comments-note">Loading…</p> : null}
+                    {loading && <p className="comments-note" role="status">{slow ? "Still loading. Check your internet connection." : "Loading…"}</p>}
                     {load.status === "error" && <p className="comments-note" role="alert">{load.message} <button type="button" className="comments-link" onClick={refresh}>Try again</button></p>}
                     {load.status === "ready" && total === 0 && <p className="comments-note">No comments yet. Ask a question or share what helped.</p>}
 
@@ -127,6 +139,12 @@ export default function Comments({ lessonKey }) {
     );
 }
 
+// The exact date and time in the reader's own time zone, for hover text.
+function fullTime(iso) {
+    const date = new Date(iso);
+    return Number.isNaN(date.getTime()) ? "" : date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+}
+
 function Composer({ label, value, onChange, onSubmit, busy, submitLabel, onCancel }) {
     const id = useMemo(() => `c-${Math.random().toString(36).slice(2)}`, []);
     const left = MAX_COMMENT - value.length;
@@ -152,7 +170,7 @@ function Comment({ c, userId, canComment, signedIn, voted, busy, onVote, onRepor
         <article className="comment" aria-label={`Comment by ${c.username}`}>
             <header>
                 <strong>{c.username}</strong>
-                <span className="comments-note">{timeAgo(c.created_at)}{c.edited_at ? " (edited)" : ""}</span>
+                <span className="comments-note"><time dateTime={c.created_at} title={fullTime(c.created_at)}>{timeAgo(c.created_at)}</time>{c.edited_at ? <span title={`Edited ${fullTime(c.edited_at)}`}> (edited)</span> : ""}</span>
                 {c.hidden && <span className="tag">Hidden for review</span>}
             </header>
             {mode === "edit" ? (
