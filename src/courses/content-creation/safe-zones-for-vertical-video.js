@@ -29,22 +29,6 @@ export const safeZonesForVerticalVideo = {
                     ],
                     explanation: "The description and username sit at the bottom, so the app covers anything of yours there."
                 },
-                {
-                    type: "choice", id: "edge-ok",
-                    question: "What is fine to let run right to the edges of the frame?",
-                    choices: [
-                        "A key face",
-                        "Background picture and colour",
-                        "Your main title"
-                    ],
-                    answer: 1,
-                    feedback: [
-                        "A face at the edge can end up behind a button.",
-                        "",
-                        "A title at the edge can be covered or cut off."
-                    ],
-                    explanation: "It does not matter if the app covers background. Only things the viewer needs must be inside the safe zone."
-                },
                 "Your editor may include a safe-zone overlay. If not, put a guide on the timeline at the margins you chose. Then export, upload as a private or draft post if the app allows it, and look at the result on a phone. The app is the final judge, because its layout can change.",
                 {
                     type: "choice", id: "final-judge",
@@ -95,12 +79,6 @@ export const safeZonesForVerticalVideo = {
         "No official spec exists, so check on a real phone."
     ],
     quiz: [
-        {
-            question: "What is a safe zone?",
-            choices: ["The part of the frame the app does not cover", "A color setting", "A frame rate"],
-            answer: 0,
-            explanation: "Keep text, faces and key action inside it."
-        },
         {
             question: "Where do buttons usually stack on a vertical video?",
             choices: ["The exact center", "Nowhere", "The right side"],

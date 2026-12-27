@@ -44,22 +44,6 @@ export const transitionsAndWhenToSkipThem = {
                         "Trimming does not remove the audio."
                     ],
                     explanation: "A dissolve plays both clips at once, so each needs footage beyond its edge."
-                },
-                {
-                    type: "choice", id: "default-cut",
-                    question: "Why is the plain cut the default?",
-                    choices: [
-                        "It is the only one editors can make",
-                        "Viewers barely notice it",
-                        "It makes videos longer"
-                    ],
-                    answer: 1,
-                    feedback: [
-                        "Every editor can make transitions. The cut is just usually right.",
-                        "",
-                        "A cut does not change how long the video is."
-                    ],
-                    explanation: "Effects pull attention to the editing. A cut keeps it on the story."
                 }
             ]
         },
@@ -111,12 +95,6 @@ export const transitionsAndWhenToSkipThem = {
             choices: ["A longer clip", "A new track", "Spare footage"],
             answer: 2,
             explanation: "Both clips play together for a moment."
-        },
-        {
-            question: "How should you choose a transition?",
-            choices: ["Use a new one on every cut", "Ask what it says first", "Pick the longest one"],
-            answer: 1,
-            explanation: "Use one or two styles, for the same job each time."
         }
     ]
 };

@@ -78,12 +78,6 @@ export const importingAndOrganizingFootage = {
     ],
     quiz: [
         {
-            question: "Does importing copy your footage into the project?",
-            choices: ["No, the project links to the files", "Yes, it makes a copy", "It deletes the original"],
-            answer: 0,
-            explanation: "That is why moving the files breaks the link."
-        },
-        {
             question: "What are selects?",
             choices: ["The best takes you choose after watching everything", "The first clip you filmed", "A kind of transition"],
             answer: 0,

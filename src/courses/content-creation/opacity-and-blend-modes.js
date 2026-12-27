@@ -43,6 +43,22 @@ export const opacityAndBlendModes = {
                         "Overlay boosts contrast. It does not remove the black."
                     ],
                     explanation: "Screen leaves the other layer alone wherever the top layer is black."
+                },
+                {
+                    type: "choice", id: "strength-control",
+                    question: "A blend mode looks right but far too strong. What do you adjust?",
+                    choices: [
+                        "The layer's opacity",
+                        "The track order",
+                        "The clip length"
+                    ],
+                    answer: 1,
+                    feedback: [
+                        "Track order changes which layer is on top, not how strong the effect is.",
+                        "",
+                        "Length changes how long it lasts, not how strong."
+                    ],
+                    explanation: "Opacity is the strength control for any layer or blend."
                 }
             ]
         },
@@ -99,6 +115,12 @@ export const opacityAndBlendModes = {
             choices: ["Multiply", "Normal", "Overlay"],
             answer: 2,
             explanation: "It darkens dark areas and lightens light ones."
+        },
+        {
+            question: "How do you control how strong a blend is?",
+            choices: ["Track order", "Opacity", "Clip length"],
+            answer: 1,
+            explanation: "Opacity is the strength control."
         }
     ]
 };

@@ -29,22 +29,6 @@ export const projectsFormatsAndAspectRatios = {
                     explanation: "A tall frame fills a phone screen."
                 },
                 {
-                    type: "choice", id: "res-wasted",
-                    question: "You export at much higher resolution than the app will show. What do you get?",
-                    choices: [
-                        "A bigger file with no visible gain",
-                        "A noticeably sharper video",
-                        "A smaller file"
-                    ],
-                    answer: 0,
-                    feedback: [
-                        "",
-                        "The app scales it down, so the extra detail is thrown away.",
-                        "More detail means more data, not less."
-                    ],
-                    explanation: "Past what the screen shows, resolution is wasted."
-                },
-                {
                     type: "choice", id: "fps-match",
                     question: "Your footage is 30 fps. What is the safest project frame rate?",
                     choices: [
@@ -110,12 +94,6 @@ export const projectsFormatsAndAspectRatios = {
             choices: ["More detail and a bigger file", "A smaller file", "A different shape"],
             answer: 0,
             explanation: "It only helps while the screen can show the detail."
-        },
-        {
-            question: "What does frame rate measure?",
-            choices: ["Pictures shown each second", "How big the file is", "How wide the frame is"],
-            answer: 0,
-            explanation: "It is measured in frames per second (fps)."
         }
     ]
 };
