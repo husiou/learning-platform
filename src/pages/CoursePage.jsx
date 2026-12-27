@@ -3,6 +3,7 @@ import LessonList from "../components/LessonList.jsx";
 import ProgressBar from "../components/ProgressBar.jsx";
 import CourseIcon from "../components/CourseIcon.jsx";
 import { progress } from "../progress.js";
+import { nextLesson } from "../continue.js";
 import NotFoundPage from "./NotFoundPage.jsx";
 import useDocumentTitle from "../useDocumentTitle.js";
 import { countInteractive, findCourse, plural, topicOf, unitsOf, upcomingOf } from "../topics.js";
@@ -22,6 +23,7 @@ export default function CoursePage() {
     const upcoming = upcomingOf(course);
     const { done, total } = progress.summarize(course);
     const units = unitsOf(course);
+    const next = nextLesson([course], progress);
     const hasUnits = Boolean(course.units);
     let start = 0;
 
@@ -42,6 +44,15 @@ export default function CoursePage() {
                     {upcoming.length > 0 ? ` · ${upcoming.length} coming up` : ""}
                 </p>
                 <ProgressBar done={done} total={total} />
+                {next ? (
+                    <p className="course-continue">
+                        <Link className="start-btn" to={`/courses/${course.id}/${next.lesson.slug}`}>
+                            {next.started ? "Continue" : "Start"}: {next.lesson.title}
+                        </Link>
+                    </p>
+                ) : (
+                    <p className="all-done">You have finished every lesson in this course. Nice work.</p>
+                )}
             </div>
             {units.map((unit) => {
                 const first = start;
