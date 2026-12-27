@@ -1,5 +1,6 @@
 // The "Tighten the pacing" lesson: a talking clip with long pauses between the points.
 import * as timeline from "./timeline-logic.js";
+import { buildClip, seconds } from "./clip-generator.js";
 
 export const config = {
     length: 200,
@@ -21,6 +22,30 @@ export const config = {
     ],
     success: (total) => `Much tighter. All three pauses are gone and every word is still there. The video went from 20.0s to ${(total / 10).toFixed(1)}s.`
 };
+
+// A slightly different clip for each seed: the pauses vary, and the talking shares what is left. Seed 0 is the clip above.
+const SPEC = [
+    { label: "Hook", sound: "speech", role: "keep", min: 30, name: "the hook", message: () => "You cut into the hook. Keep all of it, because it is what gets people to stay." },
+    { label: "Pause", sound: "silent", role: "remove", min: 15, max: 30, name: "the pause after the hook", message: () => "There is still a long pause between the hook and point 1." },
+    { label: "Point 1", sound: "speech", role: "keep", min: 40, name: "point 1", message: () => "You cut into point 1. Keep all of the talking." },
+    { label: "Pause", sound: "silent", role: "remove", min: 15, max: 30, name: "the pause between the points", message: () => "There is still a long pause between point 1 and point 2." },
+    { label: "Point 2", sound: "speech", role: "keep", min: 40, name: "point 2", message: () => "You cut into point 2. Keep all of the talking." },
+    { label: "Pause", sound: "silent", role: "remove", min: 15, max: 30, name: "the pause at the end", message: (scene) => `The video still ends on ${seconds(scene.end - scene.start)} seconds of silence.` }
+];
+
+export function generate(seed) {
+    if (!seed) {
+        return config;
+    }
+    const { scenes, rules } = buildClip(seed, SPEC);
+    const removed = rules.filter((r) => r.kind === "remove").reduce((n, r) => n + (r.end - r.start), 0);
+    return {
+        length: config.length,
+        scenes,
+        rules,
+        success: (total) => `Much tighter. All three pauses are gone and every word is still there. The video went from ${seconds(config.length)}s to ${(total / 10).toFixed(1)}s, ${seconds(removed)}s of nothing removed.`
+    };
+}
 
 const PacingLogic = {
     SOURCE_LENGTH: config.length,
