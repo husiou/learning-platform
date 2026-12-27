@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createProgress } from "../src/progress.js";
-import { nextLesson } from "../src/continue.js";
+import { afterLesson, nextLesson } from "../src/continue.js";
 import { COURSES } from "../src/topics.js";
 
 function memoryStorage() {
@@ -54,5 +54,23 @@ describe("nextLesson", () => {
         const progress = createProgress(memoryStorage());
         COURSES.forEach((course) => course.subtopics.forEach((sub) => completeLesson(progress, course, sub)));
         expect(nextLesson(COURSES, progress)).toBeNull();
+    });
+});
+
+describe("afterLesson", () => {
+    it("points at the next lesson in the course", () => {
+        for (const course of COURSES) {
+            course.subtopics.slice(0, -1).forEach((lesson, i) => {
+                const next = course.subtopics[i + 1];
+                expect(afterLesson(course, lesson), `${course.id}/${lesson.slug}`).toEqual({ to: `/courses/${course.id}/${next.slug}`, label: `Next lesson: ${next.title}` });
+            });
+        }
+    });
+
+    it("goes back to the course page after the last lesson", () => {
+        for (const course of COURSES) {
+            const last = course.subtopics[course.subtopics.length - 1];
+            expect(afterLesson(course, last)).toEqual({ to: `/courses/${course.id}`, label: `Back to ${course.title}` });
+        }
     });
 });

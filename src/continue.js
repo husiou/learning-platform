@@ -21,3 +21,12 @@ export function nextLesson(courses, progress) {
     }
     return null;
 }
+
+// Where to send the learner right after they finish a lesson's quiz: the next lesson in the course,
+// or back to the course page after the last one. Returns { to, label }.
+export function afterLesson(course, lesson) {
+    const next = course.subtopics[course.subtopics.indexOf(lesson) + 1];
+    return next
+        ? { to: `/courses/${course.id}/${next.slug}`, label: `Next lesson: ${next.title}` }
+        : { to: `/courses/${course.id}`, label: `Back to ${course.title}` };
+}
