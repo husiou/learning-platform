@@ -2210,3 +2210,65 @@ main:focus {
         transform: none;
     }
 }
+
+/* Open-ended "Make it" challenges: look like a task, but dashed, because nothing here is marked. */
+.make {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    border: 2px dashed var(--accent);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.make.is-done .task-status {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.make-label {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+.make-rules-title {
+    margin: 0 0 0.25rem;
+}
+
+.make-rules-title span,
+.make-reflect legend span {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.make-rules {
+    margin: 0 0 0.75rem;
+    padding-left: 1.25rem;
+}
+
+.make-push {
+    margin: 0 0 0.75rem;
+}
+
+.make-reflect {
+    margin: 0.5rem 0 0;
+    padding: 0.5rem 0 0;
+    border: 0;
+    border-top: 1px solid var(--border, #ddd);
+}
+
+.make-next {
+    margin: 0.5rem 0 0;
+}
+
+.make-reflect .choice-option {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin: 0.35rem 0;
+}
+
+.make-reflect legend {
+    padding: 0;
+    margin-bottom: 0.25rem;
+}
