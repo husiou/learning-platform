@@ -1,3 +1,4 @@
+import { firstPracticeSection } from "./lesson-structure.js";
 // Content is organised as Topic > Course > Lesson.
 //   A topic is a subject area on the home page (Hardware).
 //   A course is one path of lessons inside a topic (src/courses/, one file per course).
@@ -48,8 +49,9 @@ export function plural(count, word) {
     return `${count} ${word}${count === 1 ? "" : "s"}`;
 }
 
+// Lessons with something to do: an interactive lab, a task, or a make challenge.
 export function countInteractive(course) {
-    return course.subtopics.filter((sub) => sub.lesson).length;
+    return course.subtopics.filter((sub) => sub.lesson || (sub.sections && firstPracticeSection(sub) >= 0)).length;
 }
 
 // Units group a course's lessons, like the units of an AP course. A course without `units` is one

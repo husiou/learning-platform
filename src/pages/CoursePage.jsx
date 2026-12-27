@@ -40,7 +40,7 @@ export default function CoursePage() {
                 <h1 className="course-title"><CourseIcon id={topic.id} />{course.title}</h1>
                 <p>{course.description}</p>
                 <p className="lesson-meta">
-                    {hasUnits ? `${plural(units.length, "unit")} · ` : ""}{plural(course.subtopics.length, "lesson")}{interactive > 0 ? ` · ${interactive} interactive` : ""}
+                    {hasUnits ? `${plural(units.length, "unit")} · ` : ""}{plural(course.subtopics.length, "lesson")}{interactive > 0 ? ` · ${interactive} with practice` : ""}
                     {upcoming.length > 0 ? ` · ${upcoming.length} coming up` : ""}
                 </p>
                 <ProgressBar done={done} total={total} />

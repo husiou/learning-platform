@@ -113,7 +113,7 @@ export const INFO_PAGES = {
     },
     about: {
         title: "About and contact",
-        intro: "TheLearningTank is a free site of short courses with quizzes and hands-on interactive lessons.",
+        intro: "TheLearningTank is a free site of short courses with quizzes and hands-on practice.",
         sections: [
             {
                 heading: "Report a bug or ask for help",

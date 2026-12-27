@@ -22,7 +22,7 @@ export default function TopicCard({ topic, featured = false }) {
     const meta = (
         <p className="course-meta">
             {topic.courses.length > 1 ? `${topic.courses.length} courses · ` : ""}
-            {plural(lessons, "lesson")}{interactive > 0 ? ` · ${interactive} interactive` : ""}
+            {plural(lessons, "lesson")}{interactive > 0 ? ` · ${interactive} with practice` : ""}
         </p>
     );
     const chevron = (
