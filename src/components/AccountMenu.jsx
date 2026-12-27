@@ -13,10 +13,22 @@ export default function AccountMenu() {
     const [newName, setNewName] = useState("");
     const [newEmail, setNewEmail] = useState("");
     const [confirmDelete, setConfirmDelete] = useState("");
+    const [editOpen, setEditOpen] = useState(false);
+    const button = useRef(null);
     const [password, setPassword] = useState("");
     const [show, setShow] = useState(false);
 
     useEffect(() => (acct ? acct.subscribe(setState) : undefined), [acct]);
+    // Arriving from a password-reset email: open the panel and the form for choosing a new password.
+    const recovering = Boolean(state && state.recovering);
+    useEffect(() => { if (recovering) { setOpen(true); setEditOpen(true); } }, [recovering]);
+    // Escape closes the panel and returns focus to its button.
+    useEffect(() => {
+        if (!open) return undefined;
+        const onKey = (e) => { if (e.key === "Escape") { setOpen(false); button.current?.focus(); } };
+        document.addEventListener("keydown", onKey);
+        return () => document.removeEventListener("keydown", onKey);
+    }, [open]);
     if (!acct || state.status === "starting" || state.status === "unavailable") return null;
 
     const showToggle = (
@@ -28,15 +40,16 @@ export default function AccountMenu() {
     if (state.status === "signed-in") {
         return (
             <div className="account">
-                <button type="button" className="account-btn" aria-expanded={open} onClick={() => setOpen(!open)}>Account</button>
+                <button type="button" ref={button} className="account-btn" aria-expanded={open} onClick={() => setOpen(!open)}>Account</button>
                 {open && (
                     <div className="account-panel" role="group" aria-label="Account">
                         <p>Signed in as <strong>{state.username || state.email}</strong></p>
                         {state.username && <p className="account-note">{state.email}</p>}
+                        {state.recovering && <p className="account-note" role="alert"><strong>Choose a new password</strong> in Edit account to finish resetting it.</p>}
                         {state.needsUsername && <p className="account-note">{state.usernameTaken ? "The username you chose was taken. " : ""}Pick a username in Edit account so you can comment.</p>}
                         <p className="account-note" role="status">{state.message}</p>
                         <button type="button" onClick={() => acct.syncNow()}>Sync now</button>
-                        <details className="account-edit">
+                        <details className="account-edit" open={editOpen} onToggle={(e) => setEditOpen(e.currentTarget.open)}>
                             <summary>Edit account</summary>
                             <form className="account-sub" onSubmit={async (e) => { e.preventDefault(); if (await acct.setUsername(newName)) setNewName(""); }}>
                                 <label htmlFor="account-new-username">{state.username ? "Change your username" : "Add a username"}</label>
@@ -61,6 +74,7 @@ export default function AccountMenu() {
                                 <button type="submit" disabled={confirmDelete.trim().toLowerCase() !== "delete"}>Delete my account</button>
                             </form>
                         </details>
+                        <button type="button" onClick={() => { acct.signOutEverywhere(); setOpen(false); }}>Sign out on all devices</button>
                         <button type="button" onClick={() => { acct.signOut(); setOpen(false); setPassword(""); setNewName(""); setNewEmail(""); setConfirmDelete(""); }}>Sign out</button>
                     </div>
                 )}
@@ -79,7 +93,7 @@ export default function AccountMenu() {
 
     return (
         <div className="account">
-            <button type="button" className="account-btn" aria-expanded={open} onClick={() => setOpen(!open)}>Sign in</button>
+            <button type="button" ref={button} className="account-btn" aria-expanded={open} onClick={() => setOpen(!open)}>Sign in</button>
             {open && (
                 <form className="account-panel" onSubmit={submit}>
                     <p className="account-title">{heading}</p>

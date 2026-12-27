@@ -4,7 +4,7 @@
 // `supabase` is a client from @supabase/supabase-js.
 
 export const MAX_COMMENT = 1000;
-export const PAGE = 100;
+export const PAGE = 20; // top-level comments per page; replies come with their parent
 export const DELETED = "[deleted account]";
 
 // The database's own messages (raised by its triggers, code P0001) are written for learners, so they are shown.
@@ -60,25 +60,38 @@ export function timeAgo(iso, now = Date.now()) {
 export function createCommentStore(supabase) {
     const result = (error) => (error ? { ok: false, message: friendlyError(error) } : { ok: true, message: "" });
     return {
-        // Returns { ok, rows, mine } where `mine` is the set of comment ids this learner has voted for.
-        async list(lessonKey, userId) {
+        // Loads the first `limit` top-level comments (in the chosen order) with all their replies, plus the lesson's
+        // total comment count. Returns { ok, rows, mine, total, more }: `mine` is the set of comment ids this learner
+        // has voted for, and `more` says there are further top-level comments to load.
+        async list(lessonKey, userId, { order = "top", limit = PAGE } = {}) {
+            const fail = (message) => ({ ok: false, rows: [], mine: new Set(), total: 0, more: false, message });
             try {
-                const { data, error } = await supabase
-                    .from("comments")
-                    .select("id, user_id, parent_id, body, votes, hidden, created_at, edited_at, profiles(username)")
-                    .eq("lesson_key", lessonKey)
-                    .order("created_at", { ascending: false })
-                    .limit(PAGE);
-                if (error) return { ok: false, rows: [], mine: new Set(), message: friendlyError(error) };
-                const rows = (data || []).map((r) => ({ ...r, username: (r.profiles && r.profiles.username) || DELETED }));
+                const columns = "id, user_id, parent_id, body, votes, hidden, created_at, edited_at, profiles(username)";
+                let tops = supabase.from("comments").select(columns).eq("lesson_key", lessonKey).is("parent_id", null);
+                if (order === "top") tops = tops.order("votes", { ascending: false });
+                tops = tops.order("created_at", { ascending: false }).range(0, limit - 1);
+                const [topResult, countResult] = await Promise.all([
+                    tops,
+                    supabase.from("comments").select("id", { count: "exact", head: true }).eq("lesson_key", lessonKey)
+                ]);
+                if (topResult.error) return fail(friendlyError(topResult.error));
+                const topRows = topResult.data || [];
+                let replyRows = [];
+                if (topRows.length) {
+                    const replies = await supabase.from("comments").select(columns).in("parent_id", topRows.map((r) => r.id)).order("created_at", { ascending: true }).limit(1000);
+                    if (replies.error) return fail(friendlyError(replies.error));
+                    replyRows = replies.data || [];
+                }
+                const rows = [...topRows, ...replyRows].map((r) => ({ ...r, username: r.user_id && r.profiles && r.profiles.username ? r.profiles.username : DELETED }));
                 let mine = new Set();
                 if (userId && rows.length) {
                     const votes = await supabase.from("comment_votes").select("comment_id").in("comment_id", rows.map((r) => r.id));
                     if (!votes.error) mine = new Set((votes.data || []).map((v) => v.comment_id));
                 }
-                return { ok: true, rows, mine, message: "" };
+                const total = countResult && !countResult.error && Number.isFinite(countResult.count) ? countResult.count : rows.length;
+                return { ok: true, rows, mine, total, more: topRows.length === limit, message: "" };
             } catch (error) {
-                return { ok: false, rows: [], mine: new Set(), message: "Comments are not reachable right now." };
+                return fail("Comments are not reachable right now.");
             }
         },
         async post(lessonKey, userId, body, parentId = null) {

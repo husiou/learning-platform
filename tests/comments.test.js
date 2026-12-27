@@ -3,17 +3,19 @@ import { describe, expect, it } from "vitest";
 import { buildThreads, commentProblem, createCommentStore, friendlyError, MAX_COMMENT, timeAgo } from "../src/sync/comments.js";
 
 // A recording fake of the parts of the Supabase client the store uses.
-function fake({ rows = [], votes = [], error = null, updateRows = [{ id: "x" }], throws = false } = {}) {
+function fake({ rows = [], replies = [], votes = [], error = null, updateRows = [{ id: "x" }], throws = false, count = null } = {}) {
     const calls = [];
     const chain = (table, kind, payload) => {
         const c = {
             eq: (col, val) => { calls.push([table, kind, "eq", col, val]); return c; },
-            in: (col, vals) => { calls.push([table, kind, "in", col, vals]); return c; },
+            is: (col, val) => { calls.push([table, kind, "is", col, val]); return c; },
+            range: (a, b) => { calls.push([table, kind, "range", a, b]); return c; },
+            in: (col, vals) => { calls.push([table, kind, "in", col, vals]); if (col === "parent_id") c.wantsReplies = true; return c; },
             order: (col, opts) => { calls.push([table, kind, "order", col, opts]); return c; },
             limit: (n) => { calls.push([table, kind, "limit", n]); return c; },
             select: () => c,
             then: (res, rej) => (throws ? Promise.reject(new Error("net")) : Promise.resolve(
-                kind === "select" ? (table === "comments" ? { data: rows, error } : { data: votes, error })
+                kind === "select" ? (table === "comments" ? (c.head ? { count: count ?? rows.length + replies.length, error: null } : c.wantsReplies ? { data: replies, error } : { data: rows, error }) : { data: votes, error })
                     : kind === "update" ? { data: updateRows, error } : { error }
             )).then(res, rej)
         };
@@ -22,7 +24,12 @@ function fake({ rows = [], votes = [], error = null, updateRows = [{ id: "x" }],
     return {
         calls,
         from: (table) => ({
-            select: (cols) => { calls.push([table, "select", cols]); return chain(table, "select"); },
+            select: (cols, opts) => {
+                calls.push([table, "select", cols, opts]);
+                const c = chain(table, "select");
+                c.head = Boolean(opts && opts.head);
+                return c;
+            },
             insert: (row) => { calls.push([table, "insert", row]); return chain(table, "insert"); },
             update: (row) => { calls.push([table, "update", row]); return chain(table, "update"); },
             delete: () => { calls.push([table, "delete"]); return chain(table, "delete"); }
@@ -100,14 +107,37 @@ describe("buildThreads", () => {
 });
 
 describe("comment store", () => {
-    it("lists a lesson's comments newest first, with usernames, and marks the learner's own votes", async () => {
-        const sb = fake({ rows: [{ ...row("c1"), profiles: { username: "Ada" } }, { ...row("c2"), profiles: null }], votes: [{ comment_id: "c1" }] });
+    it("lists a page of top-level comments with their replies, usernames, the total, and the learner's own votes", async () => {
+        const sb = fake({ rows: [{ ...row("c1"), profiles: { username: "Ada" } }, { ...row("c2"), user_id: null, profiles: null }], replies: [{ ...row("r1", { parent_id: "c1" }), profiles: { username: "Ben" } }], votes: [{ comment_id: "c1" }], count: 57 });
         const out = await createCommentStore(sb).list("course/lesson", "me");
         expect(out.ok).toBe(true);
-        expect(out.rows.map((r) => r.username)).toEqual(["Ada", "[deleted account]"]);
+        expect(out.rows.map((r) => [r.id, r.username])).toEqual([["c1", "Ada"], ["c2", "[deleted account]"], ["r1", "Ben"]]);
         expect([...out.mine]).toEqual(["c1"]);
+        expect(out.total).toBe(57);
+        expect(out.more).toBe(false);
         expect(sb.calls).toContainEqual(["comments", "select", "eq", "lesson_key", "course/lesson"]);
-        expect(sb.calls).toContainEqual(["comments", "select", "limit", 100]);
+        expect(sb.calls).toContainEqual(["comments", "select", "is", "parent_id", null]);
+        expect(sb.calls).toContainEqual(["comments", "select", "range", 0, 19]);
+        expect(sb.calls).toContainEqual(["comments", "select", "in", "parent_id", ["c1", "c2"]]);
+    });
+
+    it("says there is more when a full page came back, and asks for the right number next time", async () => {
+        const full = Array.from({ length: 20 }, (_, i) => ({ ...row(`c${i}`), profiles: { username: "Ada" } }));
+        const sb = fake({ rows: full });
+        expect((await createCommentStore(sb).list("c/l", null)).more).toBe(true);
+        const sb2 = fake({ rows: full.slice(0, 5) });
+        expect((await createCommentStore(sb2).list("c/l", null, { limit: 40 })).more).toBe(false);
+        expect(sb2.calls).toContainEqual(["comments", "select", "range", 0, 39]);
+    });
+
+    it("orders by votes then newest for 'top', and only newest for 'new'", async () => {
+        const top = fake();
+        await createCommentStore(top).list("c/l", null, { order: "top" });
+        const tops = top.calls.filter((c) => c[2] === "order").map((c) => c[3]);
+        expect(tops).toEqual(["votes", "created_at"]);
+        const fresh = fake();
+        await createCommentStore(fresh).list("c/l", null, { order: "new" });
+        expect(fresh.calls.filter((c) => c[2] === "order").map((c) => c[3])).toEqual(["created_at"]);
     });
 
     it("a signed-out visitor reads comments without asking for votes", async () => {

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { getAccount } from "../sync/instance.js";
-import { buildThreads, commentProblem, createCommentStore, MAX_COMMENT, timeAgo } from "../sync/comments.js";
+import { buildThreads, commentProblem, createCommentStore, MAX_COMMENT, PAGE, timeAgo } from "../sync/comments.js";
 
 // A discussion under each lesson. Renders nothing when accounts are not set up. Nothing is requested until the
 // reader opens it. Comment text is always shown as plain text, never as HTML.
@@ -8,14 +8,15 @@ export default function Comments({ lessonKey }) {
     const acct = useMemo(() => getAccount(), []);
     const [auth, setAuth] = useState(acct ? acct.state : null);
     const [open, setOpen] = useState(false);
-    const [load, setLoad] = useState({ status: "idle", rows: [], mine: new Set(), message: "" });
+    const [load, setLoad] = useState({ status: "idle", rows: [], mine: new Set(), total: 0, more: false, message: "" });
+    const [limit, setLimit] = useState(PAGE);
     const [order, setOrder] = useState("top");
     const [draft, setDraft] = useState("");
     const [notice, setNotice] = useState("");
     const [busy, setBusy] = useState(false);
 
     useEffect(() => (acct ? acct.subscribe(setAuth) : undefined), [acct]);
-    useEffect(() => { setOpen(false); setLoad({ status: "idle", rows: [], mine: new Set(), message: "" }); setDraft(""); setNotice(""); }, [lessonKey]);
+    useEffect(() => { setOpen(false); setLoad({ status: "idle", rows: [], mine: new Set(), total: 0, more: false, message: "" }); setLimit(PAGE); setDraft(""); setNotice(""); }, [lessonKey]);
 
     const signedIn = auth && auth.status === "signed-in";
     const userId = signedIn ? auth.userId : null;
@@ -24,9 +25,12 @@ export default function Comments({ lessonKey }) {
     const refresh = useCallback(async () => {
         const s = store();
         if (!s) { setLoad((l) => ({ ...l, status: "error", message: "Comments are not reachable right now." })); return; }
-        const out = await s.list(lessonKey, userId);
-        setLoad(out.ok ? { status: "ready", rows: out.rows, mine: out.mine, message: "" } : { status: "error", rows: [], mine: new Set(), message: out.message });
-    }, [store, lessonKey, userId]);
+        const out = await s.list(lessonKey, userId, { order, limit });
+        setLoad((old) => out.ok
+            ? { status: "ready", rows: out.rows, mine: out.mine, total: out.total, more: out.more, message: "" }
+            : { ...old, status: old.rows.length ? "ready" : "error", message: out.message });
+        if (!out.ok) setNotice(out.message);
+    }, [store, lessonKey, userId, order, limit]);
 
     // Load when opened, and again if the reader signs in or out (so their votes show).
     useEffect(() => { if (open && auth && auth.status !== "starting") refresh(); }, [open, refresh, auth && auth.status === "starting"]);
@@ -34,7 +38,7 @@ export default function Comments({ lessonKey }) {
     if (!acct || !auth || auth.status === "unavailable") return null;
 
     const threads = buildThreads(load.rows, order);
-    const total = load.rows.length;
+    const total = load.total;
 
     async function act(promise, after) {
         setBusy(true);
@@ -65,7 +69,7 @@ export default function Comments({ lessonKey }) {
                 <>
                     <div className="comments-bar">
                         <label>Sort by{" "}
-                            <select value={order} onChange={(e) => setOrder(e.target.value)}>
+                            <select value={order} onChange={(e) => { setOrder(e.target.value); setLimit(PAGE); }}>
                                 <option value="top">Most helpful</option>
                                 <option value="new">Newest</option>
                             </select>
@@ -114,6 +118,9 @@ export default function Comments({ lessonKey }) {
                             </li>
                         ))}
                     </ul>
+                    {load.status === "ready" && load.more && (
+                        <button type="button" className="comments-more" disabled={busy} onClick={() => setLimit((n) => n + PAGE)}>Load more comments</button>
+                    )}
                 </>
             )}
         </section>
