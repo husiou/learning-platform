@@ -155,7 +155,7 @@ function Composer({ label, value, onChange, onSubmit, busy, submitLabel, onCance
             <div className="comment-form-row">
                 <span className={left < 0 ? "comments-note over" : "comments-note"}>{left} characters left</span>
                 {onCancel && <button type="button" onClick={onCancel}>Cancel</button>}
-                <button type="submit" disabled={busy || !value.trim() || left < 0}>{submitLabel}</button>
+                <button type="submit" aria-busy={busy} disabled={busy || !value.trim() || left < 0}>{submitLabel}</button>
             </div>
         </form>
     );

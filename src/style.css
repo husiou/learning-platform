@@ -568,9 +568,6 @@ footer {
     text-decoration: none;
 }
 
-.start-btn:hover {
-    opacity: 0.9;
-}
 
 .lesson-pager {
     display: flex;
@@ -1593,9 +1590,6 @@ output,
     text-decoration: none;
 }
 
-.interactive-link:hover {
-    opacity: 0.9;
-}
 
 .interactive-link:focus-visible {
     outline: 2px solid var(--accent);
@@ -2063,7 +2057,7 @@ main:focus {
     font-weight: 600;
 }
 .unit > .unit-review-link {
-    padding: 0 1.25rem 1rem;
+    padding: 1.25rem 0 1.25rem 2.5rem; /* lines up with the lesson titles above it */
     margin: 0;
 }
 .key-terms {
@@ -2170,7 +2164,7 @@ main:focus {
 /* Links. Plain text links (footer, breadcrumb, links inside lesson text) get a thicker underline on hover; links are
    already underlined, so that is the whole effect. The logo, cards, course rows and lists have their own hover styling
    and are left alone. Keyboard focus gets a clear outline everywhere. :where() keeps all of this at the lowest priority. */
-:where(footer a, .breadcrumb a, .lesson-section a, .info-page a, .task-open a, .unit-review-link a):hover {
+:where(footer a, .breadcrumb a, .lesson-section a, .info-page a, .task-open a):hover {
     text-decoration-thickness: 3px;
     text-underline-offset: 0.2em;
 }
@@ -2179,24 +2173,6 @@ main:focus {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
     border-radius: 4px;
-}
-
-/* Buttons that did nothing on hover now lift a little, so it is clear they can be pressed. */
-.quiz-check,
-.quiz-reset,
-.comments-open {
-    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-}
-
-.quiz-check:hover,
-.quiz-reset:hover,
-.comments-open:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
-}
-
-.quiz-check:hover {
-    filter: brightness(1.08);
 }
 
 .link-button:hover {
@@ -2271,4 +2247,101 @@ main:focus {
 .make-reflect legend {
     padding: 0;
     margin-bottom: 0.25rem;
+}
+
+/* ---- Buttons: one set of states, so every button behaves the same ----
+   Default: a clear fill (primary) or border (secondary) plus a faint shadow, so it looks pressable.
+   Hover: the shadow grows and the button lifts 1px. No underline, because underlines are for text links.
+   Pressed: it drops 1px and darkens. Focus: a high-contrast ring. Disabled: muted, with no hover or press.
+   Busy (aria-busy): a spinner beside the label, and it cannot be pressed twice. Changes are 150ms, and
+   motion is removed for people who ask for less of it. */
+:is(.start-btn, .interactive-link, .quiz-check, .quiz-reset, .comments-open, .account-btn, .account-panel button:not(.account-link), .comments button[type="submit"], .tool, .coach-actions button) {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    transition: box-shadow 0.15s ease, transform 0.15s ease, filter 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    cursor: pointer;
+}
+
+:is(.start-btn, .interactive-link, .quiz-check, .quiz-reset, .comments-open, .account-btn, .account-panel button:not(.account-link), .comments button[type="submit"], .tool, .coach-actions button):is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    transform: translateY(-1px);
+}
+
+:is(.start-btn:not(.is-secondary), .interactive-link, .quiz-check, .account-panel button[type="submit"]):hover:not(:disabled, [aria-busy="true"]) {
+    filter: brightness(1.08);
+    opacity: 1;
+}
+
+:is(.quiz-reset, .comments-open, .account-btn, .start-btn.is-secondary):hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+:is(.start-btn, .interactive-link, .quiz-check, .quiz-reset, .comments-open, .account-btn, .account-panel button:not(.account-link), .comments button[type="submit"], .tool, .coach-actions button):active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+    transform: translateY(1px);
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+    filter: brightness(0.92);
+}
+
+:is(.start-btn, .interactive-link, .quiz-check, .quiz-reset, .comments-open, .account-btn, .account-panel button, .comments button, .tool, .coach-actions button):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+:is(.start-btn, .interactive-link, .quiz-check, .quiz-reset, .comments-open, .account-panel button, .comments button, .tool, .coach-actions button):is(:disabled, [aria-disabled="true"]) {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+    filter: grayscale(0.4);
+}
+
+[aria-busy="true"] {
+    position: relative;
+    cursor: progress;
+    pointer-events: none;
+}
+
+[aria-busy="true"]::after {
+    content: "";
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    margin-left: 0.5em;
+    vertical-align: -0.1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: button-spin 0.7s linear infinite;
+}
+
+@keyframes button-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(.start-btn, .interactive-link, .quiz-check, .quiz-reset, .comments-open, .account-btn, .account-panel button, .comments button, .tool, .coach-actions button) {
+        transition: none;
+        transform: none !important;
+    }
+    [aria-busy="true"]::after { animation-duration: 2s; }
+}
+
+/* A calmer primary button: the accent fill at a normal size, not a banner. */
+.start-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9375rem;
+    border: 1px solid transparent;
+}
+.start-btn.is-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.jump-practice {
+    margin: 0.5rem 0 1rem;
+}
+
+#practice {
+    scroll-margin-top: 4.5rem;
 }

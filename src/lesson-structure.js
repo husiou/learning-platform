@@ -59,3 +59,11 @@ export function wordCount(lesson) {
         return sum;
     }, 0);
 }
+
+// A practice block is something to do (a task or a make challenge), as opposed to reading or a check.
+export const isPractice = (block) => typeof block === "object" && (block.type === "task" || block.type === "make");
+
+// Index of the first section that holds practice, or -1. Task-first lessons put practice after the reading.
+export function firstPracticeSection(lesson) {
+    return lessonSections(lesson).findIndex((section) => section.blocks.some(isPractice));
+}

@@ -1,6 +1,6 @@
-// Basics, unit 2, lesson 1 (pilot of the task-first format): try the edit, then the idea, then a new clip.
+// Basics, unit 2, lesson 1 (pilot of the task-first format): the idea, then the edit, then a new clip.
 // No arithmetic: a creator needs to feel when a shot has stopped earning its time, not to compute an average.
-// The format is checked by tests/task-lessons.test.js: the task comes first, the reading stays short.
+// The format is checked by tests/task-lessons.test.js: the reading stays short and the practice comes last.
 export const storytellingAndPacing = {
     slug: "storytelling-and-pacing",
     title: "Storytelling and pacing",
@@ -10,19 +10,9 @@ export const storytellingAndPacing = {
     lesson: "/lessons/tighten-pacing.html",
     sections: [
         {
-            heading: "Try it first",
+            heading: "How pacing works",
             blocks: [
-                {
-                    type: "task", id: "task-tighten", title: "Tighten the pacing",
-                    goal: "This talking clip has a hook, two points, and a long pause after each. Cut the pauses so it keeps moving, and keep every word of the talking. In the audio lane, the flat stretches are silence.",
-                    page: "/lessons/tighten-pacing.html"
-                }
-            ]
-        },
-        {
-            heading: "What you just did",
-            blocks: [
-                "You made the video feel faster without speeding anyone up. Pacing is how fast a video gives the viewer something new, and a pause gives them nothing, so every pause you cut was time they did not have to wait.",
+                "Cutting pauses makes a video feel faster without speeding anyone up. Pacing is how fast a video gives the viewer something new, and a pause gives them nothing, so every pause you cut is time they do not have to wait.",
                 {
                     type: "choice", id: "why-cut-pauses",
                     question: "Why does cutting a pause make a talking video feel quicker and more confident?",
@@ -55,6 +45,16 @@ export const storytellingAndPacing = {
                         "The subject is fine. The extra seconds are what slow it down."
                     ],
                     explanation: "Hold a shot while it still gives the viewer something. When it stops, cut."
+                }
+            ]
+        },
+        {
+            heading: "Try it",
+            blocks: [
+                {
+                    type: "task", id: "task-tighten", title: "Tighten the pacing",
+                    goal: "This talking clip has a hook, two points, and a long pause after each. Cut the pauses so it keeps moving, and keep every word of the talking. In the audio lane, the flat stretches are silence.",
+                    page: "/lessons/tighten-pacing.html"
                 }
             ]
         },

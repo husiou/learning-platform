@@ -10,6 +10,7 @@ import useDocumentTitle from "../useDocumentTitle.js";
 import { findCourse, findLesson, topicOf, unitOf, unitsOf } from "../topics.js";
 import { pickReview } from "../review.js";
 import { afterLesson } from "../continue.js";
+import { firstPracticeSection } from "../lesson-structure.js";
 
 // One lesson: course outline on the side, the text, the key idea, and previous/next links.
 // Lives at /courses/:courseId/:lessonSlug.
@@ -36,6 +37,19 @@ export default function LessonPage() {
     const unit = unitOf(course, lesson);
     const lastOfUnit = unit && unit.lessons[unit.lessons.length - 1] === lesson ? unit : undefined;
     const lessonPath = (sub) => `/courses/${course.id}/${sub.slug}`;
+
+    // Skips the reading: scrolls to the practice and puts keyboard focus on its heading.
+    function jumpToPractice() {
+        const target = document.getElementById("practice");
+        if (!target) return;
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        target.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+        const heading = target.querySelector("h2");
+        if (heading) {
+            heading.tabIndex = -1;
+            heading.focus({ preventScroll: true });
+        }
+    }
 
     return (
         <div className="lesson-layout" data-course={topic.id}>
@@ -76,10 +90,16 @@ export default function LessonPage() {
                     <span aria-current="page">{lesson.title}</span>
                 </nav>
                 <p className="lesson-meta">
-                    {unit ? `Unit ${unit.number} · ${unit.title} · ` : ""}Lesson {index + 1} of {course.subtopics.length} · {lesson.lesson ? "Interactive" : "Reading"}{lesson.minutes ? ` · About ${lesson.minutes} min` : ""}
+                    {unit ? `Unit ${unit.number} · ${unit.title} · ` : ""}Lesson {index + 1} of {course.subtopics.length} · {lesson.lesson || (lesson.sections && firstPracticeSection(lesson) >= 0) ? "Hands-on" : "Reading"}{lesson.minutes ? ` · About ${lesson.minutes} min` : ""}
                     {progress.isComplete(`${course.id}/${lesson.slug}`, lesson) ? " · Complete" : ""}
                 </p>
                 <h1>{lesson.title}</h1>
+
+                {lesson.sections && firstPracticeSection(lesson) >= 0 && (
+                    <p className="jump-practice">
+                        <button type="button" className="start-btn is-secondary" onClick={jumpToPractice}>Jump to the practice &darr;</button>
+                    </p>
+                )}
 
                 {lesson.lesson && lesson.format !== "task" && (
                     <aside className="interactive-callout" aria-label="Interactive lesson">
