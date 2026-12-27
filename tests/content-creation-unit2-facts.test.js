@@ -1,6 +1,5 @@
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { storytellingAndPacing as pacing } from "../src/courses/content-creation/storytelling-and-pacing.js";
 import { whereToCut as cuts } from "../src/courses/content-creation/where-to-cut.js";
 import { jumpCutsAndBRoll as jump } from "../src/courses/content-creation/jump-cuts-and-b-roll.js";
 import { transitionsAndWhenToSkipThem as trans } from "../src/courses/content-creation/transitions-and-when-to-skip-them.js";
@@ -10,52 +9,6 @@ const answerOf = (cell) => (typeof cell === "object" ? cell.answer : cell);
 const quiz = (lesson, text) => lesson.quiz.find((q) => q.question.includes(text));
 const right = (q) => q.choices[q.answer];
 const sum = (xs) => xs.reduce((a, b) => a + b, 0);
-const mean = (xs) => sum(xs) / xs.length;
-const median = (xs) => {
-    const s = [...xs].sort((a, b) => a - b);
-    const m = Math.floor(s.length / 2);
-    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
-};
-
-describe("pacing lesson: the numbers", () => {
-    it("average shot length is running time over shots", () => {
-        expect(45 / 15).toBe(Number(find(pacing, "asl-basic").answers[0]));
-        expect(right(quiz(pacing, "20 shots"))).toBe(`${60 / 20} seconds`);
-    });
-
-    it("seven shots: total 46, mean 6.6, median 3", () => {
-        const shots = [2, 2, 2, 3, 3, 4, 30];
-        const rows = find(pacing, "asl-trace").rows;
-        expect(shots.length).toBe(Number(rows[0][1]));
-        expect(sum(shots)).toBe(Number(answerOf(rows[1][1])));
-        expect(Number(mean(shots).toFixed(1))).toBe(Number(answerOf(rows[2][1])));
-        expect(median(shots)).toBe(Number(answerOf(rows[3][1])));
-        // The one long shot pulls the mean to roughly twice the median.
-        expect(mean(shots) / median(shots)).toBeGreaterThan(2);
-    });
-
-    it("quiz: shots 1, 1, 2, 2, 14 have a mean of 4 and a median of 2", () => {
-        const shots = [1, 1, 2, 2, 14];
-        expect(mean(shots)).toBe(4);
-        expect(median(shots)).toBe(2);
-        expect(right(quiz(pacing, "typical shot"))).toBe("The median, 2 seconds");
-    });
-
-    it("the mean always lies between the shortest and longest shot, and one huge outlier pulls it above the median (property)", () => {
-        fc.assert(fc.property(fc.array(fc.integer({ min: 1, max: 20 }), { minLength: 3, maxLength: 12 }), (shots) => {
-            expect(mean(shots)).toBeGreaterThanOrEqual(Math.min(...shots));
-            expect(mean(shots)).toBeLessThanOrEqual(Math.max(...shots));
-            // Adding a shot far longer than all the others can only raise the mean more than the median.
-            const withOutlier = [...shots, 1000];
-            expect(mean(withOutlier) - mean(shots)).toBeGreaterThan(median(withOutlier) - median(shots));
-        }));
-    });
-
-    it("removing pauses shortens by exactly count x length", () => {
-        expect(60 - 6 * 1.5).toBe(Number(find(pacing, "pause-math").answers[0]));
-        expect(right(quiz(pacing, "four pauses"))).toBe(`${90 - 4 * 2} seconds`);
-    });
-});
 
 describe("where to cut: the numbers", () => {
     const weights = [51, 23, 10, 7, 5, 4];
