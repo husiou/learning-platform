@@ -1422,3 +1422,22 @@ body:has(main.lesson) main.lesson {
         margin-left: -1.75rem;
     }
 }
+
+/* Embed mode: a lesson page shown inside another lesson, without the site's own header and footer. */
+html.embed .topbar,
+html.embed body > header,
+html.embed body > footer,
+html.embed .brief {
+    display: none;
+}
+
+html.embed body {
+    min-height: 0;
+    background: transparent;
+}
+
+html.embed body:has(main.lesson) main.lesson {
+    margin: 0;
+    padding: 0;
+    max-width: none;
+}

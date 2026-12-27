@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Check from "./Check.jsx";
 import Figure from "./Figure.jsx";
+import Task from "./Task.jsx";
 import { progress } from "../progress.js";
 import { lessonChecks, lessonSections } from "../lesson-structure.js";
 
@@ -50,6 +51,8 @@ export default function LessonBlocks({ lesson, lessonKey }) {
                                         <ol>{block.steps.map((step) => <li key={step}>{step}</li>)}</ol>
                                     </div>
                                 );
+                            case "task":
+                                return <Task key={block.id} block={block} lessonKey={lessonKey} />;
                             case "figure":
                                 return <Figure key={key} figure={block} />;
                             case "choice":

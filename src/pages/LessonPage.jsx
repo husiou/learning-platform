@@ -118,7 +118,7 @@ export default function LessonPage() {
                     )}
                 </aside>
 
-                {lesson.lesson && (
+                {lesson.lesson && lesson.format !== "task" && (
                     <a className="start-btn" href={lesson.lesson}>Start the interactive lesson</a>
                 )}
 
