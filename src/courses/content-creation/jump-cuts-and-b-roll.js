@@ -29,22 +29,6 @@ export const jumpCutsAndBRoll = {
                     explanation: "A deliberate jump cut is a style. An unexpected one feels sloppy."
                 },
                 {
-                    type: "choice", id: "punch-cost",
-                    question: "What is the cost of a big punch-in?",
-                    choices: [
-                        "The audio goes out of sync",
-                        "The picture gets softer",
-                        "The clip gets shorter"
-                    ],
-                    answer: 1,
-                    feedback: [
-                        "Scaling the picture does not touch the sound.",
-                        "",
-                        "The length does not change when you scale."
-                    ],
-                    explanation: "You stretch a smaller part of the picture back up to fill the frame, so it loses sharpness."
-                },
-                {
                     type: "choice", id: "b-roll-good",
                     question: "Which B-roll cutaway works best over someone talking about making coffee?",
                     choices: [
@@ -93,12 +77,6 @@ export const jumpCutsAndBRoll = {
         "B-roll covers a cut with something related, while the A-roll's voice carries on."
     ],
     quiz: [
-        {
-            question: "What is a jump cut?",
-            choices: ["A cut in one shot that makes the subject seem to skip", "A cut between two very different angles", "A fade to black"],
-            answer: 0,
-            explanation: "It happens when the picture barely changes across the cut."
-        },
         {
             question: "What does a punch-in do?",
             choices: ["Adds a sound effect", "Slows the clip down", "Scales up some clips so the cut reads as a new shot"],

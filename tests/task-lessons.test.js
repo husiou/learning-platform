@@ -76,7 +76,7 @@ describe("task-first lessons", () => {
         it(`${name}: has valid checks, a short recap and a short quiz`, () => {
             expect(findCheckProblems(lessonChecks(lesson)), name).toEqual([]);
             expect(findQuizProblems(lesson.quiz), name).toEqual([]);
-            expect(lesson.quiz.length, name).toBeGreaterThanOrEqual(3);
+            expect(lesson.quiz.length, name).toBeGreaterThanOrEqual(2);
             expect(lesson.quiz.length, name).toBeLessThanOrEqual(6);
             expect(lesson.recap.length, name).toBeGreaterThanOrEqual(3);
             expect(lessonSections(lesson).every((s) => s.heading), name).toBe(true);

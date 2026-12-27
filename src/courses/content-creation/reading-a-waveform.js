@@ -29,22 +29,6 @@ export const readingAWaveform = {
                     explanation: "The start of the sound is what the ear catches."
                 },
                 {
-                    type: "choice", id: "wave-height",
-                    question: "On a waveform, what does the height of the shape show?",
-                    choices: [
-                        "How high the pitch is",
-                        "How loud the sound is",
-                        "How long the clip is"
-                    ],
-                    answer: 1,
-                    feedback: [
-                        "Height is loudness, not pitch. A high note and a low note can look equally tall.",
-                        "",
-                        "Length is the horizontal direction, not the height."
-                    ],
-                    explanation: "Taller means louder. Left to right is time."
-                },
-                {
                     type: "choice", id: "trust-ears",
                     question: "The waveform looks right but the cut sounds late when you play it. What do you trust?",
                     choices: [
@@ -98,12 +82,6 @@ export const readingAWaveform = {
             choices: ["A sudden tall spike", "A flat line", "A smooth curve"],
             answer: 0,
             explanation: "This is called a transient."
-        },
-        {
-            question: "Where should a cut land to feel caused by a hit?",
-            choices: ["On the peak", "After the sound fades", "On the start of the spike"],
-            answer: 2,
-            explanation: "The ear notices the start of a sound."
         },
         {
             question: "What does height on a waveform show?",
