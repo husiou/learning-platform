@@ -4,6 +4,7 @@ import CheckIcon from "../components/CheckIcon.jsx";
 import { progress } from "../progress.js";
 import Quiz from "../components/Quiz.jsx";
 import LessonBlocks from "../components/LessonBlocks.jsx";
+import Comments from "../components/Comments.jsx";
 import NotFoundPage from "./NotFoundPage.jsx";
 import useDocumentTitle from "../useDocumentTitle.js";
 import { findCourse, findLesson, topicOf, unitOf, unitsOf } from "../topics.js";
@@ -16,7 +17,7 @@ export default function LessonPage() {
     const [, setVersion] = useState(0); // bumped when the quiz is passed, so the checkmarks refresh
     const course = findCourse(courseId);
     const lesson = course ? findLesson(course, lessonSlug) : undefined;
-    useDocumentTitle(lesson ? lesson.title : "");
+    useDocumentTitle(lesson ? lesson.title : "Page not found");
     // Chosen once per visit, so answering in the review never reshuffles the questions under the learner.
     const review = useMemo(
         () => (course && lesson && lesson.sections ? pickReview(course, lesson, 4, (slug) => progress.missedQuestions(`${course.id}/${slug}`)) : []),
@@ -144,6 +145,8 @@ export default function LessonPage() {
                         courseId={course.id}
                     />
                 )}
+
+                <Comments lessonKey={`${course.id}/${lesson.slug}`} />
 
                 <nav className="lesson-pager" aria-label="Previous and next lesson">
                     {previous ? (

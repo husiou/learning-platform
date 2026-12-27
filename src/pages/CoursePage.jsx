@@ -11,7 +11,7 @@ import { countInteractive, findCourse, plural, topicOf, unitsOf, upcomingOf } fr
 export default function CoursePage() {
     const { courseId } = useParams();
     const course = findCourse(courseId);
-    useDocumentTitle(course ? course.title : "");
+    useDocumentTitle(course ? course.title : "Page not found");
 
     if (!course) {
         return <NotFoundPage />;
