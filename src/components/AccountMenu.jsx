@@ -34,6 +34,8 @@ export default function AccountMenu() {
     const [open, setOpen] = useState(false);
     const [mode, setMode] = useState("signin");
     const [email, setEmail] = useState("");
+    const [username, setUsername] = useState("");
+    const [newName, setNewName] = useState("");
     const [password, setPassword] = useState("");
     const [show, setShow] = useState(false);
 
@@ -52,16 +54,25 @@ export default function AccountMenu() {
                 <button type="button" className="account-btn" aria-expanded={open} onClick={() => setOpen(!open)}>Account</button>
                 {open && (
                     <div className="account-panel" role="group" aria-label="Account">
-                        <p>Signed in as <strong>{state.email}</strong></p>
+                        <p>Signed in as <strong>{state.username || state.email}</strong></p>
+                        {state.username && <p className="account-note">{state.email}</p>}
                         <p className="account-note" role="status">{state.message}</p>
                         <button type="button" onClick={() => acct.syncNow()}>Sync now</button>
-                        <form className="account-sub" onSubmit={async (e) => { e.preventDefault(); if (await acct.setPassword(password)) setPassword(""); }}>
-                            <label htmlFor="account-new-password">Set or change your password</label>
-                            <input id="account-new-password" type={show ? "text" : "password"} autoComplete="new-password" minLength={8} maxLength={72} required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 8 characters" />
-                            {showToggle}
-                            <button type="submit">Save password</button>
-                        </form>
-                        <button type="button" onClick={() => { acct.signOut(); setOpen(false); setPassword(""); }}>Sign out</button>
+                        <details className="account-edit">
+                            <summary>Edit account</summary>
+                            <form className="account-sub" onSubmit={async (e) => { e.preventDefault(); if (await acct.setUsername(newName)) setNewName(""); }}>
+                                <label htmlFor="account-new-username">{state.username ? "Change your username" : "Add a username"}</label>
+                                <input id="account-new-username" type="text" autoComplete="nickname" minLength={2} maxLength={30} required value={newName} onChange={(e) => setNewName(e.target.value)} placeholder={state.username || "2 to 30 characters"} />
+                                <button type="submit">Save username</button>
+                            </form>
+                            <form className="account-sub" onSubmit={async (e) => { e.preventDefault(); if (await acct.setPassword(password)) setPassword(""); }}>
+                                <label htmlFor="account-new-password">Set or change your password</label>
+                                <input id="account-new-password" type={show ? "text" : "password"} autoComplete="new-password" minLength={8} maxLength={72} required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 8 characters" />
+                                {showToggle}
+                                <button type="submit">Save password</button>
+                            </form>
+                        </details>
+                        <button type="button" onClick={() => { acct.signOut(); setOpen(false); setPassword(""); setNewName(""); }}>Sign out</button>
                     </div>
                 )}
             </div>
@@ -73,7 +84,7 @@ export default function AccountMenu() {
     const submit = (e) => {
         e.preventDefault();
         if (mode === "link") acct.signIn(email);
-        else if (mode === "signup") acct.signUp(email, password);
+        else if (mode === "signup") acct.signUp(email, password, username);
         else acct.signInWithPassword(email, password);
     };
 
@@ -83,7 +94,13 @@ export default function AccountMenu() {
             {open && (
                 <form className="account-panel" onSubmit={submit}>
                     <p className="account-title">{heading}</p>
-                    <label htmlFor="account-email">Save your progress across devices</label>
+                    {mode === "signup" && (
+                        <>
+                            <label htmlFor="account-username">Choose a username</label>
+                            <input id="account-username" type="text" autoComplete="nickname" required minLength={2} maxLength={30} value={username} onChange={(e) => setUsername(e.target.value)} placeholder="2 to 30 characters" />
+                        </>
+                    )}
+                    <label htmlFor="account-email">{mode === "signup" ? "Email" : "Save your progress across devices"}</label>
                     <input id="account-email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
                     {mode !== "link" && (
                         <>
