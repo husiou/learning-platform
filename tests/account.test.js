@@ -1,18 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { createProgress } from "../src/progress.js";
-import { createAccount } from "../src/sync/account.js";
+import { createAccount, passwordProblem } from "../src/sync/account.js";
 
 const memory = () => { const d = new Map(); return { getItem: (k) => d.get(k) ?? null, setItem: (k, v) => d.set(k, String(v)), removeItem: (k) => d.delete(k) }; };
 
-function fakeSupabase({ session = null, otpError = null } = {}) {
+function fakeSupabase({ session = null, otpError = null, authError = null, signUpSession = null } = {}) {
     const rows = new Map();
     let listener = null;
     const sb = {
-        rows, otp: [],
+        rows, otp: [], calls: [],
         auth: {
             getSession: async () => ({ data: { session } }),
             onAuthStateChange: (fn) => { listener = fn; },
             signInWithOtp: async (args) => { sb.otp.push(args); return { error: otpError }; },
+            signInWithPassword: async (args) => { sb.calls.push(["signInWithPassword", args]); return { error: authError }; },
+            signUp: async (args) => { sb.calls.push(["signUp", args]); return { data: { session: signUpSession }, error: authError }; },
+            resetPasswordForEmail: async (email, opts) => { sb.calls.push(["reset", email, opts]); return { error: authError }; },
+            updateUser: async (args) => { sb.calls.push(["updateUser", args]); return { error: authError }; },
             signOut: async () => { listener?.("SIGNED_OUT", null); }
         },
         from: () => ({
@@ -107,5 +111,82 @@ describe("account controller", () => {
         expect(fired).toBe(0);
         p.mark("x/y", "interactive");
         expect(fired).toBe(1);
+    });
+
+    describe("passwords", () => {
+        it("accepts 8 to 72 characters and explains anything else", () => {
+            expect(passwordProblem("12345678")).toBe("");
+            expect(passwordProblem("a".repeat(72))).toBe("");
+            expect(passwordProblem("short")).toMatch(/at least 8/);
+            expect(passwordProblem("a".repeat(73))).toMatch(/at most 72/);
+            expect(passwordProblem(undefined)).toMatch(/at least 8/);
+        });
+
+        it("signs in with an email and password, and rejects a bad email or an empty password before calling the server", async () => {
+            const sb = fakeSupabase();
+            const a = make(sb, createProgress(memory()));
+            await a.start();
+            expect(await a.signInWithPassword("nope", "x")).toBe(false);
+            expect(await a.signInWithPassword("a@b.co", "")).toBe(false);
+            expect(sb.calls).toHaveLength(0);
+            expect(await a.signInWithPassword("  a@b.co ", "secret-pass")).toBe(true);
+            expect(sb.calls[0]).toEqual(["signInWithPassword", { email: "a@b.co", password: "secret-pass" }]);
+        });
+
+        it("a wrong password gives one wording that does not say which part was wrong", async () => {
+            const a = make(fakeSupabase({ authError: new Error("Invalid login credentials") }), createProgress(memory()));
+            await a.start();
+            expect(await a.signInWithPassword("a@b.co", "wrong-pass")).toBe(false);
+            expect(a.state.message).toBe("That email and password do not match.");
+            expect(a.state.message).not.toMatch(/Invalid login/);
+        });
+
+        it("creating an account checks the password first, then asks the person to confirm by email", async () => {
+            const sb = fakeSupabase();
+            const a = make(sb, createProgress(memory()));
+            await a.start();
+            expect(await a.signUp("a@b.co", "short")).toBe(false);
+            expect(sb.calls).toHaveLength(0);
+            expect(await a.signUp("a@b.co", "long-enough-pass")).toBe(true);
+            expect(sb.calls[0][0]).toBe("signUp");
+            expect(sb.calls[0][1].options.emailRedirectTo).toBe(location.origin);
+            expect(a.state.message).toMatch(/confirm/);
+        });
+
+        it("when the server signs the new account in straight away, no confirmation message is shown", async () => {
+            const a = make(fakeSupabase({ signUpSession: user }), createProgress(memory()));
+            await a.start();
+            await a.signUp("a@b.co", "long-enough-pass");
+            expect(a.state.message).toBe("");
+        });
+
+        it("a reset request gives the same message whether or not the email has an account", async () => {
+            const sb = fakeSupabase();
+            const a = make(sb, createProgress(memory()));
+            await a.start();
+            expect(await a.resetPassword("bad")).toBe(false);
+            expect(await a.resetPassword("a@b.co")).toBe(true);
+            expect(sb.calls[0]).toEqual(["reset", "a@b.co", { redirectTo: location.origin }]);
+            expect(a.state.message).toMatch(/If that email has an account/);
+        });
+
+        it("setting a password checks its length, then saves it", async () => {
+            const sb = fakeSupabase({ session: user });
+            const a = make(sb, createProgress(memory()));
+            await a.start();
+            expect(await a.setPassword("short")).toBe(false);
+            expect(sb.calls).toHaveLength(0);
+            expect(await a.setPassword("a-good-password")).toBe(true);
+            expect(sb.calls[0]).toEqual(["updateUser", { password: "a-good-password" }]);
+            expect(a.state.message).toBe("Password saved.");
+        });
+
+        it("a server failure never leaks the raw error text", async () => {
+            const a = make(fakeSupabase({ authError: new Error("db password=hunter2") }), createProgress(memory()));
+            await a.start();
+            await a.signUp("a@b.co", "long-enough-pass");
+            await a.setPassword("long-enough-pass");
+            expect(a.state.message).not.toMatch(/hunter2/);
+        });
     });
 });
