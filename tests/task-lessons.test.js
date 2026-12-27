@@ -23,9 +23,9 @@ describe("task-first lessons", () => {
             expect(typeof first === "object" && first.type === "task", `${name}: the first block must be a task`).toBe(true);
         });
 
-        it(`${name}: has a main task and at least one more, each with a goal and a page that exists`, () => {
+        it(`${name}: has a main task, and any later tasks are practice, each with a goal and a page that exists`, () => {
             const tasks = tasksOf(lesson);
-            expect(tasks.length, name).toBeGreaterThanOrEqual(2);
+            expect(tasks.length, name).toBeGreaterThanOrEqual(1);
             expect(new Set(tasks.map((t) => t.id)).size, `${name}: task ids must be unique`).toBe(tasks.length);
             for (const task of tasks) {
                 expect(task.title, name).toBeTruthy();

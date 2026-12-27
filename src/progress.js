@@ -137,7 +137,27 @@ export function markInteractiveDone() {
 function tellParent(extra) {
     if (window.parent !== window) {
         window.parent.postMessage({ type: "task-done", extra }, location.origin);
+    } else {
+        showContinue();
     }
+}
+
+// On its own page, a finished task offers one clear way on: back to the lesson it belongs to.
+function showContinue() {
+    const main = document.querySelector("[data-lesson]");
+    if (!main || document.querySelector(".continue-bar")) return;
+    const bar = document.createElement("div");
+    bar.className = "continue-bar";
+    bar.setAttribute("role", "status");
+    const text = document.createElement("span");
+    text.textContent = "Task complete.";
+    const link = document.createElement("a");
+    link.className = "start-btn";
+    link.href = `/courses/${main.dataset.lesson}`;
+    link.textContent = "Continue to the lesson \u2192";
+    bar.append(text, link);
+    main.append(bar);
+    link.focus({ preventScroll: false });
 }
 
 // Practice labs beyond a lesson's main interactive. They are saved separately and never count toward

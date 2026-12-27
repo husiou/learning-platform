@@ -1,4 +1,4 @@
 import { mountTimelineEditor } from "./timeline-editor.js";
-import { config } from "./pacing-logic.js";
+import { generate } from "./pacing-logic.js";
 
-mountTimelineEditor(config);
+mountTimelineEditor({ id: "pacing", generate });

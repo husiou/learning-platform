@@ -9,6 +9,29 @@ export default function Task({ block, lessonKey }) {
     const entry = progress.get(lessonKey);
     const [done, setDone] = useState(Boolean(block.extra ? entry[`extra-${block.extra}`] : entry.interactive));
     const [height, setHeight] = useState(block.height ?? 720);
+    const wasDone = useRef(done); // only a task finished just now steals focus, not one already done on an earlier visit
+    const continueBtn = useRef(null);
+
+    useEffect(() => {
+        if (done && !wasDone.current) {
+            continueBtn.current?.focus({ preventScroll: true });
+        }
+        wasDone.current = done;
+    }, [done]);
+
+    // Moves on: to the next section of the lesson, or to the quiz if this was the last one.
+    function moveOn() {
+        const section = frame.current?.closest(".lesson-section");
+        const target = section?.nextElementSibling ?? document.querySelector(".quiz");
+        if (!target) return;
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        target.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+        const heading = target.querySelector("h2");
+        if (heading) {
+            heading.tabIndex = -1;
+            heading.focus({ preventScroll: true });
+        }
+    }
 
     useEffect(() => {
         function onMessage(event) {
@@ -39,6 +62,11 @@ export default function Task({ block, lessonKey }) {
                 style={{ height }}
                 loading="lazy"
             />
+            {done && (
+                <p className="task-continue">
+                    <button type="button" className="start-btn" ref={continueBtn} onClick={moveOn}>Continue &darr;</button>
+                </p>
+            )}
             <p className="task-open"><a href={block.page}>Open this task on its own page</a></p>
         </section>
     );

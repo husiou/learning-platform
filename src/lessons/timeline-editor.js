@@ -20,11 +20,43 @@ function formatTimecode(tenths) {
     return `${minutes}:${String(seconds % 60).padStart(2, "0")}.${tenths % 10}`;
 }
 
-export function mountTimelineEditor(config) {
+// `task` is { id, generate(seed) } for a task that builds a slightly different clip each time (see clip-generator.js),
+// or a plain fixed config. A generated clip stays the same until it is solved, then the next visit (or the
+// "Try another clip" button) gives a new one.
+const SEED_KEY = (id) => `tlt-clip-seed-${id}`;
+const newSeed = () => 1 + Math.floor(Math.random() * 999_999);
+
+function savedSeed(id) {
+    try {
+        const saved = JSON.parse(localStorage.getItem(SEED_KEY(id)) ?? "null");
+        if (saved && Number.isInteger(saved.seed) && saved.seed > 0 && !saved.solved) {
+            return saved.seed;
+        }
+    } catch {
+        // blocked or damaged storage: just use a new clip
+    }
+    return null;
+}
+
+function saveSeed(id, seed, solved = false) {
+    try {
+        localStorage.setItem(SEED_KEY(id), JSON.stringify({ seed, solved }));
+    } catch {
+        // storage full or blocked: the clip just will not be remembered
+    }
+}
+
+export function mountTimelineEditor(task) {
+    const generate = typeof task.generate === "function" ? task.generate : null;
+    let seed = generate ? (savedSeed(task.id) ?? newSeed()) : 0;
+    let config = generate ? generate(seed) : task;
+    if (generate) {
+        saveSeed(task.id, seed);
+    }
     const $ = (selector) => document.querySelector(selector);
     const trackEl = $("#track");
     const audioEl = $("#audio-track"); // optional: a page without it just has no waveform lane
-    const wave = envelope(config.scenes, config.length);
+    let wave = envelope(config.scenes, config.length);
     const laneEl = $("#lane-area");
     const rulerEl = $("#ruler");
     const playheadEl = $("#playhead");
@@ -381,11 +413,40 @@ export function mountTimelineEditor(config) {
         render();
     }
 
+    // Starts a new clip: fresh footage, a clean timeline.
+    function loadClip(next) {
+        stopPlayback();
+        config = next;
+        wave = envelope(config.scenes, config.length);
+        state.clips = timeline.initialClips(config.length);
+        state.history = [];
+        state.selectedId = null;
+        state.playhead = 0;
+        clearFeedback();
+        render();
+    }
+
+    function tryAnother() {
+        seed = newSeed();
+        saveSeed(task.id, seed);
+        loadClip(generate(seed));
+        splitBtn.focus();
+    }
+
     function doCheck() {
         const result = timeline.check(state.clips, config);
         feedbackEl.replaceChildren();
         if (result.passed) {
             feedbackEl.textContent = config.success(totalLength());
+            if (generate) {
+                saveSeed(task.id, seed, true); // solved: the next visit gets a new clip
+                const again = document.createElement("button");
+                again.type = "button";
+                again.className = "start-btn try-another";
+                again.textContent = "Try another clip";
+                again.addEventListener("click", tryAnother);
+                feedbackEl.append(" ", again);
+            }
             // A config with `extra` is a practice task: saved on its own, it never decides if the lesson is complete.
             if (config.extra) {
                 markExtraDone(config.extra);

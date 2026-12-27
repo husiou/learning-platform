@@ -1,13 +1,11 @@
 // Basics, unit 2, lesson 1 (pilot of the task-first format): try the edit, then the idea, then a new clip.
-// Average shot length follows the usual definition (running time divided by the number of shots); its limits (a few
-// very long shots skew the mean) are why the median is taught too. All numbers are checked in
-// tests/content-creation-unit2-facts.test.js. "A change every few seconds" is a rule of thumb, and is taught as one.
+// No arithmetic: a creator needs to feel when a shot has stopped earning its time, not to compute an average.
 // The format is checked by tests/task-lessons.test.js: the task comes first, the reading stays short.
 export const storytellingAndPacing = {
     slug: "storytelling-and-pacing",
     title: "Storytelling and pacing",
-    summary: "Tighten a talking clip by ear and by eye, then measure the pace and apply it to a new clip.",
-    minutes: 14,
+    summary: "Tighten a talking clip by ear and by eye, then apply the same instinct to a new clip.",
+    minutes: 10,
     format: "task",
     lesson: "/lessons/tighten-pacing.html",
     sections: [
@@ -24,42 +22,39 @@ export const storytellingAndPacing = {
         {
             heading: "What you just did",
             blocks: [
-                "You sped the video up without speeding anyone up. Pacing is how fast a video gives the viewer something new, and a pause gives nothing. Ripple delete closes the gap, so the savings add up.",
+                "You made the video feel faster without speeding anyone up. Pacing is how fast a video gives the viewer something new, and a pause gives them nothing, so every pause you cut was time they did not have to wait.",
                 {
-                    type: "fill", id: "pause-math",
-                    question: "A 60-second clip has six pauses of 1.5 seconds each. You ripple delete every pause. How many seconds long is the clip now?",
-                    answers: ["51"],
-                    hint: "Six pauses of 1.5 s is 9 s removed.",
-                    explanation: "6 x 1.5 = 9 seconds removed, and 60 - 9 = 51."
-                },
-                "There is no ideal shot length. A shot earns its time while it still shows or says something new, and the moment it stops, cut."
-            ]
-        },
-        {
-            heading: "Put a number on it",
-            blocks: [
-                "Average shot length is the running time divided by the number of shots. Lower means faster cutting.",
-                {
-                    type: "fill", id: "asl-basic",
-                    question: "A 45-second video is made of 15 shots. What is the average shot length in seconds?",
-                    answers: ["3"],
-                    hint: "45 divided by 15.",
-                    explanation: "45 / 15 = 3 seconds per shot on average."
-                },
-                "The average can mislead: a few very long shots drag it up. The median, the middle value when the shots are sorted, shows the typical shot.",
-                {
-                    type: "trace", id: "asl-trace",
-                    question: "Seven shots last 2, 2, 2, 3, 3, 4 and 30 seconds. Work out the total, the mean (to one decimal place) and the median. The first row is done.",
-                    columns: ["Measure", "Value"],
-                    rowLabels: ["1", "2", "3", "4"],
-                    rows: [
-                        ["Number of shots", "7"],
-                        ["Total length (s)", { answer: "46" }],
-                        ["Mean (s)", { answer: "6.6" }],
-                        ["Median (s)", { answer: "3" }]
+                    type: "choice", id: "why-cut-pauses",
+                    question: "Why does cutting a pause make a talking video feel quicker and more confident?",
+                    choices: [
+                        "The viewer gets the next thing sooner",
+                        "The speaker is actually talking faster",
+                        "Shorter videos are always better"
                     ],
-                    hint: "Total is the sum. Mean is total divided by 7. The median is the 4th value in the sorted list.",
-                    explanation: "2+2+2+3+3+4+30 = 46 seconds. 46 / 7 = 6.57, so 6.6. Sorted, the middle (4th) shot is 3 seconds. The one 30-second shot pulls the mean up to twice the median."
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "The speaker is the same. You only removed the waiting.",
+                        "Length is not the point. A longer video can still feel fast if it keeps giving something new."
+                    ],
+                    explanation: "Pacing is the rate of new information. Removing dead time raises it without touching the content."
+                },
+                "There is no ideal shot length. A shot earns its time while it still shows or says something new, and the moment it stops, cut.",
+                {
+                    type: "choice", id: "shot-test",
+                    question: "A shot of someone chopping onions has already shown the whole technique. It runs another 6 seconds. What is the problem?",
+                    choices: [
+                        "It is no longer giving the viewer anything new",
+                        "Any shot over 5 seconds is always too long",
+                        "Chopping is too boring to show on screen"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "There is no length that is always too long. The test is what the shot still shows.",
+                        "The subject is fine. The extra seconds are what slow it down."
+                    ],
+                    explanation: "Hold a shot while it still gives the viewer something. When it stops, cut."
                 }
             ]
         },
@@ -92,7 +87,7 @@ export const storytellingAndPacing = {
     ],
     recap: [
         "Pacing is how fast a video gives new information. A shot earns its time while it still shows or says something new.",
-        "Cutting pauses adds up: six 1.5 s pauses removed from 60 s leaves 51 s. Average shot length is running time over shots, and the median shows the typical shot when a few are very long.",
+        "Cutting pauses and stumbles makes a video feel faster and more confident, because the viewer waits less.",
         "Match the pace to the feeling: a calm story can breathe, a quick tutorial should not."
     ],
     quiz: [
@@ -103,22 +98,22 @@ export const storytellingAndPacing = {
             explanation: "Too slow and viewers drift, too fast and they cannot follow."
         },
         {
-            question: "A 60-second video has 20 shots. What is the average shot length?",
-            choices: ["0.33 seconds", "3 seconds", "20 seconds"],
+            question: "Why can a long shot be fine?",
+            choices: ["Viewers never mind long shots", "It can keep giving new information", "Long shots are cheaper to export"],
             answer: 1,
-            explanation: "60 / 20 = 3."
+            explanation: "The test is whether the shot is still giving the viewer something."
         },
         {
-            question: "Shots last 1, 1, 2, 2 and 14 seconds. Which number best describes a typical shot?",
-            choices: ["The mean, 4 seconds", "The longest, 14 seconds", "The median, 2 seconds"],
-            answer: 2,
-            explanation: "The one long shot pulls the mean up to 4 seconds. The middle value is 2."
+            question: "A talking clip has a long silent pause after each point. What does cutting the pauses do?",
+            choices: ["Makes it feel quicker without changing what is said", "Changes what the speaker says", "Makes the audio quieter"],
+            answer: 0,
+            explanation: "You remove the waiting, and every word stays."
         },
         {
-            question: "A 90-second clip has four pauses of 2 seconds. You ripple delete them all. How long is it now?",
-            choices: ["88 seconds", "86 seconds", "82 seconds"],
+            question: "Which edit best fits a quiet, emotional story?",
+            choices: ["A new cut every half second", "A loud sound effect on every cut", "Longer shots that let moments breathe"],
             answer: 2,
-            explanation: "4 x 2 = 8 seconds removed, and 90 - 8 = 82."
+            explanation: "Pace should serve the feeling of the story."
         }
     ]
 };
