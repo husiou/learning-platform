@@ -32,7 +32,7 @@ export function passwordProblem(password) {
 }
 
 export function createAccount({ progress, loadSupabase, delay = 3000, setTimer = setTimeout, clearTimer = clearTimeout }) {
-    let state = { status: "starting", email: null, username: "", needsUsername: false, usernameTaken: false, message: "" };
+    let state = { status: "starting", email: null, username: "", needsUsername: false, usernameTaken: false, userId: null, message: "" };
     const listeners = new Set();
     let supabase = null;
     let sync = null;
@@ -85,20 +85,24 @@ export function createAccount({ progress, loadSupabase, delay = 3000, setTimer =
             stopWatching?.();
             stopWatching = null;
             profile = null;
-            set({ status: "signed-out", email: null, username: "", needsUsername: false, usernameTaken: false, message: "" });
+            set({ status: "signed-out", email: null, username: "", needsUsername: false, usernameTaken: false, userId: null, message: "" });
             return;
         }
         sync = createSync({ progress, client: createSupabaseClient(supabase, user.id) });
         stopWatching?.();
         stopWatching = progress.onChange(syncSoon);
         profile = createProfileStore(supabase, user.id);
-        set({ status: "signed-in", email: user.email || "", username: "", needsUsername: false });
+        // A token refresh signs in again as the same person: keep what is already known about them.
+        const same = state.userId === user.id;
+        set({ status: "signed-in", email: user.email || "", userId: user.id, username: same ? state.username : "", needsUsername: same ? state.needsUsername : false });
         loadProfile(user);
         syncNow();
     }
 
     return {
         get state() { return state; },
+        // The Supabase client once started, for features (like comments) that read the public tables.
+        get client() { return supabase; },
         subscribe(fn) {
             listeners.add(fn);
             return () => listeners.delete(fn);
