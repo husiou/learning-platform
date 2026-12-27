@@ -20,7 +20,7 @@ export default function LessonPage() {
     useDocumentTitle(lesson ? lesson.title : "Page not found");
     // Chosen once per visit, so answering in the review never reshuffles the questions under the learner.
     const review = useMemo(
-        () => (course && lesson && lesson.sections ? pickReview(course, lesson, 4, (slug) => progress.missedQuestions(`${course.id}/${slug}`)) : []),
+        () => (course && lesson && lesson.sections ? pickReview(course, lesson, lesson.format === "task" ? 2 : 4, (slug) => progress.missedQuestions(`${course.id}/${slug}`)) : []),
         [course, lesson]
     );
 
@@ -80,7 +80,7 @@ export default function LessonPage() {
                 </p>
                 <h1>{lesson.title}</h1>
 
-                {lesson.lesson && (
+                {lesson.lesson && lesson.format !== "task" && (
                     <aside className="interactive-callout" aria-label="Interactive lesson">
                         <div>
                             <strong>Interactive lab</strong>

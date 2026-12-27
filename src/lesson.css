@@ -1441,3 +1441,13 @@ html.embed body:has(main.lesson) main.lesson {
     padding: 0;
     max-width: none;
 }
+
+/* Embedded tasks are compact: a smaller preview, and no shortcut list (the full page has it). */
+html.embed .preview,
+html.embed .transport {
+    width: min(100%, 26rem);
+}
+
+html.embed .shortcuts {
+    display: none;
+}
