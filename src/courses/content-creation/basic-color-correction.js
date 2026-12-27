@@ -44,6 +44,22 @@ export const basicColorCorrection = {
                         "Exposure changes brightness, not colour cast."
                     ],
                     explanation: "The eyedropper tells the editor what should be neutral."
+                },
+                {
+                    type: "choice", id: "flat-scope",
+                    question: "On a scope, the picture is a thin band in the middle. What does it need?",
+                    choices: [
+                        "More saturation",
+                        "More contrast",
+                        "A preset"
+                    ],
+                    answer: 1,
+                    feedback: [
+                        "Saturation changes colour strength, not how flat the brightness is.",
+                        "",
+                        "A preset is a style, not a repair."
+                    ],
+                    explanation: "A thin band means little difference between dark and light, so the picture looks flat."
                 }
             ]
         },
@@ -85,14 +101,14 @@ export const basicColorCorrection = {
     quiz: [
         {
             question: "Why correct before grading?",
-            choices: ["Grading is not allowed first", "A grade on a wrong picture only hides the problem", "It saves file space"],
-            answer: 1,
+            choices: ["A grade on a wrong picture only hides the problem", "Grading is not allowed first", "It saves file space"],
+            answer: 0,
             explanation: "Correction makes the footage look right, grading gives it a mood."
         },
         {
             question: "What does white balance fix?",
-            choices: ["A colour cast, so whites look neutral", "How loud the clip is", "How long it is"],
-            answer: 0,
+            choices: ["How loud the clip is", "How long it is", "A colour cast, so whites look neutral"],
+            answer: 2,
             explanation: "Something white should have equal red, green and blue."
         },
         {
