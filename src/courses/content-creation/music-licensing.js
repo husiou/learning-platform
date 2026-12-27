@@ -1,54 +1,33 @@
-// Basics, unit 3, lesson 4: music licensing and platform claims. General information, not legal advice.
+// Basics, unit 3, lesson 4 (practice last): music licensing and platform claims. General information, not legal advice.
 // Claim vs strike follows YouTube's help pages. "Royalty-free" meaning is from licensing guides.
 export const musicLicensing = {
     slug: "music-licensing",
     title: "Music licensing",
-    summary: "Why you cannot just use any song, what royalty-free really means, and the difference between a claim and a strike.",
-    minutes: 26,
+    summary: "Why you cannot just use any song, what royalty-free really means, and the difference between a claim and a strike, then build a music kit you can trust.",
+    minutes: 8,
+    format: "task",
     sections: [
         {
             heading: "Songs have owners",
             blocks: [
-                {
-                    type: "choice", id: "pretest-license", pretest: true,
-                    question: "Before we explain it: you add a popular song to your video and write \"no copyright intended\" in the description. Does that give you permission?",
-                    choices: [
-                        "Yes, saying so is enough",
-                        "Yes, if the clip is under 30 seconds",
-                        "No, the owner still controls the song"
-                    ],
-                    answer: 2,
-                    feedback: [
-                        "A disclaimer does not grant permission. Only a license or an exception in law does.",
-                        "There is no safe length. People often believe this, but it is a myth.",
-                        ""
-                    ],
-                    explanation: "A song is owned by someone. You need a license, or another legal basis, whatever the description says."
-                },
-                "A song is usually owned twice: the composition (the notes and words) and the recording (that particular performance). Using it in a video means copying it, so you need permission, normally through a license. Credit alone does not replace permission, and neither does a disclaimer. Fair use exists in some countries, such as the United States, but it is a defense judged case by case, not a rule you can count on for background music. This is general information, not legal advice.",
+                "A song is usually owned twice: the composition (the notes and words) and the recording (that particular performance). Using it in a video means copying it, so you need permission, normally through a license. Credit alone does not replace permission, and neither does a disclaimer like \"no copyright intended\". Fair use exists in some countries, such as the United States, but it is a defense judged case by case, not a rule you can count on for background music. This is general information, not legal advice.",
                 {
                     type: "choice", id: "credit-enough",
                     question: "You credit the artist in your video description. Does that make using their song allowed?",
                     choices: [
                         "Yes, credit is the only requirement",
-                        "No, credit does not replace permission",
-                        "Yes, but only for monetized videos"
+                        "Yes, but only for monetized videos",
+                        "No, credit does not replace permission"
                     ],
-                    answer: 1,
+                    answer: 2,
                     feedback: [
                         "Credit is sometimes a condition of a license, but it is not a license by itself.",
-                        "",
-                        "Monetization makes a problem more likely, it does not create permission."
+                        "Monetization makes a problem more likely. It does not create permission.",
+                        ""
                     ],
                     explanation: "Permission comes from a license, not from crediting."
-                }
-            ]
-        },
-        {
-            heading: "What royalty-free means",
-            blocks: [
-                "Royalty-free usually means you pay once, or subscribe, and do not owe a fee each time the video is viewed. It does not mean the music costs nothing. Each library has its own license terms: what platforms, commercial or personal use, how long, and whether you must credit. Read them for what you plan to do.",
-                "Free music can come with conditions too. Many Creative Commons tracks require credit, and some forbid commercial use. Even when you hold a license, a video can still receive an automatic claim if the system does not know about your license, so keep proof of it.",
+                },
+                "Royalty-free usually means you pay once, or subscribe, and do not owe a fee each time the video is viewed. It does not mean free of rules. Each library has its own terms: what platforms, commercial or personal use, how long, and whether you must credit. Free music can have conditions too, and many Creative Commons tracks require credit while some forbid commercial use. Keep proof of your license, because a video can still get an automatic claim if the system does not know about it.",
                 {
                     type: "choice", id: "royalty-free",
                     question: "A track is labeled royalty-free. What can you safely conclude?",
@@ -59,131 +38,91 @@ export const musicLicensing = {
                     ],
                     answer: 1,
                     feedback: [
-                        "Many royalty-free tracks are paid, and every license has terms.",
+                        "Royalty-free is about fees per use. It does not remove the license terms.",
                         "",
-                        "A license lets you use the track. It does not transfer ownership."
+                        "You have a license to use it, not ownership of the song."
                     ],
-                    explanation: "Royalty-free is about how you pay, not about whether rules exist."
+                    explanation: "Read the terms for what you plan to do."
                 }
             ]
         },
         {
-            heading: "Claims and strikes on YouTube",
+            heading: "Claims and strikes",
             blocks: [
-                "On YouTube, a Content ID claim is automatic: the system matches your video to a registered song. The owner then chooses what happens, such as blocking the video, putting ads on it, or just tracking it. A claim does not give your channel a strike. A copyright strike comes from a takedown request, and it applies to the whole channel, not just that one video. Other platforms have their own systems, so check the rules of each place you publish.",
+                "On YouTube, a Content ID claim is automatic: the system matches your video to a registered song, and the owner chooses what happens, such as blocking the video, putting ads on it, or just tracking it. A claim does not give your channel a strike. A copyright strike comes from a takedown request and applies to the whole channel, not just that video. Other platforms have their own systems, so check each place you publish.",
+                "Disputing a claim without a good reason can lead the owner to file a takedown, which can then cause a strike. Dispute only when you actually hold the rights, for example through a license.",
                 {
-                    type: "fill", id: "claim-strike",
-                    question: "Which one counts against the whole channel, a claim or a strike? (one word)",
-                    answers: ["strike"],
-                    hint: "One comes from a takedown request.",
-                    explanation: "A strike applies to the channel. A Content ID claim, by itself, does not."
-                },
-                {
-                    type: "choice", id: "claim-effect",
-                    question: "A Content ID claim arrives on your video. What decides what happens to it?",
+                    type: "choice", id: "claim-vs-strike",
+                    question: "Your video gets an automatic Content ID claim. Does your channel get a strike?",
                     choices: [
-                        "The owner's settings, such as block or monetize",
-                        "A random penalty that YouTube picks each time",
-                        "How many views the video has already gained"
+                        "Yes, every claim is a strike",
+                        "No, a claim is not a strike",
+                        "Only if the video is public"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
+                        "A strike comes from a takedown request, which is different.",
                         "",
-                        "The outcome follows what the rights owner set up.",
-                        "Views do not decide the outcome."
+                        "Visibility does not decide it. The type of action does."
                     ],
-                    explanation: "The owner picks the action for matches to their music."
-                },
-                "Disputing a claim without a good reason can lead the owner to file a takedown, which can then cause a strike. So dispute only when you actually hold the rights, such as through a license.",
-                {
-                    type: "choice", id: "dispute",
-                    question: "You get a claim, but you do not have a license for the song. What is the safest step?",
-                    choices: [
-                        "Dispute it anyway and hope it is dropped",
-                        "Delete the video and re-upload it unchanged",
-                        "Replace the song or accept the claim's outcome"
-                    ],
-                    answer: 2,
-                    feedback: [
-                        "A baseless dispute can lead to a takedown request, and then a strike.",
-                        "Re-uploading the same audio will usually be matched again.",
-                        ""
-                    ],
-                    explanation: "Without rights, replacing the music avoids escalating the problem."
+                    explanation: "A claim lets the owner decide what happens to that video. A strike comes from a takedown request."
                 }
             ]
         },
         {
-            heading: "Common mistakes",
+            heading: "Make it",
             blocks: [
                 {
-                    type: "note", title: "Watch for these",
-                    text: "Believing a short clip, a disclaimer or credit makes it allowed. Assuming royalty-free means free of rules. Not saving the license for the tracks you use. Disputing a claim you have no basis for. Using one license for a platform or purpose it does not cover."
+                    type: "make", id: "make-music-kit", title: "Build a music kit you can trust",
+                    brief: "Find three tracks you are allowed to use in videos, such as from a royalty-free library or a Creative Commons source. For each, write down where it came from, what the license allows, whether you must credit, and save a copy of the license or its page.",
+                    rules: [
+                        "Three tracks that fit three different moods",
+                        "For each: the source, what the license allows, and whether credit is required",
+                        "Save proof (a screenshot or the license text) next to each track",
+                        "Only keep a track if you can say what you are allowed to do with it"
+                    ],
+                    push: "Add a one-line note to each track about what kind of edit it suits, like fast cuts or a slow montage.",
+                    reflect: {
+                        question: "What was hardest to find?",
+                        options: [
+                            { label: "A license I could actually understand", next: "That is common. Pick sources with plain-language summaries, and when in doubt keep to what the terms clearly say." },
+                            { label: "Music that sounded good", next: "A small library with good taste is worth more than a huge one. Save the ones you love so you do not search again." },
+                            { label: "Knowing if credit was needed", next: "Make a habit of saving the credit line next to the track, so it is ready to paste." }
+                        ]
+                    }
                 }
             ]
         }
     ],
     recap: [
-        "A song is owned, usually as a composition and as a recording. You need a license, and credit or a disclaimer does not replace one.",
-        "Fair use is a case-by-case defense, not a plan. This is general information, not legal advice.",
-        "Royalty-free means no fee per view. It does not mean free of cost or free of rules.",
-        "A Content ID claim is automatic and does not give a strike. A strike comes from a takedown request and applies to the whole channel.",
-        "Keep your licenses, and dispute only when you hold the rights."
+        "A song has owners, and permission comes from a license. Credit and disclaimers do not replace it.",
+        "Royalty-free means no fee per view, not free of rules. Read the terms and keep proof.",
+        "A claim is automatic and lets the owner decide. A strike comes from a takedown, so dispute only when you hold the rights."
     ],
     quiz: [
         {
-            question: "Does crediting an artist give you permission to use their song?",
-            choices: ["Yes", "Only for 30 seconds", "No"],
-            answer: 2,
+            question: "Does crediting the artist give you permission to use their song?",
+            choices: ["No, only a license does", "Yes, always", "Yes, for short clips"],
+            answer: 0,
             explanation: "Permission comes from a license."
         },
         {
             question: "What does royalty-free usually mean?",
-            choices: ["The music costs nothing", "No fee for each view", "You own the track"],
-            answer: 1,
-            explanation: "You pay once or subscribe, and each license has terms."
+            choices: ["No rules at all", "You own the song", "No fee each time the video is viewed"],
+            answer: 2,
+            explanation: "The terms of the license still apply."
         },
         {
             question: "What is a Content ID claim?",
-            choices: ["An automatic match to a registered song", "A channel-wide penalty", "A request to delete your account"],
-            answer: 0,
-            explanation: "The owner then chooses to block, monetize or track."
-        },
-        {
-            question: "What does a copyright strike apply to?",
-            choices: ["The whole channel", "Only that one video", "Only the song"],
-            answer: 0,
-            explanation: "Deleting the video does not remove it."
-        },
-        {
-            question: "What can cause a strike after a claim?",
-            choices: ["Accepting the claim as it stands", "Replacing the music in the video", "A baseless dispute leading to a takedown"],
+            choices: ["A strike on your channel", "A deleted video", "An automatic match, not a strike"],
             answer: 2,
-            explanation: "A dispute without a reason can lead the owner to file a takedown request."
+            explanation: "The owner decides whether to block, monetize or track."
         },
         {
-            question: "Why keep proof of your music license?",
-            choices: ["Licenses expire as soon as you upload", "A claim can still arrive, and proof backs you", "It makes the video load noticeably faster"],
+            question: "When should you dispute a claim?",
+            choices: ["Whenever you disagree", "Only when you actually hold the rights", "Never, ever"],
             answer: 1,
-            explanation: "Automatic systems may not know about your license."
-        },
-        {
-            question: "Is fair use a safe plan for background music?",
-            choices: ["Yes, always", "No, it is judged case by case", "Yes, under 30 seconds"],
-            answer: 1,
-            explanation: "It is a defense, not a rule you can count on."
-        },
-        {
-            question: "A Creative Commons track says it needs credit. What should you do?",
-            choices: ["Give credit as the license says", "Ignore it, because it is free", "Remove the credit to keep it short"],
-            answer: 0,
-            explanation: "Free music can still have conditions."
-        },
-        {
-            question: "What does a song's composition mean?",
-            choices: ["One particular recorded performance", "The video using it", "The notes and words"],
-            answer: 2,
-            explanation: "The recording is the performance. Both can have owners."
+            explanation: "A weak dispute can lead to a takedown and a strike."
         }
     ]
 };

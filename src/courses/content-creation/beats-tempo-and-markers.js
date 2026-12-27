@@ -1,178 +1,122 @@
-// Basics, unit 3, lesson 1: tempo, beats and bars as numbers, and beat markers on the timeline. One beat lasts
-// 60 / BPM seconds. All arithmetic is checked in tests/content-creation-unit3-facts.test.js.
+// Basics, unit 3, lesson 1 (practice last): beats, bars, phrases and markers as things to cut to. No beat arithmetic.
 export const beatsTempoAndMarkers = {
     slug: "beats-tempo-and-markers",
     title: "Beats, tempo and markers",
-    summary: "How to read a song's tempo as time you can cut to: beats, bars, phrases, and markers on the timeline.",
-    minutes: 28,
+    summary: "Hear a song's pulse as places to cut: beats, bars and phrases, and how markers keep your cuts on them.",
+    minutes: 8,
+    format: "task",
     sections: [
         {
-            heading: "A beat is a length of time",
+            heading: "The pulse you cut to",
             blocks: [
+                "Music has a steady pulse. Each pulse is a beat, and tempo is how fast the beats go, measured in beats per minute (BPM). A fast song gives you more places to cut, and a slow one gives you fewer.",
+                "Beats come in groups. Most pop and electronic music counts four beats to a bar, and the first beat of each bar, the downbeat, feels the strongest. Bars group into phrases, and a new phrase usually starts where the music changes: a new section, a drop, a new instrument.",
+                "These groups tell you how big a cut feels. A cut on every beat feels busy. A cut on each downbeat feels steadier. A cut at the start of a new phrase feels like a real change.",
                 {
-                    type: "choice", id: "pretest-beat", pretest: true,
-                    question: "Before we explain it: a song plays at 120 beats per minute. About how long does one beat last?",
+                    type: "choice", id: "beat-feel",
+                    question: "You want a steady, calm feeling, not a frantic one. Where do you cut?",
                     choices: [
-                        "Two seconds",
-                        "One second",
-                        "Half a second"
+                        "On every beat of a fast song",
+                        "At random",
+                        "On the downbeat of each bar"
                     ],
                     answer: 2,
                     feedback: [
-                        "That is how many beats fit in one second, upside down: 120 / 60 = 2 beats per second, so each beat is shorter, not longer.",
-                        "One second per beat would be 60 beats per minute.",
+                        "That makes the edit busy and frantic.",
+                        "Random cuts do not connect to the music.",
                         ""
                     ],
-                    explanation: "There are 60 seconds in a minute. 60 / 120 = 0.5 seconds per beat."
+                    explanation: "Cutting less often, on the strong beat, feels steadier."
                 },
-                "Music has a steady pulse. Tempo is how fast that pulse goes, measured in beats per minute (BPM). Since a minute has 60 seconds, one beat lasts 60 divided by the BPM, in seconds. At 120 BPM that is 0.5 seconds, at 60 BPM it is 1 second, and at 150 BPM it is 0.4 seconds.",
+                "A marker is a flag you place on the timeline at a moment you care about. Put markers on the beats you plan to cut to, and most editors let your clips snap to them, so cuts land exactly there. Place them where you hear the beat, then play it back with the markers showing to check they feel right.",
                 {
-                    type: "fill", id: "beats-in-clip",
-                    question: "A 30-second video is cut to a song at 120 BPM. How many beats does the song play during the video?",
-                    answers: ["60"],
-                    hint: "2 beats per second for 30 seconds.",
-                    explanation: "120 BPM is 2 beats per second, and 2 x 30 = 60 beats."
-                }
-            ]
-        },
-        {
-            heading: "Beats group into bars and phrases",
-            blocks: [
-                "Beats come in groups. Most pop and electronic music counts four beats to a bar, with the first beat of each bar, the downbeat, feeling the strongest. Bars then group into phrases, often 4 or 8 bars, and a new phrase usually starts where the music changes: a new section, a drop, a new instrument. Not all music works this way, but a lot of what you will edit to does.",
-                "These groupings tell you which cuts feel big and which feel small. A cut on every beat is busy. A cut on the downbeat of each bar feels steadier. A cut at the start of a new phrase feels like a real change.",
-                {
-                    type: "trace", id: "tempo-trace",
-                    question: "For each tempo, find the length of one beat and of one bar of four beats, in seconds. The first row is done.",
-                    columns: ["Tempo (BPM)", "One beat (s)", "One bar (s)"],
-                    rowLabels: ["1", "2", "3", "4"],
-                    rows: [
-                        ["60", "1", "4"],
-                        ["100", { answer: "0.6" }, { answer: "2.4" }],
-                        ["120", { answer: "0.5" }, { answer: "2" }],
-                        ["150", { answer: "0.4" }, { answer: "1.6" }]
-                    ],
-                    hint: "One beat is 60 / BPM. A bar is four beats.",
-                    explanation: "60 / 100 = 0.6 and 4 x 0.6 = 2.4. At 120 BPM a bar is 2 s, and at 150 BPM it is 1.6 s. Faster music gives shorter bars."
-                },
-                {
-                    type: "choice", id: "cut-weight",
-                    question: "You want a cut that feels like a big change in your video, in time with the music. Where does it fit best?",
+                    type: "choice", id: "marker-why",
+                    question: "Why place markers on the beats before you cut?",
                     choices: [
-                        "On a random beat in the middle of a bar",
-                        "At the start of a new musical phrase",
-                        "Between two beats, away from the pulse"
+                        "To make the music louder",
+                        "So your cuts snap to exactly where the beat is",
+                        "To change the song's tempo"
                     ],
                     answer: 1,
                     feedback: [
-                        "A cut on a weak beat in the middle of a bar feels minor.",
+                        "Markers do not change the sound.",
                         "",
-                        "A cut off the pulse feels like a stumble, not a decision."
+                        "Markers are only flags. They do not change the music."
                     ],
-                    explanation: "A new phrase is where the music itself changes, so a cut there matches the size of the change."
-                }
-            ]
-        },
-        {
-            heading: "Markers on the timeline",
-            blocks: [
-                "A marker is a flag you place on the timeline at a moment you care about. For music edits, you place markers on the beats you plan to cut to. Most editors can then snap clips to markers, so cuts land exactly where you put them. Some editors can find beats for you and place the markers, and others need you to tap them in as the music plays. If your tool has no beat detection, tapping a marker on every beat, or only on every downbeat, works too.",
-                "Place markers where you hear the beat, then play the song with the markers visible and check that they feel right. A marker that is a few frames off will make every cut that uses it feel slightly late or early.",
-                {
-                    type: "fill", id: "marker-count",
-                    question: "You put a marker on the downbeat of every bar in a 16-second song at 120 BPM, with 4 beats per bar. How many markers do you place?",
-                    answers: ["8"],
-                    hint: "A bar at 120 BPM lasts 2 seconds.",
-                    explanation: "16 seconds / 2 seconds per bar = 8 bars, so 8 downbeat markers."
+                    explanation: "Clips snap to markers, so every cut lands where you put it."
                 },
                 {
-                    type: "choice", id: "marker-check",
-                    question: "You placed your markers and want to check them. What is the best test?",
+                    type: "choice", id: "phrase-change",
+                    question: "A song's chorus starts with a big change. Where is the strongest place to cut?",
                     choices: [
-                        "Count the markers and compare with the song length",
-                        "Play the song with the markers visible and listen",
-                        "Zoom out until they look evenly spaced"
+                        "In the middle of a quiet part",
+                        "At the start of that new section",
+                        "Right before it ends"
                     ],
                     answer: 1,
                     feedback: [
-                        "The count can be right while every marker sits a few frames off.",
+                        "Nothing in the music is changing there.",
                         "",
-                        "Even spacing on screen does not prove they sit on the beats."
+                        "The change has already happened by then."
                     ],
-                    explanation: "Your ears decide whether a marker is on the beat."
+                    explanation: "A new phrase starts where the music changes, so a cut there feels like a real change."
                 }
             ]
         },
         {
-            heading: "Common mistakes",
+            heading: "Make it",
             blocks: [
                 {
-                    type: "note", title: "Watch for these",
-                    text: "Cutting on every beat of a fast song, which feels frantic. Mixing up beats per minute with beats per second. Placing markers by eye on the waveform without listening. Trusting an automatic tempo reading on a song whose tempo changes. Forgetting that the first beat of the song may not land at time zero."
+                    type: "make", id: "make-tap-the-beat", title: "Tap the beat, then cut to it",
+                    brief: "Pick a track you are allowed to use, and a handful of clips. Place markers on the beats you can hear, then cut the clips to them. Make one version cutting on every beat and one cutting only on the first beat of each bar, and compare how they feel.",
+                    rules: [
+                        "Use a track you have the right to use (the next-but-two lessons cover how)",
+                        "Place your markers first, then cut to them",
+                        "Six or more clips, 15 to 30 seconds long",
+                        "Version one: cut on every beat. Version two: cut on the first beat of each bar"
+                    ],
+                    push: "Make a third version that is quiet through the verse and cuts faster when the chorus starts.",
+                    reflect: {
+                        question: "How did the two versions feel?",
+                        options: [
+                            { label: "Every beat felt frantic", next: "That is common. Try keeping the fast cuts for the moment the music peaks, and slow down elsewhere." },
+                            { label: "Every bar felt calmer and more natural", next: "Cutting on the strong beat gives the edit a steady backbone. Try cutting on every second bar for something even slower." },
+                            { label: "I liked a mix of the two", next: "Mixing is what good edits do. Try making the busy cuts follow the loudest parts of the song." }
+                        ]
+                    }
                 }
             ]
         }
     ],
     recap: [
-        "Tempo is in beats per minute. One beat lasts 60 / BPM seconds, so 0.5 s at 120 BPM.",
-        "Beats group into bars, usually four, and bars into phrases of 4 or 8. The downbeat of a bar feels the strongest.",
-        "A cut on every beat is busy. A cut on a downbeat is steadier. A cut at a new phrase feels like a real change.",
-        "Markers are flags on the timeline for the beats you want to cut to, and clips can snap to them.",
-        "Check markers by playing the song with them visible. A marker a few frames off makes every cut on it feel off."
+        "Tempo is the speed of the pulse. Beats group into bars, and bars into phrases that start where the music changes.",
+        "Cutting on every beat feels busy, on each downbeat feels steadier, and at a new phrase feels like a real change.",
+        "Place markers on the beats first, and your clips will snap to them."
     ],
     quiz: [
         {
-            question: "What does BPM mean?",
-            choices: ["Beats per minute", "Bars per movie", "Bytes per message"],
+            question: "What is tempo?",
+            choices: ["How fast the beats go", "How loud the song is", "The key of the song"],
             answer: 0,
-            explanation: "It is the tempo of the music."
+            explanation: "It is measured in beats per minute (BPM)."
         },
         {
-            question: "How long is one beat at 60 BPM?",
-            choices: ["0.5 seconds", "60 seconds", "1 second"],
+            question: "What is a bar?",
+            choices: ["A single beat", "A section of the timeline", "A group of beats, often four"],
             answer: 2,
-            explanation: "60 / 60 = 1."
+            explanation: "The first beat of the bar is the downbeat."
         },
         {
-            question: "How long is one beat at 150 BPM?",
-            choices: ["2.5 seconds", "0.15 seconds", "0.4 seconds"],
+            question: "What does a marker do?",
+            choices: ["Mutes the audio", "Speeds up a clip", "Flags a moment on the timeline so cuts can snap to it"],
             answer: 2,
-            explanation: "60 / 150 = 0.4."
+            explanation: "Clips snap to markers, so cuts land exactly there."
         },
         {
-            question: "How long is a bar of four beats at 100 BPM?",
-            choices: ["0.6 seconds", "2.4 seconds", "4 seconds"],
+            question: "What does cutting on every beat of a fast song usually feel like?",
+            choices: ["Calm", "Busy or frantic", "Silent"],
             answer: 1,
-            explanation: "One beat is 0.6 s, and four of them are 2.4 s."
-        },
-        {
-            question: "How many beats are there in 45 seconds at 80 BPM?",
-            choices: ["60", "45", "80"],
-            answer: 0,
-            explanation: "80 BPM is 80/60 beats per second, and 45 x 80 / 60 = 60."
-        },
-        {
-            question: "Which beat in a bar usually feels strongest?",
-            choices: ["The first one, the downbeat", "The last one before the next bar", "The second one in every bar"],
-            answer: 0,
-            explanation: "Most music counts from the downbeat."
-        },
-        {
-            question: "What does a marker on the timeline do?",
-            choices: ["Adds a sound effect at that moment", "Changes the project's frame rate", "Flags a moment, and clips can snap to it"],
-            answer: 2,
-            explanation: "For music edits, markers sit on the beats you want to cut to."
-        },
-        {
-            question: "Why can a cut on every beat of a fast song feel frantic?",
-            choices: ["Fast songs cannot have markers on them", "The cuts come very quickly, one every fraction of a second", "The editor skips every other cut"],
-            answer: 1,
-            explanation: "At 150 BPM that would be a new shot every 0.4 seconds."
-        },
-        {
-            question: "A bar lasts 2 seconds at 120 BPM. How many bars are in a 30-second song?",
-            choices: ["30", "15", "60"],
-            answer: 1,
-            explanation: "30 / 2 = 15 bars."
+            explanation: "Cutting on the downbeat or at phrase changes feels steadier."
         }
     ]
 };

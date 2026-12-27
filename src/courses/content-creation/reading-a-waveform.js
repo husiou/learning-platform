@@ -1,176 +1,121 @@
-// Basics, unit 3, lesson 3: reading a waveform to find hits and quiet spots, and zooming to frame precision.
-// Arithmetic checked in tests/content-creation-unit3-facts.test.js.
+// Basics, unit 3, lesson 3 (practice last): reading a waveform to cut on a sound. No millisecond arithmetic.
 export const readingAWaveform = {
     slug: "reading-a-waveform",
     title: "Reading a waveform",
-    summary: "What the shape of a waveform shows, how to find drum hits and quiet gaps by eye, and how to zoom in to land a cut on the exact frame.",
-    minutes: 26,
+    summary: "See where sounds start so you can land a cut on a hit, then try it on a clap.",
+    minutes: 8,
+    format: "task",
     sections: [
         {
-            heading: "What a waveform shows",
+            heading: "What the shape shows",
             blocks: [
+                "A waveform draws sound as a shape along the timeline. Left to right is time, and the height is how loud the sound is at that moment. A drum hit or a clap shows as a sudden tall spike, called a transient. Quiet passages look flat and thin. Because it lines up with your clips, you can see where a sound happens without playing it.",
+                "To make a cut feel caused by a hit, land it on the very start of the spike, not its peak. The ear notices the start of a sound. A cut a few frames after it feels late, and a cut slightly before can feel like anticipation, which is sometimes what you want.",
+                "A zoomed-out waveform hides detail, and a zoomed-in one can tempt you to over-fix. Zoom in to place the cut, then zoom out and play it. The waveform is a guide. The final judge is how it sounds at normal speed.",
                 {
-                    type: "choice", id: "pretest-wave", pretest: true,
-                    question: "Before we explain it: on an audio waveform, what does a tall spike usually mean?",
+                    type: "choice", id: "spike-where",
+                    question: "Where do you land a cut so it feels caused by a drum hit?",
                     choices: [
-                        "A high-pitched note, whatever its volume",
-                        "A place where the audio has been cut",
-                        "A loud moment, such as a drum hit or a clap"
+                        "On its tallest point",
+                        "Well after it ends",
+                        "On the start of the spike"
                     ],
                     answer: 2,
                     feedback: [
-                        "Height shows loudness, not pitch. A quiet high note is a small wiggle.",
-                        "A cut shows as an abrupt change, but height itself is volume.",
+                        "The ear notices where the sound begins, not where it peaks.",
+                        "That feels late and disconnected from the hit.",
                         ""
                     ],
-                    explanation: "A waveform plots volume over time. Taller means louder."
+                    explanation: "The start of the sound is what the ear catches."
                 },
-                "A waveform draws sound as a shape along the timeline. Left to right is time. The height at each point is how loud the sound is at that moment. A drum hit or clap shows as a sudden tall spike, called a transient. Quiet passages look flat and thin. Because it lines up with your clips, you can see where a sound happens without playing it.",
                 {
-                    type: "choice", id: "find-hit",
-                    question: "You see a flat stretch and then a sudden tall spike. What most likely happened in the audio?",
+                    type: "choice", id: "wave-height",
+                    question: "On a waveform, what does the height of the shape show?",
                     choices: [
-                        "A slow fade in from silence",
-                        "Silence, then a sharp sound such as a hit",
-                        "Constant background noise"
+                        "How high the pitch is",
+                        "How loud the sound is",
+                        "How long the clip is"
                     ],
                     answer: 1,
                     feedback: [
-                        "A fade in would grow gradually, not jump.",
+                        "Height is loudness, not pitch. A high note and a low note can look equally tall.",
                         "",
-                        "Constant noise would look like an even band, not a flat stretch."
+                        "Length is the horizontal direction, not the height."
                     ],
-                    explanation: "A sudden jump in height is a sharp sound. The start of the spike is the moment it begins."
-                }
-            ]
-        },
-        {
-            heading: "Cut to the start of the spike",
-            blocks: [
-                "When you want a cut to feel like it is caused by a hit, land the cut on the very start of the spike, not its peak. The ear notices the start of a sound. A cut a few frames after the start feels late, and a cut slightly before it can feel like an anticipation, which is sometimes wanted. Zoom the timeline until the spike's start is clear before you place it.",
-                "At 30 frames per second one frame is about 33 milliseconds, so a cut two frames late is about 67 ms behind the sound. Most people can notice a lag of that size between a picture and a sharp sound.",
-                {
-                    type: "fill", id: "late-ms",
-                    question: "At 30 frames per second, about how many milliseconds late is a cut that lands 2 frames after a sound? Round to the nearest whole number.",
-                    answers: ["67"],
-                    hint: "One frame is 1000 / 30 ms.",
-                    explanation: "2 x 33.3 = 66.7, so about 67 ms."
-                }
-            ]
-        },
-        {
-            heading: "Zoom, and use your ears",
-            blocks: [
-                "A zoomed-out waveform hides detail, and a zoomed-in one can mislead you into over-fixing. Zoom in to place a cut, then zoom out and play it. The waveform is a guide, and the final judge is how it sounds at normal speed.",
-                {
-                    type: "trace", id: "zoom-trace",
-                    question: "A timeline shows 20 seconds across 1000 pixels. For each zoom, how many seconds does one pixel cover? The first row is done.",
-                    columns: ["Seconds shown", "Pixels", "Seconds per pixel"],
-                    rowLabels: ["1", "2", "3"],
-                    rows: [
-                        ["20", "1000", "0.02"],
-                        ["5", "1000", { answer: "0.005" }],
-                        ["1", "1000", { answer: "0.001" }]
-                    ],
-                    hint: "Seconds shown divided by pixels.",
-                    explanation: "5 / 1000 = 0.005 s and 1 / 1000 = 0.001 s. Zooming in 20 times shows 20 times more detail per pixel. At 1 second across the screen you can see individual frames."
+                    explanation: "Taller means louder. Left to right is time."
                 },
                 {
-                    type: "fill", id: "pixel-per-frame",
-                    question: "At 30 fps with 1 second shown across 1000 pixels, about how many pixels wide is one frame? Round to the nearest whole number.",
-                    answers: ["33"],
-                    hint: "1000 pixels shows 30 frames.",
-                    explanation: "1000 / 30 = 33.3, so about 33 pixels per frame. That is wide enough to place a cut accurately."
-                },
-                {
-                    type: "choice", id: "zoom-judge",
-                    question: "You placed a cut while zoomed in. What should you do next?",
+                    type: "choice", id: "trust-ears",
+                    question: "The waveform looks right but the cut sounds late when you play it. What do you trust?",
                     choices: [
-                        "Zoom in further and nudge it again",
-                        "Zoom out and play it at normal speed",
-                        "Leave it, since the waveform lines up"
+                        "The shape of the waveform",
+                        "Your ears at normal speed",
+                        "Neither, and leave it"
                     ],
                     answer: 1,
                     feedback: [
-                        "More nudging can overfit to the picture on screen and still sound wrong.",
+                        "The waveform is a guide, not the final judge.",
                         "",
-                        "The waveform is a guide. How it plays is the test."
+                        "If it sounds late, it is late."
                     ],
-                    explanation: "Normal-speed playback is how viewers will experience the cut."
+                    explanation: "A viewer hears it playing, so judge it playing."
                 }
             ]
         },
         {
-            heading: "Common mistakes",
+            heading: "Make it",
             blocks: [
                 {
-                    type: "note", title: "Watch for these",
-                    text: "Cutting to the peak of a spike instead of its start. Trusting the shape over your ears. Reading height as pitch. Editing while zoomed out, so a cut is several frames off. Forgetting that a very loud clipped sound looks like a flat-topped block."
+                    type: "make", id: "make-cut-on-clap", title: "Cut on the clap",
+                    brief: "Film yourself doing something with a clear sound, like a clap, a door shut or a cup set down. Put the clip on a timeline with the waveform showing and cut to a second shot exactly on the start of the sound. Then move the cut a few frames late and compare.",
+                    rules: [
+                        "A clear, sharp sound in the clip",
+                        "Zoom the timeline in to place the cut",
+                        "Version one: cut at the very start of the spike. Version two: a few frames later",
+                        "Judge both by playing at normal speed"
+                    ],
+                    push: "Try cutting a tiny bit before the sound and decide when that feels right, as anticipation.",
+                    reflect: {
+                        question: "What did you notice?",
+                        options: [
+                            { label: "The late cut felt wrong straight away", next: "That is how sharp your ear is for sync. Try it with a softer sound, like a hand wipe, and see what you can tolerate." },
+                            { label: "I could barely tell the difference", next: "Quick sounds hide small shifts, but try it with a drum hit, which is sharper." },
+                            { label: "The early cut felt better", next: "Anticipation can feel punchy, especially for impacts. Try just a frame or two early." }
+                        ]
+                    }
                 }
             ]
         }
     ],
     recap: [
-        "A waveform plots volume over time. Taller means louder, and a sharp spike is a transient such as a hit.",
-        "Land a cut on the start of a spike, not its peak.",
-        "At 30 fps a frame is about 33 ms, so two frames late is about 67 ms.",
-        "Zoom in to place a cut, and zoom out and play it. Your ears decide.",
-        "At 1 second across 1000 pixels, each frame at 30 fps is about 33 pixels wide."
+        "A waveform shows loudness over time. A hit is a tall spike called a transient.",
+        "Land a cut on the start of the spike, not its peak, and zoom in to place it.",
+        "The waveform is a guide. Play it at normal speed and trust your ears."
     ],
     quiz: [
         {
+            question: "What does a drum hit look like on a waveform?",
+            choices: ["A sudden tall spike", "A flat line", "A smooth curve"],
+            answer: 0,
+            explanation: "This is called a transient."
+        },
+        {
+            question: "Where should a cut land to feel caused by a hit?",
+            choices: ["On the peak", "After the sound fades", "On the start of the spike"],
+            answer: 2,
+            explanation: "The ear notices the start of a sound."
+        },
+        {
             question: "What does height on a waveform show?",
-            choices: ["Volume", "Pitch", "Frame rate"],
-            answer: 0,
-            explanation: "Taller means louder."
-        },
-        {
-            question: "What is a transient?",
-            choices: ["A long steady note", "A gap of silence", "A sudden sharp sound, such as a hit"],
+            choices: ["Pitch", "Length", "Loudness"],
             answer: 2,
-            explanation: "It shows as a sudden tall spike."
+            explanation: "Taller is louder."
         },
         {
-            question: "Where should a cut land to feel caused by a drum hit?",
-            choices: ["On the peak of the spike", "Three frames after the spike", "On the start of the spike"],
-            answer: 2,
-            explanation: "The ear notices when a sound starts."
-        },
-        {
-            question: "How many milliseconds is one frame at 25 fps?",
-            choices: ["33", "40", "25"],
+            question: "Why zoom out and play after placing a cut zoomed in?",
+            choices: ["The waveform changes shape", "The final judge is how it sounds at normal speed", "To make the file smaller"],
             answer: 1,
-            explanation: "1000 / 25 = 40."
-        },
-        {
-            question: "At 30 fps, about how late is a cut 3 frames after a sound?",
-            choices: ["100 ms", "33 ms", "300 ms"],
-            answer: 0,
-            explanation: "3 x 33.3 = 100."
-        },
-        {
-            question: "A timeline shows 10 seconds across 500 pixels. How many seconds does one pixel cover?",
-            choices: ["0.02", "0.2", "0.002"],
-            answer: 0,
-            explanation: "10 / 500 = 0.02."
-        },
-        {
-            question: "Why zoom out and play after placing a cut?",
-            choices: ["Zooming out fixes the cut automatically", "Waveforms are only accurate when zoomed out", "Your ears are the final judge at normal speed"],
-            answer: 2,
-            explanation: "The waveform is a guide, not the final test."
-        },
-        {
-            question: "A wide, flat-topped block in a waveform most likely means what?",
-            choices: ["A quiet room", "A very loud sound that is clipped", "A missing audio track"],
-            answer: 1,
-            explanation: "Very loud audio is cut off at the maximum, so the top looks flat."
-        },
-        {
-            question: "What does a flat, thin stretch of waveform show?",
-            choices: ["A loud passage", "A quiet passage", "A high-pitched passage"],
-            answer: 1,
-            explanation: "Little height means little volume."
+            explanation: "Zoom to place the cut, then judge it playing."
         }
     ]
 };

@@ -1,175 +1,122 @@
-// Basics, unit 3, lesson 2: making cuts land on the beat: clip lengths as beat multiples, the frame grid, rounding
-// drift, and speed changes to fit a beat. Arithmetic checked in tests/content-creation-unit3-facts.test.js.
+// Basics, unit 3, lesson 2 (practice last): placing clips on the beat. The idea of drift and the fix (cut from markers), with no frame arithmetic.
 export const gettingClipsOnTheBeat = {
     slug: "getting-clips-on-the-beat",
     title: "Getting clips on the beat",
-    summary: "How to size and place clips so that cuts land on the music, including what happens when a beat falls between frames.",
-    minutes: 30,
+    summary: "Size and place clips so cuts land on the music, and why to place each cut from a marker, then cut a montage yourself.",
+    minutes: 8,
+    format: "task",
     sections: [
         {
-            heading: "Clip lengths in beats",
+            heading: "Keep the cuts on the music",
             blocks: [
+                "Once you know where the beats are, size your clips in beats. A shot that lasts two beats, four beats or eight beats gives the edit a pattern that matches the music, so pick shot lengths from a few round numbers of beats.",
+                "A video timeline cuts on frames, not on exact moments, so a beat that falls between two frames has to be rounded to the nearest one. One rounded cut is far too small to see. The trap is rounding the same way every time and adding the clips end to end, because the tiny errors add up. After many clips, your cuts land visibly early and the song has drifted away from the pictures.",
+                "The fix is to place each cut from a marker, not from the end of the previous clip. Each cut is then rounded on its own, so the error never builds up. This is the main reason to put markers on the beats first.",
                 {
-                    type: "choice", id: "pretest-length", pretest: true,
-                    question: "Before we explain it: you want a new shot every 2 beats in a song at 120 BPM. How long should each shot be?",
+                    type: "choice", id: "drift-fix",
+                    question: "Your cuts slowly drift off the beat over a long edit. What is the best fix?",
                     choices: [
-                        "2 seconds",
-                        "0.5 seconds",
-                        "1 second"
+                        "Make every clip exactly the same length",
+                        "Add more clips",
+                        "Place each cut from a marker on the beat"
                     ],
                     answer: 2,
                     feedback: [
-                        "That would be 4 beats at 120 BPM, since each beat is 0.5 seconds.",
-                        "That is only one beat.",
+                        "That is how the drift builds up in the first place.",
+                        "More clips means more small errors.",
                         ""
                     ],
-                    explanation: "A beat at 120 BPM is 0.5 s, so two beats is 1 second."
+                    explanation: "Each cut rounded on its own means the errors never add up."
                 },
-                "Once you know a beat's length, you can size clips in beats. A shot of 2 beats at 120 BPM is 1 second, a shot of 4 beats is 2 seconds, and a shot of 8 beats, two bars, is 4 seconds. Choosing shot lengths from a few round numbers of beats gives the edit a pattern that matches the music.",
+                "Sometimes a clip is longer than the beats you have. Trim it if the good part is short. If you need all of it, speed it up a little. Small changes look natural, but a large speed-up makes people move strangely or looks like a time-lapse. Often a better fix is a different part of the clip, or a different shot.",
                 {
-                    type: "fill", id: "shot-seconds",
-                    question: "A song is at 90 BPM. How many seconds long is a shot that lasts 3 beats? Answer to two decimal places.",
-                    answers: ["2", "2.00"],
-                    hint: "One beat is 60 / 90 seconds.",
-                    explanation: "60 / 90 = 0.667 s per beat, and 3 x 0.667 = 2.00 seconds. A tempo of 90 gives 3-beat shots that are exactly 2 seconds."
-                }
-            ]
-        },
-        {
-            heading: "The frame grid",
-            blocks: [
-                "A video timeline does not have infinite precision. It has frames, so a cut can only land on a frame boundary. Sometimes a beat falls exactly on one: at 30 frames per second and 120 BPM a beat is 15 frames, and at 90 BPM it is 20 frames. Often it does not. At 128 BPM a beat is 0.46875 seconds, which is 14.0625 frames at 30 per second.",
-                "So a cut at that beat has to be rounded to the nearest frame. The error is at most half a frame, which is under 17 milliseconds at 30 frames per second, and nobody can see or hear that. The trap is rounding the same way every time and adding up the lengths.",
-                {
-                    type: "trace", id: "frames-trace",
-                    question: "How many frames are there in one beat at 30 frames per second? The first row is done.",
-                    columns: ["Tempo (BPM)", "Seconds per beat", "Frames per beat"],
-                    rowLabels: ["1", "2", "3"],
-                    rows: [
-                        ["120", "0.5", "15"],
-                        ["90", { answer: "0.6667" }, { answer: "20" }],
-                        ["128", { answer: "0.46875" }, { answer: "14.0625" }]
-                    ],
-                    hint: "Seconds per beat is 60 / BPM. Frames per beat is that times 30.",
-                    explanation: "At 90 BPM a beat is 0.6667 s, which is 20 frames exactly. At 128 BPM it is 14.0625 frames, so it does not land on a frame."
-                }
-            ]
-        },
-        {
-            heading: "Do not let rounding add up",
-            blocks: [
-                "Suppose at 128 BPM you make every shot exactly 14 frames, rounding 14.0625 down. Each shot is 0.0625 of a frame short. After 16 shots that is a full frame, and after 64 shots it is 4 frames, about 133 milliseconds. By then your cuts land visibly early, and the song has drifted away from the pictures.",
-                "The fix is to place each cut from a marker, not from the end of the previous clip. Each cut is then rounded on its own, so the error never builds up. This is the main reason to put markers on the beats first.",
-                {
-                    type: "fill", id: "drift-frames",
-                    question: "At 128 BPM and 30 fps you make every shot exactly 14 frames long. After 64 shots, how many frames early are your cuts compared with the true beats?",
-                    answers: ["4"],
-                    hint: "Each shot is 0.0625 frames short. Multiply by 64.",
-                    explanation: "64 x 0.0625 = 4 frames, about 133 ms at 30 frames per second. Cuts placed from markers have no drift."
-                },
-                {
-                    type: "choice", id: "marker-vs-add",
-                    question: "How do you keep a long music edit in step with the beats?",
+                    type: "choice", id: "speed-fit",
+                    question: "A clip is a little too long for its two beats. What do you try first?",
                     choices: [
-                        "Make every clip the same rounded length",
-                        "Snap each cut to a marker on its beat",
-                        "Place cuts by eye and fix them at the end"
+                        "Speed it up as much as it takes",
+                        "Trim it, or speed it up slightly",
+                        "Cut the music shorter"
                     ],
                     answer: 1,
                     feedback: [
-                        "Equal rounded lengths add their rounding errors together, so they drift.",
+                        "A large speed-up makes movement look wrong.",
                         "",
-                        "That is slow, and you can miss small errors that add up."
+                        "The music is the thing you are cutting to."
                     ],
-                    explanation: "Each cut is rounded to its own nearest frame, so the error never accumulates."
+                    explanation: "Small changes look natural. Big ones look odd, so pick a better part or a different shot."
+                },
+                {
+                    type: "choice", id: "pattern-lengths",
+                    question: "Why choose shot lengths from a few round numbers of beats?",
+                    choices: [
+                        "It makes the video shorter",
+                        "It gives the edit a pattern that matches the music",
+                        "It is the only length editors allow"
+                    ],
+                    answer: 1,
+                    feedback: [
+                        "The length of the video does not change the pattern.",
+                        "",
+                        "Editors allow any length. The pattern is what helps."
+                    ],
+                    explanation: "A repeating pattern in the cuts echoes the pattern in the music."
                 }
             ]
         },
         {
-            heading: "Making a clip fit",
-            blocks: [
-                "Sometimes a clip is longer than the beats you have. Trim it, if the good part is shorter. If you need all of it, you can speed it up a little. The speed is the clip's length divided by the length you need. A 3-second clip that has to fit 2 seconds plays at 150%.",
-                "Small changes, up to a few tens of percent, usually look natural. Large ones make people move strangely, and a very fast clip can look like a time-lapse. A better fix is often to pick a different part of the clip, or a different shot.",
-                {
-                    type: "fill", id: "speed-percent",
-                    question: "A 2.5-second clip has to fit exactly 2 seconds of beats. What speed, as a percent, should it play at?",
-                    answers: ["125", "125%"],
-                    hint: "Clip length divided by the time you have, times 100.",
-                    explanation: "2.5 / 2 = 1.25, so 125%. The clip plays a quarter faster, which looks natural."
-                }
-            ]
-        },
-        {
-            heading: "Common mistakes",
+            heading: "Make it",
             blocks: [
                 {
-                    type: "note", title: "Watch for these",
-                    text: "Making every clip the same rounded length, so the edit drifts off the beat. Speeding clips up by a large amount to fit, so movement looks wrong. Cutting on every beat, which is tiring to watch. Forgetting that the music might start a few frames after the start of the file. Never watching the edit with the sound on at normal speed."
+                    type: "make", id: "make-montage", title: "A montage that moves with the music",
+                    brief: "Make a short montage of your own clips set to a track you may use. Put markers on the beats first. Mix short and long shots, and let the pictures answer the music.",
+                    rules: [
+                        "Place markers on the beats before you cut anything",
+                        "Between 15 and 30 seconds and at least eight cuts",
+                        "Use at least two different shot lengths, in beats",
+                        "Speed at most one clip up or down, and only a little"
+                    ],
+                    push: "Make the cuts get faster toward the end, then stop on a long hold at the last beat.",
+                    reflect: {
+                        question: "What gave the edit the most energy?",
+                        options: [
+                            { label: "Shorter shots toward the end", next: "Building speed is a classic move. Try holding the first shot longer so the speed-up lands harder." },
+                            { label: "Cutting on the strongest beats", next: "Matching your biggest cuts to the biggest beats makes the music feel visible. Try putting your best shot on the drop." },
+                            { label: "The pictures themselves", next: "Great footage carries an edit. Try cutting it plain on the beat and see if the pictures still lead." }
+                        ]
+                    }
                 }
             ]
         }
     ],
     recap: [
-        "Size shots in beats. At 120 BPM, 2 beats is 1 second and 4 beats is 2 seconds.",
-        "A cut can only land on a frame. At 30 fps, a beat at 120 BPM is 15 frames, at 90 BPM it is 20, and at 128 BPM it is 14.0625.",
-        "Rounding to the nearest frame errs by half a frame at most. Rounding every shot down adds up: 64 shots at 128 BPM drift 4 frames.",
-        "Place every cut from a marker, not from the end of the last clip, so errors never add up.",
-        "To fit a clip, divide its length by the time you have to get the speed, such as 2.5 s into 2 s is 125%. Keep changes small."
+        "Size shots in a few round numbers of beats so the edit has a pattern that matches the music.",
+        "Place each cut from a marker, not from the end of the last clip, so small rounding errors never add up.",
+        "If a clip does not fit, trim it or speed it up slightly. Big speed changes look wrong."
     ],
     quiz: [
         {
-            question: "How long is a shot of 4 beats at 120 BPM?",
-            choices: ["4 seconds", "2 seconds", "0.5 seconds"],
-            answer: 1,
-            explanation: "A beat is 0.5 s, and 4 x 0.5 = 2."
-        },
-        {
-            question: "How many frames are in one beat at 100 BPM and 30 fps?",
-            choices: ["18", "30", "20"],
+            question: "Why does a long edit drift off the beat when cuts are placed end to end?",
+            choices: ["Small rounding errors add up", "The song speeds up", "The clips change length"],
             answer: 0,
-            explanation: "A beat is 0.6 s, and 0.6 x 30 = 18 frames."
+            explanation: "Each one is invisible, but they accumulate."
         },
         {
-            question: "At 30 fps, what is the largest error when a cut is rounded to the nearest frame?",
-            choices: ["One full frame", "Two frames", "Half a frame"],
+            question: "How do you stop drift?",
+            choices: ["Use only long clips", "Lower the volume", "Place each cut from a marker"],
             answer: 2,
-            explanation: "The nearest frame is never more than half a frame away."
+            explanation: "Each cut is rounded on its own."
         },
         {
-            question: "At 30 fps, about how many milliseconds is half a frame?",
-            choices: ["33", "8", "17"],
+            question: "A clip is slightly too long for its beats. What usually looks natural?",
+            choices: ["A very large speed-up", "Freezing the last frame", "A small speed-up or a trim"],
             answer: 2,
-            explanation: "A frame is 33.3 ms, so half is about 17 ms."
+            explanation: "Large changes make movement look wrong."
         },
         {
-            question: "Why does making every shot a fixed rounded length drift off the beat?",
-            choices: ["The editor changes the tempo", "The small rounding errors add up", "Longer clips are always slower"],
+            question: "Why use shot lengths of 2, 4 or 8 beats?",
+            choices: ["They are required", "They give the edit a pattern that fits the music", "They make files smaller"],
             answer: 1,
-            explanation: "Each shot is a little short, and the shortfalls accumulate."
-        },
-        {
-            question: "How do you prevent that drift?",
-            choices: ["Place each cut from a beat marker", "Cut the song into smaller pieces", "Lower the frame rate"],
-            answer: 0,
-            explanation: "Each cut is rounded independently, so errors cannot add up."
-        },
-        {
-            question: "A 4-second clip must fit 3 seconds. What speed is needed?",
-            choices: ["Around 133%", "75%", "Around 120%"],
-            answer: 0,
-            explanation: "4 / 3 = 1.333, so about 133%."
-        },
-        {
-            question: "What can happen when you speed a clip up by a very large amount?",
-            choices: ["The audio gets longer", "The clip gains more detail", "Movement starts to look unnatural"],
-            answer: 2,
-            explanation: "A small speed-up is fine, but a large one can look like a time-lapse."
-        },
-        {
-            question: "At 128 BPM and 30 fps, 16 shots of exactly 14 frames drift by how many frames?",
-            choices: ["4", "1", "16"],
-            answer: 1,
-            explanation: "16 x 0.0625 = 1 frame."
+            explanation: "A repeating pattern echoes the music."
         }
     ]
 };

@@ -2359,3 +2359,11 @@ main:focus {
     padding: 0.3rem 0.75rem;
     font-size: 0.875rem;
 }
+
+/* "Open topic": spans the card so it is easy to hit and lines up with the progress bar above it. */
+.card-more .btn-small {
+    display: block;
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+}
