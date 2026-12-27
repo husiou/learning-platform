@@ -1,30 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { createAccount } from "../sync/account.js";
-import { progress } from "../progress.js";
-import { supabaseConfig } from "../sync/supabase.js";
-
-const config = supabaseConfig(import.meta.env);
-
-// Created once, and only if the site has been given its two public Supabase values.
-let account = null;
-function getAccount() {
-    if (!config) return null;
-    if (!account) {
-        account = createAccount({
-            progress,
-            loadSupabase: async () => {
-                const { createClient } = await import("@supabase/supabase-js");
-                return createClient(config.url, config.key);
-            }
-        });
-        account.start();
-        // Sync when the tab is hidden, so the latest progress is saved before the visitor leaves.
-        document.addEventListener("visibilitychange", () => {
-            if (document.visibilityState === "hidden") account.syncNow();
-        });
-    }
-    return account;
-}
+import { getAccount } from "../sync/instance.js";
 
 // A small sign-in control in the top bar. Renders nothing when accounts are not set up.
 // Modes: "signin" (email and password), "signup" (create an account), "link" (email me a sign-in link).
