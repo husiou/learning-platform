@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { Link, NavLink, useParams } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { Link, NavLink, useLocation, useParams } from "react-router-dom";
 import CheckIcon from "../components/CheckIcon.jsx";
 import { progress } from "../progress.js";
 import Quiz from "../components/Quiz.jsx";
@@ -13,10 +13,32 @@ import { pickReview } from "../review.js";
 import { afterLesson } from "../continue.js";
 import { firstPracticeSection } from "../lesson-structure.js";
 
+// Skips the reading: scrolls to the interactive and puts keyboard focus on its heading.
+function jumpToPractice() {
+    const target = document.getElementById("practice");
+    if (!target) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    const heading = target.querySelector("h2, strong");
+    if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+    }
+}
+
 // One lesson: course outline on the side, the text, the key idea, and previous/next links.
 // Lives at /courses/:courseId/:lessonSlug.
 export default function LessonPage() {
     const { courseId, lessonSlug } = useParams();
+    const location = useLocation();
+    // "Open the interactive" on the course page sends the learner here with a request to scroll to it.
+    useEffect(() => {
+        if (location.state && location.state.jump) {
+            const frame = requestAnimationFrame(() => requestAnimationFrame(jumpToPractice));
+            return () => cancelAnimationFrame(frame);
+        }
+        return undefined;
+    }, [location.key, location.state]);
     const [, setVersion] = useState(0); // bumped when the quiz is passed, so the checkmarks refresh
     const course = findCourse(courseId);
     const lesson = course ? findLesson(course, lessonSlug) : undefined;
@@ -44,19 +66,6 @@ export default function LessonPage() {
 
     const courseDone = progress.summarize(course);
     const unitDone = (u) => u.lessons.filter((sub) => progress.isComplete(`${course.id}/${sub.slug}`, sub)).length;
-
-    // Skips the reading: scrolls to the practice and puts keyboard focus on its heading.
-    function jumpToPractice() {
-        const target = document.getElementById("practice");
-        if (!target) return;
-        const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        target.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
-        const heading = target.querySelector("h2, strong");
-        if (heading) {
-            heading.tabIndex = -1;
-            heading.focus({ preventScroll: true });
-        }
-    }
 
     return (
         <div className="lesson-layout" data-course={topic.id}>
