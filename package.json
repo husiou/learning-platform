@@ -1,6 +1,6 @@
 {
   "name": "learning-platform",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "A learning platform with short courses, quizzes and interactive lessons.",
   "private": true,
   "type": "module",

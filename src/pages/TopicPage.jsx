@@ -11,7 +11,7 @@ import { findTopic } from "../topics.js";
 export default function TopicPage() {
     const { topicId } = useParams();
     const topic = findTopic(topicId);
-    useDocumentTitle(topic ? topic.title : "");
+    useDocumentTitle(topic ? topic.title : "Page not found");
 
     if (!topic) {
         return <NotFoundPage />;

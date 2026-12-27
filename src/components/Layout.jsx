@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import AccountMenu from "./AccountMenu.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
+import { BUG_URL } from "../pages/info-content.js";
 
 // The frame around every page: top bar, the current page, footer.
 export default function Layout() {
@@ -29,7 +30,14 @@ export default function Layout() {
                 <Outlet />
             </main>
             <footer>
-                <p>&copy; 2026 TheLearningTank</p>
+                <nav className="footer-links" aria-label="About this site">
+                    <Link to="/privacy">Privacy</Link>
+                    <Link to="/terms">Terms</Link>
+                    <Link to="/guidelines">Community guidelines</Link>
+                    <Link to="/about">About and contact</Link>
+                    <a href={BUG_URL} target="_blank" rel="noopener noreferrer">Report a bug</a>
+                </nav>
+                <p>&copy; 2026 TheLearningTank &middot; Version {__APP_VERSION__} ({__BUILD_DATE__})</p>
             </footer>
         </>
     );
