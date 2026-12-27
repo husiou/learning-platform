@@ -16,6 +16,7 @@ export default function AccountMenu() {
     const [confirmDelete, setConfirmDelete] = useState("");
     const [editOpen, setEditOpen] = useState(false);
     const button = useRef(null);
+    const wrap = useRef(null);
     const [password, setPassword] = useState("");
     const [show, setShow] = useState(false);
 
@@ -27,8 +28,14 @@ export default function AccountMenu() {
     useEffect(() => {
         if (!open) return undefined;
         const onKey = (e) => { if (e.key === "Escape") { setOpen(false); button.current?.focus(); } };
+        // Clicking or tapping anywhere outside the menu closes it too.
+        const onOutside = (e) => { if (wrap.current && !wrap.current.contains(e.target)) setOpen(false); };
         document.addEventListener("keydown", onKey);
-        return () => document.removeEventListener("keydown", onKey);
+        document.addEventListener("pointerdown", onOutside);
+        return () => {
+            document.removeEventListener("keydown", onKey);
+            document.removeEventListener("pointerdown", onOutside);
+        };
     }, [open]);
     if (!acct || state.status === "starting" || state.status === "unavailable") return null;
 
@@ -40,7 +47,7 @@ export default function AccountMenu() {
 
     if (state.status === "signed-in") {
         return (
-            <div className="account">
+            <div className="account" ref={wrap}>
                 <button type="button" ref={button} className="account-btn" aria-expanded={open} onClick={() => setOpen(!open)}>Account</button>
                 {open && (
                     <div className="account-panel" role="group" aria-label="Account">
@@ -93,7 +100,7 @@ export default function AccountMenu() {
     };
 
     return (
-        <div className="account">
+        <div className="account" ref={wrap}>
             <button type="button" ref={button} className="account-btn" aria-expanded={open} onClick={() => setOpen(!open)}>Sign in</button>
             {open && (
                 <form className="account-panel" onSubmit={submit}>
