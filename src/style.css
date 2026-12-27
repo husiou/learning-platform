@@ -2345,3 +2345,13 @@ main:focus {
 #practice {
     scroll-margin-top: 4.5rem;
 }
+
+.practice-bottom {
+    display: grid;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.practice-bottom > * {
+    margin: 0;
+}
