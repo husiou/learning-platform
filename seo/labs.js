@@ -86,6 +86,10 @@ export const LAB_SEO = {
         title: "Tighten the Pacing: Cut Pauses from a Video",
         description: "Practice tightening a talking video by cutting out pauses while keeping the rhythm natural. A free interactive video editing exercise."
     },
+    "tighten-recipe": {
+        title: "Tighten a Recipe Clip: Cut Pauses and Stumbles",
+        description: "Apply pacing to a new clip: cut the pauses and an um from a recipe video without losing a step. A free interactive video editing exercise."
+    },
     "audio-levels": {
         title: "Audio Levels Practice: Voice, Music, Background",
         description: "Practice setting the levels of a voice, music and background sound so that speech stays clear. A free interactive audio mixing exercise."

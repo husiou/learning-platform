@@ -5,7 +5,8 @@ import { COURSES } from "../src/topics.js";
 import { lessonChecks, lessonSections, wordCount } from "../src/lesson-structure.js";
 
 // Lessons written in the section format have to meet a higher bar than the first short lessons.
-const rigorous = COURSES.flatMap((course) => course.subtopics.filter((lesson) => lesson.sections).map((lesson) => ({ course, lesson })));
+// Task-first lessons (format: "task") are held to their own rules in task-lessons.test.js.
+const rigorous = COURSES.flatMap((course) => course.subtopics.filter((lesson) => lesson.sections && lesson.format !== "task").map((lesson) => ({ course, lesson })));
 
 describe("section-format lessons", () => {
     it("exist (this suite should not pass by checking nothing)", () => {
