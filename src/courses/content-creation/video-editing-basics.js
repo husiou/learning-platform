@@ -18,15 +18,15 @@ export const videoEditingBasics = {
                     type: "choice", id: "original-file",
                     question: "You cut three seconds out of the middle of a clip. What happened to the original file on your phone?",
                     choices: [
-                        "Nothing. Only your project changed",
                         "Three seconds were deleted from it",
-                        "It was moved to a new folder"
+                        "It was moved to a new folder",
+                        "Nothing. Only your project changed"
                     ],
-                    answer: 0,
+                    answer: 2,
                     feedback: [
-                        "",
                         "The editor only reads your file. That is why an undo is always possible.",
-                        "The editor does not touch your files while you cut."
+                        "The editor does not touch your files while you cut.",
+                        ""
                     ],
                     explanation: "Editing is non-destructive: the file stays as it was, and the project holds the instructions."
                 },
@@ -34,14 +34,14 @@ export const videoEditingBasics = {
                     type: "choice", id: "ripple-gap",
                     question: "You want the clips after a mistake to slide earlier and close the hole. Which move?",
                     choices: [
-                        "Ripple delete the mistake",
                         "Trim the mistake to zero and leave it",
+                        "Ripple delete the mistake",
                         "Split the mistake again"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "That leaves a gap, and the clips after it stay where they were.",
+                        "",
                         "Splitting makes more pieces. It does not remove anything."
                     ],
                     explanation: "Ripple delete removes the clip and moves everything after it earlier."
@@ -92,27 +92,27 @@ export const videoEditingBasics = {
     quiz: [
         {
             question: "What is an edit, really?",
-            choices: ["A list of instructions the editor follows", "A new copy of your video file", "A folder of clips"],
-            answer: 0,
+            choices: ["A new copy of your video file", "A list of instructions the editor follows", "A folder of clips"],
+            answer: 1,
             explanation: "The editor stores instructions and follows them when you play or export."
         },
         {
-            question: "What does trimming do to the footage you drag away?",
-            choices: ["Hides it, and you can drag it back", "Deletes it from the file for good", "Moves it to a new track"],
+            question: "You trim a clip's end inward, then change your mind. What can you do?",
+            choices: ["Drag the edge back out", "Nothing, it is deleted", "Re-import the file"],
             answer: 0,
             explanation: "The trimmed footage is still in the source file."
         },
         {
-            question: "What does ripple delete do that a plain delete usually does not?",
-            choices: ["Closes the gap the clip leaves", "Deletes the original file", "Splits the clip in two"],
-            answer: 0,
+            question: "You delete a clip in the middle and want everything after it to move up. What do you use?",
+            choices: ["Split", "Trim", "Ripple delete"],
+            answer: 2,
             explanation: "Everything after the removed clip slides earlier."
         },
         {
-            question: "What does the timeline's left-to-right direction show?",
-            choices: ["Time, earlier to later", "How loud the clips are", "How sharp the picture is"],
-            answer: 0,
-            explanation: "The playhead moves along it as the video plays."
+            question: "You drag a clip further right on the timeline. What changes?",
+            choices: ["It gets louder", "It gets sharper", "It plays later"],
+            answer: 2,
+            explanation: "Further right means later in time."
         }
     ]
 };

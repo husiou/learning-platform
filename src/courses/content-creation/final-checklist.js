@@ -79,19 +79,19 @@ export const finalChecklist = {
     ],
     quiz: [
         {
-            question: "Why use a checklist?",
+            question: "You have watched your video many times. Why use a checklist?",
             choices: ["It makes the video shorter", "You stop seeing your own mistakes", "Platforms require one"],
             answer: 1,
             explanation: "Specific questions catch what a casual look misses."
         },
         {
-            question: "What should you check for the music?",
-            choices: ["That you have permission and know the credit needed", "That it is loud", "That it is long"],
+            question: "You used a song. What do you check before posting?",
+            choices: ["Permission and the credit needed", "That it is loud", "That it is long"],
             answer: 0,
             explanation: "A platform can mute or remove a video with music you cannot use."
         },
         {
-            question: "What should the first seconds make clear?",
+            question: "A friend watches your first two seconds. What should they know?",
             choices: ["Who made it", "How long it is", "What the video is about"],
             answer: 2,
             explanation: "Viewers decide within moments whether to keep watching."

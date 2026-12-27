@@ -80,20 +80,20 @@ export const voiceover = {
     ],
     quiz: [
         {
-            question: "How do you check a script fits the time?",
+            question: "Your script may be too long for the video. How do you check?",
             choices: ["Count the letters", "Read it aloud and time it", "Assume it fits"],
             answer: 1,
             explanation: "People speak at different speeds."
         },
         {
-            question: "What is a plosive?",
-            choices: ["A breath thump on p and b", "A kind of music", "A type of microphone"],
+            question: "Your voiceover has thumps on p and b. What are they?",
+            choices: ["Plosives", "Room tone", "Clipping"],
             answer: 0,
             explanation: "A pop filter or a little distance reduces them."
         },
         {
-            question: "What is room tone?",
-            choices: ["A type of music", "A volume setting", "The sound of an empty room"],
+            question: "You cut a gap in a voiceover and it goes dead silent. What helps?",
+            choices: ["More music", "A louder mix", "Room tone"],
             answer: 2,
             explanation: "Record about ten seconds of it in the same place."
         }

@@ -81,21 +81,21 @@ export const safeZonesForVerticalVideo = {
     ],
     quiz: [
         {
-            question: "Where do buttons usually stack on a vertical video?",
-            choices: ["The exact center", "Nowhere", "The right side"],
-            answer: 2,
+            question: "You put a caption on the right edge of a vertical video. What is the risk?",
+            choices: ["None", "App buttons cover it", "It turns black"],
+            answer: 1,
             explanation: "So keep important things off that edge."
         },
         {
-            question: "Can you rely on a guide's exact numbers?",
-            choices: ["Yes, they are official", "Only on weekends", "No, treat them as estimates"],
-            answer: 2,
+            question: "A guide gives exact safe-zone numbers. Do you trust them fully?",
+            choices: ["No, they are estimates", "Yes, they are official", "Only for one app"],
+            answer: 0,
             explanation: "The apps change, and no official spec exists."
         },
         {
-            question: "How do you best check your layout?",
-            choices: ["Trust your editor's preview", "Look at it in the real app on a phone", "Ask a friend to guess"],
-            answer: 1,
+            question: "You think your layout is safe. How do you confirm?",
+            choices: ["Trust the editor preview", "Ask a friend to guess", "Look at it in the app on a phone"],
+            answer: 2,
             explanation: "The app is the final judge."
         }
     ]

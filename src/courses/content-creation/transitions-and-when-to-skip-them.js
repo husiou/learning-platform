@@ -80,22 +80,22 @@ export const transitionsAndWhenToSkipThem = {
     ],
     quiz: [
         {
-            question: "Why is the plain cut usually right?",
-            choices: ["Viewers hardly notice it", "Transitions are hard to make", "It looks fancy"],
-            answer: 0,
+            question: "You are unsure which transition to use. What is usually right?",
+            choices: ["A wipe", "A plain cut", "A dissolve"],
+            answer: 1,
             explanation: "That keeps attention on the story."
         },
         {
-            question: "What does a fade to black usually signal?",
-            choices: ["A fast joke", "A new angle", "An ending or a big break"],
-            answer: 2,
+            question: "You want to signal the end of a video. What fits?",
+            choices: ["A fade to black", "A wipe", "A fast cut"],
+            answer: 0,
             explanation: "The picture darkens until nothing is left."
         },
         {
-            question: "What does a dissolve need that a cut does not?",
-            choices: ["A longer clip", "A new track", "Spare footage"],
+            question: "You use a different transition on every join. How does a viewer feel?",
+            choices: ["It looks consistent", "Nothing changes", "Distracted by the effects"],
             answer: 2,
-            explanation: "Both clips play together for a moment."
+            explanation: "Each effect draws attention, so the story gets lost."
         }
     ]
 };

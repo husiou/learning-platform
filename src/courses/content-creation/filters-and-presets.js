@@ -86,20 +86,20 @@ export const filtersAndPresets = {
     ],
     quiz: [
         {
-            question: "What is a preset?",
-            choices: ["A kind of transition", "A saved set of adjustments applied in one click", "A camera setting"],
+            question: "You want one look across all your clips quickly. What do you use?",
+            choices: ["A transition", "A preset", "A sticker"],
             answer: 1,
             explanation: "It applies the same recipe to whatever you give it."
         },
         {
-            question: "What does a lower strength do?",
-            choices: ["Mixes more of the original back in", "Makes the clip shorter", "Removes the audio"],
+            question: "A look is too heavy. What do you do?",
+            choices: ["Lower its strength", "Raise it", "Shorten the clip"],
             answer: 0,
             explanation: "It is like opacity for the look."
         },
         {
-            question: "Why check faces after applying a look?",
-            choices: ["Faces change shape", "Presets only affect faces", "Strong colour shifts push skin to odd colours"],
+            question: "After a preset, skin looks orange. What do you do?",
+            choices: ["Raise the strength", "Ignore it", "Lower strength or fix white balance"],
             answer: 2,
             explanation: "Viewers notice wrong skin tones quickly."
         }

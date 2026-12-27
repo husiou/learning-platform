@@ -19,15 +19,15 @@ export const exportingAndUploading = {
                     type: "choice", id: "res-concept",
                     question: "The app shows videos at 1080p. You export 4K. What do you get?",
                     choices: [
-                        "A bigger file, with no extra sharpness on screen",
                         "A sharper video than anyone else's",
-                        "A smaller file that looks the same"
+                        "A smaller file that looks the same",
+                        "A bigger file, with no extra sharpness on screen"
                     ],
-                    answer: 0,
+                    answer: 2,
                     feedback: [
-                        "",
                         "The app shrinks it back down, so viewers never see the extra detail.",
-                        "More detail means more data, not less."
+                        "More detail means more data, not less.",
+                        ""
                     ],
                     explanation: "Higher resolution only helps while the screen can show it. Past that it is wasted data."
                 },
@@ -35,14 +35,14 @@ export const exportingAndUploading = {
                     type: "choice", id: "bitrate-concept",
                     question: "Your export looks blocky whenever the camera moves fast. What do you try first?",
                     choices: [
-                        "Raise the bitrate, so each second gets more data",
                         "Switch to a different shape",
+                        "Raise the bitrate, so each second gets more data",
                         "Lower the resolution"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "The shape changes the frame, not how well motion is kept.",
+                        "",
                         "Fewer pixels would not fix blockiness from too little data."
                     ],
                     explanation: "Blocky motion is a sign of too little data per second. More bitrate fixes it, until the file gets too big."
@@ -57,14 +57,14 @@ export const exportingAndUploading = {
                     type: "choice", id: "test-export",
                     question: "A long video takes a while to export. How do you check your settings without waiting?",
                     choices: [
-                        "Export a short, detailed section and watch it on your phone",
                         "Export at the lowest quality and hope for the best",
+                        "Export a short, detailed section and watch it on your phone",
                         "Skip checking, since all settings look the same"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "Low quality tells you nothing about how your chosen settings will look.",
+                        "",
                         "Settings change the result, most of all on fast motion."
                     ],
                     explanation: "A short test shows the real result in seconds."
@@ -89,27 +89,27 @@ export const exportingAndUploading = {
     ],
     quiz: [
         {
-            question: "Which format is the safe default for uploading?",
+            question: "You are exporting to upload. Which format is the safe default?",
             choices: ["MP4 with H.264", "A raw editing format", "A zipped project"],
             answer: 0,
             explanation: "It plays nearly everywhere."
         },
         {
-            question: "When does a higher resolution stop helping?",
-            choices: ["When the app shows less than you sent", "Never, more is always better", "As soon as it passes 720p"],
-            answer: 0,
+            question: "The app shows less than you export. Does higher resolution help?",
+            choices: ["Yes, always", "Only on weekends", "No, the extra is wasted"],
+            answer: 2,
             explanation: "The extra detail is thrown away when the screen cannot show it."
         },
         {
-            question: "What does a low bitrate look like?",
-            choices: ["Blocky, soft motion", "Too sharp", "Black bars"],
-            answer: 0,
+            question: "Your export looks blocky in motion. What is likely too low?",
+            choices: ["The length", "The volume", "The bitrate"],
+            answer: 2,
             explanation: "Too little data per second shows most on fast motion."
         },
         {
-            question: "Why export a short test section first?",
-            choices: ["To check how it looks before a long export", "The app requires it", "It makes the final file smaller"],
-            answer: 0,
+            question: "You are about to start a long export. What first?",
+            choices: ["Nothing", "Export a short test section", "Delete the project"],
+            answer: 1,
             explanation: "It saves time if the settings need changing."
         }
     ]

@@ -86,20 +86,20 @@ export const stickersAndShapes = {
     ],
     quiz: [
         {
-            question: "Which format keeps a sticker's transparency?",
-            choices: ["PNG", "JPEG", "Text"],
-            answer: 0,
+            question: "You have a PNG and a JPEG of the same arrow. Which lets the video show around it?",
+            choices: ["The JPEG", "The PNG", "Neither"],
+            answer: 1,
             explanation: "A JPEG gives every pixel a colour."
         },
         {
-            question: "Why does an enlarged sticker go soft?",
-            choices: ["The colours fade", "The file gets smaller", "The editor has to invent the missing detail"],
-            answer: 2,
+            question: "A sticker looks fine small and soft when big. What is happening?",
+            choices: ["The editor invents the missing detail", "The colours fade", "The file gets smaller"],
+            answer: 0,
             explanation: "A fixed number of pixels stretches over a bigger area."
         },
         {
-            question: "Why use a shape as a backing box behind text?",
-            choices: ["It makes the file smaller", "It adds sound", "It guarantees the text is readable"],
+            question: "White text is hard to read over a busy shot. What helps?",
+            choices: ["A bigger sticker", "A thicker font", "A backing box behind it"],
             answer: 2,
             explanation: "A box controls the background behind the text."
         }

@@ -86,19 +86,19 @@ export const lowerThirdsAndWatermarks = {
     ],
     quiz: [
         {
-            question: "What is a lower third?",
-            choices: ["A name or title placed in the lower part of the frame", "A sound effect", "A third of the video"],
-            answer: 0,
+            question: "You want to name a speaker in the lower part of the frame. What is that called?",
+            choices: ["A watermark", "A lower third", "A transition"],
+            answer: 1,
             explanation: "It usually names a speaker and gives a role or place."
         },
         {
-            question: "What is a watermark for?",
-            choices: ["Making the video louder", "Stopping every copy", "Showing who made the video"],
-            answer: 2,
+            question: "You want people to know who made a video. What do you add?",
+            choices: ["A small watermark", "A huge logo", "A flash"],
+            answer: 0,
             explanation: "It is for branding, not security."
         },
         {
-            question: "Where should a lower third sit in vertical video?",
+            question: "You place a lower third in vertical video. Where does it go?",
             choices: ["At the very bottom", "At the very top", "Around the middle of the height"],
             answer: 2,
             explanation: "The app draws its interface at the bottom."

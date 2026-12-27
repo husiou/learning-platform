@@ -101,26 +101,26 @@ export const opacityAndBlendModes = {
     ],
     quiz: [
         {
-            question: "What does Multiply do?",
-            choices: ["Darkens", "Lightens only", "Reverses colours"],
+            question: "You want a vignette that only darkens the edges. Which mode?",
+            choices: ["Multiply", "Screen", "Overlay"],
             answer: 0,
             explanation: "It never gets brighter than either layer."
         },
         {
-            question: "What does Screen do?",
-            choices: ["Darkens only", "Adds sound", "Lightens"],
+            question: "You want smoke filmed on black to glow over your clip. Which mode?",
+            choices: ["Multiply", "Normal", "Screen"],
             answer: 2,
             explanation: "Black leaves the other layer alone, and white gives white."
         },
         {
-            question: "Which blend mode boosts contrast?",
+            question: "You want more punch from a grain layer. Which mode?",
             choices: ["Multiply", "Normal", "Overlay"],
             answer: 2,
             explanation: "It darkens dark areas and lightens light ones."
         },
         {
-            question: "How do you control how strong a blend is?",
-            choices: ["Track order", "Opacity", "Clip length"],
+            question: "You stack two overlays and the clip looks muddy. What do you try first?",
+            choices: ["Add a third overlay", "Lower their opacity", "Raise the volume"],
             answer: 1,
             explanation: "Opacity is the strength control."
         }

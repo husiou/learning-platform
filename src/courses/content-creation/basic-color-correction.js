@@ -102,19 +102,19 @@ export const basicColorCorrection = {
     ],
     quiz: [
         {
-            question: "Why correct before grading?",
-            choices: ["A grade on a wrong picture only hides the problem", "Grading is not allowed first", "It saves file space"],
+            question: "You grade a clip that still has a colour cast. What happens?",
+            choices: ["The grade only hides the problem", "It fixes itself", "It saves space"],
             answer: 0,
             explanation: "Correction makes the footage look right, grading gives it a mood."
         },
         {
-            question: "What does white balance fix?",
-            choices: ["How loud the clip is", "How long it is", "A colour cast, so whites look neutral"],
+            question: "Whites in a clip look orange. What do you fix?",
+            choices: ["Volume", "Length", "White balance"],
             answer: 2,
             explanation: "Something white should have equal red, green and blue."
         },
         {
-            question: "When do you adjust saturation?",
+            question: "You are about to boost saturation. When should you?",
             choices: ["First", "Never", "Last, and gently"],
             answer: 2,
             explanation: "Too much makes skin look sunburned."

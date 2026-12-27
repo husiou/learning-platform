@@ -85,20 +85,20 @@ export const layersAndPictureInPicture = {
     ],
     quiz: [
         {
-            question: "Which track appears in front?",
-            choices: ["The higher track", "The lower track", "The first one you added"],
-            answer: 0,
+            question: "You put a logo on the lower track. What happens?",
+            choices: ["It shows on top", "It is hidden behind the main video", "It gets louder"],
+            answer: 1,
             explanation: "Higher tracks sit in front of lower ones."
         },
         {
-            question: "What does opacity control?",
-            choices: ["How loud it is", "How long it plays", "How see-through a clip is"],
-            answer: 2,
+            question: "You want to see the lower clip through the top one. What do you change?",
+            choices: ["Opacity", "Volume", "Length"],
+            answer: 0,
             explanation: "Lower opacity lets the layer below show through."
         },
         {
-            question: "What is picture-in-picture?",
-            choices: ["Two videos side by side", "A frozen frame", "A small video on top of a bigger one"],
+            question: "You want a reaction in the corner over the main video. What is that called?",
+            choices: ["A split screen", "A freeze frame", "Picture-in-picture"],
             answer: 2,
             explanation: "A reaction in the corner is a common use."
         }

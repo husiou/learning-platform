@@ -96,26 +96,26 @@ export const captionsAndAccessibility = {
     ],
     quiz: [
         {
-            question: "What do captions include that subtitles usually do not?",
+            question: "A viewer is deaf. What should captions add besides words?",
             choices: ["Sounds and who is speaking", "A translation", "A transcript"],
             answer: 0,
             explanation: "Captions are for viewers who cannot hear."
         },
         {
-            question: "What are open captions?",
-            choices: ["A separate switchable track", "A text file", "Captions burned into the picture"],
+            question: "You burn captions into the picture. What are they called?",
+            choices: ["Closed captions", "A transcript", "Open captions"],
             answer: 2,
             explanation: "Everyone sees them and no one can turn them off."
         },
         {
-            question: "Why not show who is speaking by colour alone?",
+            question: "You use only colour to show who is speaking. What goes wrong?",
             choices: ["Colours cost extra", "Captions cannot have colour", "Some viewers cannot tell the colours apart"],
             answer: 2,
             explanation: "Use a label or position as well."
         },
         {
-            question: "Is a transcript a replacement for captions?",
-            choices: ["Yes, always", "No, it is not synchronised with the video", "Only for short videos"],
+            question: "A viewer is in a noisy place with the sound off. What helps them most?",
+            choices: ["A transcript only", "Captions", "Higher volume"],
             answer: 1,
             explanation: "Accessibility guidance says the text needs to be synchronised."
         }

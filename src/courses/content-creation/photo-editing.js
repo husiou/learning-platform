@@ -85,20 +85,20 @@ export const photoEditing = {
     ],
     quiz: [
         {
-            question: "What does non-destructive editing mean?",
-            choices: ["You edit a copy of the copy", "The original stays untouched and every change can be undone", "Edits are permanent"],
+            question: "You want to undo any photo edit later. What do you do?",
+            choices: ["Save over the file", "Keep the original, edit as adjustments", "Delete the original"],
             answer: 1,
             explanation: "Then a mistake costs nothing."
         },
         {
-            question: "Why does cropping matter beyond framing?",
-            choices: ["It throws away pixels", "It brightens the photo", "It adds colour"],
+            question: "You crop a small photo to a tiny part and show it big. What happens?",
+            choices: ["It goes soft", "It gets sharper", "It gets brighter"],
             answer: 0,
             explanation: "Fewer pixels means less detail."
         },
         {
-            question: "What is safest for exposure?",
-            choices: ["Brightening a very dark photo a lot", "Skipping exposure", "Small changes"],
+            question: "A photo is a little dark. What is the safest fix?",
+            choices: ["A huge boost", "Skip it", "A small exposure move"],
             answer: 2,
             explanation: "Big changes bring up noise and flatten the colour."
         }

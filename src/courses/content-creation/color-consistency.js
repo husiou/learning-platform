@@ -87,19 +87,19 @@ export const colorConsistency = {
     ],
     quiz: [
         {
-            question: "What does consistency mean?",
-            choices: ["Every clip is identical", "Differences should not distract", "Every clip is black and white"],
+            question: "Two clips differ slightly in brightness. Is that a problem?",
+            choices: ["Always", "Only if it distracts the viewer", "Never"],
             answer: 1,
             explanation: "Viewers forgive a change of place, not a jumping skin tone."
         },
         {
-            question: "What is an adjustment layer?",
-            choices: ["A layer that applies its effects to everything below it", "A kind of transition", "A sound track"],
+            question: "You want one look on every clip at once. What do you use?",
+            choices: ["An adjustment layer", "A transition", "A sound track"],
             answer: 0,
             explanation: "One look on one layer keeps every clip consistent."
         },
         {
-            question: "What is the best check for a colour match?",
+            question: "You are matching clips. What do you check first?",
             choices: ["The file size", "The clip length", "Skin tone"],
             answer: 2,
             explanation: "Viewers notice skin that shifts between clips."

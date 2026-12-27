@@ -47,6 +47,12 @@ describe("task-first lessons", () => {
             expect(tasks.slice(1).every((t) => t.extra), `${name}: later tasks are practice (need an extra id)`).toBe(true);
         });
 
+        it(`${name}: at least half the quiz asks the learner to decide something in a situation`, () => {
+            const situation = /^(You|Your|A|An|Two|Someone|Before you|After you|When you)\b/;
+            const count = lesson.quiz.filter((q) => situation.test(q.question)).length;
+            expect(count, name).toBeGreaterThanOrEqual(Math.ceil(lesson.quiz.length / 2));
+        });
+
         it(`${name}: every make challenge is structured (brief, rules) and open (no answer), with a next idea for each reflection`, () => {
             for (const make of makesOf(lesson)) {
                 expect(make.title, make.id).toBeTruthy();

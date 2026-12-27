@@ -79,21 +79,21 @@ export const jumpCutsAndBRoll = {
     ],
     quiz: [
         {
-            question: "What does a punch-in do?",
-            choices: ["Adds a sound effect", "Slows the clip down", "Scales up some clips so the cut reads as a new shot"],
-            answer: 2,
+            question: "You removed a mistake and the picture jumps. How does a punch-in help?",
+            choices: ["It adds a sound effect", "It makes the cut read as a new shot", "It slows the clip"],
+            answer: 1,
             explanation: "It fakes a second camera angle from one shot."
         },
         {
-            question: "What is B-roll?",
-            choices: ["The main interview", "The audio track", "Footage laid over the main footage"],
-            answer: 2,
+            question: "You want to cover a cut while someone talks. What do you lay over it?",
+            choices: ["B-roll that shows what they say", "Another copy of the talking", "A black frame"],
+            answer: 0,
             explanation: "The main footage is A-roll, and B-roll covers it."
         },
         {
-            question: "What should happen to the A-roll's audio under B-roll?",
-            choices: ["It is muted", "It carries on untouched", "It is cut at the same point"],
-            answer: 1,
+            question: "You lay B-roll over someone talking. What happens to their voice?",
+            choices: ["It is muted", "It is cut at the same point", "It carries on untouched"],
+            answer: 2,
             explanation: "The voice continues while the picture changes."
         }
     ]
