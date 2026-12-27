@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createProgress } from "../src/progress.js";
-import { createAccount, passwordProblem } from "../src/sync/account.js";
+import { createAccount, passwordProblem, usernameProblem } from "../src/sync/account.js";
 
 const memory = () => { const d = new Map(); return { getItem: (k) => d.get(k) ?? null, setItem: (k, v) => d.set(k, String(v)), removeItem: (k) => d.delete(k) }; };
 
@@ -27,7 +27,7 @@ function fakeSupabase({ session = null, otpError = null, authError = null, signU
     };
     return sb;
 }
-const user = { user: { id: "u1", email: "a@b.co" } };
+const user = { user: { id: "u1", email: "a@b.co", user_metadata: { username: "Sam" } } };
 globalThis.location ??= { origin: "https://site.test" };
 const make = (sb, progress, extra = {}) => createAccount({ progress, loadSupabase: async () => sb, ...extra });
 
@@ -145,9 +145,10 @@ describe("account controller", () => {
             const sb = fakeSupabase();
             const a = make(sb, createProgress(memory()));
             await a.start();
-            expect(await a.signUp("a@b.co", "short")).toBe(false);
+            expect(await a.signUp("a@b.co", "short", "Sam")).toBe(false);
             expect(sb.calls).toHaveLength(0);
-            expect(await a.signUp("a@b.co", "long-enough-pass")).toBe(true);
+            expect(await a.signUp("a@b.co", "long-enough-pass", "  Sam   Lee ")).toBe(true);
+            expect(sb.calls[0][1].options.data).toEqual({ username: "Sam Lee" });
             expect(sb.calls[0][0]).toBe("signUp");
             expect(sb.calls[0][1].options.emailRedirectTo).toBe(location.origin);
             expect(a.state.message).toMatch(/confirm/);
@@ -156,7 +157,7 @@ describe("account controller", () => {
         it("when the server signs the new account in straight away, no confirmation message is shown", async () => {
             const a = make(fakeSupabase({ signUpSession: user }), createProgress(memory()));
             await a.start();
-            await a.signUp("a@b.co", "long-enough-pass");
+            await a.signUp("a@b.co", "long-enough-pass", "Sam");
             expect(a.state.message).toBe("");
         });
 
@@ -184,9 +185,47 @@ describe("account controller", () => {
         it("a server failure never leaks the raw error text", async () => {
             const a = make(fakeSupabase({ authError: new Error("db password=hunter2") }), createProgress(memory()));
             await a.start();
-            await a.signUp("a@b.co", "long-enough-pass");
+            await a.signUp("a@b.co", "long-enough-pass", "Sam");
             await a.setPassword("long-enough-pass");
             expect(a.state.message).not.toMatch(/hunter2/);
+        });
+    });
+
+    describe("usernames", () => {
+        it("accepts 2 to 30 sensible characters and explains anything else", () => {
+            for (const ok of ["Sam", "Jo", "Mary-Ann O'Neil", "x_y.z 9", "Zoë", "李雷", "a".repeat(30)]) expect(usernameProblem(ok)).toBe("");
+            expect(usernameProblem("a")).toMatch(/at least 2/);
+            expect(usernameProblem("   ")).toMatch(/at least 2/);
+            expect(usernameProblem("a".repeat(31))).toMatch(/at most 30/);
+            for (const bad of ["<script>", "a@b", "emoji 😀", "tab\there"]) expect(usernameProblem(bad)).toMatch(/only/);
+            expect(usernameProblem(undefined)).toMatch(/at least 2/);
+        });
+
+        it("signing up without a valid username never reaches the server", async () => {
+            const sb = fakeSupabase();
+            const a = make(sb, createProgress(memory()));
+            await a.start();
+            expect(await a.signUp("a@b.co", "long-enough-pass", "")).toBe(false);
+            expect(await a.signUp("a@b.co", "long-enough-pass", "<b>")).toBe(false);
+            expect(sb.calls).toHaveLength(0);
+        });
+
+        it("a signed-in account shows its username, and saving a new one updates it", async () => {
+            const sb = fakeSupabase({ session: user });
+            const a = make(sb, createProgress(memory()));
+            await a.start();
+            expect(a.state.username).toBe("Sam");
+            expect(await a.setUsername("x")).toBe(false);
+            expect(await a.setUsername("  Sam   Jr ")).toBe(true);
+            expect(sb.calls.at(-1)).toEqual(["updateUser", { data: { username: "Sam Jr" } }]);
+            expect(a.state).toMatchObject({ username: "Sam Jr", message: "Username saved." });
+        });
+
+        it("signing out clears the username", async () => {
+            const a = make(fakeSupabase({ session: user }), createProgress(memory()));
+            await a.start();
+            await a.signOut();
+            expect(a.state.username).toBe("");
         });
     });
 });

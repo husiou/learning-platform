@@ -10,6 +10,18 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const MIN_PASSWORD = 8;
 export const MAX_PASSWORD = 72; // the most characters the password hashing used by Supabase reads
 
+// A display name, not a login. Letters (any language), numbers, spaces and . _ ' - ; 2 to 30 characters once trimmed.
+export const MIN_USERNAME = 2;
+export const MAX_USERNAME = 30;
+export function usernameProblem(name) {
+    const text = String(name ?? "").trim();
+    if (text.length < MIN_USERNAME) return `Use at least ${MIN_USERNAME} characters for your username.`;
+    if (text.length > MAX_USERNAME) return `Use at most ${MAX_USERNAME} characters for your username.`;
+    if (!/^[\p{L}\p{N} ._'-]+$/u.test(text)) return "Use letters, numbers, spaces, and . _ ' - only.";
+    return "";
+}
+const cleanName = (name) => String(name ?? "").trim().replace(/\s+/g, " ");
+
 // Returns an error message, or "" when the password is acceptable.
 export function passwordProblem(password) {
     const text = String(password ?? "");
@@ -19,7 +31,7 @@ export function passwordProblem(password) {
 }
 
 export function createAccount({ progress, loadSupabase, delay = 3000, setTimer = setTimeout, clearTimer = clearTimeout }) {
-    let state = { status: "starting", email: null, message: "" };
+    let state = { status: "starting", email: null, username: "", message: "" };
     const listeners = new Set();
     let supabase = null;
     let sync = null;
@@ -51,13 +63,13 @@ export function createAccount({ progress, loadSupabase, delay = 3000, setTimer =
             sync = null;
             stopWatching?.();
             stopWatching = null;
-            set({ status: "signed-out", email: null, message: "" });
+            set({ status: "signed-out", email: null, username: "", message: "" });
             return;
         }
         sync = createSync({ progress, client: createSupabaseClient(supabase, user.id) });
         stopWatching?.();
         stopWatching = progress.onChange(syncSoon);
-        set({ status: "signed-in", email: user.email || "" });
+        set({ status: "signed-in", email: user.email || "", username: (user.user_metadata && user.user_metadata.username) || "" });
         syncNow();
     }
 
@@ -114,10 +126,15 @@ export function createAccount({ progress, loadSupabase, delay = 3000, setTimer =
                 return false;
             }
         },
-        async signUp(email, password) {
+        async signUp(email, password, username) {
             const address = String(email || "").trim();
             if (!EMAIL.test(address)) {
                 set({ message: "Enter a valid email address." });
+                return false;
+            }
+            const nameProblem = usernameProblem(username);
+            if (nameProblem) {
+                set({ message: nameProblem });
                 return false;
             }
             const problem = passwordProblem(password);
@@ -126,13 +143,30 @@ export function createAccount({ progress, loadSupabase, delay = 3000, setTimer =
                 return false;
             }
             try {
-                const { data, error } = await supabase.auth.signUp({ email: address, password, options: { emailRedirectTo: location.origin } });
+                const { data, error } = await supabase.auth.signUp({ email: address, password, options: { emailRedirectTo: location.origin, data: { username: cleanName(username) } } });
                 if (error) throw error;
                 // With email confirmation on there is no session yet; the confirmation link finishes it.
                 set({ message: data && data.session ? "" : "Check your email to confirm your account, then sign in." });
                 return true;
             } catch (error) {
                 set({ message: "Could not create the account. Try again in a minute." });
+                return false;
+            }
+        },
+        async setUsername(username) {
+            const problem = usernameProblem(username);
+            if (problem) {
+                set({ message: problem });
+                return false;
+            }
+            const name = cleanName(username);
+            try {
+                const { error } = await supabase.auth.updateUser({ data: { username: name } });
+                if (error) throw error;
+                set({ username: name, message: "Username saved." });
+                return true;
+            } catch (error) {
+                set({ message: "Could not save the username. Try again in a minute." });
                 return false;
             }
         },
