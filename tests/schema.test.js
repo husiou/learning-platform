@@ -313,7 +313,7 @@ describe("deleting an account", () => {
         expect((await admin("select count(*)::int n from public.profiles where user_id = $1", [gone])).rows[0].n).toBe(0);
         expect((await admin("select count(*)::int n from public.progress where user_id = $1", [gone])).rows[0].n).toBe(0);
         // the comment and the reply under it stay, with no author
-        expect((await admin("select id, user_id from public.comments where id in ($1, $2) order by created_at", [mine, reply])).rows).toEqual([{ id: mine, user_id: null }, { id: reply, user_id: A }]);
+        expect((await admin("select id, user_id from public.comments where id in ($1, $2) order by (user_id is null) desc", [mine, reply])).rows).toEqual([{ id: mine, user_id: null }, { id: reply, user_id: A }]);
         expect((await q("anon", "select body from public.comments where id = $1", [mine])).rows[0].body).toBe("my comment");
         expect((await admin("select count(*)::int n from public.comment_votes where user_id = $1", [gone])).rows[0].n).toBe(0);
         expect((await admin("select count(*)::int n from public.comment_reports where user_id = $1", [gone])).rows[0].n).toBe(0);
