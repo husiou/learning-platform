@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import LessonList from "../components/LessonList.jsx";
+import UnitSection from "../components/UnitSection.jsx";
 import ProgressBar from "../components/ProgressBar.jsx";
 import CourseIcon from "../components/CourseIcon.jsx";
 import { progress } from "../progress.js";
@@ -62,19 +63,9 @@ export default function CoursePage() {
                 if (!hasUnits) {
                     return <section key={unit.number} className="unit">{list}</section>;
                 }
-                // Each unit is a dropdown: the heading is always visible, the lessons open on click.
-                return (
-                    <details key={unit.number} className="unit">
-                        <summary className="unit-head">
-                            <span className="unit-label">Unit {unit.number}</span>
-                            <h2>{unit.title}</h2>
-                            <span className="unit-summary">{unit.summary}</span>
-                            <span className="unit-progress">{unitDone} of {plural(unit.lessons.length, "lesson")} complete</span>
-                        </summary>
-                        {list}
-                        <p className="unit-review-link"><Link className="start-btn is-secondary" to={`/courses/${course.id}/unit/${unit.number}`}>Review this unit &rarr;</Link></p>
-                    </details>
-                );
+                // Each unit opens and closes. The one holding the next lesson starts open.
+                const holdsNext = next ? unit.lessons.some((sub) => sub.slug === next.lesson.slug) : unit.number === units[0].number;
+                return <UnitSection key={unit.number} course={course} unit={unit} start={first} done={unitDone} defaultOpen={holdsNext} />;
             })}
             {upcoming.length > 0 && (
                 <section className="upcoming" aria-labelledby="upcoming-title">

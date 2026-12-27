@@ -1137,7 +1137,6 @@ output,
 @keyframes settle-in {
     from {
         opacity: 0;
-        transform: translateY(3px);
     }
 
     to {
@@ -1500,20 +1499,21 @@ output,
     transition: transform 150ms ease-out;
 }
 
-.unit[open] > .unit-head::after {
+.unit.is-open > .unit-head::after {
     transform: translateY(-25%) rotate(225deg);
 }
 
 .unit-head:hover h2 {
-    text-decoration: underline;
+    color: var(--accent);
 }
 
-.unit-head:focus-visible {
+.unit-head:has(.unit-toggle:focus-visible) {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
+    border-radius: var(--radius);
 }
 
-.unit[open] > .unit-head {
+.unit.is-open > .unit-head {
     margin-bottom: 0.75rem;
 }
 
@@ -1828,10 +1828,8 @@ main:focus {
     from { transform: scaleX(0); }
 }
 
-@keyframes pop-in {
-    0% { opacity: 0; transform: translateY(6px) scale(0.98); }
-    60% { opacity: 1; transform: translateY(-1px) scale(1.005); }
-    100% { opacity: 1; transform: none; }
+@keyframes fade-in {
+    from { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1911,11 +1909,11 @@ main:focus {
         transition: none;
     }
 
-    /* Answers and feedback pop in with a small overshoot instead of appearing flat. */
+    /* Answers and feedback just fade in. No movement or scaling, so checking an answer never shifts the page. */
     .quiz-feedback,
     .feedback:not(:empty),
     .quiz-summary:not(:empty) {
-        animation: pop-in 0.25s var(--ease-out) both;
+        animation: fade-in 0.12s ease-out both;
     }
 
     .unit-head::after {
@@ -2056,7 +2054,7 @@ main:focus {
 .unit-review-link a {
     font-weight: 600;
 }
-.unit > .unit-review-link {
+.unit .unit-review-link {
     padding: 1.25rem 0 1.25rem 2.5rem; /* lines up with the lesson titles above it */
     margin: 0;
 }
@@ -2366,4 +2364,121 @@ main:focus {
     width: 100%;
     text-align: center;
     box-sizing: border-box;
+}
+
+/* ---- Unit accordion: the heading is a button, and the lessons open and close inside the shared collapse wrapper ---- */
+.unit-toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.unit-toggle::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.unit.is-open > .collapse {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    opacity: 1;
+}
+
+.unit-bar {
+    display: block;
+    height: 4px;
+    margin-top: 0.25rem;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.unit-bar > span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.3s ease-out;
+}
+
+.unit-head.is-finished .unit-progress {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .unit.is-open > .collapse {
+        transition:
+            grid-template-rows 0.25s var(--ease-in-out),
+            opacity 0.2s var(--ease-out) 0.05s,
+            visibility 0s;
+    }
+
+    /* The lesson you move to eases in, so a click in the sidebar visibly lands somewhere. */
+    .lesson-article {
+        animation: rise-in 0.25s var(--ease-out) both;
+    }
+}
+
+/* ---- Course sidebar on lesson pages: overall progress, a count per unit, and links that respond ---- */
+.lesson-nav .progress-text {
+    font-size: 0.75rem;
+}
+
+.lesson-nav-unit {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.lesson-nav-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.lesson-nav-count.is-finished {
+    color: var(--accent);
+}
+
+.lesson-nav-count .check-icon {
+    margin: 0;
+}
+
+.lesson-nav li a {
+    border-radius: 0 var(--radius) var(--radius) 0;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, padding-left 0.15s ease;
+}
+
+.lesson-nav li a:hover {
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    padding-left: 0.75rem;
+}
+
+.lesson-nav li a[aria-current="page"] {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.lesson-nav li a:active {
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lesson-nav li a { transition: none; }
+    .lesson-nav li a:hover { padding-left: 0.5rem; }
+}
+
+/* The ring around the whole heading is the focus indicator; the button inside does not add a second one. */
+.unit-toggle:focus-visible {
+    outline: none;
+}
+
+.unit {
+    gap: 0;
 }

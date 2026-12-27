@@ -3,6 +3,7 @@ import { Link, NavLink, useParams } from "react-router-dom";
 import CheckIcon from "../components/CheckIcon.jsx";
 import { progress } from "../progress.js";
 import Quiz from "../components/Quiz.jsx";
+import ProgressBar from "../components/ProgressBar.jsx";
 import LessonBlocks from "../components/LessonBlocks.jsx";
 import Comments from "../components/Comments.jsx";
 import NotFoundPage from "./NotFoundPage.jsx";
@@ -41,6 +42,9 @@ export default function LessonPage() {
     // Older lessons keep their interactive lab (and any extra practice) after the reading, at the bottom.
     const hasBottomPractice = !(lesson.sections && firstPracticeSection(lesson) >= 0) && Boolean((lesson.lesson && lesson.format !== "task") || (lesson.extras && lesson.extras.length > 0));
 
+    const courseDone = progress.summarize(course);
+    const unitDone = (u) => u.lessons.filter((sub) => progress.isComplete(`${course.id}/${sub.slug}`, sub)).length;
+
     // Skips the reading: scrolls to the practice and puts keyboard focus on its heading.
     function jumpToPractice() {
         const target = document.getElementById("practice");
@@ -60,9 +64,19 @@ export default function LessonPage() {
                 <p className="lesson-nav-title">
                     <Link to={`/courses/${course.id}`}>{course.title}</Link>
                 </p>
+                <ProgressBar done={courseDone.done} total={courseDone.total} />
                 {unitsOf(course).map((u) => (
                     <div key={u.number}>
-                        {course.units && <p className="lesson-nav-unit">Unit {u.number} · {u.title}</p>}
+                        {course.units && (
+                            <p className="lesson-nav-unit">
+                                <span>Unit {u.number} · {u.title}</span>
+                                <span className={unitDone(u) === u.lessons.length ? "lesson-nav-count is-finished" : "lesson-nav-count"}>
+                                    {unitDone(u) === u.lessons.length ? <CheckIcon /> : null}
+                                    {unitDone(u)}/{u.lessons.length}
+                                    <span className="sr-only"> lessons complete</span>
+                                </span>
+                            </p>
+                        )}
                         <ol>
                             {u.lessons.map((sub) => (
                                 <li key={sub.slug}>
