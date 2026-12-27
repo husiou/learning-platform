@@ -2167,18 +2167,108 @@ main:focus {
     font-weight: 700;
 }
 
-/* Every link that goes somewhere shows it: an underline on hover and a clear outline on keyboard focus.
-   :where() keeps this at the lowest priority, so any link with its own hover or focus style keeps it. */
-:where(a[href]:not(.start-btn)):hover {
-    text-decoration: underline;
+/* Links. Plain text links (footer, breadcrumb, links inside lesson text) get a thicker underline on hover; links are
+   already underlined, so that is the whole effect. The logo, cards, course rows and lists have their own hover styling
+   and are left alone. Keyboard focus gets a clear outline everywhere. :where() keeps all of this at the lowest priority. */
+:where(footer a, .breadcrumb a, .lesson-section a, .info-page a, .task-open a, .unit-review-link a):hover {
     text-decoration-thickness: 3px;
     text-underline-offset: 0.2em;
-    background: color-mix(in srgb, var(--accent) 14%, transparent);
-    border-radius: 4px;
 }
 
 :where(a[href]):focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
     border-radius: 4px;
+}
+
+/* Buttons that did nothing on hover now lift a little, so it is clear they can be pressed. */
+.quiz-check,
+.quiz-reset,
+.comments-open {
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.quiz-check:hover,
+.quiz-reset:hover,
+.comments-open:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+}
+
+.quiz-check:hover {
+    filter: brightness(1.08);
+}
+
+.link-button:hover {
+    text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quiz-check:hover,
+    .quiz-reset:hover,
+    .comments-open:hover {
+        transform: none;
+    }
+}
+
+/* Open-ended "Make it" challenges: look like a task, but dashed, because nothing here is marked. */
+.make {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    border: 2px dashed var(--accent);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.make.is-done .task-status {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.make-label {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+.make-rules-title {
+    margin: 0 0 0.25rem;
+}
+
+.make-rules-title span,
+.make-reflect legend span {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.make-rules {
+    margin: 0 0 0.75rem;
+    padding-left: 1.25rem;
+}
+
+.make-push {
+    margin: 0 0 0.75rem;
+}
+
+.make-reflect {
+    margin: 0.5rem 0 0;
+    padding: 0.5rem 0 0;
+    border: 0;
+    border-top: 1px solid var(--border, #ddd);
+}
+
+.make-next {
+    margin: 0.5rem 0 0;
+}
+
+.make-reflect .choice-option {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin: 0.35rem 0;
+}
+
+.make-reflect legend {
+    padding: 0;
+    margin-bottom: 0.25rem;
 }

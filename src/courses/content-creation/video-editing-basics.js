@@ -1,216 +1,117 @@
-// Basics, unit 1, lesson 1: what an edit is, and the four moves that make most of it (split, trim, delete, ripple delete).
+// Basics, unit 1, lesson 1 (task-first): cut a clip yourself, then make something of your own with the same moves.
 // The ideas apply to any editor. Where apps differ (does a plain delete close the gap?), the lesson says so.
 export const videoEditingBasics = {
     slug: "video-editing-basics",
     title: "Video editing basics",
-    summary: "What an edit really is, and the moves that build most of one: split, trim, delete and ripple delete.",
-    minutes: 28,
+    summary: "Cut a clip, then make something of your own: what an edit really is, and the moves that build most of one.",
+    minutes: 10,
+    format: "task",
+    lesson: "/lessons/video-cut.html",
     sections: [
         {
-            heading: "An edit is a list of instructions",
+            heading: "Try it first",
             blocks: [
                 {
-                    type: "choice", id: "pretest-original", pretest: true,
-                    question: "Before we explain it: you cut a 3-second piece out of the middle of a clip in your editor. What happens to the original video file on your phone or computer?",
-                    choices: [
-                        "Three seconds are deleted from the file",
-                        "The file is renamed and moved to a new folder",
-                        "It is unchanged; only your project changes"
-                    ],
-                    answer: 2,
-                    feedback: [
-                        "Not in most editors. The file is only read, never rewritten, which is why you can undo later.",
-                        "The editor does not touch your files at all while you cut.",
-                        ""
-                    ],
-                    explanation: "Editors keep your footage as it was and store a list of instructions instead. This is called non-destructive editing."
-                },
-                "Editing starts with footage you already have: clips from a camera or phone. The editor shows them on a timeline, which is a ruler of time that runs left to right. Each clip sits at a position on it, and the video plays in that order.",
-                "What you build is not a new video file yet. It is a list of instructions: which clip, which part of it, where it goes on the timeline, and on which track. When you press play, the editor follows the list. When you export, it follows the list one more time and writes a finished video. This is why you can undo almost anything, and why a project file is tiny compared with the footage it uses.",
-                {
-                    type: "fill", id: "timeline-direction",
-                    question: "On a timeline, the horizontal direction shows what? (one word)",
-                    answers: ["time"],
-                    hint: "The playhead moves along it as the video plays.",
-                    explanation: "Left is earlier, right is later. The playhead is the marker that shows which moment you are looking at."
+                    type: "task", id: "task-cut", title: "Cut out the dead air and the flub",
+                    goal: "Trim the silence at the start, then cut out the mistake in the middle. Keep both highlights whole.",
+                    page: "/lessons/video-cut.html"
                 }
             ]
         },
         {
-            heading: "Split and trim",
+            heading: "What you just did",
             blocks: [
-                "There are two ways to shorten a clip. Splitting cuts it in two at the playhead, so one clip becomes two pieces you can treat separately. Trimming drags one end of a clip inward, so the clip starts later or ends earlier without becoming two clips.",
-                "Trimming hides the footage; it does not erase it. The part you trimmed away is still in the source file, and dragging the edge back out brings it back. Editors call that spare footage beyond the edge the handle.",
+                "An edit is a list of instructions, not a new video. The editor remembers which clip, which part of it, and where it goes on the timeline, the strip that runs from earlier on the left to later on the right. Your original file is never changed, which is why you can undo almost anything.",
+                "Splitting cuts a clip in two at the playhead. To trim is to drag an end inward so the clip starts later or ends earlier. The footage you trimmed away is still there, and dragging the edge back out brings it back.",
+                "Ripple delete removes a clip and closes the gap, so everything after it moves earlier. A plain delete usually leaves a gap, though apps differ, so look at what yours does.",
                 {
-                    type: "fill", id: "split-lengths",
-                    question: "A 12-second clip is split at the 5-second mark. How many seconds long is the second piece?",
-                    answers: ["7"],
-                    hint: "12 minus 5.",
-                    explanation: "The two pieces add back up to the original: 5 + 7 = 12 seconds. Nothing is lost by splitting."
-                },
-                {
-                    type: "choice", id: "trim-back",
-                    question: "You trim 2 seconds off the end of a clip, then change your mind. What can you do?",
+                    type: "choice", id: "original-file",
+                    question: "You cut three seconds out of the middle of a clip. What happened to the original file on your phone?",
                     choices: [
-                        "Re-import the file, because the 2 seconds are gone",
-                        "Drag the end back out; the footage is still there",
-                        "Nothing, because trimming deletes that part for good"
-                    ],
-                    answer: 1,
-                    feedback: [
-                        "You do not need to. The editor never removed the footage from the file.",
-                        "",
-                        "Trimming only changes where the clip starts or ends in your project."
-                    ],
-                    explanation: "A trim moves the clip's edge. The footage beyond it is still in the source, waiting in the handle."
-                }
-            ]
-        },
-        {
-            heading: "Delete, ripple delete and gaps",
-            blocks: [
-                "Once a clip is split, you often remove a piece. There are two ways to do it, and they differ in what happens to the empty space. A plain delete removes the piece and leaves a gap where it was. A ripple delete removes the piece and slides everything after it left to close the gap. Final Cut Pro, for example, describes this ripple behaviour for clips to the right of the removed one.",
-                "Apps disagree about which one a plain Delete key does. Some leave the gap and offer a separate ripple delete command, and some close it for you. Check what yours does with a short test clip before you rely on it. A gap you did not mean to leave plays back as a moment of black, which looks like a mistake.",
-                {
-                    type: "trace", id: "ripple-trace",
-                    question: "Three clips sit back to back: A is 8 seconds, B is 5 seconds and C is 12 seconds, so C ends at 25 seconds. Remove clip B. Fill in where clip C starts and ends, and the total length, for each way of deleting. The first row is done.",
-                    columns: ["C starts at (s)", "C ends at (s)", "Total length (s)"],
-                    rowLabels: ["Nothing removed", "Plain delete of B", "Ripple delete of B"],
-                    rows: [
-                        ["13", "25", "25"],
-                        [{ answer: "13" }, { answer: "25" }, { answer: "25" }],
-                        [{ answer: "8" }, { answer: "20" }, { answer: "20" }]
-                    ],
-                    hint: "A plain delete changes nothing else. A ripple delete moves C earlier by the length of B, which is 5 seconds.",
-                    explanation: "Plain delete leaves a 5-second gap, so C stays where it was and the video is still 25 seconds. Ripple delete moves C 5 seconds earlier, so it starts at 8, ends at 20, and the video is 20 seconds."
-                },
-                {
-                    type: "choice", id: "which-delete",
-                    question: "You are removing a stumble in the middle of a talking video and want the rest to flow straight on. Which do you use?",
-                    choices: [
-                        "Plain delete, so everything stays in place",
-                        "Ripple delete, so the gap closes",
-                        "Trim the clip's end, so only the edge moves"
-                    ],
-                    answer: 1,
-                    feedback: [
-                        "That leaves a gap of dead air or black where the stumble was.",
-                        "",
-                        "A trim only moves an edge. It cannot remove something from the middle of a clip."
-                    ],
-                    explanation: "Close the gap so the speaker's next words follow the last good ones. Plain delete is for when something else is going to fill the space."
-                }
-            ]
-        },
-        {
-            heading: "Tracks and layers",
-            blocks: [
-                "A timeline has more than one row. Each row is a track, and tracks stack like sheets of paper. Where two video tracks overlap in time, the higher one covers the lower one, so text and stickers go above the footage they sit on. Audio tracks do not cover each other. They are mixed, which means voice, music and sound effects play together.",
-                "Most editors link a video clip to the audio recorded with it, so that a cut changes both. Be careful with ripple delete when several tracks have content. Depending on your editor and its lock settings, closing a gap may move the clips on every track or only on the one you cut. If sound drifts away from the picture after a ripple, a track that did not move with the others is a common reason, so check which tracks are locked.",
-                {
-                    type: "choice", id: "stack-order",
-                    question: "A caption sits on a video track below your main footage. What does the viewer see?",
-                    choices: [
-                        "The footage, with the caption hidden behind it",
-                        "The caption, drawn over the footage",
-                        "Both, blended half and half"
+                        "Nothing. Only your project changed",
+                        "Three seconds were deleted from it",
+                        "It was moved to a new folder"
                     ],
                     answer: 0,
                     feedback: [
                         "",
-                        "That would need the caption on a higher track than the footage.",
-                        "Layers cover each other unless you change their opacity on purpose."
+                        "The editor only reads your file. That is why an undo is always possible.",
+                        "The editor does not touch your files while you cut."
                     ],
-                    explanation: "The higher layer wins. Put the caption on a track above the footage."
+                    explanation: "Editing is non-destructive: the file stays as it was, and the project holds the instructions."
+                },
+                {
+                    type: "choice", id: "ripple-gap",
+                    question: "You want the clips after a mistake to slide earlier and close the hole. Which move?",
+                    choices: [
+                        "Ripple delete the mistake",
+                        "Trim the mistake to zero and leave it",
+                        "Split the mistake again"
+                    ],
+                    answer: 0,
+                    feedback: [
+                        "",
+                        "That leaves a gap, and the clips after it stay where they were.",
+                        "Splitting makes more pieces. It does not remove anything."
+                    ],
+                    explanation: "Ripple delete removes the clip and moves everything after it earlier."
                 }
             ]
         },
         {
-            heading: "Frames and precision",
-            blocks: [
-                "Video is a run of still pictures called frames, shown fast enough to look like motion. At 30 frames per second, each frame lasts one thirtieth of a second, about 33 milliseconds. A cut can only land between frames, so a frame is the smallest step you can take.",
-                "Most editors let you nudge by one frame and snap clip edges to the playhead and to each other. Keep snapping on while you build the rough cut, because it prevents the tiny gaps that come from dragging by eye. Turn it off only when you need to place something between two points it would snap to.",
-                {
-                    type: "fill", id: "frame-ms",
-                    question: "At 30 frames per second, how many milliseconds does one frame last, to the nearest whole number?",
-                    answers: ["33"],
-                    hint: "1000 divided by 30.",
-                    explanation: "1000 / 30 = 33.3, so a frame lasts about 33 ms. A cut that lands 3 frames late is about 100 ms off."
-                }
-            ]
-        },
-        {
-            heading: "Common mistakes",
+            heading: "Now make something",
             blocks: [
                 {
-                    type: "note", title: "Watch for these",
-                    text: "Cutting in the middle of a word, so the audio clicks or the sentence loses its end. Leaving a one-frame gap between two clips that shows as a flash of black. Using a plain delete when you meant a ripple delete, which leaves a hole. Closing a gap and forgetting that the music or voiceover track did not move with it. Moving or renaming the source files after you start editing, which can break the link between project and footage."
+                    type: "make", id: "make-feeling", title: "Same footage, your feeling",
+                    brief: "Film three short clips of anything: a walk, your desk, a meal. Then cut them into one short video that has a feeling you choose, like calm, chaotic, funny or tense. Use any editor you like, including the one on your phone.",
+                    rules: [
+                        "Use all three clips",
+                        "Finish between 10 and 20 seconds long",
+                        "Use at least one split and one trim",
+                        "No music or effects yet. The cuts alone make the feeling"
+                    ],
+                    push: "Re-edit the same three clips to feel like the opposite, changing only the order and how long each stays.",
+                    reflect: {
+                        question: "What changed the feeling the most?",
+                        options: [
+                            { label: "The order of the clips", next: "Order tells the viewer what to expect. Try putting the clip you like least first and see what it does to the rest." },
+                            { label: "How long each clip stayed", next: "Length is rhythm. Short shots feel urgent and long ones feel calm. Try making just one shot much longer than the others." },
+                            { label: "Where I cut inside a clip", next: "Where you start and stop decides what the viewer sees. Try starting each clip a beat later than feels natural." }
+                        ]
+                    }
                 }
             ]
         }
     ],
     recap: [
-        "An edit is a list of instructions on a timeline, not a rewritten file. Your original footage is not changed, which is why you can undo.",
-        "Splitting cuts a clip in two at the playhead. Trimming moves one edge, and the footage beyond it is still there in the handle.",
-        "A plain delete leaves a gap and a ripple delete closes it. Apps differ in which one the Delete key does, so test yours.",
-        "Higher tracks cover lower ones, and audio tracks mix. Whether a ripple moves every track depends on your editor, so check after one.",
-        "A frame is the smallest step, 33 ms at 30 frames per second. Keep snapping on to avoid tiny gaps."
+        "An edit is a list of instructions. Your original files are never changed, so you can undo and try again.",
+        "Split cuts a clip in two, trim hides the ends, and ripple delete removes a clip and closes the gap.",
+        "The same footage can feel completely different depending on the order, the length and where you cut."
     ],
     quiz: [
         {
-            question: "What does an editor save in your project file?",
-            choices: ["A full copy of the finished video", "A smaller copy of each clip", "A list of instructions about your clips"],
-            answer: 2,
-            explanation: "The project describes the edit. The finished video is only written when you export."
-        },
-        {
-            question: "What does the playhead show?",
-            choices: ["The longest clip in the project", "The end point of the video", "The moment you are looking at"],
-            answer: 2,
-            explanation: "It is a marker that moves along the timeline as the video plays."
-        },
-        {
-            question: "What is the difference between splitting and trimming?",
-            choices: ["Splitting deletes footage, trimming copies it", "Splitting makes two clips, trimming moves an edge", "They are two names for the same move"],
-            answer: 1,
-            explanation: "A split divides a clip at the playhead. A trim changes where one clip starts or ends."
-        },
-        {
-            question: "You trim 4 seconds off the start of a clip. Where is that footage?",
-            choices: ["Still in the source file, in the handle", "Erased from the source file", "Moved to the end of the clip"],
+            question: "What is an edit, really?",
+            choices: ["A list of instructions the editor follows", "A new copy of your video file", "A folder of clips"],
             answer: 0,
-            explanation: "Trimming hides footage without removing it, so you can drag the edge back."
+            explanation: "The editor stores instructions and follows them when you play or export."
         },
         {
-            question: "What does a ripple delete do?",
-            choices: ["Removes the piece and closes the gap", "Removes the piece and keeps the gap", "Removes every clip after the piece"],
+            question: "What does trimming do to the footage you drag away?",
+            choices: ["Hides it, and you can drag it back", "Deletes it from the file for good", "Moves it to a new track"],
             answer: 0,
-            explanation: "The clips after it slide over to fill the space."
+            explanation: "The trimmed footage is still in the source file."
         },
         {
-            question: "Clips of 6 s, 4 s and 10 s sit back to back. You ripple delete the middle one. How long is the video now?",
-            choices: ["20 seconds", "10 seconds", "16 seconds"],
-            answer: 2,
-            explanation: "6 + 10 = 16. With a plain delete it would still be 20 seconds, with a 4-second gap."
-        },
-        {
-            question: "A viewer sees a brief flash of black between two clips. What is the most likely cause?",
-            choices: ["The export frame rate was too high", "A small gap left between them", "The two clips are on the same track"],
-            answer: 1,
-            explanation: "A gap plays as nothing. Ripple delete or snapping to the clip before it removes it."
-        },
-        {
-            question: "Where should a sticker go so that it shows on top of your main footage?",
-            choices: ["On a track below the footage", "On a track above the footage", "On the audio track"],
-            answer: 1,
-            explanation: "The higher track covers the lower one."
-        },
-        {
-            question: "At 30 frames per second, a cut is 3 frames late. About how late is it?",
-            choices: ["100 milliseconds", "10 milliseconds", "1 second"],
+            question: "What does ripple delete do that a plain delete usually does not?",
+            choices: ["Closes the gap the clip leaves", "Deletes the original file", "Splits the clip in two"],
             answer: 0,
-            explanation: "3 x 33 ms is about 100 ms."
+            explanation: "Everything after the removed clip slides earlier."
+        },
+        {
+            question: "What does the timeline's left-to-right direction show?",
+            choices: ["Time, earlier to later", "How loud the clips are", "How sharp the picture is"],
+            answer: 0,
+            explanation: "The playhead moves along it as the video plays."
         }
-    ],
-    lesson: "/lessons/video-cut.html"
+    ]
 };
