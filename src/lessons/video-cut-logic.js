@@ -4,11 +4,11 @@ import * as timeline from "./timeline-logic.js";
 export const config = {
     length: 200,
     scenes: [
-        { label: "Dead air", start: 0, end: 30 },
-        { label: "Intro", start: 30, end: 70 },
-        { label: "Highlight 1", start: 70, end: 130 },
-        { label: "Flub", start: 130, end: 150 },
-        { label: "Highlight 2", start: 150, end: 200 }
+        { label: "Dead air", start: 0, end: 30, sound: "silent" },
+        { label: "Intro", start: 30, end: 70, sound: "speech" },
+        { label: "Highlight 1", start: 70, end: 130, sound: "speech" },
+        { label: "Flub", start: 130, end: 150, sound: "stumble" },
+        { label: "Highlight 2", start: 150, end: 200, sound: "speech" }
     ],
     rules: [
         { kind: "remove", name: "dead air", start: 0, end: 30, message: "There is still dead air at the start. Cut away the silent first 3 seconds." },
