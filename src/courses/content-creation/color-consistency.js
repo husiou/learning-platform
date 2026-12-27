@@ -1,189 +1,106 @@
-// Basics, unit 6, lesson 3: matching shots so a sequence looks like one film. Brightness gain = target / current is a
-// simplified model (real editors work in nonlinear colour spaces), and the lesson says so. Checked in
-// tests/content-creation-unit6-facts.test.js.
+// Basics, unit 6, lesson 3 (practice last): matching clips so a sequence looks like one film. Reference clip, scopes, adjustment layers.
 export const colorConsistency = {
     slug: "color-consistency",
     title: "Colour consistency",
-    summary: "How to match clips shot at different times, so a sequence looks like one film: a reference clip, scopes, adjustment layers and skin tones.",
-    minutes: 26,
+    summary: "Match clips shot at different times so a sequence looks like one film, using a reference clip, scopes and an adjustment layer.",
+    minutes: 11,
+    format: "task",
     sections: [
         {
             heading: "Why shots drift",
             blocks: [
+                "Shots from the same scene often differ in brightness and colour. Daylight moves, clouds pass, and a camera on automatic picks different exposure or white balance from one take to the next. Cut those together and the picture seems to jump, even when the cut itself is perfect.",
+                "Consistency does not mean every clip must be identical. It means differences should not distract. Viewers forgive a change of place, but not a skin tone that flips between orange and grey.",
+                "Pick one good clip as the reference clip and match the others to it. Put two clips side by side or flip between them and compare brightness, colour and skin. A scope is more reliable than your eyes for brightness, because the eye adapts quickly.",
                 {
-                    type: "choice", id: "pretest-match", pretest: true,
-                    question: "Before we explain it: two clips of the same person were shot an hour apart, and the second looks cooler and darker. What most likely happened?",
+                    type: "choice", id: "match-reference",
+                    question: "Your clips look different from each other. How do you start matching them?",
                     choices: [
-                        "The editing app changed the file",
-                        "The viewer's eyes are tired",
-                        "The light changed, or the camera chose different settings"
+                        "Make every clip as bright as possible",
+                        "Apply a different look to each",
+                        "Pick one good clip as the reference and match the rest to it"
                     ],
                     answer: 2,
                     feedback: [
-                        "The file does not change by itself between clips.",
-                        "The difference is in the pictures, not the viewer.",
+                        "That will wash them all out and not make them match.",
+                        "That makes them less alike, not more.",
                         ""
                     ],
-                    explanation: "Daylight shifts through the day, and automatic camera settings can change from shot to shot."
+                    explanation: "A reference gives you something to match against."
                 },
-                "Shots from the same scene often differ in brightness and colour. Daylight moves, clouds pass, and a camera on automatic can pick different exposure or white balance from one take to the next. Cut those shots together and the picture seems to jump, even when the cut itself is perfect.",
-                "Consistency does not mean every clip must be the same. It means the differences should not distract. Viewers forgive a change of place, but not one skin tone that flips between orange and grey.",
+                "Correct each clip on its own first, then apply the look to all of them at once. An adjustment layer is a layer that sits above your footage and applies its effects to everything below it. Put your look on one adjustment layer and every clip under it gets the same treatment, which is faster and keeps them consistent.",
+                "Skin tone is the best check. Flick through the clips and watch the faces. If skin shifts, fix that first. Then check the whole sequence once on a phone, because colour and brightness there can differ from your editing screen.",
                 {
-                    type: "choice", id: "drift-cause",
-                    question: "Which is the most likely cause of a visible brightness jump between two neighbouring shots?",
+                    type: "choice", id: "adjustment-layer",
+                    question: "Why put your look on an adjustment layer?",
                     choices: [
-                        "The timeline track was renamed",
-                        "The camera exposed each take differently",
-                        "The project frame rate changed"
+                        "It makes the video shorter",
+                        "Every clip under it gets the same treatment at once",
+                        "It removes the need to correct clips"
                     ],
                     answer: 1,
                     feedback: [
-                        "Track names are only labels.",
+                        "It does not change length.",
                         "",
-                        "Frame rate affects motion, not brightness."
+                        "Correct each clip first. The layer is for the shared look."
                     ],
-                    explanation: "Automatic exposure or changing light is the usual reason."
+                    explanation: "One layer, applied to everything below it, keeps the look consistent and saves time."
                 }
             ]
         },
         {
-            heading: "Match to a reference",
+            heading: "Try it",
             blocks: [
-                "Pick one good clip as the reference, and match the others to it. Put two clips side by side, or flip between them, and compare brightness, colour and skin. A scope is more reliable than your eyes for brightness, because the eye adapts quickly.",
-                "A simple way to think of a brightness match is as a gain: gain = target / current. If the reference averages 0.5 and another clip averages 0.4, multiplying by 0.5 / 0.4 = 1.25 brings it into line. Real editors work in more complicated colour spaces and have more controls, so treat this as a model of the idea, then adjust by eye and by scope.",
                 {
-                    type: "trace", id: "gain-trace",
-                    question: "Your reference clip averages 0.5 brightness. Work out the gain that would bring each of the other clips to 0.5, to two decimal places. The first row is done.",
-                    columns: ["Clip", "Average", "Gain"],
-                    rowLabels: ["1", "2", "3", "4"],
-                    rows: [
-                        ["A", "0.5", "1"],
-                        ["B", "0.4", { answer: "1.25" }],
-                        ["C", "0.625", { answer: "0.8" }],
-                        ["D", "0.25", { answer: "2" }]
-                    ],
-                    hint: "gain = 0.5 / average.",
-                    explanation: "0.5 / 0.4 = 1.25, 0.5 / 0.625 = 0.8, and 0.5 / 0.25 = 2. A gain above 1 brightens the clip, and a gain below 1 darkens it."
+                    type: "make", id: "make-flick-test", title: "The flick test",
+                    brief: "Put two clips of the same person next to each other and flip between them. Watch only the skin. Note which clip needs the fix.",
+                    rules: ["Two clips with the same face", "Flip between them quickly", "Name which one is off and in what way"]
                 },
                 {
-                    type: "fill", id: "gain-fill",
-                    question: "The reference averages 0.6 and another clip averages 0.45. What gain matches it? Give it to two decimal places.",
-                    answers: ["1.33"],
-                    hint: "0.6 / 0.45.",
-                    explanation: "0.6 / 0.45 = 1.333, so about 1.33. A big gain, such as 2, can bring up noise, so reshoot or pick another clip if you can."
-                }
-            ]
-        },
-        {
-            heading: "Tools for keeping it together",
-            blocks: [
-                "Correct each clip on its own first, then apply the look to all of them at once. Many editors have an adjustment layer: a clip-like layer that sits above the footage and applies its effects to everything below it. Put your look on one adjustment layer, and every clip under it gets the same treatment, which is faster and keeps them consistent.",
-                "Skin tone is the best check. Flick through the clips and watch the faces. If skin shifts, fix that before anything else. Then check the whole sequence once on a phone, because the colour and brightness there can differ from your editing screen.",
-                {
-                    type: "choice", id: "adjust-layer",
-                    question: "You want one look applied evenly to all 30 clips in a sequence. What is the easiest way?",
-                    choices: [
-                        "Copy the look onto each clip, one at a time",
-                        "An adjustment layer above all the clips",
-                        "Apply it to the first clip only"
+                    type: "make", id: "make-one-scene", title: "Make three clips look like one scene",
+                    brief: "Take three clips from the same scene shot at slightly different moments. Pick one as the reference, correct the others to match it, then put one look on an adjustment layer above all three.",
+                    rules: [
+                        "Three clips, one chosen as the reference",
+                        "Correct each on its own first",
+                        "One adjustment layer for the shared look",
+                        "Check faces, then check on a phone"
                     ],
-                    answer: 1,
-                    feedback: [
-                        "That works, but it is slow, and changing it later means 30 edits.",
-                        "",
-                        "Only the first clip would change."
-                    ],
-                    explanation: "One adjustment layer can be changed in one place later."
-                },
-                {
-                    type: "choice", id: "skin-first",
-                    question: "When matching shots, what should you check first?",
-                    choices: [
-                        "Whether skin tones stay steady across clips",
-                        "That every clip has the same file name pattern",
-                        "That the audio is the same level"
-                    ],
-                    answer: 0,
-                    feedback: [
-                        "",
-                        "File names matter for organizing, but not for picture matching.",
-                        "Audio levels are a separate task."
-                    ],
-                    explanation: "Viewers notice changes in skin tone more than almost anything else."
-                }
-            ]
-        },
-        {
-            heading: "Common mistakes",
-            blocks: [
-                {
-                    type: "note", title: "Watch for these",
-                    text: "Matching by eye on a screen that is too bright. Applying a look before correcting each clip. Fixing a very dark clip with a huge gain, which brings up noise. Letting skin tone drift. Forgetting to check on a phone. Making every clip identical when some difference is natural."
+                    push: "Cut them together in a different order and see if the match still holds.",
+                    reflect: {
+                        question: "What was hardest to match?",
+                        options: [
+                            { label: "Brightness", next: "Use a scope for brightness, since your eye adapts. Match the average, then check by eye." },
+                            { label: "Colour cast", next: "Use the white balance eyedropper on something neutral in each clip first." },
+                            { label: "Skin tone", next: "Skin is the best check, so fix it first, then the rest of the picture." }
+                        ]
+                    }
                 }
             ]
         }
     ],
     recap: [
-        "Shots drift because daylight moves and automatic cameras choose different settings.",
-        "Match clips to one good reference, using scopes as well as your eyes.",
-        "As a model, brightness gain = target / current. 0.5 / 0.4 = 1.25. Large gains bring up noise.",
-        "Correct each clip, then put the look on an adjustment layer above them all.",
-        "Skin tone is the best consistency check. Check the whole thing on a phone."
+        "Shots drift in brightness and colour. Differences should not distract.",
+        "Pick a reference clip, correct each clip, then put the shared look on an adjustment layer.",
+        "Skin tone is the best check, and look at the whole sequence on a phone."
     ],
     quiz: [
         {
-            question: "Why do neighbouring shots sometimes look different in brightness?",
-            choices: ["The editor chooses a random brightness", "Clips fade over time", "Changing light or automatic camera settings"],
-            answer: 2,
-            explanation: "Automatic exposure and daylight both shift."
-        },
-        {
-            question: "What is a reference clip?",
-            choices: ["The first clip on the timeline", "The clip with the most audio", "A good clip the others are matched to"],
-            answer: 2,
-            explanation: "It sets the target for the rest."
-        },
-        {
-            question: "The reference averages 0.5 and a clip averages 0.4. What gain matches it?",
-            choices: ["0.8", "1.25", "0.1"],
+            question: "What does consistency mean?",
+            choices: ["Every clip is identical", "Differences should not distract", "Every clip is black and white"],
             answer: 1,
-            explanation: "0.5 / 0.4 = 1.25."
-        },
-        {
-            question: "The reference averages 0.5 and a clip averages 0.8. What gain matches it?",
-            choices: ["0.625", "1.6", "0.3"],
-            answer: 0,
-            explanation: "0.5 / 0.8 = 0.625."
-        },
-        {
-            question: "What does a gain above 1 do?",
-            choices: ["Brightens the clip", "Darkens the clip", "Leaves it unchanged"],
-            answer: 0,
-            explanation: "It multiplies each value by more than 1."
-        },
-        {
-            question: "Why can a big gain, such as 2, cause problems?",
-            choices: ["It always changes the frame rate", "It deletes audio", "It brings up noise in dark footage"],
-            answer: 2,
-            explanation: "Noise in dark areas is amplified along with the picture."
+            explanation: "Viewers forgive a change of place, not a jumping skin tone."
         },
         {
             question: "What is an adjustment layer?",
-            choices: ["A new audio track", "A layer whose effects apply to all clips below it", "A file format"],
-            answer: 1,
-            explanation: "One look on one layer covers many clips."
-        },
-        {
-            question: "Why check skin tones across clips?",
-            choices: ["Skin tones decide the frame rate", "Viewers notice skin colour changes quickly", "They decide the export format"],
-            answer: 1,
-            explanation: "A shift between orange and grey stands out."
-        },
-        {
-            question: "Why check the sequence on a phone?",
-            choices: ["Colour and brightness there can differ from your screen", "Phones show the project settings", "Phones fix the colour for you"],
+            choices: ["A layer that applies its effects to everything below it", "A kind of transition", "A sound track"],
             answer: 0,
-            explanation: "Most viewers watch on a phone."
+            explanation: "One look on one layer keeps every clip consistent."
+        },
+        {
+            question: "What is the best check for a colour match?",
+            choices: ["The file size", "The clip length", "Skin tone"],
+            answer: 2,
+            explanation: "Viewers notice skin that shifts between clips."
         }
     ]
 };
