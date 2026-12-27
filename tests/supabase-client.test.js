@@ -105,7 +105,7 @@ describe("database setup file", () => {
             "select (user_id, username) on public.profiles",
             "select on public.comments"
         ]);
-        expect(sql).not.toMatch(/to public\b(?!\s*;)/i);
+        expect(sql).not.toMatch(/(?<![a-z])to public(?![.\w])/i);
     });
 
     it("the moderation tables and the block checks are closed to everyone but the dashboard", () => {
