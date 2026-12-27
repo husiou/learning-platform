@@ -2142,3 +2142,27 @@ main:focus {
     margin: 0.5rem 0 0;
     font-size: 0.875rem;
 }
+
+/* Moving on: the buttons that appear when a task or quiz is finished */
+.task-continue,
+.quiz-next,
+.course-continue {
+    margin: 0.75rem 0 0;
+}
+
+.continue-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-weight: 700;
+}
