@@ -33,6 +33,7 @@ export default function LessonPage() {
     const previous = course.subtopics[index - 1];
     const next = course.subtopics[index + 1];
     const unit = unitOf(course, lesson);
+    const lastOfUnit = unit && unit.lessons[unit.lessons.length - 1] === lesson ? unit : undefined;
     const lessonPath = (sub) => `/courses/${course.id}/${sub.slug}`;
 
     return (
@@ -156,6 +157,11 @@ export default function LessonPage() {
                     )}
                     {next ? <Link to={lessonPath(next)}>{next.title} &rarr;</Link> : <span />}
                 </nav>
+                {lastOfUnit && (
+                    <p className="unit-review-link">
+                        You finished the lessons in Unit {lastOfUnit.number}. <Link to={`/courses/${course.id}/unit/${lastOfUnit.number}`}>Review the unit</Link>
+                    </p>
+                )}
             </article>
         </div>
     );

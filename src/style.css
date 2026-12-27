@@ -2053,3 +2053,33 @@ main:focus {
     .account-btn { padding: 0.35rem 0.5rem; }
     .topnav a:not(.brand) { display: none; } /* the logo already links home */
 }
+
+/* Unit review page and the links to it */
+.unit-review-link {
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+}
+.unit-review-link a {
+    font-weight: 600;
+}
+.unit > .unit-review-link {
+    padding: 0 1.25rem 1rem;
+    margin: 0;
+}
+.key-terms {
+    margin: 0 0 2rem;
+    display: grid;
+    gap: 0.75rem;
+}
+.key-terms div {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface, transparent);
+}
+.key-terms dt {
+    font-weight: 700;
+}
+.key-terms dd {
+    margin: 0.15rem 0 0;
+}
