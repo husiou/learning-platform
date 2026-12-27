@@ -84,7 +84,7 @@ describe("database setup file", () => {
     const tables = [...sql.matchAll(/create table if not exists public\.(\w+)/g)].map((m) => m[1]);
 
     it("every table turns on and forces row security", () => {
-        expect(tables.sort()).toEqual(["comment_reports", "comment_votes", "comments", "profiles", "progress"]);
+        expect(tables.sort()).toEqual(["comment_reports", "comment_votes", "comments", "moderation_log", "profiles", "progress", "suspensions"]);
         for (const t of tables) {
             expect(sql, t).toMatch(new RegExp(`alter table public\\.${t} enable row level security`));
             expect(sql, t).toMatch(new RegExp(`alter table public\\.${t} force row level security`));
@@ -106,6 +106,12 @@ describe("database setup file", () => {
             "select on public.comments"
         ]);
         expect(sql).not.toMatch(/to public\b(?!\s*;)/i);
+    });
+
+    it("the moderation tables and the block checks are closed to everyone but the dashboard", () => {
+        for (const t of ["suspensions", "moderation_log"]) expect(sql).toMatch(new RegExp(`revoke all on public\\.${t} from anon, authenticated;`));
+        expect(sql).not.toMatch(/grant [^;]*on public\.(suspensions|moderation_log)/);
+        expect(sql).toMatch(/revoke all on function public\.is_blocked\(uuid\) from public, anon, authenticated;/);
     });
 
     it("never lets a learner write votes, hidden or the account tables directly", () => {

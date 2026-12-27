@@ -8,10 +8,16 @@
 --   comments        lesson comments with one level of replies
 --   comment_votes   one upvote per learner per comment
 --   comment_reports a report hides a comment once 3 different learners report it
+--   suspensions     accounts you have suspended (owner-only table)
+--   moderation_log  a record of hides and suspensions (owner-only table)
 --   delete_my_account()   lets a learner delete their own account (their comments stay, as [deleted account])
 --
 -- Row Level Security makes the database itself refuse anything the rules below do not allow, even if the
 -- app code had a bug. Signed-out visitors can read usernames and comments, and nothing else.
+--
+-- Suspending someone: Table Editor > suspensions > Insert row (user_id, optional until, reason). Leave `until`
+-- empty for a permanent suspension, delete the row to lift it. Banning in Authentication > Users also works:
+-- both stop that person commenting, voting and reporting straight away, not just at their next sign-in.
 --
 -- Moderating: open Table Editor > comments. Hidden comments have hidden = true. Set it back to false to
 -- restore one, or delete the row to remove it. Reports are in comment_reports (only you can read them).
@@ -163,6 +169,7 @@ declare
     last_minute integer;
     last_day integer;
 begin
+    perform public.assert_not_blocked(new.user_id);
     if new.parent_id is not null then
         select lesson_key, parent_id into parent from public.comments where id = new.parent_id;
         if not found then
@@ -187,6 +194,15 @@ begin
     end if;
 
     new.body := btrim(new.body);
+
+    -- Posting the same words twice (a double click, a refresh and resend) is refused.
+    if exists (
+        select 1 from public.comments
+        where user_id = new.user_id and lesson_key = new.lesson_key and parent_id is not distinct from new.parent_id
+          and body = new.body and created_at > now() - interval '1 day'
+    ) then
+        raise exception 'You already posted that.';
+    end if;
     return new;
 end;
 $$;
@@ -198,8 +214,14 @@ create trigger comments_before_insert before insert on public.comments
 create or replace function public.comments_before_update()
 returns trigger
 language plpgsql
+security definer
+set search_path = ''
 as $$
 begin
+    -- Moderation changes (hidden) are not edits by the author; only a change of text is checked.
+    if new.body is distinct from old.body then
+        perform public.assert_not_blocked(old.user_id);
+    end if;
     new.body := btrim(new.body);
     if new.body is distinct from old.body then
         new.edited_at := now();
@@ -211,6 +233,94 @@ $$;
 drop trigger if exists comments_before_update on public.comments;
 create trigger comments_before_update before update on public.comments
     for each row execute function public.comments_before_update();
+
+-- ---------------------------------------------------------------- suspensions and the moderation log
+
+-- Only you (the dashboard) can read or write these two tables: row security is on and nothing is granted.
+create table if not exists public.suspensions (
+    user_id    uuid primary key references auth.users (id) on delete cascade,
+    until      timestamptz,          -- empty = permanent
+    reason     text,
+    created_at timestamptz not null default now()
+);
+alter table public.suspensions enable row level security;
+alter table public.suspensions force row level security;
+revoke all on public.suspensions from anon, authenticated;
+
+create table if not exists public.moderation_log (
+    id         bigint generated always as identity primary key,
+    at         timestamptz not null default now(),
+    action     text not null,        -- hidden, unhidden, suspended, unsuspended
+    comment_id uuid,                 -- no foreign key: the record outlives the comment
+    user_id    uuid,
+    note       text
+);
+alter table public.moderation_log enable row level security;
+alter table public.moderation_log force row level security;
+revoke all on public.moderation_log from anon, authenticated;
+
+-- True when the account is suspended here, or banned in Authentication > Users.
+create or replace function public.is_blocked(uid uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+    select exists (select 1 from public.suspensions where user_id = uid and (until is null or until > now()))
+        or exists (select 1 from auth.users where id = uid and banned_until is not null and banned_until > now());
+$$;
+revoke all on function public.is_blocked(uuid) from public, anon, authenticated;
+
+create or replace function public.assert_not_blocked(uid uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+    if uid is not null and public.is_blocked(uid) then
+        raise exception 'This account is suspended.';
+    end if;
+end;
+$$;
+revoke all on function public.assert_not_blocked(uuid) from public, anon, authenticated;
+
+create or replace function public.log_suspension()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+    if tg_op = 'DELETE' then
+        insert into public.moderation_log (action, user_id, note) values ('unsuspended', old.user_id, old.reason);
+        return old;
+    end if;
+    insert into public.moderation_log (action, user_id, note) values ('suspended', new.user_id, new.reason);
+    return new;
+end;
+$$;
+drop trigger if exists log_suspension on public.suspensions;
+create trigger log_suspension after insert or delete on public.suspensions
+    for each row execute function public.log_suspension();
+
+create or replace function public.log_hidden_change()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+    if new.hidden is distinct from old.hidden then
+        insert into public.moderation_log (action, comment_id, user_id) values (case when new.hidden then 'hidden' else 'unhidden' end, new.id, new.user_id);
+    end if;
+    return new;
+end;
+$$;
+drop trigger if exists log_hidden_change on public.comments;
+create trigger log_hidden_change after update of hidden on public.comments
+    for each row execute function public.log_hidden_change();
 
 -- ---------------------------------------------------------------- votes
 
@@ -244,6 +354,7 @@ set search_path = ''
 as $$
 begin
     if tg_op = 'INSERT' then
+        perform public.assert_not_blocked(new.user_id);
         if exists (select 1 from public.comments where id = new.comment_id and user_id = new.user_id) then
             raise exception 'You cannot vote for your own comment.';
         end if;
@@ -285,6 +396,7 @@ security definer
 set search_path = ''
 as $$
 begin
+    perform public.assert_not_blocked(new.user_id);
     if exists (select 1 from public.comments where id = new.comment_id and user_id = new.user_id) then
         raise exception 'You cannot report your own comment.';
     end if;

@@ -18,7 +18,7 @@ const supabaseStubs = `
 create role anon nologin;
 create role authenticated nologin;
 create schema auth;
-create table auth.users (id uuid primary key, email text);
+create table auth.users (id uuid primary key, email text, banned_until timestamptz);
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
 grant usage on schema auth to anon, authenticated;
 grant usage on schema public to anon, authenticated;
@@ -353,5 +353,113 @@ describe("comments that outlive their author", () => {
         const col = await old.query("select is_nullable from information_schema.columns where table_name = 'comments' and column_name = 'user_id'");
         expect(col.rows[0].is_nullable).toBe("YES");
         await old.close();
+    });
+});
+
+describe("suspensions, bans and the moderation log", () => {
+    const attempts = [
+        ["comment", (u, key) => post(u, key, "hello " + Math.random())],
+        ["reply", async (u, key) => post(u, key, "reply " + Math.random(), await target(key))],
+        ["vote", async (u, key) => q(u, "insert into public.comment_votes (comment_id, user_id) values ($1, $2)", [await target(key), u])],
+        ["report", async (u, key) => q(u, "insert into public.comment_reports (comment_id, user_id) values ($1, $2)", [await target(key), u])]
+    ];
+    const target = async (key) => (await admin("select id from public.comments where lesson_key = $1 and user_id = $2 limit 1", [key, A])).rows[0].id;
+    const setup = async () => { await reset(); await admin("delete from public.suspensions"); await admin("update auth.users set banned_until = null"); const key = lesson(); await post(A, key, "someone else's comment"); return key; };
+
+    it("a suspended learner cannot comment, reply, vote or report, and lifting it restores everything", async () => {
+        const key = await setup();
+        await admin("insert into public.suspensions (user_id, reason) values ($1, 'spam')", [D]);
+        for (const [, attempt] of attempts) await expect(attempt(D, key)).rejects.toThrow(/suspended/);
+        await admin("delete from public.suspensions where user_id = $1", [D]);
+        for (const [, attempt] of attempts) await attempt(D, key);
+    });
+
+    it("a ban from Authentication > Users stops them straight away, and an expired one does not", async () => {
+        const key = await setup();
+        await admin("update auth.users set banned_until = now() + interval '1 day' where id = $1", [D]);
+        for (const [, attempt] of attempts) await expect(attempt(D, key)).rejects.toThrow(/suspended/);
+        await admin("update auth.users set banned_until = now() - interval '1 minute' where id = $1", [D]);
+        await post(D, key, "back after the ban");
+    });
+
+    it("a suspension with an end date lapses on its own, and others are never affected", async () => {
+        const key = await setup();
+        await admin("insert into public.suspensions (user_id, until) values ($1, now() + interval '1 hour')", [D]);
+        await expect(post(D, key, "blocked")).rejects.toThrow(/suspended/);
+        await post(C, key, "someone else is fine");
+        await admin("update public.suspensions set until = now() - interval '1 second' where user_id = $1", [D]);
+        await post(D, key, "lapsed");
+    });
+
+    it("a suspended learner cannot edit their old comment, but can still delete it", async () => {
+        const key = await setup();
+        const id = await post(D, key, "before");
+        await admin("insert into public.suspensions (user_id) values ($1)", [D]);
+        await expect(q(D, "update public.comments set body = 'after' where id = $1", [id])).rejects.toThrow(/suspended/);
+        expect((await q(D, "delete from public.comments where id = $1 returning 1", [id])).rows).toHaveLength(1);
+    });
+
+    it("learners cannot see or change who is suspended, or read the moderation log", async () => {
+        await setup();
+        await admin("insert into public.suspensions (user_id) values ($1)", [C]);
+        for (const who of ["anon", A]) {
+            await fails(who, "select * from public.suspensions", [], /permission denied/);
+            await fails(who, "insert into public.suspensions (user_id) values ($1)", [A], /permission denied/);
+            await fails(who, "delete from public.suspensions", [], /permission denied/);
+            await fails(who, "select * from public.moderation_log", [], /permission denied/);
+            await fails(who, "select public.is_blocked($1)", [C], /permission denied/);
+            await fails(who, "select public.assert_not_blocked($1)", [C], /permission denied/);
+        }
+        await admin("delete from public.suspensions");
+    });
+
+    it("hiding, restoring and suspending are recorded", async () => {
+        const key = await setup();
+        await admin("delete from public.moderation_log");
+        const id = await target(key);
+        await admin("update public.comments set hidden = true where id = $1", [id]);
+        await admin("update public.comments set hidden = false where id = $1", [id]);
+        await admin("update public.comments set votes = votes where id = $1", [id]); // no hidden change: not logged
+        await admin("insert into public.suspensions (user_id, reason) values ($1, 'harassment')", [D]);
+        await admin("delete from public.suspensions where user_id = $1", [D]);
+        expect((await admin("select action, comment_id, user_id, note from public.moderation_log order by id")).rows).toEqual([
+            { action: "hidden", comment_id: id, user_id: A, note: null },
+            { action: "unhidden", comment_id: id, user_id: A, note: null },
+            { action: "suspended", comment_id: null, user_id: D, note: "harassment" },
+            { action: "unsuspended", comment_id: null, user_id: D, note: "harassment" }
+        ]);
+    });
+
+    it("the automatic hide after three reports is recorded too", async () => {
+        const key = await setup();
+        await admin("delete from public.moderation_log");
+        const id = await target(key);
+        for (const who of [B, C, D]) await q(who, "insert into public.comment_reports (comment_id, user_id) values ($1, $2)", [id, who]);
+        expect((await admin("select action from public.moderation_log")).rows).toEqual([{ action: "hidden" }]);
+    });
+});
+
+describe("duplicate comments", () => {
+    it("the same words in the same place are refused, but different places and wording are fine", async () => {
+        await reset();
+        const key = lesson();
+        const top = await post(A, key, "Is the 180 rule hard?");
+        const calm = () => admin("update public.comments set created_at = created_at - interval '5 minutes' where user_id = $1", [B]); // stay under the 3-a-minute limit
+        await post(B, key, "same words");
+        await expect(post(B, key, "  same words  ")).rejects.toThrow(/already posted that/);
+        await post(C, key, "same words"); // another person
+        await post(B, lesson(), "same words"); // another lesson
+        await post(B, key, "same words", top); // a reply is a different place
+        await calm();
+        await expect(post(B, key, "same words", top)).rejects.toThrow(/already posted that/);
+        await post(B, key, "same words, different"); // different wording
+    });
+
+    it("an old identical comment (over a day ago) does not block a new one", async () => {
+        await reset();
+        const key = lesson();
+        await post(B, key, "evergreen");
+        await admin("update public.comments set created_at = now() - interval '2 days'");
+        await post(B, key, "evergreen");
     });
 });
