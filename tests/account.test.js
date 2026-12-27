@@ -4,8 +4,9 @@ import { createAccount, passwordProblem, usernameProblem } from "../src/sync/acc
 
 const memory = () => { const d = new Map(); return { getItem: (k) => d.get(k) ?? null, setItem: (k, v) => d.set(k, String(v)), removeItem: (k) => d.delete(k) }; };
 
-function fakeSupabase({ session = null, otpError = null, authError = null, signUpSession = null } = {}) {
+function fakeSupabase({ session = null, otpError = null, authError = null, signUpSession = null, profiles = {}, takenNames = [], rpcError = null, available = true } = {}) {
     const rows = new Map();
+    const names = new Map(Object.entries(profiles));
     let listener = null;
     const sb = {
         rows, otp: [], calls: [],
@@ -16,10 +17,27 @@ function fakeSupabase({ session = null, otpError = null, authError = null, signU
             signInWithPassword: async (args) => { sb.calls.push(["signInWithPassword", args]); return { error: authError }; },
             signUp: async (args) => { sb.calls.push(["signUp", args]); return { data: { session: signUpSession }, error: authError }; },
             resetPasswordForEmail: async (email, opts) => { sb.calls.push(["reset", email, opts]); return { error: authError }; },
-            updateUser: async (args) => { sb.calls.push(["updateUser", args]); return { error: authError }; },
-            signOut: async () => { listener?.("SIGNED_OUT", null); }
+            updateUser: async (args, opts) => { sb.calls.push(opts ? ["updateUser", args, opts] : ["updateUser", args]); return { error: authError }; },
+            signOut: async (args) => { sb.calls.push(["signOut", args]); listener?.("SIGNED_OUT", null); }
         },
-        from: () => ({
+        rpc: async (name, args) => {
+            sb.calls.push(["rpc", name, args]);
+            if (name === "username_available") return { data: available, error: null };
+            return { data: null, error: rpcError };
+        },
+        from: (table) => table === "profiles" ? ({
+            select: () => ({ eq: (_c, id) => ({ maybeSingle: async () => ({ data: names.has(id) ? { username: names.get(id) } : null, error: null }) }) }),
+            insert: async (row) => {
+                sb.calls.push(["profileInsert", row]);
+                if (takenNames.includes(row.username.toLowerCase())) return { error: { code: "23505" } };
+                names.set(row.user_id, row.username); return { error: null };
+            },
+            update: (patch) => ({ eq: async (_c, id) => {
+                sb.calls.push(["profileUpdate", patch]);
+                if (takenNames.includes(patch.username.toLowerCase())) return { error: { code: "23505" } };
+                names.set(id, patch.username); return { error: null };
+            } })
+        }) : ({
             select: () => ({ eq: (_c, id) => ({ maybeSingle: async () => ({ data: rows.get(id) ?? null, error: null }) }) }),
             upsert: async (row) => { rows.set(row.user_id, { data: row.data, times: row.times }); return { error: null }; }
         }),
@@ -27,7 +45,8 @@ function fakeSupabase({ session = null, otpError = null, authError = null, signU
     };
     return sb;
 }
-const user = { user: { id: "u1", email: "a@b.co", user_metadata: { username: "Sam" } } };
+const user = { user: { id: "u1", email: "a@b.co", user_metadata: {} } };
+const settle = () => new Promise((r) => setTimeout(r, 0));
 globalThis.location ??= { origin: "https://site.test" };
 const make = (sb, progress, extra = {}) => createAccount({ progress, loadSupabase: async () => sb, ...extra });
 
@@ -148,9 +167,10 @@ describe("account controller", () => {
             expect(await a.signUp("a@b.co", "short", "Sam")).toBe(false);
             expect(sb.calls).toHaveLength(0);
             expect(await a.signUp("a@b.co", "long-enough-pass", "  Sam   Lee ")).toBe(true);
-            expect(sb.calls[0][1].options.data).toEqual({ username: "Sam Lee" });
-            expect(sb.calls[0][0]).toBe("signUp");
-            expect(sb.calls[0][1].options.emailRedirectTo).toBe(location.origin);
+            expect(sb.calls.find((c) => c[0] === "signUp")[1].options.data).toEqual({ username: "Sam Lee" });
+            const signUpCall = sb.calls.find((c) => c[0] === "signUp");
+            expect(signUpCall).toBeDefined();
+            expect(signUpCall[1].options.emailRedirectTo).toBe(location.origin);
             expect(a.state.message).toMatch(/confirm/);
         });
 
@@ -210,22 +230,112 @@ describe("account controller", () => {
             expect(sb.calls).toHaveLength(0);
         });
 
-        it("a signed-in account shows its username, and saving a new one updates it", async () => {
-            const sb = fakeSupabase({ session: user });
+        it("a signed-in account shows the username saved in its profile", async () => {
+            const a = make(fakeSupabase({ session: user, profiles: { u1: "Sam" } }), createProgress(memory()));
+            await a.start();
+            await settle();
+            expect(a.state).toMatchObject({ username: "Sam", needsUsername: false });
+        });
+
+        it("an account with no profile asks for a username", async () => {
+            const a = make(fakeSupabase({ session: user }), createProgress(memory()));
+            await a.start();
+            await settle();
+            expect(a.state).toMatchObject({ username: "", needsUsername: true });
+        });
+
+        it("the username chosen at sign-up is claimed on first sign-in", async () => {
+            const sb = fakeSupabase({ session: { user: { id: "u1", email: "a@b.co", user_metadata: { username: "Sam" } } } });
             const a = make(sb, createProgress(memory()));
             await a.start();
-            expect(a.state.username).toBe("Sam");
+            await settle();
+            expect(sb.calls).toContainEqual(["profileInsert", { user_id: "u1", username: "Sam" }]);
+            expect(a.state).toMatchObject({ username: "Sam", needsUsername: false });
+        });
+
+        it("if the sign-up username was taken meanwhile, it says so and asks for another", async () => {
+            const sb = fakeSupabase({ session: { user: { id: "u1", email: "a@b.co", user_metadata: { username: "Sam" } } }, takenNames: ["sam"] });
+            const a = make(sb, createProgress(memory()));
+            await a.start();
+            await settle();
+            expect(a.state).toMatchObject({ username: "", needsUsername: true });
+            expect(a.state.usernameTaken).toBe(true);
+        });
+
+        it("saving a username creates or renames the profile, and reports a taken name", async () => {
+            const sb = fakeSupabase({ session: user, takenNames: ["ben"] });
+            const a = make(sb, createProgress(memory()));
+            await a.start();
+            await settle();
             expect(await a.setUsername("x")).toBe(false);
+            expect(await a.setUsername("Ben")).toBe(false);
+            expect(a.state.message).toMatch(/taken/);
             expect(await a.setUsername("  Sam   Jr ")).toBe(true);
-            expect(sb.calls.at(-1)).toEqual(["updateUser", { data: { username: "Sam Jr" } }]);
-            expect(a.state).toMatchObject({ username: "Sam Jr", message: "Username saved." });
+            expect(sb.calls).toContainEqual(["profileInsert", { user_id: "u1", username: "Sam Jr" }]);
+            expect(a.state).toMatchObject({ username: "Sam Jr", needsUsername: false, message: "Username saved." });
+            expect(await a.setUsername("Sam Sr")).toBe(true);
+            expect(sb.calls.at(-1)).toEqual(["profileUpdate", { username: "Sam Sr" }]);
+        });
+
+        it("sign-up stops early when the username is taken", async () => {
+            const sb = fakeSupabase({ available: false });
+            const a = make(sb, createProgress(memory()));
+            await a.start();
+            expect(await a.signUp("a@b.co", "long-enough-pass", "Sam")).toBe(false);
+            expect(a.state.message).toMatch(/taken/);
+            expect(sb.calls.some((c) => c[0] === "signUp")).toBe(false);
         });
 
         it("signing out clears the username", async () => {
-            const a = make(fakeSupabase({ session: user }), createProgress(memory()));
+            const a = make(fakeSupabase({ session: user, profiles: { u1: "Sam" } }), createProgress(memory()));
             await a.start();
+            await settle();
             await a.signOut();
             expect(a.state.username).toBe("");
+        });
+    });
+
+    describe("changing email and deleting the account", () => {
+        it("changing email validates, refuses the same address, and asks for confirmation", async () => {
+            const sb = fakeSupabase({ session: user });
+            const a = make(sb, createProgress(memory()));
+            await a.start();
+            expect(await a.changeEmail("nope")).toBe(false);
+            expect(await a.changeEmail("A@B.co")).toBe(false);
+            expect(a.state.message).toMatch(/already/);
+            expect(sb.calls.some((c) => c[0] === "updateUser")).toBe(false);
+            expect(await a.changeEmail(" new@b.co ")).toBe(true);
+            expect(sb.calls.at(-1)).toEqual(["updateUser", { email: "new@b.co" }, { emailRedirectTo: "https://site.test" }]);
+            expect(a.state.message).toMatch(/confirm/);
+        });
+
+        it("a failed email change shows a plain message, not the server's error", async () => {
+            const a = make(fakeSupabase({ session: user, authError: { message: "SMTP exploded 10.0.0.5" } }), createProgress(memory()));
+            await a.start();
+            expect(await a.changeEmail("new@b.co")).toBe(false);
+            expect(a.state.message).not.toMatch(/SMTP|10\.0/);
+        });
+
+        it("deleting the account signs out, keeps progress on this device, and says so", async () => {
+            const sb = fakeSupabase({ session: user, profiles: { u1: "Sam" } });
+            const p = createProgress(memory());
+            p.mark("c/a", "quiz");
+            const a = make(sb, p);
+            await a.start();
+            await settle();
+            expect(await a.deleteAccount()).toBe(true);
+            expect(sb.calls).toContainEqual(["rpc", "delete_my_account", undefined]);
+            expect(a.state).toMatchObject({ status: "signed-out", username: "" });
+            expect(a.state.message).toMatch(/deleted/);
+            expect(p.get("c/a")).toEqual({ quiz: true });
+        });
+
+        it("if deletion fails the learner stays signed in and is told", async () => {
+            const a = make(fakeSupabase({ session: user, rpcError: { message: "boom" } }), createProgress(memory()));
+            await a.start();
+            expect(await a.deleteAccount()).toBe(false);
+            expect(a.state.status).toBe("signed-in");
+            expect(a.state.message).toMatch(/Could not delete/);
         });
     });
 });

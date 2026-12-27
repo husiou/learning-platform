@@ -4,6 +4,7 @@
 // `loadSupabase()` returns a supabase-js client (loaded only when needed). `progress` is from src/progress.js.
 
 import { createSupabaseClient } from "./supabase.js";
+import { createProfileStore, isUsernameAvailable } from "./profile.js";
 import { createSync } from "./sync.js";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -31,10 +32,11 @@ export function passwordProblem(password) {
 }
 
 export function createAccount({ progress, loadSupabase, delay = 3000, setTimer = setTimeout, clearTimer = clearTimeout }) {
-    let state = { status: "starting", email: null, username: "", message: "" };
+    let state = { status: "starting", email: null, username: "", needsUsername: false, usernameTaken: false, message: "" };
     const listeners = new Set();
     let supabase = null;
     let sync = null;
+    let profile = null;
     let timer = null;
     let stopWatching = null;
 
@@ -57,19 +59,41 @@ export function createAccount({ progress, loadSupabase, delay = 3000, setTimer =
         timer = setTimer(syncNow, delay); // a burst of changes becomes one sync
     }
 
+    // Finds this learner's username. If there is none yet, but they chose one when signing up, claim it now.
+    async function loadProfile(user) {
+        const mine = profile;
+        try {
+            let name = await mine.fetch();
+            if (!name) {
+                const chosen = cleanName(user.user_metadata && user.user_metadata.username);
+                if (chosen && !usernameProblem(chosen)) {
+                    const result = await mine.save(chosen, false);
+                    if (result === "ok") name = chosen;
+                    else if (result === "taken") set({ usernameTaken: true });
+                }
+            }
+            if (profile === mine) set({ username: name, needsUsername: !name });
+        } catch (error) {
+            // Offline or a temporary problem: leave the name blank and try again next time.
+        }
+    }
+
     function attach(session) {
         const user = session && session.user;
         if (!user) {
             sync = null;
             stopWatching?.();
             stopWatching = null;
-            set({ status: "signed-out", email: null, username: "", message: "" });
+            profile = null;
+            set({ status: "signed-out", email: null, username: "", needsUsername: false, usernameTaken: false, message: "" });
             return;
         }
         sync = createSync({ progress, client: createSupabaseClient(supabase, user.id) });
         stopWatching?.();
         stopWatching = progress.onChange(syncSoon);
-        set({ status: "signed-in", email: user.email || "", username: (user.user_metadata && user.user_metadata.username) || "" });
+        profile = createProfileStore(supabase, user.id);
+        set({ status: "signed-in", email: user.email || "", username: "", needsUsername: false });
+        loadProfile(user);
         syncNow();
     }
 
@@ -142,6 +166,10 @@ export function createAccount({ progress, loadSupabase, delay = 3000, setTimer =
                 set({ message: problem });
                 return false;
             }
+            if ((await isUsernameAvailable(supabase, cleanName(username))) === false) {
+                set({ message: "That username is taken. Try another." });
+                return false;
+            }
             try {
                 const { data, error } = await supabase.auth.signUp({ email: address, password, options: { emailRedirectTo: location.origin, data: { username: cleanName(username) } } });
                 if (error) throw error;
@@ -159,16 +187,22 @@ export function createAccount({ progress, loadSupabase, delay = 3000, setTimer =
                 set({ message: problem });
                 return false;
             }
+            if (!profile) {
+                set({ message: "Sign in first." });
+                return false;
+            }
             const name = cleanName(username);
-            try {
-                const { error } = await supabase.auth.updateUser({ data: { username: name } });
-                if (error) throw error;
-                set({ username: name, message: "Username saved." });
-                return true;
-            } catch (error) {
+            const result = await profile.save(name, Boolean(state.username));
+            if (result === "taken") {
+                set({ message: "That username is taken. Try another." });
+                return false;
+            }
+            if (result !== "ok") {
                 set({ message: "Could not save the username. Try again in a minute." });
                 return false;
             }
+            set({ username: name, needsUsername: false, usernameTaken: false, message: "Username saved." });
+            return true;
         },
         async resetPassword(email) {
             const address = String(email || "").trim();
@@ -202,6 +236,44 @@ export function createAccount({ progress, loadSupabase, delay = 3000, setTimer =
                 set({ message: "Could not save the password. Sign in again and retry." });
                 return false;
             }
+        },
+        async changeEmail(email) {
+            const address = String(email || "").trim();
+            if (!EMAIL.test(address)) {
+                set({ message: "Enter a valid email address." });
+                return false;
+            }
+            if (address.toLowerCase() === String(state.email || "").toLowerCase()) {
+                set({ message: "That is already your email." });
+                return false;
+            }
+            try {
+                const { error } = await supabase.auth.updateUser({ email: address }, { emailRedirectTo: location.origin });
+                if (error) throw error;
+                set({ message: "Check your inbox to confirm the change. You may need to confirm from your old address too." });
+                return true;
+            } catch (error) {
+                set({ message: "Could not change the email. Try again in a minute." });
+                return false;
+            }
+        },
+        // Deletes the account, its username, comments and saved progress. Progress on this device is kept.
+        async deleteAccount() {
+            try {
+                const { error } = await supabase.rpc("delete_my_account");
+                if (error) throw error;
+            } catch (error) {
+                set({ message: "Could not delete the account. Try again in a minute." });
+                return false;
+            }
+            clearTimer(timer);
+            try {
+                await supabase.auth.signOut({ scope: "local" });
+            } finally {
+                attach(null);
+                set({ message: "Your account was deleted. Progress on this device was kept." });
+            }
+            return true;
         },
         async signOut() {
             clearTimer(timer);
