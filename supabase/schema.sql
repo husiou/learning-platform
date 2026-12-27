@@ -8,7 +8,7 @@
 --   comments        lesson comments with one level of replies
 --   comment_votes   one upvote per learner per comment
 --   comment_reports a report hides a comment once 3 different learners report it
---   delete_my_account()   lets a learner delete their own account and everything they wrote
+--   delete_my_account()   lets a learner delete their own account (their comments stay, as [deleted account])
 --
 -- Row Level Security makes the database itself refuse anything the rules below do not allow, even if the
 -- app code had a bug. Signed-out visitors can read usernames and comments, and nothing else.
@@ -107,7 +107,8 @@ create table if not exists public.comments (
     id         uuid primary key default gen_random_uuid(),
     -- "course-id/lesson-slug", for example "content-creation/where-to-cut"
     lesson_key text not null check (lesson_key ~ '^[a-z0-9-]{1,80}/[a-z0-9-]{1,80}$'),
-    user_id    uuid not null references public.profiles (user_id) on delete cascade,
+    -- Becomes null when the author deletes their account; the comment stays and shows as [deleted account].
+    user_id    uuid references public.profiles (user_id) on delete set null,
     parent_id  uuid references public.comments (id) on delete cascade,
     body       text not null check (char_length(btrim(body)) between 1 and 1000),
     votes      integer not null default 0 check (votes >= 0),
@@ -117,6 +118,11 @@ create table if not exists public.comments (
 );
 
 create index if not exists comments_by_lesson on public.comments (lesson_key, created_at desc);
+-- Upgrade for databases created before comments could outlive their author. Safe to run again.
+alter table public.comments alter column user_id drop not null;
+alter table public.comments drop constraint if exists comments_user_id_fkey;
+alter table public.comments add constraint comments_user_id_fkey foreign key (user_id) references public.profiles (user_id) on delete set null;
+
 create index if not exists comments_by_parent on public.comments (parent_id);
 create index if not exists comments_by_user   on public.comments (user_id, created_at desc);
 
@@ -296,8 +302,8 @@ create trigger comment_reports_apply before insert on public.comment_reports
 
 -- ---------------------------------------------------------------- delete my account
 
--- Lets a signed-in learner delete their own account. Their progress, username, comments, votes and reports
--- are deleted with it. The function only ever deletes the caller's own account.
+-- Lets a signed-in learner delete their own account. Their progress, username, votes and reports are deleted
+-- with it. Their comments stay, with the author cleared. The function only ever deletes the caller's own account.
 create or replace function public.delete_my_account()
 returns void
 language plpgsql

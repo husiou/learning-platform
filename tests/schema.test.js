@@ -293,7 +293,7 @@ describe("deleting an account", () => {
         await fails("anon", "select public.delete_my_account()", [], /permission denied/);
     });
 
-    it("removes the caller's account and everything they wrote, and nobody else's", async () => {
+    it("removes the caller's account, keeps their comments without an author, and touches nobody else", async () => {
         await reset();
         const gone = "00000000-0000-0000-0000-0000000000e4";
         await admin("insert into auth.users (id) values ($1)", [gone]);
@@ -312,12 +312,46 @@ describe("deleting an account", () => {
         expect((await admin("select count(*)::int n from auth.users where id = $1", [gone])).rows[0].n).toBe(0);
         expect((await admin("select count(*)::int n from public.profiles where user_id = $1", [gone])).rows[0].n).toBe(0);
         expect((await admin("select count(*)::int n from public.progress where user_id = $1", [gone])).rows[0].n).toBe(0);
-        expect((await admin("select count(*)::int n from public.comments where id in ($1, $2)", [mine, reply])).rows[0].n).toBe(0);
+        // the comment and the reply under it stay, with no author
+        expect((await admin("select id, user_id from public.comments where id in ($1, $2) order by created_at", [mine, reply])).rows).toEqual([{ id: mine, user_id: null }, { id: reply, user_id: A }]);
+        expect((await q("anon", "select body from public.comments where id = $1", [mine])).rows[0].body).toBe("my comment");
         expect((await admin("select count(*)::int n from public.comment_votes where user_id = $1", [gone])).rows[0].n).toBe(0);
         expect((await admin("select count(*)::int n from public.comment_reports where user_id = $1", [gone])).rows[0].n).toBe(0);
         // other people are untouched, and the vote they received no longer counts
         expect((await admin("select count(*)::int n from public.comments where id = $1", [theirs])).rows[0].n).toBe(1);
         expect((await admin("select count(*)::int n from auth.users where id in ($1, $2, $3)", [A, B, C])).rows[0].n).toBe(3);
         expect((await q("anon", "select votes from public.comments where id = $1", [theirs])).rows[0].votes).toBe(0);
+    });
+});
+
+describe("comments that outlive their author", () => {
+    it("nobody can edit, delete or vote-as an authorless comment, and it still takes votes and replies", async () => {
+        await reset();
+        const ghost = "00000000-0000-0000-0000-0000000000e5";
+        await admin("insert into auth.users (id) values ($1)", [ghost]);
+        await q(ghost, "insert into public.profiles (user_id, username) values ($1, 'Ghost')", [ghost]);
+        const key = lesson();
+        const id = await post(ghost, key, "left behind");
+        await q(ghost, "select public.delete_my_account()");
+        expect((await q(A, "update public.comments set body = 'mine now' where id = $1 returning 1", [id])).rows).toHaveLength(0);
+        expect((await q(A, "delete from public.comments where id = $1 returning 1", [id])).rows).toHaveLength(0);
+        await q(A, "insert into public.comment_votes (comment_id, user_id) values ($1, $2)", [id, A]);
+        await post(B, key, "still can reply", id);
+        expect((await q("anon", "select votes from public.comments where id = $1", [id])).rows[0].votes).toBe(1);
+    });
+
+    it("upgrades an older database where user_id was required", async () => {
+        const old = new PGlite();
+        await old.exec(supabaseStubs);
+        const legacy = schema
+            .replace("    user_id    uuid references public.profiles (user_id) on delete set null,", "    user_id    uuid not null references public.profiles (user_id) on delete cascade,")
+            .replace(/-- Upgrade for databases[\s\S]*?on delete set null;\n/, "");
+        await old.exec(legacy);
+        const before = await old.query("select is_nullable from information_schema.columns where table_name = 'comments' and column_name = 'user_id'");
+        expect(before.rows[0].is_nullable).toBe("NO");
+        await old.exec(schema);
+        const col = await old.query("select is_nullable from information_schema.columns where table_name = 'comments' and column_name = 'user_id'");
+        expect(col.rows[0].is_nullable).toBe("YES");
+        await old.close();
     });
 });
