@@ -21,6 +21,22 @@ export function usernameProblem(name) {
     if (!/^[\p{L}\p{N} ._'-]+$/u.test(text)) return "Use letters, numbers, spaces, and . _ ' - only.";
     return "";
 }
+// Turns a Supabase auth error into a plain sentence for the page. Only known cases get their own wording;
+// anything else becomes `fallback`, so server details are never shown.
+export function authMessage(error, fallback, { emailTaken = "That email already has an account. Sign in, or use Forgot password." } = {}) {
+    const code = (error && error.code) || "";
+    const text = (error && error.message) || "";
+    if (code === "user_already_exists" || code === "email_exists" || /already (been )?registered/i.test(text)) return emailTaken;
+    if (code === "user_banned") return "This account is suspended.";
+    if (code === "email_not_confirmed") return "Confirm your email first. Check your inbox for the link.";
+    if (code === "weak_password") return "That password is too easy to guess. Try a longer or less common one.";
+    if (code === "same_password") return "Choose a different password from your current one.";
+    if (code === "reauthentication_needed" || code === "session_not_found" || code === "session_expired") return "Sign in again, then retry.";
+    if (code === "signup_disabled") return "New accounts are closed right now.";
+    if (code === "over_request_rate_limit" || code === "over_email_send_rate_limit" || (error && error.status === 429)) return "Too many attempts. Wait a few minutes and try again.";
+    return fallback;
+}
+
 const cleanName = (name) => String(name ?? "").trim().replace(/\s+/g, " ");
 
 // Returns an error message, or "" when the password is acceptable.
@@ -32,13 +48,14 @@ export function passwordProblem(password) {
 }
 
 export function createAccount({ progress, loadSupabase, delay = 3000, setTimer = setTimeout, clearTimer = clearTimeout }) {
-    let state = { status: "starting", email: null, username: "", needsUsername: false, usernameTaken: false, userId: null, message: "" };
+    let state = { status: "starting", email: null, username: "", needsUsername: false, usernameTaken: false, userId: null, recovering: false, message: "" };
     const listeners = new Set();
     let supabase = null;
     let sync = null;
     let profile = null;
     let timer = null;
     let stopWatching = null;
+    let leaving = false; // true while this person is signing out on purpose
 
     const set = (patch) => {
         state = { ...state, ...patch };
@@ -85,7 +102,7 @@ export function createAccount({ progress, loadSupabase, delay = 3000, setTimer =
             stopWatching?.();
             stopWatching = null;
             profile = null;
-            set({ status: "signed-out", email: null, username: "", needsUsername: false, usernameTaken: false, userId: null, message: "" });
+            set({ status: "signed-out", email: null, username: "", needsUsername: false, usernameTaken: false, userId: null, recovering: false, message: "" });
             return;
         }
         sync = createSync({ progress, client: createSupabaseClient(supabase, user.id) });
@@ -97,6 +114,20 @@ export function createAccount({ progress, loadSupabase, delay = 3000, setTimer =
         set({ status: "signed-in", email: user.email || "", userId: user.id, username: same ? state.username : "", needsUsername: same ? state.needsUsername : false });
         loadProfile(user);
         syncNow();
+    }
+
+    async function leave(scope) {
+        clearTimer(timer);
+        leaving = true;
+        try {
+            await supabase.auth.signOut({ scope });
+        } catch (error) {
+            // Even if the server cannot be reached, this device is signed out below.
+            try { await supabase.auth.signOut({ scope: "local" }); } catch (inner) { /* nothing more to do */ }
+        } finally {
+            attach(null); // progress stays on this device
+            leaving = false;
+        }
     }
 
     return {
@@ -111,7 +142,14 @@ export function createAccount({ progress, loadSupabase, delay = 3000, setTimer =
             try {
                 supabase = await loadSupabase();
                 const { data } = await supabase.auth.getSession();
-                supabase.auth.onAuthStateChange((_event, session) => attach(session));
+                supabase.auth.onAuthStateChange((event, session) => {
+                    // The link in a password-reset email signs the person in and asks to choose a new password.
+                    if (event === "PASSWORD_RECOVERY") set({ recovering: true, message: "Choose a new password below." });
+                    const wasSignedIn = state.status === "signed-in";
+                    attach(session);
+                    // Signed out without asking: the session expired, or the account was deleted or signed out elsewhere.
+                    if (event === "SIGNED_OUT" && wasSignedIn && !leaving) set({ message: "You were signed out. Sign in again to keep syncing. Your progress is safe on this device." });
+                });
                 attach(data && data.session);
             } catch (error) {
                 set({ status: "unavailable", message: "Accounts are not reachable right now." });
@@ -129,7 +167,7 @@ export function createAccount({ progress, loadSupabase, delay = 3000, setTimer =
                 set({ message: "Check your email for a sign-in link." });
                 return true;
             } catch (error) {
-                set({ message: "Could not send the link. Try again in a minute." });
+                set({ message: authMessage(error, "Could not send the link. Try again in a minute.") });
                 return false;
             }
         },
@@ -150,7 +188,7 @@ export function createAccount({ progress, loadSupabase, delay = 3000, setTimer =
                 return true;
             } catch (error) {
                 // The same wording whether the email or the password was wrong, so it does not reveal which accounts exist.
-                set({ message: "That email and password do not match." });
+                set({ message: authMessage(error, "That email and password do not match.") });
                 return false;
             }
         },
@@ -177,11 +215,16 @@ export function createAccount({ progress, loadSupabase, delay = 3000, setTimer =
             try {
                 const { data, error } = await supabase.auth.signUp({ email: address, password, options: { emailRedirectTo: location.origin, data: { username: cleanName(username) } } });
                 if (error) throw error;
+                // With email confirmation on, an address that already has an account comes back with no identities.
+                if (data && data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+                    set({ message: authMessage({ code: "user_already_exists" }) });
+                    return false;
+                }
                 // With email confirmation on there is no session yet; the confirmation link finishes it.
                 set({ message: data && data.session ? "" : "Check your email to confirm your account, then sign in." });
                 return true;
             } catch (error) {
-                set({ message: "Could not create the account. Try again in a minute." });
+                set({ message: authMessage(error, "Could not create the account. Try again in a minute.") });
                 return false;
             }
         },
@@ -234,10 +277,10 @@ export function createAccount({ progress, loadSupabase, delay = 3000, setTimer =
             try {
                 const { error } = await supabase.auth.updateUser({ password });
                 if (error) throw error;
-                set({ message: "Password saved." });
+                set({ message: "Password saved.", recovering: false });
                 return true;
             } catch (error) {
-                set({ message: "Could not save the password. Sign in again and retry." });
+                set({ message: authMessage(error, "Could not save the password. Sign in again and retry.") });
                 return false;
             }
         },
@@ -257,11 +300,11 @@ export function createAccount({ progress, loadSupabase, delay = 3000, setTimer =
                 set({ message: "Check your inbox to confirm the change. You may need to confirm from your old address too." });
                 return true;
             } catch (error) {
-                set({ message: "Could not change the email. Try again in a minute." });
+                set({ message: authMessage(error, "Could not change the email. Try again in a minute.", { emailTaken: "That email is already used by another account." }) });
                 return false;
             }
         },
-        // Deletes the account, its username, comments and saved progress. Progress on this device is kept.
+        // Deletes the account, its username and saved progress. Its comments stay, with no author. Progress on this device is kept.
         async deleteAccount() {
             try {
                 const { error } = await supabase.rpc("delete_my_account");
@@ -271,21 +314,24 @@ export function createAccount({ progress, loadSupabase, delay = 3000, setTimer =
                 return false;
             }
             clearTimer(timer);
+            leaving = true;
             try {
                 await supabase.auth.signOut({ scope: "local" });
+            } catch (error) {
+                // The account is already gone; this device is cleared below.
             } finally {
                 attach(null);
+                leaving = false;
                 set({ message: "Your account was deleted. Progress on this device was kept." });
             }
             return true;
         },
         async signOut() {
-            clearTimer(timer);
-            try {
-                await supabase.auth.signOut();
-            } finally {
-                attach(null); // progress stays on this device
-            }
+            return leave("local");
+        },
+        // Signs this device out and ends every other session too (other phones, browsers and tabs).
+        async signOutEverywhere() {
+            return leave("global");
         },
         syncNow,
         syncSoon

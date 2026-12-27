@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { createProgress } from "../src/progress.js";
-import { createAccount, passwordProblem, usernameProblem } from "../src/sync/account.js";
+import { authMessage, createAccount, passwordProblem, usernameProblem } from "../src/sync/account.js";
 
 const memory = () => { const d = new Map(); return { getItem: (k) => d.get(k) ?? null, setItem: (k, v) => d.set(k, String(v)), removeItem: (k) => d.delete(k) }; };
 
-function fakeSupabase({ session = null, otpError = null, authError = null, signUpSession = null, profiles = {}, takenNames = [], rpcError = null, available = true } = {}) {
+function fakeSupabase({ session = null, otpError = null, authError = null, signUpSession = null, profiles = {}, takenNames = [], rpcError = null, available = true, signUpUser = null, signOutFails = false } = {}) {
     const rows = new Map();
     const names = new Map(Object.entries(profiles));
     let listener = null;
@@ -15,10 +15,14 @@ function fakeSupabase({ session = null, otpError = null, authError = null, signU
             onAuthStateChange: (fn) => { listener = fn; },
             signInWithOtp: async (args) => { sb.otp.push(args); return { error: otpError }; },
             signInWithPassword: async (args) => { sb.calls.push(["signInWithPassword", args]); return { error: authError }; },
-            signUp: async (args) => { sb.calls.push(["signUp", args]); return { data: { session: signUpSession }, error: authError }; },
+            signUp: async (args) => { sb.calls.push(["signUp", args]); return { data: { session: signUpSession, user: signUpUser }, error: authError }; },
             resetPasswordForEmail: async (email, opts) => { sb.calls.push(["reset", email, opts]); return { error: authError }; },
             updateUser: async (args, opts) => { sb.calls.push(opts ? ["updateUser", args, opts] : ["updateUser", args]); return { error: authError }; },
-            signOut: async (args) => { sb.calls.push(["signOut", args]); listener?.("SIGNED_OUT", null); }
+            signOut: async (args) => {
+                sb.calls.push(["signOut", args]);
+                if (signOutFails && args && args.scope === "global") throw new Error("offline");
+                listener?.("SIGNED_OUT", null);
+            }
         },
         rpc: async (name, args) => {
             sb.calls.push(["rpc", name, args]);
@@ -41,7 +45,8 @@ function fakeSupabase({ session = null, otpError = null, authError = null, signU
             select: () => ({ eq: (_c, id) => ({ maybeSingle: async () => ({ data: rows.get(id) ?? null, error: null }) }) }),
             upsert: async (row) => { rows.set(row.user_id, { data: row.data, times: row.times }); return { error: null }; }
         }),
-        emit: (s) => listener?.("SIGNED_IN", s)
+        emit: (s) => listener?.("SIGNED_IN", s),
+        emitEvent: (event, s) => listener?.(event, s)
     };
     return sb;
 }
@@ -336,6 +341,127 @@ describe("account controller", () => {
             expect(await a.deleteAccount()).toBe(false);
             expect(a.state.status).toBe("signed-in");
             expect(a.state.message).toMatch(/Could not delete/);
+        });
+    });
+
+    describe("account problems get plain, specific messages", () => {
+        it("authMessage knows the common cases and hides everything else", () => {
+            expect(authMessage({ code: "user_already_exists" }, "x")).toMatch(/already has an account/);
+            expect(authMessage({ code: "email_exists" }, "x", { emailTaken: "mine" })).toBe("mine");
+            expect(authMessage({ message: "User already registered" }, "x")).toMatch(/already has an account/);
+            expect(authMessage({ code: "user_banned" }, "x")).toMatch(/suspended/);
+            expect(authMessage({ code: "email_not_confirmed" }, "x")).toMatch(/Confirm your email/);
+            expect(authMessage({ code: "weak_password" }, "x")).toMatch(/too easy/);
+            expect(authMessage({ code: "same_password" }, "x")).toMatch(/different password/);
+            expect(authMessage({ code: "reauthentication_needed" }, "x")).toMatch(/Sign in again/);
+            expect(authMessage({ code: "over_email_send_rate_limit" }, "x")).toMatch(/Too many/);
+            expect(authMessage({ status: 429 }, "x")).toMatch(/Too many/);
+            expect(authMessage({ code: "unexpected_failure", message: "pg: relation auth.users at 10.0.0.5" }, "plain")).toBe("plain");
+            expect(authMessage(null, "plain")).toBe("plain");
+        });
+
+        it("sign-up tells someone whose email already has an account, however Supabase reports it", async () => {
+            const a = make(fakeSupabase({ authError: { code: "user_already_exists" } }), createProgress(memory()));
+            await a.start();
+            expect(await a.signUp("a@b.co", "long-enough-pass", "Sam")).toBe(false);
+            expect(a.state.message).toMatch(/already has an account/);
+            // with email confirmation on, Supabase hides the duplicate by returning a user with no identities
+            const b = make(fakeSupabase({ signUpUser: { id: "x", identities: [] } }), createProgress(memory()));
+            await b.start();
+            expect(await b.signUp("a@b.co", "long-enough-pass", "Sam")).toBe(false);
+            expect(b.state.message).toMatch(/already has an account/);
+            const c = make(fakeSupabase({ signUpUser: { id: "x", identities: [{ id: "i" }] } }), createProgress(memory()));
+            await c.start();
+            expect(await c.signUp("a@b.co", "long-enough-pass", "Sam")).toBe(true);
+        });
+
+        it("password sign-in explains a suspended account and too many attempts, but never says which of email or password was wrong", async () => {
+            const banned = make(fakeSupabase({ authError: { code: "user_banned" } }), createProgress(memory()));
+            await banned.start();
+            await banned.signInWithPassword("a@b.co", "secret-pass");
+            expect(banned.state.message).toMatch(/suspended/);
+            const limited = make(fakeSupabase({ authError: { status: 429 } }), createProgress(memory()));
+            await limited.start();
+            await limited.signInWithPassword("a@b.co", "secret-pass");
+            expect(limited.state.message).toMatch(/Too many/);
+            const wrong = make(fakeSupabase({ authError: { code: "invalid_credentials", message: "Invalid login credentials" } }), createProgress(memory()));
+            await wrong.start();
+            await wrong.signInWithPassword("a@b.co", "bad");
+            expect(wrong.state.message).toBe("That email and password do not match.");
+        });
+
+        it("a weak password or reusing the old one is explained when saving a password", async () => {
+            const weak = make(fakeSupabase({ session: user, authError: { code: "weak_password" } }), createProgress(memory()));
+            await weak.start();
+            await weak.setPassword("password1");
+            expect(weak.state.message).toMatch(/too easy/);
+        });
+
+        it("changing to an email another account uses says so", async () => {
+            const a = make(fakeSupabase({ session: user, authError: { code: "email_exists" } }), createProgress(memory()));
+            await a.start();
+            await a.changeEmail("taken@b.co");
+            expect(a.state.message).toBe("That email is already used by another account.");
+        });
+    });
+
+    describe("sessions", () => {
+        it("the password-reset link signs the person in and asks for a new password; saving one finishes the recovery", async () => {
+            const sb = fakeSupabase();
+            const a = make(sb, createProgress(memory()));
+            await a.start();
+            sb.emitEvent("PASSWORD_RECOVERY", user);
+            await settle();
+            expect(a.state).toMatchObject({ status: "signed-in", recovering: true });
+            expect(await a.setPassword("a-brand-new-pass")).toBe(true);
+            expect(a.state.recovering).toBe(false);
+        });
+
+        it("a session that ends on its own is explained, but signing out on purpose is not", async () => {
+            const sb = fakeSupabase({ session: user });
+            const a = make(sb, createProgress(memory()));
+            await a.start();
+            sb.emitEvent("SIGNED_OUT", null); // expired, or deleted or signed out on another device
+            expect(a.state.status).toBe("signed-out");
+            expect(a.state.message).toMatch(/signed out.*progress is safe/i);
+            const b = make(fakeSupabase({ session: user }), createProgress(memory()));
+            await b.start();
+            await b.signOut();
+            expect(b.state).toMatchObject({ status: "signed-out", message: "" });
+        });
+
+        it("signing out clears the recovery state and keeps progress on the device", async () => {
+            const sb = fakeSupabase();
+            const p = createProgress(memory());
+            p.mark("c/a", "quiz");
+            const a = make(sb, p);
+            await a.start();
+            sb.emitEvent("PASSWORD_RECOVERY", user);
+            await a.signOut();
+            expect(a.state.recovering).toBe(false);
+            expect(p.get("c/a")).toEqual({ quiz: true });
+        });
+
+        it("sign out everywhere ends every session, and still signs this device out if the server cannot be reached", async () => {
+            const sb = fakeSupabase({ session: user });
+            const a = make(sb, createProgress(memory()));
+            await a.start();
+            await a.signOutEverywhere();
+            expect(sb.calls).toContainEqual(["signOut", { scope: "global" }]);
+            expect(a.state.status).toBe("signed-out");
+            const offline = fakeSupabase({ session: user, signOutFails: true });
+            const b = make(offline, createProgress(memory()));
+            await b.start();
+            await b.signOutEverywhere();
+            expect(offline.calls).toContainEqual(["signOut", { scope: "local" }]);
+            expect(b.state.status).toBe("signed-out");
+        });
+
+        it("deleting the account is not reported as an expired session", async () => {
+            const a = make(fakeSupabase({ session: user }), createProgress(memory()));
+            await a.start();
+            await a.deleteAccount();
+            expect(a.state.message).toMatch(/deleted/);
         });
     });
 });
