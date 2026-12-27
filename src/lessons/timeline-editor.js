@@ -4,7 +4,7 @@
 
 import * as timeline from "./timeline-logic.js";
 import { createCoach } from "./coach.js";
-import { markInteractiveDone } from "../progress.js";
+import { markExtraDone, markInteractiveDone } from "../progress.js";
 import { envelope, kindOf, slice, wavePath } from "./waveform.js";
 
 const PLAY_PATH = "M7 4l13 8-13 8z";
@@ -386,7 +386,12 @@ export function mountTimelineEditor(config) {
         feedbackEl.replaceChildren();
         if (result.passed) {
             feedbackEl.textContent = config.success(totalLength());
-            markInteractiveDone();
+            // A config with `extra` is a practice task: saved on its own, it never decides if the lesson is complete.
+            if (config.extra) {
+                markExtraDone(config.extra);
+            } else {
+                markInteractiveDone();
+            }
             return;
         }
         const list = document.createElement("ul");
