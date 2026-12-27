@@ -16,14 +16,14 @@ export default function Layout() {
     return (
         <>
             <a className="skip-link" href="#main">Skip to content</a>
-            <div className="topbar">
+            <div className="topbar" role="banner">
                 <div className="topbar-inner">
                     <Link className="brand" to="/">TheLearningTank</Link>
-                    <div className="topnav">
+                    <nav className="topnav" aria-label="Main">
                         <Link to="/">Topics</Link>
                         <AccountMenu />
                         <ThemeToggle />
-                    </div>
+                    </nav>
                 </div>
             </div>
             <main id="main" tabIndex={-1}>
