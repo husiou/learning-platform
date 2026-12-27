@@ -26,6 +26,7 @@ import { levelsAndDucking } from "./content-creation/levels-and-ducking.js";
 import { voiceover } from "./content-creation/voiceover.js";
 import { exportingAndUploading } from "./content-creation/exporting-and-uploading.js";
 import { finalChecklist } from "./content-creation/final-checklist.js";
+import { howFeedAlgorithmsWork } from "./content-creation/how-feed-algorithms-work.js";
 import { basicsProject } from "./content-creation/basics-project.js";
 
 // The first Content Creation course: the basics, start to finish. Each subtopic is one lesson page: `body` is a list of paragraphs,
@@ -73,31 +74,7 @@ export const contentCreation = {
         voiceover,
         exportingAndUploading,
         finalChecklist,
-        {
-            slug: "how-feed-algorithms-work",
-            title: "How feed algorithms work",
-            summary: "What recommendation systems measure, and how that shapes what creators make.",
-            body: [
-                "A feed algorithm is a recommendation system. It predicts which videos you are likely to watch and shows you those.",
-                "It learns from signals such as how long people watch, whether they finish, and whether they like, share, comment or skip. Content that keeps people watching tends to be shown to more people.",
-                "This shapes what creators make: strong openings, clear topics and good pacing all help. It can also nudge everyone toward the same kinds of videos, so it's worth thinking about what you actually want to see."
-            ],
-            takeaway: "Algorithms reward what people respond to, so watch time and clarity matter.",
-            quiz: [
-                {
-                    question: "Which of these is a signal a feed algorithm can learn from?",
-                    choices: ["Whether people finish the video", "The weather outside", "The font on the title card"],
-                    answer: 0,
-                    explanation: "Watch time and finishing are strong signals of whether people liked a video."
-                },
-                {
-                    question: "Why can feeds nudge many creators toward similar videos?",
-                    choices: ["Creators are required to copy each other", "Content that keeps people watching tends to be shown to more people", "Videos are picked at random"],
-                    answer: 1,
-                    explanation: "Creators notice what gets shown and make more of it."
-                }
-            ]
-        },
+        howFeedAlgorithmsWork,
         basicsProject
     ]
 };
