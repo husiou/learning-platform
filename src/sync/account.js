@@ -1,10 +1,22 @@
-// The optional account: sign in by email link, and keep progress in step while signed in.
+// The optional account: sign in by email link or password, and keep progress in step while signed in.
 // Nothing here runs unless the site is configured (see supabaseConfig), and the site works the same without it.
 //
 // `loadSupabase()` returns a supabase-js client (loaded only when needed). `progress` is from src/progress.js.
 
 import { createSupabaseClient } from "./supabase.js";
 import { createSync } from "./sync.js";
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const MIN_PASSWORD = 8;
+export const MAX_PASSWORD = 72; // the most characters the password hashing used by Supabase reads
+
+// Returns an error message, or "" when the password is acceptable.
+export function passwordProblem(password) {
+    const text = String(password ?? "");
+    if (text.length < MIN_PASSWORD) return `Use at least ${MIN_PASSWORD} characters.`;
+    if (text.length > MAX_PASSWORD) return `Use at most ${MAX_PASSWORD} characters.`;
+    return "";
+}
 
 export function createAccount({ progress, loadSupabase, delay = 3000, setTimer = setTimeout, clearTimer = clearTimeout }) {
     let state = { status: "starting", email: null, message: "" };
@@ -78,6 +90,82 @@ export function createAccount({ progress, loadSupabase, delay = 3000, setTimer =
                 return true;
             } catch (error) {
                 set({ message: "Could not send the link. Try again in a minute." });
+                return false;
+            }
+        },
+        async signInWithPassword(email, password) {
+            const address = String(email || "").trim();
+            if (!EMAIL.test(address)) {
+                set({ message: "Enter a valid email address." });
+                return false;
+            }
+            if (!password) {
+                set({ message: "Enter your password." });
+                return false;
+            }
+            try {
+                const { error } = await supabase.auth.signInWithPassword({ email: address, password });
+                if (error) throw error;
+                set({ message: "" });
+                return true;
+            } catch (error) {
+                // The same wording whether the email or the password was wrong, so it does not reveal which accounts exist.
+                set({ message: "That email and password do not match." });
+                return false;
+            }
+        },
+        async signUp(email, password) {
+            const address = String(email || "").trim();
+            if (!EMAIL.test(address)) {
+                set({ message: "Enter a valid email address." });
+                return false;
+            }
+            const problem = passwordProblem(password);
+            if (problem) {
+                set({ message: problem });
+                return false;
+            }
+            try {
+                const { data, error } = await supabase.auth.signUp({ email: address, password, options: { emailRedirectTo: location.origin } });
+                if (error) throw error;
+                // With email confirmation on there is no session yet; the confirmation link finishes it.
+                set({ message: data && data.session ? "" : "Check your email to confirm your account, then sign in." });
+                return true;
+            } catch (error) {
+                set({ message: "Could not create the account. Try again in a minute." });
+                return false;
+            }
+        },
+        async resetPassword(email) {
+            const address = String(email || "").trim();
+            if (!EMAIL.test(address)) {
+                set({ message: "Enter your email address first." });
+                return false;
+            }
+            try {
+                const { error } = await supabase.auth.resetPasswordForEmail(address, { redirectTo: location.origin });
+                if (error) throw error;
+                // Same message whether or not the email has an account.
+                set({ message: "If that email has an account, a reset link is on its way." });
+                return true;
+            } catch (error) {
+                set({ message: "Could not send the link. Try again in a minute." });
+                return false;
+            }
+        },
+        async setPassword(password) {
+            const problem = passwordProblem(password);
+            if (problem) {
+                set({ message: problem });
+                return false;
+            }
+            try {
+                const { error } = await supabase.auth.updateUser({ password });
+                if (error) throw error;
+                set({ message: "Password saved." });
+                return true;
+            } catch (error) {
+                set({ message: "Could not save the password. Sign in again and retry." });
                 return false;
             }
         },
