@@ -3,7 +3,7 @@ export const audioCleanup = {
     slug: "audio-cleanup",
     title: "Audio cleanup",
     summary: "Why bad sound loses viewers faster than bad video, how to avoid distortion, and what noise removal and EQ can and cannot fix.",
-    minutes: 10,
+    minutes: 11,
     format: "task",
     lesson: "/lessons/audio-levels.html",
     sections: [
@@ -46,6 +46,22 @@ export const audioCleanup = {
                         "Music covers some noise but makes speech harder to follow."
                     ],
                     explanation: "Raising everything raises the noise too. Only a better recording improves the balance."
+                },
+                {
+                    type: "choice", id: "denoise-amount",
+                    question: "Noise removal makes the voice sound watery. What do you do?",
+                    choices: [
+                        "Use more of it",
+                        "Use less of it",
+                        "Switch to music"
+                    ],
+                    answer: 1,
+                    feedback: [
+                        "More removal damages the voice further.",
+                        "",
+                        "Music does not fix a damaged voice."
+                    ],
+                    explanation: "Use the least that works, since removing more removes part of the voice too."
                 }
             ]
         },
@@ -73,14 +89,14 @@ export const audioCleanup = {
     quiz: [
         {
             question: "What is clipping?",
-            choices: ["Cutting a clip short", "Peaks cut flat because they went over the ceiling", "A kind of noise removal"],
-            answer: 1,
+            choices: ["Peaks cut flat because they went over the ceiling", "Cutting a clip short", "A kind of noise removal"],
+            answer: 0,
             explanation: "It sounds like crackling, and it cannot be repaired."
         },
         {
             question: "What does a high-pass filter remove?",
-            choices: ["Low rumble", "High voices", "The whole voice"],
-            answer: 0,
+            choices: ["High voices", "The whole voice", "Low rumble"],
+            answer: 2,
             explanation: "Wind, handling and air conditioning sit very low."
         },
         {
