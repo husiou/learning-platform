@@ -75,6 +75,7 @@ export const textStylingAndLegibility = {
                         "Use at least two different fixes (outline, shadow or box)",
                         "Check each on a phone screen, not only your editor"
                     ],
+                    lookFor: ["Can you read the line on all three shots without squinting?", "Did you check at least one on a real phone screen?"],
                     push: "Use the same style on all three, so the text looks like one design that works everywhere.",
                     reflect: {
                         question: "What worked best for you?",
@@ -95,26 +96,26 @@ export const textStylingAndLegibility = {
     ],
     quiz: [
         {
-            question: "What is contrast?",
-            choices: ["How different the text is from its background", "How big the text is", "How long the text stays"],
+            question: "White text vanishes over a bright sky. What is the problem?",
+            choices: ["Low contrast with the background", "The text is too long", "The font is too thick"],
             answer: 0,
             explanation: "Low contrast is why white text vanishes over a bright sky."
         },
         {
-            question: "Which fix controls the background completely?",
-            choices: ["A thin outline", "A bigger font", "A box behind the text"],
+            question: "Your text must read on any shot. What is the most reliable fix?",
+            choices: ["A thin outline", "A bigger font", "A box behind it"],
             answer: 2,
             explanation: "A box makes the background the same wherever the text sits."
         },
         {
-            question: "Why should you check text over the whole clip?",
-            choices: ["Text changes colour on its own", "Editors lose the text", "The background changes from shot to shot"],
+            question: "Your text reads well on the first shot. What else do you check?",
+            choices: ["Nothing", "Only the last shot", "The whole clip, since backgrounds change"],
             answer: 2,
             explanation: "A colour that works on one shot can fail on the next."
         },
         {
-            question: "Which is easier to read quickly?",
-            choices: ["A thin decorative font", "A plain, thick font", "A long line of capitals"],
+            question: "You choose a font for phone viewers. Which?",
+            choices: ["Thin and decorative", "Plain and thick", "Long capitals"],
             answer: 1,
             explanation: "Plain, thick letters read faster."
         }

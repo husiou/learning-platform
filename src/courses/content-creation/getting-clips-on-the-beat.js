@@ -75,6 +75,7 @@ export const gettingClipsOnTheBeat = {
                         "Use at least two different shot lengths, in beats",
                         "Speed at most one clip up or down, and only a little"
                     ],
+                    lookFor: ["Do the pictures seem to answer the music, not just sit on it?", "Do your short and long shots make a pattern you can hear?"],
                     push: "Make the cuts get faster toward the end, then stop on a long hold at the last beat.",
                     reflect: {
                         question: "What gave the edit the most energy?",
@@ -95,13 +96,13 @@ export const gettingClipsOnTheBeat = {
     ],
     quiz: [
         {
-            question: "Why does a long edit drift off the beat when cuts are placed end to end?",
+            question: "After many cuts placed end to end, they land early. Why?",
             choices: ["Small rounding errors add up", "The song speeds up", "The clips change length"],
             answer: 0,
             explanation: "Each one is invisible, but they accumulate."
         },
         {
-            question: "How do you stop drift?",
+            question: "You want a long edit to stay on the beat. How?",
             choices: ["Use only long clips", "Lower the volume", "Place each cut from a marker"],
             answer: 2,
             explanation: "Each cut is rounded on its own."
@@ -113,8 +114,8 @@ export const gettingClipsOnTheBeat = {
             explanation: "Large changes make movement look wrong."
         },
         {
-            question: "Why use shot lengths of 2, 4 or 8 beats?",
-            choices: ["They are required", "They give the edit a pattern that fits the music", "They make files smaller"],
+            question: "You size shots in a few round numbers of beats. Why?",
+            choices: ["They are required", "They make a pattern that fits the music", "They make files smaller"],
             answer: 1,
             explanation: "A repeating pattern echoes the music."
         }

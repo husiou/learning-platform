@@ -69,7 +69,8 @@ export const basicColorCorrection = {
                 {
                     type: "make", id: "make-eyedropper", title: "Click to neutral",
                     brief: "Find a clip with a colour cast, like a warm indoor scene. Use the white balance eyedropper on something that should be white or grey, and compare before and after.",
-                    rules: ["A clip with something white or grey in it", "Use the eyedropper once", "Toggle before and after a few times"]
+                    rules: ["A clip with something white or grey in it", "Use the eyedropper once", "Toggle before and after a few times"],
+                    lookFor: ["Does the white thing now look white?", "Does it look better than before, not just different?"]
                 },
                 {
                     type: "make", id: "make-correct-clip", title: "Correct a flat clip",
@@ -80,6 +81,7 @@ export const basicColorCorrection = {
                         "Keep each step modest, and compare with the original",
                         "Check a face, if there is one, stays natural"
                     ],
+                    lookFor: ["Is the picture clearly better than the original?", "Do the skin tones still look natural?"],
                     push: "Use a scope to check your result, and see whether it agrees with what your eyes said.",
                     reflect: {
                         question: "Which step changed the clip the most?",
@@ -100,19 +102,19 @@ export const basicColorCorrection = {
     ],
     quiz: [
         {
-            question: "Why correct before grading?",
-            choices: ["A grade on a wrong picture only hides the problem", "Grading is not allowed first", "It saves file space"],
+            question: "You grade a clip that still has a colour cast. What happens?",
+            choices: ["The grade only hides the problem", "It fixes itself", "It saves space"],
             answer: 0,
             explanation: "Correction makes the footage look right, grading gives it a mood."
         },
         {
-            question: "What does white balance fix?",
-            choices: ["How loud the clip is", "How long it is", "A colour cast, so whites look neutral"],
+            question: "Whites in a clip look orange. What do you fix?",
+            choices: ["Volume", "Length", "White balance"],
             answer: 2,
             explanation: "Something white should have equal red, green and blue."
         },
         {
-            question: "When do you adjust saturation?",
+            question: "You are about to boost saturation. When should you?",
             choices: ["First", "Never", "Last, and gently"],
             answer: 2,
             explanation: "Too much makes skin look sunburned."

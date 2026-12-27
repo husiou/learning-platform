@@ -16,15 +16,15 @@ export const importingAndOrganizingFootage = {
                     type: "choice", id: "moved-folder",
                     question: "You move your footage folder after importing it. What usually happens?",
                     choices: [
-                        "The project loses the link, and the clips show as missing",
                         "The project follows the folder automatically",
-                        "The footage is deleted"
+                        "The footage is deleted",
+                        "The project loses the link, and the clips show as missing"
                     ],
-                    answer: 0,
+                    answer: 2,
                     feedback: [
-                        "",
                         "The project stores where the files were, not the files themselves.",
-                        "Nothing is deleted. The project just cannot find them."
+                        "Nothing is deleted. The project just cannot find them.",
+                        ""
                     ],
                     explanation: "Importing links to files. Move them, and the link breaks."
                 },
@@ -32,14 +32,14 @@ export const importingAndOrganizingFootage = {
                     type: "choice", id: "backup-rule",
                     question: "Which backup follows the 3-2-1 rule?",
                     choices: [
-                        "Three copies, two kinds of storage, one kept elsewhere",
                         "One copy on a fast drive",
+                        "Three copies, two kinds of storage, one kept elsewhere",
                         "Two copies on the same computer"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "One copy is one failure from losing everything.",
+                        "",
                         "Both copies can be lost together if the computer is."
                     ],
                     explanation: "Three copies, two kinds of storage, one somewhere else."
@@ -58,6 +58,7 @@ export const importingAndOrganizingFootage = {
                         "Keep between 3 and 5 clips as your selects",
                         "Do not trim yet. Choose, then arrange"
                     ],
+                    lookFor: ["Could you find any clip by name in under ten seconds?", "Is every select there because it is the best take, not just the first?"],
                     push: "Arrange the same selects in two different orders and decide which tells a better story.",
                     reflect: {
                         question: "How did you choose?",
@@ -78,21 +79,21 @@ export const importingAndOrganizingFootage = {
     ],
     quiz: [
         {
-            question: "What are selects?",
-            choices: ["The best takes you choose after watching everything", "The first clip you filmed", "A kind of transition"],
-            answer: 0,
+            question: "You filmed twenty takes. What do you do before cutting?",
+            choices: ["Cut from the first one", "Watch them all, pick the best few", "Delete all but one"],
+            answer: 1,
             explanation: "You cut from a short list instead of everything."
         },
         {
-            question: "What does the 3-2-1 rule ask for?",
-            choices: ["Three copies, two kinds of storage, one somewhere else", "Three folders, two names, one project", "Three clips, two tracks, one export"],
+            question: "Your only copy of the footage is on one drive. What do you add?",
+            choices: ["Copies on other storage, one elsewhere", "A second folder on that drive", "A zipped project"],
             answer: 0,
             explanation: "It protects your footage from a single failure."
         },
         {
             question: "A phone clip slowly drifts out of sync. What is the usual cause?",
-            choices: ["A variable frame rate", "Too many folders", "A name that is too long"],
-            answer: 0,
+            choices: ["Too many folders", "A name that is too long", "A variable frame rate"],
+            answer: 2,
             explanation: "Convert it to a constant frame rate and check again."
         }
     ]

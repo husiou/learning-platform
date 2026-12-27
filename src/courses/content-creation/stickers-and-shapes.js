@@ -53,7 +53,8 @@ export const stickersAndShapes = {
                 {
                     type: "make", id: "make-sticker-sharp", title: "Find where it goes soft",
                     brief: "Place a small PNG sticker at its own size. Then make it bigger a little at a time and stop at the first point you notice it going soft.",
-                    rules: ["A PNG with a transparent background", "Enlarge a little at a time", "Note the size where you first see softness"]
+                    rules: ["A PNG with a transparent background", "Enlarge a little at a time", "Note the size where you first see softness"],
+                    lookFor: ["Did you find the size where it first looked soft?", "Would you keep the sticker at or below that size?"]
                 },
                 {
                     type: "make", id: "make-point-at-it", title: "Point at the thing",
@@ -64,6 +65,7 @@ export const stickersAndShapes = {
                         "Keep everything off faces and the app's buttons",
                         "Each overlay leaves the screen once it has done its job"
                     ],
+                    lookFor: ["Is every overlay there because it helps the viewer?", "Does each overlay leave once it has done its job?"],
                     push: "Animate one overlay in and out with a short pop or fade, and see if it reads better.",
                     reflect: {
                         question: "What made the biggest difference?",
@@ -84,20 +86,20 @@ export const stickersAndShapes = {
     ],
     quiz: [
         {
-            question: "Which format keeps a sticker's transparency?",
-            choices: ["PNG", "JPEG", "Text"],
-            answer: 0,
+            question: "You have a PNG and a JPEG of the same arrow. Which lets the video show around it?",
+            choices: ["The JPEG", "The PNG", "Neither"],
+            answer: 1,
             explanation: "A JPEG gives every pixel a colour."
         },
         {
-            question: "Why does an enlarged sticker go soft?",
-            choices: ["The colours fade", "The file gets smaller", "The editor has to invent the missing detail"],
-            answer: 2,
+            question: "A sticker looks fine small and soft when big. What is happening?",
+            choices: ["The editor invents the missing detail", "The colours fade", "The file gets smaller"],
+            answer: 0,
             explanation: "A fixed number of pixels stretches over a bigger area."
         },
         {
-            question: "Why use a shape as a backing box behind text?",
-            choices: ["It makes the file smaller", "It adds sound", "It guarantees the text is readable"],
+            question: "White text is hard to read over a busy shot. What helps?",
+            choices: ["A bigger sticker", "A thicker font", "A backing box behind it"],
             answer: 2,
             explanation: "A box controls the background behind the text."
         }

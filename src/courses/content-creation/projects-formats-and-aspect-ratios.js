@@ -16,15 +16,15 @@ export const projectsFormatsAndAspectRatios = {
                     type: "choice", id: "shape-purpose",
                     question: "You are making a video for a phone feed. Which shape is the natural fit?",
                     choices: [
-                        "9:16, tall",
                         "16:9, wide",
-                        "It does not matter"
+                        "It does not matter",
+                        "9:16, tall"
                     ],
-                    answer: 0,
+                    answer: 2,
                     feedback: [
-                        "",
                         "On a phone that leaves black bars above and below, and the video looks small.",
-                        "It matters: the wrong shape shrinks or crops your picture."
+                        "It matters: the wrong shape shrinks or crops your picture.",
+                        ""
                     ],
                     explanation: "A tall frame fills a phone screen."
                 },
@@ -32,14 +32,14 @@ export const projectsFormatsAndAspectRatios = {
                     type: "choice", id: "fps-match",
                     question: "Your footage is 30 fps. What is the safest project frame rate?",
                     choices: [
-                        "30 fps, to match",
                         "A different one, for variety",
+                        "30 fps, to match",
                         "Whatever is highest"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
-                        "",
                         "A mismatch can make motion stutter.",
+                        "",
                         "Higher is not better if the footage does not have those frames."
                     ],
                     explanation: "Match the project to the footage."
@@ -58,6 +58,7 @@ export const projectsFormatsAndAspectRatios = {
                         "Set the project to the shape before you cut, not after",
                         "Do not simply crop one to make the other"
                     ],
+                    lookFor: ["Does each version look composed for its own shape, with no stretched or awkward crop?", "Is anything important cut off or tiny in either version?"],
                     push: "Make a third, square version (1:1) and decide which of the three suits the idea best.",
                     reflect: {
                         question: "What did you have to change the most between the shapes?",
@@ -78,21 +79,21 @@ export const projectsFormatsAndAspectRatios = {
     ],
     quiz: [
         {
-            question: "What is an aspect ratio?",
-            choices: ["The shape of the frame, width to height", "How sharp the picture is", "How fast the video plays"],
-            answer: 0,
+            question: "Your video will be watched on a TV. Which shape fits best?",
+            choices: ["Tall, 9:16", "Wide, 16:9", "It makes no difference"],
+            answer: 1,
             explanation: "16:9 is wide, 9:16 is tall, 1:1 is square."
         },
         {
-            question: "Wide footage is placed in a tall project. What usually happens?",
+            question: "Your footage is wide and your project is tall. What usually happens?",
             choices: ["Black bars, or cropped sides", "It fills the frame perfectly", "The footage turns tall"],
             answer: 0,
             explanation: "The shapes differ, so something has to give."
         },
         {
-            question: "What does a higher resolution give you?",
-            choices: ["More detail and a bigger file", "A smaller file", "A different shape"],
-            answer: 0,
+            question: "You want a video to look sharper on a big screen. What helps?",
+            choices: ["A lower frame rate", "A different shape", "A higher resolution"],
+            answer: 2,
             explanation: "It only helps while the screen can show the detail."
         }
     ]

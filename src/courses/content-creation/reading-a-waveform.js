@@ -58,6 +58,7 @@ export const readingAWaveform = {
                         "Version one: cut at the very start of the spike. Version two: a few frames later",
                         "Judge both by playing at normal speed"
                     ],
+                    lookFor: ["Does the first version feel caused by the sound?", "Does the second version feel late?"],
                     push: "Try cutting a tiny bit before the sound and decide when that feels right, as anticipation.",
                     reflect: {
                         question: "What did you notice?",
@@ -78,21 +79,21 @@ export const readingAWaveform = {
     ],
     quiz: [
         {
-            question: "What does a drum hit look like on a waveform?",
-            choices: ["A sudden tall spike", "A flat line", "A smooth curve"],
-            answer: 0,
+            question: "You see a sudden tall spike on a waveform. What is it?",
+            choices: ["A quiet passage", "A sharp sound like a drum hit", "A smooth tone"],
+            answer: 1,
             explanation: "This is called a transient."
         },
         {
-            question: "What does height on a waveform show?",
-            choices: ["Pitch", "Length", "Loudness"],
-            answer: 2,
+            question: "You want to find the loudest moment on a waveform. What do you look for?",
+            choices: ["The tallest part", "The leftmost part", "The thinnest part"],
+            answer: 0,
             explanation: "Taller is louder."
         },
         {
-            question: "Why zoom out and play after placing a cut zoomed in?",
-            choices: ["The waveform changes shape", "The final judge is how it sounds at normal speed", "To make the file smaller"],
-            answer: 1,
+            question: "You placed a cut while zoomed in. What next?",
+            choices: ["Zoom in further", "Export it", "Zoom out and play at normal speed"],
+            answer: 2,
             explanation: "Zoom to place the cut, then judge it playing."
         }
     ]

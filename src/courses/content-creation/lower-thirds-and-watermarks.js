@@ -53,7 +53,8 @@ export const lowerThirdsAndWatermarks = {
                 {
                     type: "make", id: "make-time-the-name", title: "Time the name",
                     brief: "Add a lower third and try it on screen for three different lengths. Read it aloud at a natural speed each time, and keep the one that gives you a beat to spare.",
-                    rules: ["One two-line lower third", "Try three different lengths", "Read it aloud each time"]
+                    rules: ["One two-line lower third", "Try three different lengths", "Read it aloud each time"],
+                    lookFor: ["Can you read the name at a natural speed with a beat to spare?", "Did the shortest version feel rushed?"]
                 },
                 {
                     type: "make", id: "make-lower-third-watermark", title: "Name the speaker, mark your work",
@@ -64,6 +65,7 @@ export const lowerThirdsAndWatermarks = {
                         "A small watermark in a corner, with the same position and opacity throughout",
                         "Test the watermark on a bright shot and a dark one"
                     ],
+                    lookFor: ["Does the lower third leave before it becomes clutter?", "Can you still see the watermark on the bright shot?"],
                     push: "Design a lower third in your own style, with the same fonts and colours as your watermark, so they look like one brand.",
                     reflect: {
                         question: "What needed the most adjusting?",
@@ -84,19 +86,19 @@ export const lowerThirdsAndWatermarks = {
     ],
     quiz: [
         {
-            question: "What is a lower third?",
-            choices: ["A name or title placed in the lower part of the frame", "A sound effect", "A third of the video"],
-            answer: 0,
+            question: "You want to name a speaker in the lower part of the frame. What is that called?",
+            choices: ["A watermark", "A lower third", "A transition"],
+            answer: 1,
             explanation: "It usually names a speaker and gives a role or place."
         },
         {
-            question: "What is a watermark for?",
-            choices: ["Making the video louder", "Stopping every copy", "Showing who made the video"],
-            answer: 2,
+            question: "You want people to know who made a video. What do you add?",
+            choices: ["A small watermark", "A huge logo", "A flash"],
+            answer: 0,
             explanation: "It is for branding, not security."
         },
         {
-            question: "Where should a lower third sit in vertical video?",
+            question: "You place a lower third in vertical video. Where does it go?",
             choices: ["At the very bottom", "At the very top", "Around the middle of the height"],
             answer: 2,
             explanation: "The app draws its interface at the bottom."

@@ -68,7 +68,8 @@ export const opacityAndBlendModes = {
                 {
                     type: "make", id: "make-dim-mix", title: "Dim and mix",
                     brief: "Put one clip over another and slowly raise the top one from invisible to solid. Stop where it feels most natural, and note where that was.",
-                    rules: ["Two clips on two tracks", "Move opacity from zero to full, slowly", "Find the setting you would actually use"]
+                    rules: ["Two clips on two tracks", "Move opacity from zero to full, slowly", "Find the setting you would actually use"],
+                    lookFor: ["Can you point to the opacity you would actually use?", "Did you see both clips at some point, not just one?"]
                 },
                 {
                     type: "make", id: "make-blend-modes", title: "One overlay, three looks",
@@ -79,6 +80,7 @@ export const opacityAndBlendModes = {
                         "Adjust opacity on each so none is too strong",
                         "Check the result across the whole clip, not just one frame"
                     ],
+                    lookFor: ["Do you prefer one mode for this clip, and can you say why?", "Does it still look right across the whole clip?"],
                     push: "Stack two overlays in different modes and see whether the clip still looks natural.",
                     reflect: {
                         question: "Which mode suited your clip?",
@@ -99,26 +101,26 @@ export const opacityAndBlendModes = {
     ],
     quiz: [
         {
-            question: "What does Multiply do?",
-            choices: ["Darkens", "Lightens only", "Reverses colours"],
+            question: "You want a vignette that only darkens the edges. Which mode?",
+            choices: ["Multiply", "Screen", "Overlay"],
             answer: 0,
             explanation: "It never gets brighter than either layer."
         },
         {
-            question: "What does Screen do?",
-            choices: ["Darkens only", "Adds sound", "Lightens"],
+            question: "You want smoke filmed on black to glow over your clip. Which mode?",
+            choices: ["Multiply", "Normal", "Screen"],
             answer: 2,
             explanation: "Black leaves the other layer alone, and white gives white."
         },
         {
-            question: "Which blend mode boosts contrast?",
+            question: "You want more punch from a grain layer. Which mode?",
             choices: ["Multiply", "Normal", "Overlay"],
             answer: 2,
             explanation: "It darkens dark areas and lightens light ones."
         },
         {
-            question: "How do you control how strong a blend is?",
-            choices: ["Track order", "Opacity", "Clip length"],
+            question: "You stack two overlays and the clip looks muddy. What do you try first?",
+            choices: ["Add a third overlay", "Lower their opacity", "Raise the volume"],
             answer: 1,
             explanation: "Opacity is the strength control."
         }

@@ -75,6 +75,7 @@ export const beatsTempoAndMarkers = {
                         "Six or more clips, 15 to 30 seconds long",
                         "Version one: cut on every beat. Version two: cut on the first beat of each bar"
                     ],
+                    lookFor: ["Do the cuts feel locked to the music when you play it at normal speed?", "Can you feel a difference between cutting every beat and every bar?"],
                     push: "Make a third version that is quiet through the verse and cuts faster when the chorus starts.",
                     reflect: {
                         question: "How did the two versions feel?",
@@ -95,25 +96,25 @@ export const beatsTempoAndMarkers = {
     ],
     quiz: [
         {
-            question: "What is tempo?",
-            choices: ["How fast the beats go", "How loud the song is", "The key of the song"],
+            question: "A song is fast. What does that give you?",
+            choices: ["More places to cut", "Fewer places to cut", "A louder mix"],
             answer: 0,
-            explanation: "It is measured in beats per minute (BPM)."
+            explanation: "More beats a minute means more places to cut."
         },
         {
-            question: "What is a bar?",
-            choices: ["A single beat", "A section of the timeline", "A group of beats, often four"],
+            question: "You count 1, 2, 3, 4 and start again. What did you count?",
+            choices: ["One beat", "One marker", "One bar"],
             answer: 2,
             explanation: "The first beat of the bar is the downbeat."
         },
         {
-            question: "What does a marker do?",
-            choices: ["Mutes the audio", "Speeds up a clip", "Flags a moment on the timeline so cuts can snap to it"],
+            question: "You want cuts to land exactly on beats. What do you place first?",
+            choices: ["Transitions", "Titles", "Markers on the beats"],
             answer: 2,
             explanation: "Clips snap to markers, so cuts land exactly there."
         },
         {
-            question: "What does cutting on every beat of a fast song usually feel like?",
+            question: "You cut on every beat of a fast song. How does it feel?",
             choices: ["Calm", "Busy or frantic", "Silent"],
             answer: 1,
             explanation: "Cutting on the downbeat or at phrase changes feels steadier."

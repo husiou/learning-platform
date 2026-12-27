@@ -75,6 +75,7 @@ export const captionsAutoFixingAndTiming = {
                         "No caption longer than two short lines",
                         "Watch it with the sound off, and read it aloud once"
                     ],
+                    lookFor: ["Does every name and number match what was said?", "Can you read each caption comfortably before it leaves?"],
                     push: "Find the one caption that goes by too fast and fix it by splitting it or trimming a word.",
                     reflect: {
                         question: "What did the auto-captions get wrong most?",
@@ -95,14 +96,14 @@ export const captionsAutoFixingAndTiming = {
     ],
     quiz: [
         {
-            question: "What are auto-captions?",
-            choices: ["A quick first draft that needs checking", "Always perfect", "Only for movies"],
+            question: "You turn on auto-captions. What is the next step?",
+            choices: ["Read them and fix the mistakes", "Post as they are", "Delete them"],
             answer: 0,
             explanation: "They mishear names, numbers and jargon."
         },
         {
-            question: "Where should a caption break to a new line?",
-            choices: ["In the middle of a name", "After every word", "At a natural pause"],
+            question: "A caption is too long for one line. Where do you break it?",
+            choices: ["Mid-name", "After every word", "At a natural pause"],
             answer: 2,
             explanation: "Breaking at a pause or a phrase is easier to read."
         },
@@ -113,8 +114,8 @@ export const captionsAutoFixingAndTiming = {
             explanation: "Shorter captions give viewers time to read."
         },
         {
-            question: "When should a caption appear?",
-            choices: ["A few seconds late", "As the words start", "Only at the end"],
+            question: "A caption shows up three seconds late. What is wrong?",
+            choices: ["Late is better", "It should appear as the words start", "Only the last ones matter"],
             answer: 1,
             explanation: "Late captions are confusing."
         }

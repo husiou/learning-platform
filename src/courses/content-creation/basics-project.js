@@ -58,6 +58,7 @@ export const basicsProject = {
                         "A clear voiceover with ducked music you are allowed to use, in one consistent look",
                         "Run the final checklist on the exported file, on a phone"
                     ],
+                    lookFor: ["Would a stranger know what it is about within two seconds?", "Did you run every checklist item on the exported file?"],
                     push: "Show it to one person without explaining it, and ask what they thought it was about.",
                     reflect: {
                         question: "Which part of the course mattered most for this video?",
@@ -78,19 +79,19 @@ export const basicsProject = {
     ],
     quiz: [
         {
-            question: "What do you check the finished video against?",
+            question: "You finished exporting. What do you check it against?",
             choices: ["Your first draft", "The final checklist", "Another creator's video"],
             answer: 1,
             explanation: "Check the exported file, on a phone, with sound on and off."
         },
         {
-            question: "What should the first two seconds do?",
-            choices: ["Hook the viewer and make the topic clear", "Show the credits", "Stay black"],
+            question: "You plan the first two seconds. What should they do?",
+            choices: ["Hook the viewer, show the topic", "Show the credits", "Stay black"],
             answer: 0,
             explanation: "Viewers decide quickly whether to keep watching."
         },
         {
-            question: "Where do captions go?",
+            question: "You place captions. Where do they go?",
             choices: ["Under the app buttons", "Anywhere", "Inside the safe area"],
             answer: 2,
             explanation: "Keep them clear of the app's interface."

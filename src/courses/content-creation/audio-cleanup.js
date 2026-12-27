@@ -76,7 +76,8 @@ export const audioCleanup = {
                 {
                     type: "make", id: "make-two-speakers", title: "Check it on two speakers",
                     brief: "Take any clip you have edited. Listen to it on headphones and then on your phone's own speaker. Note anything you can no longer hear or understand on the phone, and fix it.",
-                    rules: ["Headphones first, then the phone speaker", "Write down one thing that changed", "Fix it, and listen on both again"]
+                    rules: ["Headphones first, then the phone speaker", "Write down one thing that changed", "Fix it, and listen on both again"],
+                    lookFor: ["Did you find something that changed between the two speakers?", "After fixing it, does it work on both?"]
                 }
             ]
         }
@@ -88,20 +89,20 @@ export const audioCleanup = {
     ],
     quiz: [
         {
-            question: "What is clipping?",
-            choices: ["Peaks cut flat because they went over the ceiling", "Cutting a clip short", "A kind of noise removal"],
+            question: "A recording crackles on loud peaks. What happened?",
+            choices: ["Peaks went over the ceiling", "The room was quiet", "The clip was too short"],
             answer: 0,
             explanation: "It sounds like crackling, and it cannot be repaired."
         },
         {
-            question: "What does a high-pass filter remove?",
-            choices: ["High voices", "The whole voice", "Low rumble"],
+            question: "There is a low rumble under a voice. What do you use?",
+            choices: ["More music", "A louder mix", "A high-pass filter"],
             answer: 2,
             explanation: "Wind, handling and air conditioning sit very low."
         },
         {
-            question: "What can strong noise removal do to a voice?",
-            choices: ["Make it sharper", "Remove clipping", "Make it watery or robotic"],
+            question: "You push noise removal to the maximum. What is the risk?",
+            choices: ["The voice sharpens", "Clipping goes away", "The voice sounds watery"],
             answer: 2,
             explanation: "Use the least that works."
         }

@@ -58,6 +58,7 @@ export const levelsAndDucking = {
                         "Duck the music while you speak, by hand or automatically",
                         "Listen on headphones and a phone speaker"
                     ],
+                    lookFor: ["Can you follow every word, even on a phone speaker?", "Does the music come back smoothly in the pauses?"],
                     push: "Try a deeper duck and a lighter one, and pick the one that keeps the music present without fighting the voice.",
                     reflect: {
                         question: "What did you notice about the duck?",
@@ -78,20 +79,20 @@ export const levelsAndDucking = {
     ],
     quiz: [
         {
-            question: "Which should be clearer in a talking video?",
-            choices: ["The music", "The voice", "They should be equal"],
+            question: "Music and voice are the same volume. What do you fix?",
+            choices: ["Raise the music", "Set the music clearly below the voice", "Mute the voice"],
             answer: 1,
             explanation: "The music supports the voice."
         },
         {
-            question: "When does ducked music come back up?",
-            choices: ["In the pauses", "Never", "Only at the end"],
+            question: "You want the music to drop while you speak and return after. What is that?",
+            choices: ["Ducking", "Clipping", "A fade"],
             answer: 0,
             explanation: "It rises again when the voice stops."
         },
         {
-            question: "Why not make a video as loud as possible?",
-            choices: ["Loud videos are rejected", "It makes the file bigger", "Many platforms turn loud audio down"],
+            question: "You export as loud as possible for a platform. What may happen?",
+            choices: ["It is rejected", "It sounds better", "It is turned down anyway"],
             answer: 2,
             explanation: "The extra loudness gains nothing."
         }

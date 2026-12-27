@@ -75,6 +75,7 @@ export const whereToCut = {
                         "Version one cuts during the movement, version two cuts after it ends",
                         "No music, so the cut has to do the work"
                     ],
+                    lookFor: ["In version one, can you not see where the cut happened?", "Did you notice the cut in version two? Say why."],
                     push: "Find the exact moment in the movement where the cut vanishes, and try it a few frames earlier and later.",
                     reflect: {
                         question: "What did you notice about the two versions?",
@@ -95,26 +96,26 @@ export const whereToCut = {
     ],
     quiz: [
         {
-            question: "What does Murch put first when choosing a cut?",
-            choices: ["Emotion", "Matching every detail", "Speed"],
+            question: "Two cut points compete: one keeps the feeling, one matches the picture exactly. Which do you pick?",
+            choices: ["The one that keeps the feeling", "The one that matches exactly", "The faster one"],
             answer: 0,
             explanation: "Feeling comes before the technical matches."
         },
         {
-            question: "What is a cut on action?",
-            choices: ["Cutting after everyone stops", "Cutting on every beat", "Cutting during a movement"],
+            question: "Someone starts to stand up. Where do you cut?",
+            choices: ["After they stop", "Before they move", "During the movement"],
             answer: 2,
             explanation: "The motion carries the viewer across the cut."
         },
         {
-            question: "Where should you cut speech?",
+            question: "You need to cut inside a spoken line. Where?",
             choices: ["In the middle of a word", "Only at the start of a clip", "Between words"],
             answer: 2,
             explanation: "A cut inside a word leaves a clipped sound."
         },
         {
-            question: "How should you judge a cut?",
-            choices: ["Scrub over it repeatedly", "Play it at normal speed", "Look at the waveform only"],
+            question: "A cut looks fine when you scrub over it. What next?",
+            choices: ["Scrub it more", "Play it at normal speed", "Trust the waveform"],
             answer: 1,
             explanation: "That is how a viewer experiences it."
         }

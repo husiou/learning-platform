@@ -52,7 +52,8 @@ export const layersAndPictureInPicture = {
                 {
                     type: "make", id: "make-flip-stack", title: "Flip the stack",
                     brief: "Put two clips on two tracks. Swap which one is on top and watch what the preview does, then scale the top one to about half size.",
-                    rules: ["Two clips on two tracks", "Swap the order at least once", "Scale the top clip down"]
+                    rules: ["Two clips on two tracks", "Swap the order at least once", "Scale the top clip down"],
+                    lookFor: ["Can you say which clip is in front, and why?", "Did the preview change when you swapped them?"]
                 },
                 {
                     type: "make", id: "make-pip", title: "A picture-in-picture that earns its corner",
@@ -63,6 +64,7 @@ export const layersAndPictureInPicture = {
                         "Keep it off the main subject and away from where captions would go",
                         "10 to 20 seconds, and the small clip must add something"
                     ],
+                    lookFor: ["Does the small picture add something the big one does not show?", "Is it clear of the main subject and the caption area?"],
                     push: "Try each corner and keep the one that blocks the least.",
                     reflect: {
                         question: "Where did the small picture work best?",
@@ -83,20 +85,20 @@ export const layersAndPictureInPicture = {
     ],
     quiz: [
         {
-            question: "Which track appears in front?",
-            choices: ["The higher track", "The lower track", "The first one you added"],
-            answer: 0,
+            question: "You put a logo on the lower track. What happens?",
+            choices: ["It shows on top", "It is hidden behind the main video", "It gets louder"],
+            answer: 1,
             explanation: "Higher tracks sit in front of lower ones."
         },
         {
-            question: "What does opacity control?",
-            choices: ["How loud it is", "How long it plays", "How see-through a clip is"],
-            answer: 2,
+            question: "You want to see the lower clip through the top one. What do you change?",
+            choices: ["Opacity", "Volume", "Length"],
+            answer: 0,
             explanation: "Lower opacity lets the layer below show through."
         },
         {
-            question: "What is picture-in-picture?",
-            choices: ["Two videos side by side", "A frozen frame", "A small video on top of a bigger one"],
+            question: "You want a reaction in the corner over the main video. What is that called?",
+            choices: ["A split screen", "A freeze frame", "Picture-in-picture"],
             answer: 2,
             explanation: "A reaction in the corner is a common use."
         }

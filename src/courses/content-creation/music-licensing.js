@@ -81,6 +81,7 @@ export const musicLicensing = {
                         "Save proof (a screenshot or the license text) next to each track",
                         "Only keep a track if you can say what you are allowed to do with it"
                     ],
+                    lookFor: ["Could you say, for each track, exactly what you are allowed to do with it?", "Is the proof saved somewhere you can find it later?"],
                     push: "Add a one-line note to each track about what kind of edit it suits, like fast cuts or a slow montage.",
                     reflect: {
                         question: "What was hardest to find?",
@@ -101,26 +102,26 @@ export const musicLicensing = {
     ],
     quiz: [
         {
-            question: "Does crediting the artist give you permission to use their song?",
-            choices: ["No, only a license does", "Yes, always", "Yes, for short clips"],
+            question: "A friend sends you a song they love. Can you use it in your video?",
+            choices: ["Only with a license", "Yes, they gave it to you", "Yes, if you credit them"],
             answer: 0,
             explanation: "Permission comes from a license."
         },
         {
-            question: "What does royalty-free usually mean?",
-            choices: ["No rules at all", "You own the song", "No fee each time the video is viewed"],
+            question: "A library says royalty-free. What should you still read?",
+            choices: ["Nothing", "Only the price", "Its terms for your use"],
             answer: 2,
             explanation: "The terms of the license still apply."
         },
         {
-            question: "What is a Content ID claim?",
-            choices: ["A strike on your channel", "A deleted video", "An automatic match, not a strike"],
+            question: "You get a claim on a track you hold a license for. What do you do?",
+            choices: ["Delete the video", "Ignore it forever", "Dispute it with your proof"],
             answer: 2,
-            explanation: "The owner decides whether to block, monetize or track."
+            explanation: "Dispute only when you hold the rights, with proof."
         },
         {
-            question: "When should you dispute a claim?",
-            choices: ["Whenever you disagree", "Only when you actually hold the rights", "Never, ever"],
+            question: "Your channel gets a copyright strike. Where did it come from?",
+            choices: ["An automatic claim", "A takedown request", "A blocked ad"],
             answer: 1,
             explanation: "A weak dispute can lead to a takedown and a strike."
         }
