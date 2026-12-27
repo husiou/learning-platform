@@ -58,6 +58,7 @@ export const projectsFormatsAndAspectRatios = {
                         "Set the project to the shape before you cut, not after",
                         "Do not simply crop one to make the other"
                     ],
+                    lookFor: ["Does each version look composed for its own shape, with no stretched or awkward crop?", "Is anything important cut off or tiny in either version?"],
                     push: "Make a third, square version (1:1) and decide which of the three suits the idea best.",
                     reflect: {
                         question: "What did you have to change the most between the shapes?",

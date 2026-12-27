@@ -53,7 +53,8 @@ export const lowerThirdsAndWatermarks = {
                 {
                     type: "make", id: "make-time-the-name", title: "Time the name",
                     brief: "Add a lower third and try it on screen for three different lengths. Read it aloud at a natural speed each time, and keep the one that gives you a beat to spare.",
-                    rules: ["One two-line lower third", "Try three different lengths", "Read it aloud each time"]
+                    rules: ["One two-line lower third", "Try three different lengths", "Read it aloud each time"],
+                    lookFor: ["Can you read the name at a natural speed with a beat to spare?", "Did the shortest version feel rushed?"]
                 },
                 {
                     type: "make", id: "make-lower-third-watermark", title: "Name the speaker, mark your work",
@@ -64,6 +65,7 @@ export const lowerThirdsAndWatermarks = {
                         "A small watermark in a corner, with the same position and opacity throughout",
                         "Test the watermark on a bright shot and a dark one"
                     ],
+                    lookFor: ["Does the lower third leave before it becomes clutter?", "Can you still see the watermark on the bright shot?"],
                     push: "Design a lower third in your own style, with the same fonts and colours as your watermark, so they look like one brand.",
                     reflect: {
                         question: "What needed the most adjusting?",

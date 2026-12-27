@@ -2482,3 +2482,8 @@ main:focus {
 .unit {
     gap: 0;
 }
+
+.make-look { border: 1px solid var(--border, #ccd); border-radius: 10px; padding: 0.75rem 1rem; margin: 0.75rem 0; }
+.make-look legend { padding: 0 0.4rem; }
+.make-look legend span { font-weight: 400; opacity: 0.8; }
+.make-look .choice-option { display: flex; align-items: flex-start; gap: 0.6rem; }

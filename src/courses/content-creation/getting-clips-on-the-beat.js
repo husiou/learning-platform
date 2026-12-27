@@ -75,6 +75,7 @@ export const gettingClipsOnTheBeat = {
                         "Use at least two different shot lengths, in beats",
                         "Speed at most one clip up or down, and only a little"
                     ],
+                    lookFor: ["Do the pictures seem to answer the music, not just sit on it?", "Do your short and long shots make a pattern you can hear?"],
                     push: "Make the cuts get faster toward the end, then stop on a long hold at the last beat.",
                     reflect: {
                         question: "What gave the edit the most energy?",

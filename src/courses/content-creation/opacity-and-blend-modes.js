@@ -68,7 +68,8 @@ export const opacityAndBlendModes = {
                 {
                     type: "make", id: "make-dim-mix", title: "Dim and mix",
                     brief: "Put one clip over another and slowly raise the top one from invisible to solid. Stop where it feels most natural, and note where that was.",
-                    rules: ["Two clips on two tracks", "Move opacity from zero to full, slowly", "Find the setting you would actually use"]
+                    rules: ["Two clips on two tracks", "Move opacity from zero to full, slowly", "Find the setting you would actually use"],
+                    lookFor: ["Can you point to the opacity you would actually use?", "Did you see both clips at some point, not just one?"]
                 },
                 {
                     type: "make", id: "make-blend-modes", title: "One overlay, three looks",
@@ -79,6 +80,7 @@ export const opacityAndBlendModes = {
                         "Adjust opacity on each so none is too strong",
                         "Check the result across the whole clip, not just one frame"
                     ],
+                    lookFor: ["Do you prefer one mode for this clip, and can you say why?", "Does it still look right across the whole clip?"],
                     push: "Stack two overlays in different modes and see whether the clip still looks natural.",
                     reflect: {
                         question: "Which mode suited your clip?",

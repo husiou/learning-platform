@@ -53,7 +53,8 @@ export const filtersAndPresets = {
                 {
                     type: "make", id: "make-strength-sweep", title: "Sweep the strength",
                     brief: "Apply a preset to a clip and slowly raise its strength from zero to full. Stop where it looks best, and note where that was.",
-                    rules: ["One clip, one preset", "Move strength from zero to full, slowly", "Note the strength you would actually use"]
+                    rules: ["One clip, one preset", "Move strength from zero to full, slowly", "Note the strength you would actually use"],
+                    lookFor: ["Did you find a strength that feels natural?", "Is that lower than full strength?"]
                 },
                 {
                     type: "make", id: "make-one-look", title: "One look, three clips",
@@ -64,6 +65,7 @@ export const filtersAndPresets = {
                         "Check skin tone in every clip",
                         "Watch the three cut together"
                     ],
+                    lookFor: ["Do the three clips look like they belong together?", "Do the faces still look natural in each?"],
                     push: "Try a look that is almost invisible, and see whether you still notice it is there.",
                     reflect: {
                         question: "What needed the most adjusting?",

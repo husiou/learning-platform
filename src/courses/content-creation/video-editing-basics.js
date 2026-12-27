@@ -70,6 +70,7 @@ export const videoEditingBasics = {
                         "Use at least one split and one trim",
                         "No music or effects yet. The cuts alone make the feeling"
                     ],
+                    lookFor: ["Would a stranger name the feeling you chose without being told?", "Does every cut change something, such as the angle, the pace or the mood?"],
                     push: "Re-edit the same three clips to feel like the opposite, changing only the order and how long each stays.",
                     reflect: {
                         question: "What changed the feeling the most?",

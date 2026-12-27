@@ -60,6 +60,7 @@ export const safeZonesForVerticalVideo = {
                         "Look at it in the real app on a phone, or with an overlay",
                         "Move anything covered, and look again"
                     ],
+                    lookFor: ["Is everything that matters clear of the app's buttons and text?", "Did you look again after moving things, not just once?"],
                     push: "Write down where you ended up putting each thing so you have your own safe area for next time.",
                     reflect: {
                         question: "What was covered the most?",

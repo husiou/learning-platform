@@ -52,7 +52,8 @@ export const layersAndPictureInPicture = {
                 {
                     type: "make", id: "make-flip-stack", title: "Flip the stack",
                     brief: "Put two clips on two tracks. Swap which one is on top and watch what the preview does, then scale the top one to about half size.",
-                    rules: ["Two clips on two tracks", "Swap the order at least once", "Scale the top clip down"]
+                    rules: ["Two clips on two tracks", "Swap the order at least once", "Scale the top clip down"],
+                    lookFor: ["Can you say which clip is in front, and why?", "Did the preview change when you swapped them?"]
                 },
                 {
                     type: "make", id: "make-pip", title: "A picture-in-picture that earns its corner",
@@ -63,6 +64,7 @@ export const layersAndPictureInPicture = {
                         "Keep it off the main subject and away from where captions would go",
                         "10 to 20 seconds, and the small clip must add something"
                     ],
+                    lookFor: ["Does the small picture add something the big one does not show?", "Is it clear of the main subject and the caption area?"],
                     push: "Try each corner and keep the one that blocks the least.",
                     reflect: {
                         question: "Where did the small picture work best?",

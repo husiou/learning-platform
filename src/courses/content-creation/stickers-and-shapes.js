@@ -53,7 +53,8 @@ export const stickersAndShapes = {
                 {
                     type: "make", id: "make-sticker-sharp", title: "Find where it goes soft",
                     brief: "Place a small PNG sticker at its own size. Then make it bigger a little at a time and stop at the first point you notice it going soft.",
-                    rules: ["A PNG with a transparent background", "Enlarge a little at a time", "Note the size where you first see softness"]
+                    rules: ["A PNG with a transparent background", "Enlarge a little at a time", "Note the size where you first see softness"],
+                    lookFor: ["Did you find the size where it first looked soft?", "Would you keep the sticker at or below that size?"]
                 },
                 {
                     type: "make", id: "make-point-at-it", title: "Point at the thing",
@@ -64,6 +65,7 @@ export const stickersAndShapes = {
                         "Keep everything off faces and the app's buttons",
                         "Each overlay leaves the screen once it has done its job"
                     ],
+                    lookFor: ["Is every overlay there because it helps the viewer?", "Does each overlay leave once it has done its job?"],
                     push: "Animate one overlay in and out with a short pop or fade, and see if it reads better.",
                     reflect: {
                         question: "What made the biggest difference?",

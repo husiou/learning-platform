@@ -75,6 +75,7 @@ export const captionsAutoFixingAndTiming = {
                         "No caption longer than two short lines",
                         "Watch it with the sound off, and read it aloud once"
                     ],
+                    lookFor: ["Does every name and number match what was said?", "Can you read each caption comfortably before it leaves?"],
                     push: "Find the one caption that goes by too fast and fix it by splitting it or trimming a word.",
                     reflect: {
                         question: "What did the auto-captions get wrong most?",

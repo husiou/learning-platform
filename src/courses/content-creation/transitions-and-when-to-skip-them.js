@@ -59,6 +59,7 @@ export const transitionsAndWhenToSkipThem = {
                         "Second pass: plain cuts, with at most one transition you can justify in a sentence",
                         "Watch both passes at normal speed before deciding"
                     ],
+                    lookFor: ["Could you explain the one transition you kept in a single sentence?", "Does the plain-cut version feel clearer than the busy one?"],
                     push: "Try the one you kept in a different place and see if it still means the same thing.",
                     reflect: {
                         question: "How did the second pass compare?",

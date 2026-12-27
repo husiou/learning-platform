@@ -75,6 +75,7 @@ export const whereToCut = {
                         "Version one cuts during the movement, version two cuts after it ends",
                         "No music, so the cut has to do the work"
                     ],
+                    lookFor: ["In version one, can you not see where the cut happened?", "Did you notice the cut in version two? Say why."],
                     push: "Find the exact moment in the movement where the cut vanishes, and try it a few frames earlier and later.",
                     reflect: {
                         question: "What did you notice about the two versions?",

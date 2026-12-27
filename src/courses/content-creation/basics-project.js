@@ -58,6 +58,7 @@ export const basicsProject = {
                         "A clear voiceover with ducked music you are allowed to use, in one consistent look",
                         "Run the final checklist on the exported file, on a phone"
                     ],
+                    lookFor: ["Would a stranger know what it is about within two seconds?", "Did you run every checklist item on the exported file?"],
                     push: "Show it to one person without explaining it, and ask what they thought it was about.",
                     reflect: {
                         question: "Which part of the course mattered most for this video?",

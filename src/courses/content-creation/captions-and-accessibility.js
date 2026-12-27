@@ -75,6 +75,7 @@ export const captionsAndAccessibility = {
                         "Name the speaker if there is more than one",
                         "Watch the whole thing muted and fix anything unclear"
                     ],
+                    lookFor: ["Do you understand the whole clip with the sound off?", "Does every sound that matters have a label?"],
                     push: "Try open captions burned in, then closed captions, and decide which suits where you post.",
                     reflect: {
                         question: "What did watching on mute teach you?",

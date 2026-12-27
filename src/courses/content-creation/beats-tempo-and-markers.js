@@ -75,6 +75,7 @@ export const beatsTempoAndMarkers = {
                         "Six or more clips, 15 to 30 seconds long",
                         "Version one: cut on every beat. Version two: cut on the first beat of each bar"
                     ],
+                    lookFor: ["Do the cuts feel locked to the music when you play it at normal speed?", "Can you feel a difference between cutting every beat and every bar?"],
                     push: "Make a third version that is quiet through the verse and cuts faster when the chorus starts.",
                     reflect: {
                         question: "How did the two versions feel?",

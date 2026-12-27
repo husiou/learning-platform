@@ -75,6 +75,7 @@ export const textStylingAndLegibility = {
                         "Use at least two different fixes (outline, shadow or box)",
                         "Check each on a phone screen, not only your editor"
                     ],
+                    lookFor: ["Can you read the line on all three shots without squinting?", "Did you check at least one on a real phone screen?"],
                     push: "Use the same style on all three, so the text looks like one design that works everywhere.",
                     reflect: {
                         question: "What worked best for you?",

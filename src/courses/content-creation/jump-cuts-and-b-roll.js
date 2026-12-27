@@ -58,6 +58,7 @@ export const jumpCutsAndBRoll = {
                         "Punch in on some clips, and leave at least one jump cut showing on purpose",
                         "At least one B-roll cutaway that relates to what you say, with your voice carrying on underneath"
                     ],
+                    lookFor: ["Do your cuts feel intentional rather than accidental?", "Does the B-roll show what you are saying at that moment?", "Is your voice smooth, with no clicks at the cuts?"],
                     push: "Try a version with no hiding at all, only jump cuts, and decide which one you would post.",
                     reflect: {
                         question: "Which worked best for you?",

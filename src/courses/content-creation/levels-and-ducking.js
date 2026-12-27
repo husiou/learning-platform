@@ -58,6 +58,7 @@ export const levelsAndDucking = {
                         "Duck the music while you speak, by hand or automatically",
                         "Listen on headphones and a phone speaker"
                     ],
+                    lookFor: ["Can you follow every word, even on a phone speaker?", "Does the music come back smoothly in the pauses?"],
                     push: "Try a deeper duck and a lighter one, and pick the one that keeps the music present without fighting the voice.",
                     reflect: {
                         question: "What did you notice about the duck?",

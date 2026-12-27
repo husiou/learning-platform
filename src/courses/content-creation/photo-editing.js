@@ -64,6 +64,7 @@ export const photoEditing = {
                         "Small changes only",
                         "Crop it for the shape you will post it in"
                     ],
+                    lookFor: ["Is your original file untouched?", "Could you switch off any edit and get back to where you started?"],
                     push: "Compare your edit with the original after a day, and decide if you would undo anything.",
                     reflect: {
                         question: "What helped the photo most?",

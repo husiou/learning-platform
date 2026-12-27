@@ -81,6 +81,7 @@ export const musicLicensing = {
                         "Save proof (a screenshot or the license text) next to each track",
                         "Only keep a track if you can say what you are allowed to do with it"
                     ],
+                    lookFor: ["Could you say, for each track, exactly what you are allowed to do with it?", "Is the proof saved somewhere you can find it later?"],
                     push: "Add a one-line note to each track about what kind of edit it suits, like fast cuts or a slow montage.",
                     reflect: {
                         question: "What was hardest to find?",

@@ -76,7 +76,8 @@ export const audioCleanup = {
                 {
                     type: "make", id: "make-two-speakers", title: "Check it on two speakers",
                     brief: "Take any clip you have edited. Listen to it on headphones and then on your phone's own speaker. Note anything you can no longer hear or understand on the phone, and fix it.",
-                    rules: ["Headphones first, then the phone speaker", "Write down one thing that changed", "Fix it, and listen on both again"]
+                    rules: ["Headphones first, then the phone speaker", "Write down one thing that changed", "Fix it, and listen on both again"],
+                    lookFor: ["Did you find something that changed between the two speakers?", "After fixing it, does it work on both?"]
                 }
             ]
         }

@@ -58,6 +58,7 @@ export const importingAndOrganizingFootage = {
                         "Keep between 3 and 5 clips as your selects",
                         "Do not trim yet. Choose, then arrange"
                     ],
+                    lookFor: ["Could you find any clip by name in under ten seconds?", "Is every select there because it is the best take, not just the first?"],
                     push: "Arrange the same selects in two different orders and decide which tells a better story.",
                     reflect: {
                         question: "How did you choose?",

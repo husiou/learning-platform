@@ -54,6 +54,10 @@ describe("task-first lessons", () => {
                 expect(make.rules.length, `${make.id} rules`).toBeGreaterThanOrEqual(2);
                 expect(make.rules.length, `${make.id} rules`).toBeLessThanOrEqual(5);
                 expect(make.answer, `${make.id} must not have a right answer`).toBeUndefined();
+                expect(make.lookFor, `${make.id} needs a look-at-your-result check`).toBeDefined();
+                expect(make.lookFor.length, `${make.id} lookFor`).toBeGreaterThanOrEqual(2);
+                expect(make.lookFor.length, `${make.id} lookFor`).toBeLessThanOrEqual(3);
+                for (const item of make.lookFor) expect(item.endsWith("?") || item.endsWith("."), `${make.id}: ${item}`).toBe(true);
                 if (make.reflect) {
                     expect(make.reflect.options.length, make.id).toBeGreaterThanOrEqual(3);
                     for (const option of make.reflect.options) expect(option.next.length, `${make.id}: ${option.label}`).toBeGreaterThan(40);

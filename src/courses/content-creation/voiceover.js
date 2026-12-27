@@ -59,6 +59,7 @@ export const voiceover = {
                         "Short takes, each starting after a beat of silence",
                         "Cut the best takes together, and listen on a phone speaker"
                     ],
+                    lookFor: ["Does the voice sound the same all the way through?", "Are your cuts between takes hard to hear?"],
                     push: "Record it again the way you would tell a friend, and compare the two.",
                     reflect: {
                         question: "What was hardest to get right?",

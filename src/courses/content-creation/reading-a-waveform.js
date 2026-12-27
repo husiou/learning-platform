@@ -58,6 +58,7 @@ export const readingAWaveform = {
                         "Version one: cut at the very start of the spike. Version two: a few frames later",
                         "Judge both by playing at normal speed"
                     ],
+                    lookFor: ["Does the first version feel caused by the sound?", "Does the second version feel late?"],
                     push: "Try cutting a tiny bit before the sound and decide when that feels right, as anticipation.",
                     reflect: {
                         question: "What did you notice?",

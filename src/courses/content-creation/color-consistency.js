@@ -54,7 +54,8 @@ export const colorConsistency = {
                 {
                     type: "make", id: "make-flick-test", title: "The flick test",
                     brief: "Put two clips of the same person next to each other and flip between them. Watch only the skin. Note which clip needs the fix.",
-                    rules: ["Two clips with the same face", "Flip between them quickly", "Name which one is off and in what way"]
+                    rules: ["Two clips with the same face", "Flip between them quickly", "Name which one is off and in what way"],
+                    lookFor: ["Can you name which clip is off?", "Can you say in what way: brighter, warmer, greener?"]
                 },
                 {
                     type: "make", id: "make-one-scene", title: "Make three clips look like one scene",
@@ -65,6 +66,7 @@ export const colorConsistency = {
                         "One adjustment layer for the shared look",
                         "Check faces, then check on a phone"
                     ],
+                    lookFor: ["Do the clips look like one scene when played together?", "Does it still hold on a phone?"],
                     push: "Cut them together in a different order and see if the match still holds.",
                     reflect: {
                         question: "What was hardest to match?",

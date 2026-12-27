@@ -58,6 +58,7 @@ export const finalChecklist = {
                         "Write down at least one thing to fix, and fix it",
                         "Export again and check that the fix worked"
                     ],
+                    lookFor: ["Did the checklist find something real?", "Did the fix work in the new export?"],
                     push: "Hand it to someone and ask only: what is this about? If they hesitate, rework the first two seconds.",
                     reflect: {
                         question: "What did the checklist catch?",
