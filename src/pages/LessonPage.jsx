@@ -4,6 +4,7 @@ import CheckIcon from "../components/CheckIcon.jsx";
 import { progress } from "../progress.js";
 import Quiz from "../components/Quiz.jsx";
 import LessonBlocks from "../components/LessonBlocks.jsx";
+import Comments from "../components/Comments.jsx";
 import NotFoundPage from "./NotFoundPage.jsx";
 import useDocumentTitle from "../useDocumentTitle.js";
 import { findCourse, findLesson, topicOf, unitOf, unitsOf } from "../topics.js";
@@ -144,6 +145,8 @@ export default function LessonPage() {
                         courseId={course.id}
                     />
                 )}
+
+                <Comments lessonKey={`${course.id}/${lesson.slug}`} />
 
                 <nav className="lesson-pager" aria-label="Previous and next lesson">
                     {previous ? (

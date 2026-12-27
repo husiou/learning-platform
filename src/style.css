@@ -2011,3 +2011,24 @@ main:focus {
 .topic-card {
     cursor: pointer;
 }
+
+/* Lesson discussion */
+.comments { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); display: grid; gap: 0.9rem; }
+.comments h2 { margin: 0; font-size: 1.25rem; }
+.comments-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.comments-bar select { min-height: 36px; }
+.comments-count { color: var(--muted); font-size: 0.9rem; margin-right: auto; }
+.comments-note { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.comments-note.over { color: var(--danger, #b3261e); font-weight: 600; }
+.comments button.comments-link { min-height: 32px; border: none; background: none; padding: 0; color: var(--accent-text, var(--text)); text-decoration: underline; }
+.comment-form { display: grid; gap: 0.5rem; }
+.comment-form textarea { width: 100%; resize: vertical; font: inherit; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface, transparent); color: inherit; }
+.comment-form-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem; }
+.comment-form-row .comments-note { margin-right: auto; }
+.comment-list, .comment-replies { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.comment-replies { margin: 0.75rem 0 0 1.25rem; padding-left: 1rem; border-left: 2px solid var(--border); }
+.comment header { padding: 0; margin: 0; background: none; border: 0; position: static; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+.comment-body { margin: 0.25rem 0 0.5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.comment-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.comment-actions button { min-height: 36px; padding: 0 0.75rem; font-size: 0.9rem; }
+.comment-actions button[aria-pressed="true"] { font-weight: 700; }
