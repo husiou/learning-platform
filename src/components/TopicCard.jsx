@@ -54,7 +54,7 @@ export default function TopicCard({ topic, featured = false }) {
                 <div className="collapse-inner">
                     <CourseList topic={topic} />
                     <p className="card-more">
-                        <Link className="course-link" to={`/topics/${topic.id}`}>Open topic</Link>
+                        <Link className="start-btn is-secondary btn-small" to={`/topics/${topic.id}`}>Open topic &rarr;</Link>
                     </p>
                 </div>
             </div>

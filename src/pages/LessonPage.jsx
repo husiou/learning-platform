@@ -38,13 +38,16 @@ export default function LessonPage() {
     const lastOfUnit = unit && unit.lessons[unit.lessons.length - 1] === lesson ? unit : undefined;
     const lessonPath = (sub) => `/courses/${course.id}/${sub.slug}`;
 
+    // Older lessons keep their interactive lab (and any extra practice) after the reading, at the bottom.
+    const hasBottomPractice = !(lesson.sections && firstPracticeSection(lesson) >= 0) && Boolean((lesson.lesson && lesson.format !== "task") || (lesson.extras && lesson.extras.length > 0));
+
     // Skips the reading: scrolls to the practice and puts keyboard focus on its heading.
     function jumpToPractice() {
         const target = document.getElementById("practice");
         if (!target) return;
         const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         target.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
-        const heading = target.querySelector("h2");
+        const heading = target.querySelector("h2, strong");
         if (heading) {
             heading.tabIndex = -1;
             heading.focus({ preventScroll: true });
@@ -95,12 +98,27 @@ export default function LessonPage() {
                 </p>
                 <h1>{lesson.title}</h1>
 
-                {lesson.sections && firstPracticeSection(lesson) >= 0 && (
+                {(hasBottomPractice || (lesson.sections && firstPracticeSection(lesson) >= 0)) && (
                     <p className="jump-practice">
                         <button type="button" className="start-btn is-secondary" onClick={jumpToPractice}>Jump to the practice &darr;</button>
                     </p>
                 )}
 
+                <LessonBlocks key={lesson.slug} lesson={lesson} lessonKey={`${course.id}/${lesson.slug}`} />
+
+                <aside className="takeaway">
+                    <strong>{lesson.recap ? "Summary" : "Key idea"}</strong>
+                    {lesson.recap ? (
+                        <ul>
+                            {lesson.recap.map((point) => <li key={point}>{point}</li>)}
+                        </ul>
+                    ) : (
+                        <p>{lesson.takeaway}</p>
+                    )}
+                </aside>
+
+                {hasBottomPractice && (
+                    <div id="practice" className="practice-bottom">
                 {lesson.lesson && lesson.format !== "task" && (
                     <aside className="interactive-callout" aria-label="Interactive lesson">
                         <div>
@@ -125,22 +143,7 @@ export default function LessonPage() {
                         </ul>
                     </aside>
                 )}
-
-                <LessonBlocks key={lesson.slug} lesson={lesson} lessonKey={`${course.id}/${lesson.slug}`} />
-
-                <aside className="takeaway">
-                    <strong>{lesson.recap ? "Summary" : "Key idea"}</strong>
-                    {lesson.recap ? (
-                        <ul>
-                            {lesson.recap.map((point) => <li key={point}>{point}</li>)}
-                        </ul>
-                    ) : (
-                        <p>{lesson.takeaway}</p>
-                    )}
-                </aside>
-
-                {lesson.lesson && lesson.format !== "task" && (
-                    <a className="start-btn" href={lesson.lesson}>Start the interactive lesson</a>
+                    </div>
                 )}
 
                 <Quiz

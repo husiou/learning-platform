@@ -1,194 +1,122 @@
-// Basics, unit 2, lesson 2: choosing where a cut lands. Murch's six priorities are from Walter Murch's book In the
-// Blink of an Eye; the weights are his own rough judgment (as reported by secondary sources), not measurements.
-// Numbers are checked in tests/content-creation-unit2-facts.test.js.
+// Basics, unit 2, lesson 2 (practice last): where to cut. The ideas and the habit of judging a cut by playing it; no numbers.
 export const whereToCut = {
     slug: "where-to-cut",
     title: "Where to cut",
-    summary: "How to choose the exact moment of a cut: for feeling first, on movement, and between words when you edit speech.",
-    minutes: 28,
+    summary: "Choose the moment of a cut for feeling first, on movement, and between words, then try it on a real action.",
+    minutes: 8,
+    format: "task",
     sections: [
         {
-            heading: "Cut for a reason, in order of importance",
+            heading: "How to choose a cut",
             blocks: [
+                "Walter Murch, an Oscar-winning film editor, ranks what a good cut should do. Emotion comes first, then story, then rhythm, and the technical things, like where the viewer is looking, come after. So when two cut points compete, pick the one that keeps the feeling, even if the picture does not match perfectly.",
+                "When someone moves, a cut during the movement is much less noticeable than a cut while they stand still. The viewer's eye follows the motion and the new shot picks it up. This is called a cut on action. Cut as someone starts to stand, and show them finishing in the next shot, with a little of the movement overlapping.",
+                "In talking videos, cut between words, never through one, and leave a short natural gap so the speech still breathes. If a cut clicks, a very short audio fade across it usually smooths it.",
                 {
-                    type: "choice", id: "pretest-priority", pretest: true,
-                    question: "Before we explain it: two possible cut points. One is a perfect match with the hand position in the previous shot, but it lands slightly after the moment the scene turns sad. The other loses a tiny bit of matching but lands right on that moment. Which would many professional editors choose?",
+                    type: "choice", id: "cut-priority",
+                    question: "Two cut points are possible. One matches the picture perfectly but breaks the mood. The other keeps the mood with a small picture mismatch. Which do you take?",
                     choices: [
-                        "The one with the perfect hand position",
-                        "Whichever one is faster to cut",
-                        "The one that lands on the sad moment"
+                        "The one that matches the picture",
+                        "Whichever is quicker to make",
+                        "The one that keeps the mood"
                     ],
                     answer: 2,
                     feedback: [
-                        "Matching matters, but many editors rank it below what the viewer feels.",
-                        "Effort is not a reason to pick a cut point.",
+                        "A perfect match in a scene that feels wrong is still a wrong scene.",
+                        "Speed of making it is not what the viewer sees.",
                         ""
                     ],
-                    explanation: "Editor Walter Murch ranks what the cut does to the viewer's feelings above how neatly the picture matches."
-                },
-                "Walter Murch, an Oscar-winning film editor, describes six things a good cut should do, in order of importance: emotion, story, rhythm, eye trace (where the viewer is looking), the flat layout of the picture, and the 3D space of the scene. He gave them rough weights: 51, 23, 10, 7, 5 and 4. They are one editor's judgment, not measurements, but the order is useful. If you must give something up, give up the last ones first. Do not give up the feeling of the scene to keep a hand in exactly the right place.",
-                {
-                    type: "fill", id: "murch-sum",
-                    question: "Murch's six weights are 51, 23, 10, 7, 5 and 4. What do they add up to?",
-                    answers: ["100"],
-                    hint: "Add them one at a time.",
-                    explanation: "51 + 23 + 10 + 7 + 5 + 4 = 100, so they read as percentages of how much each one matters to a cut."
+                    explanation: "Feeling comes first. Viewers forgive a small mismatch, but not a broken mood."
                 },
                 {
-                    type: "choice", id: "give-up-first",
-                    question: "A cut cannot satisfy everything. According to Murch's order, which would you give up first?",
+                    type: "choice", id: "cut-moment",
+                    question: "Someone stands up from a chair. Where is the cut least noticeable?",
                     choices: [
-                        "The emotion of the moment",
-                        "The 3D space of the scene",
-                        "The story the cut tells"
+                        "Long after they are standing",
+                        "As they start to rise",
+                        "Before they move at all"
                     ],
                     answer: 1,
                     feedback: [
-                        "Emotion is first on the list, so it is the last thing to give up.",
+                        "With the movement done, the cut has nothing to hide behind.",
                         "",
-                        "Story is second, so it is near the end of what you should sacrifice."
+                        "A cut on a still person is easy to spot."
                     ],
-                    explanation: "The list is also a sacrifice order. Give up the smaller, later items before the earlier ones."
-                }
-            ]
-        },
-        {
-            heading: "Cut on action",
-            blocks: [
-                "When someone moves, a cut during the movement is much less noticeable than a cut while they stand still. The viewer's eye follows the motion, and the new shot picks it up. This is often called cutting on action. For someone standing up from a chair, cut as they rise, and let the next shot, from a different angle, show the rest of the movement.",
-                "The two shots should overlap a little in the action. If one shot ends mid-way and the next starts with the movement already complete, the person seems to skip forward.",
-                {
-                    type: "choice", id: "action-point",
-                    question: "A person reaches for a cup. You have a wide shot and a close-up of the same action. Where is the cut least noticeable?",
-                    choices: [
-                        "After the hand has finished and rested",
-                        "Part of the way through the reach",
-                        "Before the person has moved at all"
-                    ],
-                    answer: 1,
-                    feedback: [
-                        "Cutting at rest is fine, but it is more noticeable, because the eye has nothing to follow.",
-                        "",
-                        "Cutting before any movement gives the eye nothing to carry across the cut."
-                    ],
-                    explanation: "A cut in the middle of movement hides itself, because the eye is following the motion."
-                }
-            ]
-        },
-        {
-            heading: "Cutting speech",
-            blocks: [
-                "In talking videos you cut speech all the time: to remove an \"um\", a stumble or a repeated word. Cut between words, never in the middle of one. A cut inside a word leaves a clipped sound. After you remove something, leave a short natural gap so the speech does not sound rushed. A few frames is often enough, and 6 frames is 0.2 seconds at 30 frames per second.",
-                {
-                    type: "fill", id: "gap-seconds",
-                    question: "At 30 frames per second, how many seconds is a gap of 6 frames?",
-                    answers: ["0.2", ".2"],
-                    hint: "6 divided by 30.",
-                    explanation: "6 / 30 = 0.2 seconds. At 24 frames per second the same 6 frames would be 0.25 seconds."
+                    explanation: "Cut during the movement and the eye follows the action across the cut."
                 },
-                "Sometimes a cut makes a faint click, because the background sound changes at that point. A very short audio fade across the cut, a few frames long, usually smooths it. The sound lessons come back to this.",
-                {
-                    type: "fill", id: "um-math",
-                    question: "You remove 10 filler words, each 0.4 seconds long, from a 3-minute recording. How many seconds long is it afterwards?",
-                    answers: ["176"],
-                    hint: "3 minutes is 180 seconds. Ten fillers of 0.4 s is 4 s.",
-                    explanation: "10 x 0.4 = 4 seconds removed, and 180 - 4 = 176. Small cuts add up, but the speaker sounds clearer."
-                }
-            ]
-        },
-        {
-            heading: "Judging a cut",
-            blocks: [
-                "To judge a cut, play it, do not scrub it. Watch the section at normal speed, a few times, and ask where your attention drifts or where you get lost. Scrubbing back and forth teaches you the footage, not the experience. If you notice the cut, it is usually because of a flash of black, a jump in the sound or a change in the action, and one of those can be fixed.",
+                "To judge a cut, play it at normal speed a few times and notice where your attention drifts. Scrubbing back and forth teaches you the footage, not the experience.",
                 {
                     type: "choice", id: "judge-cut",
-                    question: "You are checking a cut you just made. What is the most reliable way to judge it?",
+                    question: "How do you best judge a cut?",
                     choices: [
-                        "Play it at normal speed and see whether you notice it",
-                        "Scrub through it slowly, frame by frame",
-                        "Check that both clips have the same length"
+                        "Scrub back and forth over it",
+                        "Play it at normal speed and see how it feels",
+                        "Check the numbers on the timeline"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
+                        "Scrubbing shows you the footage, not how it plays for a viewer.",
                         "",
-                        "Frame by frame shows precision, but not what a viewer feels at normal speed.",
-                        "Length has no bearing on whether a cut feels right."
+                        "Numbers cannot tell you how a cut feels."
                     ],
-                    explanation: "Viewers watch at normal speed, so test it the same way."
+                    explanation: "A viewer only ever sees it playing, so judge it playing."
                 }
             ]
         },
         {
-            heading: "Common mistakes",
+            heading: "Make it",
             blocks: [
                 {
-                    type: "note", title: "Watch for these",
-                    text: "Cutting in the middle of a word. Removing every breath so that the speaker sounds robotic. Matching tiny details of the picture while the scene's feeling gets lost. Cutting after the action has finished, when cutting during it would hide the cut. Judging a cut only by scrubbing."
+                    type: "make", id: "make-cut-on-action", title: "Cut on the move",
+                    brief: "Film one simple action twice from two different spots, such as opening a door, sitting down or picking up a cup. Then cut the two shots together so the action seems to happen once. Make a second version cutting after the action is done, and compare them.",
+                    rules: [
+                        "Two shots of the same action from different spots",
+                        "Finish between 5 and 12 seconds",
+                        "Version one cuts during the movement, version two cuts after it ends",
+                        "No music, so the cut has to do the work"
+                    ],
+                    push: "Find the exact moment in the movement where the cut vanishes, and try it a few frames earlier and later.",
+                    reflect: {
+                        question: "What did you notice about the two versions?",
+                        options: [
+                            { label: "The cut during the movement was hard to spot", next: "That is the effect. Try making it even less visible by overlapping a little more of the action between the shots." },
+                            { label: "I could see both cuts", next: "That is a useful result. Look at whether the two shots were too different in angle, or the action did not overlap enough." },
+                            { label: "The later cut felt like a jump forward", next: "Cutting after the action leaves the viewer waiting or skipping. Try starting the second shot just before the movement finishes." }
+                        ]
+                    }
                 }
             ]
         }
     ],
     recap: [
-        "Choose a cut point for what the viewer feels first, then story, then rhythm. Murch's weights are 51, 23, 10, 7, 5 and 4, and they are one editor's judgment.",
-        "Cut on action: a cut during a movement hides itself, because the eye follows the motion.",
-        "Cut speech between words, never inside one, and leave a short natural gap. 6 frames is 0.2 s at 30 fps.",
-        "A faint click at a cut can be smoothed with a very short audio fade.",
+        "Choose the cut that keeps the feeling first. Technical matching comes after.",
+        "Cut during a movement (a cut on action) so the viewer's eye carries across, and cut between words in speech.",
         "Judge a cut by playing it at normal speed, not by scrubbing."
     ],
     quiz: [
         {
-            question: "According to Murch, which of these matters most in a cut?",
-            choices: ["3D space", "Eye trace", "Emotion"],
-            answer: 2,
-            explanation: "Emotion carries the most weight in his list."
-        },
-        {
-            question: "Murch's weights for emotion, story and rhythm are 51, 23 and 10. How much do those three add up to?",
-            choices: ["74", "94", "84"],
-            answer: 2,
-            explanation: "51 + 23 + 10 = 84, leaving 16 for the other three."
-        },
-        {
-            question: "What is cutting on action?",
-            choices: ["Cutting only when everyone is still", "Cutting during a movement", "Cutting at the end of every sentence"],
-            answer: 1,
-            explanation: "The eye follows the movement and misses the cut."
-        },
-        {
-            question: "Where should you cut when removing an \"um\" from speech?",
-            choices: ["Between words, not inside one", "In the middle of the \"um\"", "At exactly the same spot every time"],
+            question: "What does Murch put first when choosing a cut?",
+            choices: ["Emotion", "Matching every detail", "Speed"],
             answer: 0,
+            explanation: "Feeling comes before the technical matches."
+        },
+        {
+            question: "What is a cut on action?",
+            choices: ["Cutting after everyone stops", "Cutting on every beat", "Cutting during a movement"],
+            answer: 2,
+            explanation: "The motion carries the viewer across the cut."
+        },
+        {
+            question: "Where should you cut speech?",
+            choices: ["In the middle of a word", "Only at the start of a clip", "Between words"],
+            answer: 2,
             explanation: "A cut inside a word leaves a clipped sound."
         },
         {
-            question: "How long is a gap of 12 frames at 24 frames per second?",
-            choices: ["0.5 seconds", "0.2 seconds", "1.2 seconds"],
-            answer: 0,
-            explanation: "12 / 24 = 0.5."
-        },
-        {
-            question: "You remove 15 fillers of 0.3 seconds each. How much shorter is the video?",
-            choices: ["45 seconds", "0.45 seconds", "4.5 seconds"],
-            answer: 2,
-            explanation: "15 x 0.3 = 4.5."
-        },
-        {
-            question: "What can a very short audio fade across a cut remove?",
-            choices: ["The need to cut on action", "A faint click from a sudden change in background sound", "The silence between two sentences"],
+            question: "How should you judge a cut?",
+            choices: ["Scrub over it repeatedly", "Play it at normal speed", "Look at the waveform only"],
             answer: 1,
-            explanation: "The fade is only a few frames long, so the viewer does not notice it."
-        },
-        {
-            question: "Why is it risky to remove every breath from a speaker?",
-            choices: ["Breaths are required by the export format", "The speech starts to sound rushed and robotic", "It makes the file larger"],
-            answer: 1,
-            explanation: "A short natural gap keeps speech sounding human."
-        },
-        {
-            question: "How should you judge a cut you just made?",
-            choices: ["Watch it at normal speed", "Scrub it frame by frame only", "Compare the clip lengths"],
-            answer: 0,
-            explanation: "Viewers watch at normal speed, so check it the same way."
+            explanation: "That is how a viewer experiences it."
         }
     ]
 };
