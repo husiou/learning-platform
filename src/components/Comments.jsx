@@ -16,9 +16,20 @@ export default function Comments({ lessonKey }) {
     const [busy, setBusy] = useState(false);
     const [slow, setSlow] = useState(false);
     const latest = useRef(0); // only the newest request may update the screen
+    const section = useRef(null);
 
     useEffect(() => (acct ? acct.subscribe(setAuth) : undefined), [acct]);
     useEffect(() => { latest.current += 1; setOpen(false); setLoad({ status: "idle", rows: [], mine: new Set(), total: 0, more: false, message: "" }); setLimit(PAGE); setDraft(""); setNotice(""); }, [lessonKey]);
+
+    // Comments are only requested once the reader scrolls close to them, so the page itself loads nothing extra.
+    useEffect(() => {
+        const node = section.current;
+        if (!node || !acct || open) return undefined;
+        if (typeof IntersectionObserver === "undefined") { setOpen(true); return undefined; }
+        const watcher = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) setOpen(true); }, { rootMargin: "300px" });
+        watcher.observe(node);
+        return () => watcher.disconnect();
+    }, [acct, open, lessonKey]);
 
     // A lost connection takes several seconds to report (failed reads are retried), so say what is happening.
     const loading = open && (load.status === "idle" || load.status === "loading");
@@ -73,12 +84,15 @@ export default function Comments({ lessonKey }) {
     const canComment = signedIn && !auth.needsUsername;
 
     return (
-        <section className="comments" aria-labelledby="comments-title">
+        <section className="comments" aria-labelledby="comments-title" ref={section}>
             <h2 id="comments-title">Discussion</h2>
             {!open ? (
-                <button type="button" className="comments-open" onClick={() => setOpen(true)}>Show comments</button>
+                <p className="comments-note">Comments load as you scroll here.</p>
             ) : (
                 <>
+                    {load.status === "error" && !load.rows.length ? (
+                        <p className="comments-note" role="alert">Comments are not available right now. <button type="button" className="comments-link" onClick={refresh}>Try again</button></p>
+                    ) : (<>
                     <div className="comments-bar">
                         <label>Sort by{" "}
                             <select value={order} onChange={(e) => { setOrder(e.target.value); setLimit(PAGE); }}>
@@ -87,7 +101,6 @@ export default function Comments({ lessonKey }) {
                             </select>
                         </label>
                         <span className="comments-count">{load.status === "ready" ? `${total} ${total === 1 ? "comment" : "comments"}` : ""}</span>
-                        <button type="button" className="comments-link" onClick={() => { setOpen(false); }}>Hide</button>
                     </div>
 
                     {canComment ? (
@@ -133,6 +146,7 @@ export default function Comments({ lessonKey }) {
                     {load.status === "ready" && load.more && (
                         <button type="button" className="comments-more" disabled={busy} onClick={() => setLimit((n) => n + PAGE)}>Load more comments</button>
                     )}
+                    </>)}
                 </>
             )}
         </section>

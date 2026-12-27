@@ -67,7 +67,7 @@ export default function Task({ block, lessonKey }) {
                     <button type="button" className="start-btn" ref={continueBtn} onClick={moveOn}>Continue &darr;</button>
                 </p>
             )}
-            <p className="task-open"><a href={block.page}>Open this task on its own page</a></p>
+            <p className="task-open"><a className="start-btn is-secondary btn-small" href={block.page}>Open on its own page ↗</a></p>
         </section>
     );
 }

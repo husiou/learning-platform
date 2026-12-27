@@ -2133,8 +2133,7 @@ main:focus {
 }
 
 .task-open {
-    margin: 0.5rem 0 0;
-    font-size: 0.875rem;
+    margin: 0.75rem 0 0;
 }
 
 /* Moving on: the buttons that appear when a task or quiz is finished */
@@ -2164,7 +2163,7 @@ main:focus {
 /* Links. Plain text links (footer, breadcrumb, links inside lesson text) get a thicker underline on hover; links are
    already underlined, so that is the whole effect. The logo, cards, course rows and lists have their own hover styling
    and are left alone. Keyboard focus gets a clear outline everywhere. :where() keeps all of this at the lowest priority. */
-:where(footer a, .breadcrumb a, .lesson-section a, .info-page a, .task-open a):hover {
+:where(footer a, .breadcrumb a, .lesson-section a, .info-page a):hover {
     text-decoration-thickness: 3px;
     text-underline-offset: 0.2em;
 }
@@ -2354,4 +2353,9 @@ main:focus {
 
 .practice-bottom > * {
     margin: 0;
+}
+
+.btn-small {
+    padding: 0.3rem 0.75rem;
+    font-size: 0.875rem;
 }
