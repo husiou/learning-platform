@@ -4,7 +4,8 @@
 
 import * as timeline from "./timeline-logic.js";
 import { createCoach } from "./coach.js";
-import { markInteractiveDone } from "../progress.js";
+import { markExtraDone, markInteractiveDone } from "../progress.js";
+import { envelope, kindOf, slice, wavePath } from "./waveform.js";
 
 const PLAY_PATH = "M7 4l13 8-13 8z";
 const PAUSE_PATH = "M6 4h4v16H6zM14 4h4v16h-4z";
@@ -22,9 +23,12 @@ function formatTimecode(tenths) {
 export function mountTimelineEditor(config) {
     const $ = (selector) => document.querySelector(selector);
     const trackEl = $("#track");
+    const audioEl = $("#audio-track"); // optional: a page without it just has no waveform lane
+    const wave = envelope(config.scenes, config.length);
     const laneEl = $("#lane-area");
     const rulerEl = $("#ruler");
     const playheadEl = $("#playhead");
+    const previewEl = $("#preview");
     const monitorTime = $("#monitor-time");
     const monitorTotal = $("#monitor-total");
     const monitorScene = $("#monitor-scene");
@@ -115,6 +119,42 @@ export function mountTimelineEditor(config) {
 
             button.append(scenes, length);
             trackEl.append(button);
+
+            // Select a clip to get handles on its two edges. They are for the pointer; the keyboard uses Alt+arrows.
+            if (clip.id === state.selectedId) {
+                for (const edge of ["start", "end"]) {
+                    const handle = document.createElement("span");
+                    handle.className = "trim-handle";
+                    handle.dataset.edge = edge;
+                    handle.setAttribute("aria-hidden", "true");
+                    handle.style.left = `${((edge === "start" ? slot.from : slot.to) / config.length) * 100}%`;
+                    trackEl.append(handle);
+                }
+            }
+        }
+    }
+
+    // The audio lane: the same clips, each showing the stretch of waveform it covers.
+    // It is a picture only (the video clips carry the labels), so it is hidden from screen readers.
+    function renderAudio() {
+        if (!audioEl) {
+            return;
+        }
+        audioEl.replaceChildren();
+        for (const slot of timeline.layout(state.clips)) {
+            const clip = slot.clip;
+            const part = document.createElement("div");
+            part.className = clip.id === state.selectedId ? "audio-clip is-selected" : "audio-clip";
+            part.style.width = `${((clip.end - clip.start) / config.length) * 100}%`;
+            const columns = slice(wave, clip.start, clip.end);
+            const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            svg.setAttribute("viewBox", `0 0 ${columns.length * 4} 100`);
+            svg.setAttribute("preserveAspectRatio", "none");
+            const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            path.setAttribute("d", wavePath(columns, 4));
+            svg.append(path);
+            part.append(svg);
+            audioEl.append(part);
         }
     }
 
@@ -134,6 +174,7 @@ export function mountTimelineEditor(config) {
         const source = timeline.sourceTimeAt(state.clips, state.playhead);
         const scene = config.scenes.find((s) => source !== null && source >= s.start && source < s.end);
         monitorScene.textContent = scene ? scene.label : "End of edit";
+        previewEl.dataset.kind = scene ? kindOf(scene) : "end"; // the picture changes with what is on screen
         monitorSource.textContent = source === null ? "" : `Source ${formatTimecode(source)}`;
     }
 
@@ -141,12 +182,14 @@ export function mountTimelineEditor(config) {
         deleteBtn.disabled = state.selectedId === null;
         undoBtn.disabled = state.history.length === 0;
         const playing = state.timer !== null;
+        previewEl.dataset.playing = String(playing);
         playBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
         playIcon.setAttribute("d", playing ? PAUSE_PATH : PLAY_PATH);
     }
 
     function render() {
         renderTrack();
+        renderAudio();
         renderPlayhead();
         renderControls();
     }
@@ -214,8 +257,11 @@ export function mountTimelineEditor(config) {
     }
 
     laneEl.addEventListener("pointerdown", (event) => {
-        // Clicks on a clip select it; only the ruler and empty track move the playhead.
-        if (!event.target.closest(".clip")) {
+        // Clicks on a clip select it, and an edge handle trims it; only the ruler and empty track move the playhead.
+        const handle = event.target.closest(".trim-handle");
+        if (handle) {
+            startTrim(event, handle.dataset.edge);
+        } else if (!event.target.closest(".clip")) {
             startScrub(event);
         }
     });
@@ -235,6 +281,58 @@ export function mountTimelineEditor(config) {
             renderControls();
         }
     });
+
+    // ---- Trimming: drag an edge of the selected clip. One drag is one undo step. ----
+
+    // While the pointer is down, the dragged edge follows it, snapping to the playhead's footage when it is close.
+    function startTrim(event, edge) {
+        stopPlayback();
+        renderControls();
+        const id = state.selectedId;
+        const base = state.clips;
+        const slot = timeline.layout(base).find((entry) => entry.clip.id === id);
+        if (!slot) {
+            return;
+        }
+        const playheadSource = timeline.sourceTimeAt(base, state.playhead);
+        const targets = playheadSource === null ? [] : [playheadSource];
+        laneEl.setPointerCapture(event.pointerId);
+        const move = (e) => {
+            const time = timeFromPointer(e);
+            const source = edge === "start" ? slot.clip.start + (time - slot.from) : slot.clip.end + (time - slot.to);
+            state.clips = timeline.trim(base, id, edge, timeline.snapTo(source, targets), config.length);
+            clearFeedback();
+            render();
+        };
+        const end = () => {
+            laneEl.removeEventListener("pointermove", move);
+            laneEl.removeEventListener("pointerup", end);
+            laneEl.removeEventListener("pointercancel", end);
+            if (state.clips !== base) {
+                state.history.push(base);
+            }
+            render();
+        };
+        laneEl.addEventListener("pointermove", move);
+        laneEl.addEventListener("pointerup", end);
+        laneEl.addEventListener("pointercancel", end);
+    }
+
+    // The keyboard way: Alt+Left/Right moves the end of the selected clip by a tenth, with Shift the start.
+    function nudgeTrim(edge, delta) {
+        const clip = state.clips.find((c) => c.id === state.selectedId);
+        if (!clip) {
+            return;
+        }
+        const trimmed = timeline.trim(state.clips, clip.id, edge, (edge === "start" ? clip.start : clip.end) + delta, config.length);
+        if (trimmed !== state.clips) {
+            stopPlayback();
+            state.history.push(state.clips);
+            state.clips = trimmed;
+            clearFeedback();
+            render();
+        }
+    }
 
     // ---- Editing ----
 
@@ -288,7 +386,12 @@ export function mountTimelineEditor(config) {
         feedbackEl.replaceChildren();
         if (result.passed) {
             feedbackEl.textContent = config.success(totalLength());
-            markInteractiveDone();
+            // A config with `extra` is a practice task: saved on its own, it never decides if the lesson is complete.
+            if (config.extra) {
+                markExtraDone(config.extra);
+            } else {
+                markInteractiveDone();
+            }
             return;
         }
         const list = document.createElement("ul");
@@ -327,6 +430,10 @@ export function mountTimelineEditor(config) {
             return;
         }
         if (event.altKey) {
+            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                event.preventDefault();
+                nudgeTrim(event.shiftKey ? "start" : "end", event.key === "ArrowLeft" ? -1 : 1);
+            }
             return;
         }
         const onButton = event.target.closest("button");

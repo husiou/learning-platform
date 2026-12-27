@@ -95,11 +95,13 @@
                     <div class="gutter">
                         <div class="gutter-ruler"></div>
                         <div class="gutter-track">Video</div>
+                        <div class="gutter-track gutter-audio">Audio</div>
                     </div>
                     <div class="lane-area" id="lane-area">
                         <div class="ruler" id="ruler" role="slider" tabindex="0" aria-label="Playhead position"
                              aria-valuemin="0" aria-valuemax="200" aria-valuenow="0" aria-valuetext="0.0s"></div>
                         <div class="track" id="track" role="group" aria-label="Clips on the timeline"></div>
+                        <div class="audio-track" id="audio-track" aria-hidden="true"></div>
                         <div class="playhead" id="playhead" aria-hidden="true"><span class="playhead-head"></span></div>
                     </div>
                 </div>
@@ -108,7 +110,7 @@
 
                 <section id="coach" aria-label="Coach"></section>
 
-                <p class="shortcuts">Shortcuts: Space play/pause, S split, Delete remove, Ctrl+Z undo, arrow keys move the playhead (when the ruler is focused).</p>
+                <p class="shortcuts">Shortcuts: Space play/pause, S split, Delete remove, Ctrl+Z undo, arrow keys move the playhead (when the ruler is focused). Select a clip, then drag its edges to trim; they snap to the playhead. Alt+Left/Right trims its end, Alt+Shift+Left/Right its start.</p>
             </section>
 
             <noscript>Turn on JavaScript to use the timeline.</noscript>

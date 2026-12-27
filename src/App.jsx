@@ -4,6 +4,7 @@ import HomePage from "./pages/HomePage.jsx";
 import TopicPage from "./pages/TopicPage.jsx";
 import CoursePage from "./pages/CoursePage.jsx";
 import LegacyLessonRedirect from "./pages/LegacyLessonRedirect.jsx";
+import UnitReviewPage from "./pages/UnitReviewPage.jsx";
 import LessonPage from "./pages/LessonPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import InfoPage from "./pages/InfoPage.jsx";
@@ -18,6 +19,7 @@ export default function App() {
                 <Route path="/topics/:topicId" element={<TopicPage />} />
                 <Route path="/topics/:topicId/:lessonSlug" element={<LegacyLessonRedirect />} />
                 <Route path="/courses/:courseId" element={<CoursePage />} />
+                <Route path="/courses/:courseId/unit/:unitNumber" element={<UnitReviewPage />} />
                 <Route path="/courses/:courseId/:lessonSlug" element={<LessonPage />} />
                 <Route path="/privacy" element={<InfoPage page="privacy" />} />
                 <Route path="/terms" element={<InfoPage page="terms" />} />

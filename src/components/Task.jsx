@@ -1,0 +1,45 @@
+import { useEffect, useRef, useState } from "react";
+import { progress } from "../progress.js";
+
+// A hands-on task inside a lesson: an interactive page shown in a frame, with the goal above it.
+// The page tells this one when it is finished (see markInteractiveDone in progress.js), and the
+// task is also remembered, so it still shows as done on the next visit.
+export default function Task({ block, lessonKey }) {
+    const frame = useRef(null);
+    const entry = progress.get(lessonKey);
+    const [done, setDone] = useState(Boolean(block.extra ? entry[`extra-${block.extra}`] : entry.interactive));
+    const [height, setHeight] = useState(block.height ?? 720);
+
+    useEffect(() => {
+        function onMessage(event) {
+            if (event.origin !== window.location.origin || event.source !== frame.current?.contentWindow) return;
+            if (event.data?.type === "embed-height" && Number.isFinite(event.data.height)) {
+                setHeight(Math.min(1400, Math.max(300, event.data.height)));
+            } else if (event.data?.type === "task-done" && (event.data.extra ?? null) === (block.extra ?? null)) {
+                setDone(true);
+            }
+        }
+        window.addEventListener("message", onMessage);
+        return () => window.removeEventListener("message", onMessage);
+    }, [block.extra]);
+
+    return (
+        <section className={done ? "task is-done" : "task"} aria-labelledby={`${block.id}-title`}>
+            <div className="task-head">
+                <span className="task-label">Try it</span>
+                <h3 id={`${block.id}-title`}>{block.title}</h3>
+                <span className="task-status" role="status">{done ? "Done" : "Not done yet"}</span>
+            </div>
+            <p className="task-goal">{block.goal}</p>
+            <iframe
+                ref={frame}
+                className="task-frame"
+                title={block.title}
+                src={`${block.page}?embed=1`}
+                style={{ height }}
+                loading="lazy"
+            />
+            <p className="task-open"><a href={block.page}>Open this task on its own page</a></p>
+        </section>
+    );
+}

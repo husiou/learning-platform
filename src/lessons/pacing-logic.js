@@ -4,12 +4,12 @@ import * as timeline from "./timeline-logic.js";
 export const config = {
     length: 200,
     scenes: [
-        { label: "Hook", start: 0, end: 30 },
-        { label: "Pause", start: 30, end: 50 },
-        { label: "Point 1", start: 50, end: 100 },
-        { label: "Pause", start: 100, end: 120 },
-        { label: "Point 2", start: 120, end: 170 },
-        { label: "Pause", start: 170, end: 200 }
+        { label: "Hook", start: 0, end: 30, sound: "speech" },
+        { label: "Pause", start: 30, end: 50, sound: "silent" },
+        { label: "Point 1", start: 50, end: 100, sound: "speech" },
+        { label: "Pause", start: 100, end: 120, sound: "silent" },
+        { label: "Point 2", start: 120, end: 170, sound: "speech" },
+        { label: "Pause", start: 170, end: 200, sound: "silent" }
     ],
     rules: [
         { kind: "remove", name: "the pause after the hook", start: 30, end: 50, message: "There is still a long pause between the hook and point 1." },

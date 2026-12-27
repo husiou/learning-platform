@@ -129,6 +129,14 @@ export function markInteractiveDone() {
     const main = document.querySelector("[data-lesson]");
     if (main) {
         progress.mark(main.dataset.lesson, "interactive");
+        tellParent(null);
+    }
+}
+
+// When this page is shown inside a lesson (embed mode), say so, so the lesson can show the task as done.
+function tellParent(extra) {
+    if (window.parent !== window) {
+        window.parent.postMessage({ type: "task-done", extra }, location.origin);
     }
 }
 
@@ -138,5 +146,6 @@ export function markExtraDone(id) {
     const main = document.querySelector("[data-lesson]");
     if (main) {
         progress.mark(main.dataset.lesson, `extra-${id}`);
+        tellParent(id);
     }
 }

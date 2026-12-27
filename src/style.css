@@ -2053,3 +2053,92 @@ main:focus {
     .account-btn { padding: 0.35rem 0.5rem; }
     .topnav a:not(.brand) { display: none; } /* the logo already links home */
 }
+
+/* Unit review page and the links to it */
+.unit-review-link {
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+}
+.unit-review-link a {
+    font-weight: 600;
+}
+.unit > .unit-review-link {
+    padding: 0 1.25rem 1rem;
+    margin: 0;
+}
+.key-terms {
+    margin: 0 0 2rem;
+    display: grid;
+    gap: 0.75rem;
+}
+.key-terms div {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface, transparent);
+}
+.key-terms dt {
+    font-weight: 700;
+}
+.key-terms dd {
+    margin: 0.15rem 0 0;
+}
+
+/* A hands-on task inside a lesson */
+.task {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.task-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.75rem;
+}
+
+.task-head h3 {
+    margin: 0;
+    flex: 1;
+}
+
+.task-label {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.task-status {
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.task.is-done .task-status {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.task-goal {
+    margin: 0.5rem 0 0.75rem;
+}
+
+.task-frame {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+}
+
+.task-open {
+    margin: 0.5rem 0 0;
+    font-size: 0.875rem;
+}

@@ -20,7 +20,7 @@ export default function LessonPage() {
     useDocumentTitle(lesson ? lesson.title : "Page not found");
     // Chosen once per visit, so answering in the review never reshuffles the questions under the learner.
     const review = useMemo(
-        () => (course && lesson && lesson.sections ? pickReview(course, lesson, 4, (slug) => progress.missedQuestions(`${course.id}/${slug}`)) : []),
+        () => (course && lesson && lesson.sections ? pickReview(course, lesson, lesson.format === "task" ? 2 : 4, (slug) => progress.missedQuestions(`${course.id}/${slug}`)) : []),
         [course, lesson]
     );
 
@@ -33,6 +33,7 @@ export default function LessonPage() {
     const previous = course.subtopics[index - 1];
     const next = course.subtopics[index + 1];
     const unit = unitOf(course, lesson);
+    const lastOfUnit = unit && unit.lessons[unit.lessons.length - 1] === lesson ? unit : undefined;
     const lessonPath = (sub) => `/courses/${course.id}/${sub.slug}`;
 
     return (
@@ -79,7 +80,7 @@ export default function LessonPage() {
                 </p>
                 <h1>{lesson.title}</h1>
 
-                {lesson.lesson && (
+                {lesson.lesson && lesson.format !== "task" && (
                     <aside className="interactive-callout" aria-label="Interactive lesson">
                         <div>
                             <strong>Interactive lab</strong>
@@ -117,7 +118,7 @@ export default function LessonPage() {
                     )}
                 </aside>
 
-                {lesson.lesson && (
+                {lesson.lesson && lesson.format !== "task" && (
                     <a className="start-btn" href={lesson.lesson}>Start the interactive lesson</a>
                 )}
 
@@ -156,6 +157,11 @@ export default function LessonPage() {
                     )}
                     {next ? <Link to={lessonPath(next)}>{next.title} &rarr;</Link> : <span />}
                 </nav>
+                {lastOfUnit && (
+                    <p className="unit-review-link">
+                        You finished the lessons in Unit {lastOfUnit.number}. <Link to={`/courses/${course.id}/unit/${lastOfUnit.number}`}>Review the unit</Link>
+                    </p>
+                )}
             </article>
         </div>
     );

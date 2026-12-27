@@ -113,3 +113,57 @@ export function nextStep(clips, config) {
     }
     return { type: "check" };
 }
+
+// ---- Trimming: drag a clip's edge to shorten it, or to win back footage you trimmed off ----
+
+export const MIN_CLIP = 1; // a clip can never be shorter than one tenth of a second
+export const SNAP = 3; // an edge within this many tenths of a snap target jumps onto it
+
+// How far a clip's edges can move in the source: the footage not already used by another clip.
+// { min, max } where the start can go no earlier than `min` and the end no later than `max`.
+export function trimBounds(clips, id, length) {
+    const clip = clips.find((c) => c.id === id);
+    if (!clip) {
+        return { min: 0, max: length };
+    }
+    let min = 0;
+    let max = length;
+    for (const other of clips) {
+        if (other.id === id) continue;
+        if (other.end <= clip.start) min = Math.max(min, other.end);
+        if (other.start >= clip.end) max = Math.min(max, other.start);
+    }
+    return { min, max };
+}
+
+// The value in `targets` within `tolerance` of `value`, else `value` itself (nearest wins).
+export function snapTo(value, targets, tolerance = SNAP) {
+    let best = value;
+    let bestGap = tolerance + 1;
+    for (const target of targets) {
+        const gap = Math.abs(target - value);
+        if (gap <= tolerance && gap < bestGap) {
+            best = target;
+            bestGap = gap;
+        }
+    }
+    return best;
+}
+
+// Moves one edge of a clip to `source` (a source time in tenths), kept inside the footage that is free.
+// Returns a new array, or the same array if nothing changed. Later clips shift up or down by themselves,
+// because clips sit back to back.
+export function trim(clips, id, edge, source, length) {
+    const clip = clips.find((c) => c.id === id);
+    if (!clip) {
+        return clips;
+    }
+    const { min, max } = trimBounds(clips, id, length);
+    const next = edge === "start"
+        ? { ...clip, start: Math.max(min, Math.min(source, clip.end - MIN_CLIP)) }
+        : { ...clip, end: Math.min(max, Math.max(source, clip.start + MIN_CLIP)) };
+    if (next.start === clip.start && next.end === clip.end) {
+        return clips;
+    }
+    return clips.map((c) => (c.id === id ? next : c));
+}

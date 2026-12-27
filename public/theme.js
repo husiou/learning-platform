@@ -20,6 +20,24 @@
 
     apply(saved() || (osDark.matches ? "dark" : "light"));
 
+    // Embed mode: a lesson page shown inside another lesson (?embed=1) drops its own header and footer,
+    // and tells the page around it how tall it is, so the frame can fit it without a scrollbar.
+    if (new URLSearchParams(location.search).get("embed") === "1" && window.parent !== window) {
+        root.classList.add("embed");
+        document.addEventListener("DOMContentLoaded", () => {
+            let last = 0;
+            const send = () => {
+                const height = Math.ceil(document.body.getBoundingClientRect().height);
+                if (height !== last) {
+                    last = height;
+                    window.parent.postMessage({ type: "embed-height", height }, location.origin);
+                }
+            };
+            new ResizeObserver(send).observe(document.body);
+            send();
+        });
+    }
+
     osDark.addEventListener("change", (event) => {
         if (!saved()) {
             apply(event.matches ? "dark" : "light");
