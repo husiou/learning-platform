@@ -104,7 +104,7 @@ describe("comment store", () => {
         const sb = fake({ rows: [{ ...row("c1"), profiles: { username: "Ada" } }, { ...row("c2"), profiles: null }], votes: [{ comment_id: "c1" }] });
         const out = await createCommentStore(sb).list("course/lesson", "me");
         expect(out.ok).toBe(true);
-        expect(out.rows.map((r) => r.username)).toEqual(["Ada", "Former learner"]);
+        expect(out.rows.map((r) => r.username)).toEqual(["Ada", "[deleted account]"]);
         expect([...out.mine]).toEqual(["c1"]);
         expect(sb.calls).toContainEqual(["comments", "select", "eq", "lesson_key", "course/lesson"]);
         expect(sb.calls).toContainEqual(["comments", "select", "limit", 100]);

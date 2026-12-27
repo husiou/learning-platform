@@ -5,6 +5,7 @@
 
 export const MAX_COMMENT = 1000;
 export const PAGE = 100;
+export const DELETED = "[deleted account]";
 
 // The database's own messages (raised by its triggers, code P0001) are written for learners, so they are shown.
 // Anything else becomes a plain sentence, so server details never reach the page.
@@ -69,7 +70,7 @@ export function createCommentStore(supabase) {
                     .order("created_at", { ascending: false })
                     .limit(PAGE);
                 if (error) return { ok: false, rows: [], mine: new Set(), message: friendlyError(error) };
-                const rows = (data || []).map((r) => ({ ...r, username: (r.profiles && r.profiles.username) || "Former learner" }));
+                const rows = (data || []).map((r) => ({ ...r, username: (r.profiles && r.profiles.username) || DELETED }));
                 let mine = new Set();
                 if (userId && rows.length) {
                     const votes = await supabase.from("comment_votes").select("comment_id").in("comment_id", rows.map((r) => r.id));

@@ -56,7 +56,7 @@ export default function AccountMenu() {
                             </form>
                             <form className="account-sub account-danger" onSubmit={async (e) => { e.preventDefault(); if (await acct.deleteAccount()) { setConfirmDelete(""); setOpen(true); } }}>
                                 <label htmlFor="account-delete">Delete your account</label>
-                                <p className="account-note">This permanently deletes your account, username, comments and saved progress. Progress on this device stays. Type <strong>delete</strong> to confirm.</p>
+                                <p className="account-note">This permanently deletes your account, username and saved progress. Your comments stay, shown as [deleted account]. Progress on this device stays. Type <strong>delete</strong> to confirm.</p>
                                 <input id="account-delete" type="text" autoComplete="off" value={confirmDelete} onChange={(e) => setConfirmDelete(e.target.value)} />
                                 <button type="submit" disabled={confirmDelete.trim().toLowerCase() !== "delete"}>Delete my account</button>
                             </form>
