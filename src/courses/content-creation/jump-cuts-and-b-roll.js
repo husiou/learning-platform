@@ -1,187 +1,121 @@
-// Basics, unit 2, lesson 3: jump cuts, the 30-degree rule, punch-ins, and covering cuts with B-roll. Definitions follow
-// common editing guides (Adobe, Vimeo, Wikipedia). The 30-degree figure is a rule of thumb. Numbers are checked in
-// tests/content-creation-unit2-facts.test.js.
+// Basics, unit 2, lesson 3 (practice last): jump cuts, punch-ins and B-roll. The ideas and the tradeoff; no percentages.
 export const jumpCutsAndBRoll = {
     slug: "jump-cuts-and-b-roll",
     title: "Jump cuts and B-roll",
-    summary: "What a jump cut is, when it works, how a punch-in or B-roll can hide one, and what the numbers cost you.",
-    minutes: 30,
+    summary: "What a jump cut is, how a punch-in or B-roll can hide one, and what each costs, then rescue a boring take yourself.",
+    minutes: 8,
+    format: "task",
     sections: [
         {
-            heading: "What a jump cut is",
+            heading: "Three ways to handle a cut",
             blocks: [
+                "A jump cut is a cut within one shot, or between two shots from almost the same angle, so the subject seems to skip. It happens whenever you remove a mistake from a single locked-off camera. Jump cuts are not wrong: many online videos use them on purpose to cut dead time and keep the pace up. They only hurt when they look accidental.",
+                "A punch-in hides one by scaling the picture up a little on every other clip, so the cut reads as a change from a wide to a closer shot. It costs picture: scale too far and the image goes soft, because you are stretching a smaller piece of the original.",
+                "B-roll hides one another way. Your main footage, like someone talking to the camera, is A-roll, and anything you lay over it is B-roll. A cutaway to something related covers the cut while the voice carries on underneath. Leave the A-roll's audio untouched, and make the B-roll show what is being said.",
                 {
-                    type: "choice", id: "pretest-jump", pretest: true,
-                    question: "Before we explain it: you cut out a stumble in the middle of a talking-head shot, and the person seems to twitch slightly forward at the cut. What is that effect called?",
+                    type: "choice", id: "jump-cut-when",
+                    question: "When is a jump cut a problem?",
                     choices: [
-                        "A match cut",
-                        "A fade",
-                        "A jump cut"
+                        "Whenever you use one",
+                        "Only in long videos",
+                        "When it looks accidental"
                     ],
                     answer: 2,
                     feedback: [
-                        "A match cut links two different shots by something they share, such as a shape or a movement.",
-                        "A fade gradually brightens or darkens the picture. This is an instant skip.",
+                        "Many videos use them on purpose to keep the pace high.",
+                        "Length does not decide it. Whether it looks intended does.",
                         ""
                     ],
-                    explanation: "A jump cut is a cut inside one continuous shot, so the subject seems to leap forward in time."
-                },
-                "A jump cut is a cut within one shot, or between two shots from almost the same angle, so that the subject appears to jump. It happens all the time when you remove a mistake from a single locked-off camera, because the person's position changes a little between the two halves.",
-                "Jump cuts are not wrong. Many online videos use them on purpose, because they cut out dead time and keep the pace high. They only become a problem when they look accidental. The viewer notices a skip they did not expect, and the video feels sloppy.",
-                "If you cut between two shots of the same subject and want it to look smooth, a long-standing rule of thumb says to change the camera angle by at least 30 degrees between them. With less change, the two shots look too alike and the cut reads as a jump."
-            ]
-        },
-        {
-            heading: "Hide it with a punch-in",
-            blocks: [
-                "With only one camera angle, you can fake a second one. Scale the picture up a little on every other clip, for example to 120%. The cut now jumps between a wide and a slightly closer view, which reads as an intentional change of shot. This is called a punch-in.",
-                "A punch-in costs picture. Scaling to 120% means you see only 1 / 1.2 of the width and height, which is 83% each way, and about 69% of the original area. A 1920 by 1080 clip scaled to 120% is using a 1600 by 900 piece of the original, stretched back up to 1920 by 1080. A little scaling is invisible. A lot starts to look soft, and footage shot in 4K has more room to spare.",
-                {
-                    type: "fill", id: "punch-width",
-                    question: "A 1920-pixel-wide clip is scaled to 120% in a 1920 x 1080 project. How many pixels of the original width are now visible?",
-                    answers: ["1600"],
-                    hint: "1920 divided by 1.2.",
-                    explanation: "1920 / 1.2 = 1600. The clip's other dimension drops from 1080 to 900, and the editor stretches that piece back to fill the frame."
+                    explanation: "A deliberate jump cut is a style. An unexpected one feels sloppy."
                 },
                 {
-                    type: "fill", id: "punch-area",
-                    question: "A clip is scaled to 120%. About what percent of the original picture area is visible, to the nearest whole percent?",
-                    answers: ["69"],
-                    hint: "Both width and height shrink by 1 / 1.2, so the area shrinks by 1 / 1.44.",
-                    explanation: "1 / 1.44 = 0.694, so about 69% of the original area remains."
-                }
-            ]
-        },
-        {
-            heading: "Cover a cut with B-roll",
-            blocks: [
-                "The main footage, such as an interview or the person speaking to the camera, is called A-roll. Anything you place on top of it is B-roll. A cutaway to B-roll covers a cut: the viewer sees something related to what is being said, while the voice carries on underneath without a break. The jump in the picture is hidden, and the video becomes more interesting to look at.",
-                "Put B-roll on a track above the A-roll, and leave the A-roll's audio untouched. The B-roll should show or support what is being said. A cutaway to a random pretty view only distracts.",
-                {
-                    type: "choice", id: "broll-pick",
-                    question: "A speaker says: \"We tested three different brake pads on the same bike.\" Which B-roll is best?",
+                    type: "choice", id: "punch-cost",
+                    question: "What is the cost of a big punch-in?",
                     choices: [
-                        "A sunset timelapse that looks impressive",
-                        "Close shots of the bike and the brake pads being fitted",
-                        "A logo animation from the start of the video"
+                        "The audio goes out of sync",
+                        "The picture gets softer",
+                        "The clip gets shorter"
                     ],
                     answer: 1,
                     feedback: [
-                        "It looks nice, but it shows nothing about what was said.",
+                        "Scaling the picture does not touch the sound.",
                         "",
-                        "A logo has no link to the sentence, and it interrupts the point."
+                        "The length does not change when you scale."
                     ],
-                    explanation: "B-roll earns its place by showing what the voice is talking about."
+                    explanation: "You stretch a smaller part of the picture back up to fill the frame, so it loses sharpness."
                 },
                 {
-                    type: "trace", id: "cover-trace",
-                    question: "A 20-second talking shot has 4 jump cuts. You cover 3 of them with B-roll clips of 3 seconds each. Fill in the numbers. The first row is done.",
-                    columns: ["Item", "Value"],
-                    rowLabels: ["1", "2", "3", "4"],
-                    rows: [
-                        ["A-roll length (s)", "20"],
-                        ["B-roll seconds on top", { answer: "9" }],
-                        ["Share of the video showing B-roll (%)", { answer: "45" }],
-                        ["Jump cuts still visible", { answer: "1" }]
-                    ],
-                    hint: "3 clips of 3 seconds each. Then divide by 20.",
-                    explanation: "3 x 3 = 9 seconds of B-roll, which is 9 / 20 = 45% of the video. One of the four cuts is still uncovered, so it should be a punch-in or a place where a jump reads fine."
-                }
-            ]
-        },
-        {
-            heading: "Choosing between them",
-            blocks: [
-                "A punch-in works when you only have one angle and want to keep the person on screen. B-roll works when there is something relevant to show. Use both in the same video, and let some jump cuts through. If every cut is hidden, the video feels slow, and if none are, it feels rough.",
-                {
-                    type: "choice", id: "which-hide",
-                    question: "You have one camera angle and no spare footage. You must hide a jump cut. What do you do?",
+                    type: "choice", id: "b-roll-good",
+                    question: "Which B-roll cutaway works best over someone talking about making coffee?",
                     choices: [
-                        "Add a long dissolve across the cut",
-                        "Scale the picture up on one side of the cut",
-                        "Move the clips to a lower track"
+                        "A nice sunset",
+                        "Coffee pouring into a cup",
+                        "A random pretty view"
                     ],
                     answer: 1,
                     feedback: [
-                        "A dissolve between two nearly identical frames looks like a ghost, not a fix.",
+                        "It might be pretty, but it has nothing to do with what is being said.",
                         "",
-                        "A lower track changes nothing that the viewer can see."
+                        "B-roll that does not support the words only distracts."
                     ],
-                    explanation: "A punch-in turns the jump into a change of shot, with no extra footage needed."
+                    explanation: "B-roll should show or support what is being said."
                 }
             ]
         },
         {
-            heading: "Common mistakes",
+            heading: "Make it",
             blocks: [
                 {
-                    type: "note", title: "Watch for these",
-                    text: "Punching in so far that the picture goes soft. Using B-roll that has nothing to do with what the speaker says. Putting B-roll over the A-roll's audio and cutting the voice by accident. Covering every single cut, so the video becomes slow and bland. Using a dissolve to hide a jump cut."
+                    type: "make", id: "make-rescue-take", title: "Rescue a boring take",
+                    brief: "Film yourself talking to a locked-off camera for about 30 seconds on anything, with your natural pauses and mistakes. Cut it down to the good parts, then hide your cuts with punch-ins and at least one B-roll cutaway.",
+                    rules: [
+                        "One camera that does not move",
+                        "At least four cuts",
+                        "Punch in on some clips, and leave at least one jump cut showing on purpose",
+                        "At least one B-roll cutaway that relates to what you say, with your voice carrying on underneath"
+                    ],
+                    push: "Try a version with no hiding at all, only jump cuts, and decide which one you would post.",
+                    reflect: {
+                        question: "Which worked best for you?",
+                        options: [
+                            { label: "The punch-ins", next: "Punch-ins keep the person on screen. Try scaling a little less and see how little change is enough to read as a new shot." },
+                            { label: "The B-roll", next: "B-roll gives the viewer something to see. Try cutting to it a moment before the line it supports." },
+                            { label: "The plain jump cuts", next: "That is a valid style. Check the pace is strong enough that the skips feel intended." }
+                        ]
+                    }
                 }
             ]
         }
     ],
     recap: [
-        "A jump cut is a cut inside one shot, so the subject seems to skip. It is fine on purpose, and a problem when it looks accidental.",
-        "A rule of thumb for smooth cuts between shots of one subject: change the camera angle by at least 30 degrees.",
-        "A punch-in scales every other clip up, such as to 120%, to fake a second angle. At 120% you see 83% of each side and about 69% of the area.",
-        "B-roll placed over A-roll covers a cut, while the voice carries on underneath. It should show what is being said.",
-        "Mix the tools: one punch-in and a few B-roll shots, and let some jump cuts through."
+        "A jump cut is a skip in one shot. It is fine on purpose and a problem when it looks accidental.",
+        "A punch-in hides one by scaling up every other clip, and costs sharpness if you go too far.",
+        "B-roll covers a cut with something related, while the A-roll's voice carries on."
     ],
     quiz: [
         {
             question: "What is a jump cut?",
-            choices: ["A cut within one shot that makes the subject skip", "A cut between two very different locations", "A cut that happens exactly on a musical beat"],
+            choices: ["A cut in one shot that makes the subject seem to skip", "A cut between two very different angles", "A fade to black"],
             answer: 0,
-            explanation: "The subject seems to leap forward in time."
+            explanation: "It happens when the picture barely changes across the cut."
         },
         {
-            question: "When is a jump cut usually a problem?",
-            choices: ["When it is used in a short video", "When it removes a pause", "When it looks accidental"],
+            question: "What does a punch-in do?",
+            choices: ["Adds a sound effect", "Slows the clip down", "Scales up some clips so the cut reads as a new shot"],
             answer: 2,
-            explanation: "Deliberate jump cuts are common. Accidental ones look sloppy."
+            explanation: "It fakes a second camera angle from one shot."
         },
         {
-            question: "What does a rule of thumb suggest between two shots of one subject?",
-            choices: ["Keep the camera exactly where it was", "Change the lens by less than 5 mm", "Change the camera angle by at least 30 degrees"],
+            question: "What is B-roll?",
+            choices: ["The main interview", "The audio track", "Footage laid over the main footage"],
             answer: 2,
-            explanation: "A bigger change of angle makes the two shots look different enough."
+            explanation: "The main footage is A-roll, and B-roll covers it."
         },
         {
-            question: "What is a punch-in?",
-            choices: ["Deleting a clip and closing the gap", "Scaling a clip up to fake a closer shot", "Adding a sound effect on a cut"],
+            question: "What should happen to the A-roll's audio under B-roll?",
+            choices: ["It is muted", "It carries on untouched", "It is cut at the same point"],
             answer: 1,
-            explanation: "Alternating wide and punched-in clips hides jump cuts on a single angle."
-        },
-        {
-            question: "A 1920-pixel-wide clip is scaled to 150%. How much of its width is visible?",
-            choices: ["1280 pixels", "1920 pixels", "2880 pixels"],
-            answer: 0,
-            explanation: "1920 / 1.5 = 1280."
-        },
-        {
-            question: "Why can a big punch-in look soft?",
-            choices: ["The editor stretches a smaller piece of the picture", "Scaling lowers the frame rate", "Scaled clips have less audio"],
-            answer: 0,
-            explanation: "Fewer original pixels are spread over the same frame."
-        },
-        {
-            question: "What is A-roll?",
-            choices: ["The cutaway footage placed on top", "The audio recorded afterwards", "The main footage, like the interview"],
-            answer: 2,
-            explanation: "B-roll is the footage laid over it."
-        },
-        {
-            question: "A 30-second A-roll has B-roll clips of 4, 3 and 5 seconds over it. What share of the video shows B-roll?",
-            choices: ["12%", "40%", "60%"],
-            answer: 1,
-            explanation: "4 + 3 + 5 = 12 seconds, and 12 / 30 = 40%."
-        },
-        {
-            question: "What is the best B-roll for the sentence \"I sanded the table before painting\"?",
-            choices: ["A shot of a mountain view", "Close shots of the sanding", "A moving title card"],
-            answer: 1,
-            explanation: "B-roll should show what the voice is describing."
+            explanation: "The voice continues while the picture changes."
         }
     ]
 };
