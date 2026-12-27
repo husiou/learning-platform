@@ -1,190 +1,123 @@
-// Basics, unit 4, lesson 2: keeping text clear of app buttons in 9:16 video. The 900 x 1400 centred box is one
-// third-party guide's "universal" safe area; guides disagree on exact margins and the platforms' own help pages give
-// no pixel spec, so the lesson teaches the method and says to preview in the app. Checked in
-// tests/content-creation-unit4-facts.test.js.
+// Basics, unit 4, lesson 2 (practice last): safe zones for vertical video. The idea and how to check, with no pixel arithmetic.
+// No official pixel spec exists from the platforms, so the lesson teaches checking on a real phone.
 export const safeZonesForVerticalVideo = {
     slug: "safe-zones-for-vertical-video",
     title: "Safe zones for vertical video",
-    summary: "Why apps cover parts of your frame, how to work out a safe area, and how to place text so nothing important is hidden.",
-    minutes: 26,
+    summary: "Why apps cover parts of your frame and how to place text so nothing important is hidden, then check one on a real phone.",
+    minutes: 8,
+    format: "task",
     sections: [
         {
             heading: "The app draws on top of your video",
             blocks: [
+                "Vertical video is 9:16. When people watch it in a short-video app, the app draws its own interface over your picture: a description and username near the bottom, buttons down the right side, and a bar along the top. Anything of yours under those is hidden or crowded.",
+                "A safe zone is the part of the frame where your text and faces are not covered. Its edges depend on the app and device, and they change when the apps update. Guides disagree on exact sizes and the platforms publish no official spec, so treat any guide as an estimate and check on a real phone.",
+                "So keep your main text, any face and the key action well inside the frame. Keep captions above the very bottom, where the description sits, and away from the right edge, where the buttons stack. Background pictures and colour can run to the edges, because it does not matter if the app covers those.",
                 {
-                    type: "choice", id: "pretest-safe", pretest: true,
-                    question: "Before we explain it: you place a caption right at the bottom edge of a vertical video. In a short-video app, what is most likely to happen to it?",
+                    type: "choice", id: "caption-where",
+                    question: "Where is the riskiest place for a caption in a vertical video?",
                     choices: [
-                        "The app will move it up automatically",
-                        "It will look the same as in your editor",
-                        "The app's own caption, username or buttons may cover it"
+                        "In the middle of the frame",
+                        "Slightly above the bottom, away from the buttons",
+                        "At the very bottom, under the app's description"
                     ],
                     answer: 2,
                     feedback: [
-                        "Apps do not rearrange your text. They draw their own elements over the video.",
-                        "The editor shows only your video. The app adds its own interface on top.",
+                        "The middle is usually clear of the interface.",
+                        "That is closer to a safe place than the very bottom.",
                         ""
                     ],
-                    explanation: "Short-video apps draw buttons, names and descriptions over the picture, mostly near the bottom and right side."
+                    explanation: "The description and username sit at the bottom, so the app covers anything of yours there."
                 },
-                "Vertical video is 9:16, often 1080 wide by 1920 tall. When people watch it in a short-video app, the app draws its own interface over your picture: a description and username near the bottom, buttons on the right side, and a bar along the top. Anything of yours under those elements is hidden or crowded.",
-                "A safe zone is the part of the frame where your text and faces are not covered. Where the zone's edges are depends on the app and sometimes on the device, and they change when the apps are updated. Guides disagree on the exact pixels, and no official pixel spec from the platforms was found when this was written, so treat any number as an estimate.",
                 {
-                    type: "choice", id: "who-decides",
-                    question: "Who decides exactly where the app's buttons and text appear?",
+                    type: "choice", id: "edge-ok",
+                    question: "What is fine to let run right to the edges of the frame?",
                     choices: [
-                        "Your editing software",
-                        "The app, and it can change them in an update",
-                        "The file format you export"
+                        "A key face",
+                        "Background picture and colour",
+                        "Your main title"
                     ],
                     answer: 1,
                     feedback: [
-                        "Your editor does not know about the app's interface.",
+                        "A face at the edge can end up behind a button.",
                         "",
-                        "The format does not control what an app draws on top."
+                        "A title at the edge can be covered or cut off."
                     ],
-                    explanation: "The app draws its own interface, so check its current layout."
-                }
-            ]
-        },
-        {
-            heading: "Working out a safe area",
-            blocks: [
-                "One popular guide suggests a single box of 900 by 1400 pixels, centred in a 1080 by 1920 frame, that stays clear of the interface on TikTok, Reels and Shorts. Take that as a conservative starting point, not a rule. It leaves 90 pixels on the left and right, since (1080 - 900) / 2 = 90.",
-                "That box covers 900 x 1400 = 1,260,000 pixels of the frame's 1080 x 1920 = 2,073,600, which is about 61 percent. So roughly 39 percent of the frame is a risky place for anything you need people to see. Real interfaces are heavier at the bottom than at the top, so a perfectly centred box is only approximate.",
-                {
-                    type: "trace", id: "area-trace",
-                    question: "Work out each figure for the 900 x 1400 box inside a 1080 x 1920 frame. The first row is done.",
-                    columns: ["Measure", "Value"],
-                    rowLabels: ["1", "2", "3", "4"],
-                    rows: [
-                        ["Frame area (pixels)", "2073600"],
-                        ["Box area (pixels)", { answer: "1260000" }],
-                        ["Left margin (pixels)", { answer: "90" }],
-                        ["Box share of the frame (%)", { answer: "61" }]
-                    ],
-                    hint: "Multiply width by height. For the margin, subtract the box width from the frame width and halve it.",
-                    explanation: "900 x 1400 = 1,260,000. (1080 - 900) / 2 = 90. 1,260,000 / 2,073,600 = 0.6076, so about 61 percent."
+                    explanation: "It does not matter if the app covers background. Only things the viewer needs must be inside the safe zone."
                 },
-                {
-                    type: "fill", id: "vertical-margin",
-                    question: "If the 1400-pixel-tall box were exactly centred in a 1920-pixel-tall frame, how many pixels would be left above it?",
-                    answers: ["260"],
-                    hint: "(1920 - 1400) divided by 2.",
-                    explanation: "(1920 - 1400) / 2 = 260. In real apps the bottom margin is usually larger than the top one, so do not rely on equal margins."
-                }
-            ]
-        },
-        {
-            heading: "Placing things, and checking",
-            blocks: [
-                "Put your main text, a face and any key action inside the safe area. Keep captions above the very bottom, where the app's description sits, and away from the right edge, where buttons stack. Background pictures and colour can go to the edges, because it does not matter if the app covers those.",
-                "Your editor may include a safe-zone overlay. If it does not, put a guide on the timeline at the margins you chose. Then export, upload as a private or draft post if the app allows it, and look at the result on a phone. The app is the final judge, because its layout can change.",
-                {
-                    type: "choice", id: "bg-edges",
-                    question: "A vertical video has a colourful background and a key caption. Where can the background safely go?",
-                    choices: [
-                        "Only inside the safe area",
-                        "All the way to the edges of the frame",
-                        "It must avoid the bottom 30 percent"
-                    ],
-                    answer: 1,
-                    feedback: [
-                        "The background is decoration, so it can fill the frame, and it should, to avoid empty bars.",
-                        "",
-                        "Only text and important details need to stay out of that area, not decoration."
-                    ],
-                    explanation: "The safe zone is for things people must see. Decoration can go anywhere."
-                },
+                "Your editor may include a safe-zone overlay. If not, put a guide on the timeline at the margins you chose. Then export, upload as a private or draft post if the app allows it, and look at the result on a phone. The app is the final judge, because its layout can change.",
                 {
                     type: "choice", id: "final-judge",
-                    question: "What is the most reliable check that your text is clear of the buttons?",
+                    question: "Who or what is the final judge of whether your text is safe?",
                     choices: [
-                        "Preview the upload on a phone in the app",
-                        "Trust a guide's pixel numbers",
-                        "Check the export file's resolution"
+                        "A guide you found online",
+                        "The app, seen on a real phone",
+                        "Your editor's preview"
                     ],
-                    answer: 0,
+                    answer: 1,
                     feedback: [
+                        "Guides disagree and go out of date.",
                         "",
-                        "Guides disagree, and apps change, so numbers are only a starting point.",
-                        "Resolution does not tell you where the app draws its buttons."
+                        "The editor does not draw the app's interface."
                     ],
-                    explanation: "The app's current layout is what viewers see, so test there."
+                    explanation: "Only the real app shows what is covered, and it can change."
                 }
             ]
         },
         {
-            heading: "Common mistakes",
+            heading: "Make it",
             blocks: [
                 {
-                    type: "note", title: "Watch for these",
-                    text: "Putting captions at the very bottom edge. Placing a key face or object at the right edge, behind the buttons. Treating a guide's pixel numbers as official. Making the safe area so small that the text is tiny. Posting the same file to every app without looking at each one."
+                    type: "make", id: "make-safe-check", title: "Find your own safe area",
+                    brief: "Make a short vertical video with a title, a caption and a key face or object. Upload it as a private or draft post in the app you use, or use your editor's safe-zone overlay. Look at where the app covers your picture, then move everything that matters out of the way.",
+                    rules: [
+                        "9:16 vertical, 5 to 15 seconds",
+                        "A title, a caption and a key subject, all placed on purpose",
+                        "Look at it in the real app on a phone, or with an overlay",
+                        "Move anything covered, and look again"
+                    ],
+                    push: "Write down where you ended up putting each thing so you have your own safe area for next time.",
+                    reflect: {
+                        question: "What was covered the most?",
+                        options: [
+                            { label: "The bottom caption", next: "That is the most common. Move captions up a little from the bottom and check again." },
+                            { label: "Something at the right edge", next: "The buttons stack on the right, so keep important things off that edge." },
+                            { label: "Nothing, I stayed safely in the middle", next: "A safe middle works, but try using more of the frame deliberately and see where the limits are." }
+                        ]
+                    }
                 }
             ]
         }
     ],
     recap: [
-        "Apps draw their own interface over vertical video: text and names at the bottom, buttons at the right, a bar at the top.",
-        "A safe zone is where your text and faces stay uncovered. Guides differ, and no official pixel spec from the platforms was found, so treat numbers as estimates.",
-        "One conservative guide: a 900 x 1400 box centred in 1080 x 1920. Margins 90 left and right, about 61 percent of the frame area.",
-        "Real interfaces are heavier at the bottom, so a centred box is approximate.",
-        "Put text and faces inside the zone, let decoration run to the edges, and preview the upload in the app."
+        "Apps draw a description, buttons and bars over your vertical video, and hide what is under them.",
+        "Keep text, faces and key action inside the safe zone. Background can run to the edges.",
+        "No official spec exists, so check on a real phone."
     ],
     quiz: [
         {
             question: "What is a safe zone?",
-            choices: ["The area that contains the most colour", "The part of the video with no audio", "The part of the frame the app's interface does not cover"],
-            answer: 2,
-            explanation: "It is where text and faces stay readable."
-        },
-        {
-            question: "In a 1080-wide frame, how wide is each side margin if the safe box is 900 wide and centred?",
-            choices: ["180 pixels", "45 pixels", "90 pixels"],
-            answer: 2,
-            explanation: "(1080 - 900) / 2 = 90."
-        },
-        {
-            question: "What is the area of a 900 x 1400 box?",
-            choices: ["2,300 pixels", "1,260,000 pixels", "1,080,000 pixels"],
-            answer: 1,
-            explanation: "900 x 1400 = 1,260,000."
-        },
-        {
-            question: "About what share of a 1080 x 1920 frame is a 900 x 1400 box?",
-            choices: ["Around 61 percent", "Around 39 percent", "Around 83 percent"],
+            choices: ["The part of the frame the app does not cover", "A color setting", "A frame rate"],
             answer: 0,
-            explanation: "1,260,000 / 2,073,600 = 0.608, about 61 percent."
+            explanation: "Keep text, faces and key action inside it."
         },
         {
-            question: "Why is a perfectly centred safe box only approximate?",
-            choices: ["Interfaces usually take more room at the bottom", "Apps never show anything at the top", "Screens are never taller than wide"],
-            answer: 0,
-            explanation: "Descriptions and names sit low, so the bottom margin is bigger."
-        },
-        {
-            question: "A frame is 1920 tall, and the safe box is 1400 tall and centred. How much is left above it?",
-            choices: ["520 pixels", "130 pixels", "260 pixels"],
+            question: "Where do buttons usually stack on a vertical video?",
+            choices: ["The exact center", "Nowhere", "The right side"],
             answer: 2,
-            explanation: "(1920 - 1400) / 2 = 260."
+            explanation: "So keep important things off that edge."
         },
         {
-            question: "Which of these can run to the edge of the frame without a problem?",
-            choices: ["A key caption", "A background colour", "A face"],
+            question: "Can you rely on a guide's exact numbers?",
+            choices: ["Yes, they are official", "Only on weekends", "No, treat them as estimates"],
+            answer: 2,
+            explanation: "The apps change, and no official spec exists."
+        },
+        {
+            question: "How do you best check your layout?",
+            choices: ["Trust your editor's preview", "Look at it in the real app on a phone", "Ask a friend to guess"],
             answer: 1,
-            explanation: "Only things people must see need to stay in the safe zone."
-        },
-        {
-            question: "Why should you not treat a guide's pixel numbers as official?",
-            choices: ["Numbers are never needed for video", "Guides disagree and apps change their layout", "Phones all use the same layout"],
-            answer: 1,
-            explanation: "Check the app itself."
-        },
-        {
-            question: "What is the best final check?",
-            choices: ["Preview the upload on a phone in the app", "Compare the file size with the last upload", "Zoom the timeline to 100 percent"],
-            answer: 0,
-            explanation: "The app's real layout is what viewers see."
+            explanation: "The app is the final judge."
         }
     ]
 };
