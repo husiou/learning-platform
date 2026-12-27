@@ -119,6 +119,18 @@ export function mountTimelineEditor(config) {
 
             button.append(scenes, length);
             trackEl.append(button);
+
+            // Select a clip to get handles on its two edges. They are for the pointer; the keyboard uses Alt+arrows.
+            if (clip.id === state.selectedId) {
+                for (const edge of ["start", "end"]) {
+                    const handle = document.createElement("span");
+                    handle.className = "trim-handle";
+                    handle.dataset.edge = edge;
+                    handle.setAttribute("aria-hidden", "true");
+                    handle.style.left = `${((edge === "start" ? slot.from : slot.to) / config.length) * 100}%`;
+                    trackEl.append(handle);
+                }
+            }
         }
     }
 
@@ -245,8 +257,11 @@ export function mountTimelineEditor(config) {
     }
 
     laneEl.addEventListener("pointerdown", (event) => {
-        // Clicks on a clip select it; only the ruler and empty track move the playhead.
-        if (!event.target.closest(".clip")) {
+        // Clicks on a clip select it, and an edge handle trims it; only the ruler and empty track move the playhead.
+        const handle = event.target.closest(".trim-handle");
+        if (handle) {
+            startTrim(event, handle.dataset.edge);
+        } else if (!event.target.closest(".clip")) {
             startScrub(event);
         }
     });
@@ -266,6 +281,58 @@ export function mountTimelineEditor(config) {
             renderControls();
         }
     });
+
+    // ---- Trimming: drag an edge of the selected clip. One drag is one undo step. ----
+
+    // While the pointer is down, the dragged edge follows it, snapping to the playhead's footage when it is close.
+    function startTrim(event, edge) {
+        stopPlayback();
+        renderControls();
+        const id = state.selectedId;
+        const base = state.clips;
+        const slot = timeline.layout(base).find((entry) => entry.clip.id === id);
+        if (!slot) {
+            return;
+        }
+        const playheadSource = timeline.sourceTimeAt(base, state.playhead);
+        const targets = playheadSource === null ? [] : [playheadSource];
+        laneEl.setPointerCapture(event.pointerId);
+        const move = (e) => {
+            const time = timeFromPointer(e);
+            const source = edge === "start" ? slot.clip.start + (time - slot.from) : slot.clip.end + (time - slot.to);
+            state.clips = timeline.trim(base, id, edge, timeline.snapTo(source, targets), config.length);
+            clearFeedback();
+            render();
+        };
+        const end = () => {
+            laneEl.removeEventListener("pointermove", move);
+            laneEl.removeEventListener("pointerup", end);
+            laneEl.removeEventListener("pointercancel", end);
+            if (state.clips !== base) {
+                state.history.push(base);
+            }
+            render();
+        };
+        laneEl.addEventListener("pointermove", move);
+        laneEl.addEventListener("pointerup", end);
+        laneEl.addEventListener("pointercancel", end);
+    }
+
+    // The keyboard way: Alt+Left/Right moves the end of the selected clip by a tenth, with Shift the start.
+    function nudgeTrim(edge, delta) {
+        const clip = state.clips.find((c) => c.id === state.selectedId);
+        if (!clip) {
+            return;
+        }
+        const trimmed = timeline.trim(state.clips, clip.id, edge, (edge === "start" ? clip.start : clip.end) + delta, config.length);
+        if (trimmed !== state.clips) {
+            stopPlayback();
+            state.history.push(state.clips);
+            state.clips = trimmed;
+            clearFeedback();
+            render();
+        }
+    }
 
     // ---- Editing ----
 
@@ -358,6 +425,10 @@ export function mountTimelineEditor(config) {
             return;
         }
         if (event.altKey) {
+            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                event.preventDefault();
+                nudgeTrim(event.shiftKey ? "start" : "end", event.key === "ArrowLeft" ? -1 : 1);
+            }
             return;
         }
         const onButton = event.target.closest("button");

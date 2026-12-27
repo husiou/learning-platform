@@ -326,6 +326,7 @@ main.lesson > section + section {
 
 /* The track is always 20s wide, so deleting clips leaves empty space at the end. */
 .track {
+    position: relative;
     display: flex;
     height: 4.5rem;
     background: var(--bg);
@@ -1377,4 +1378,47 @@ body:has(main.lesson) main.lesson {
 
 .audio-clip.is-selected path {
     fill: var(--accent);
+}
+
+/* Trim handles: grips just inside the two edges of the selected clip. */
+.trim-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 2;
+    width: 1rem;
+    cursor: ew-resize;
+    touch-action: none;
+}
+
+.trim-handle[data-edge="end"] {
+    margin-left: -1rem;
+}
+
+.trim-handle::after {
+    content: "";
+    position: absolute;
+    top: 25%;
+    bottom: 25%;
+    left: 50%;
+    width: 4px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 0 1px var(--bg);
+}
+
+.trim-handle:hover::after {
+    top: 15%;
+    bottom: 15%;
+}
+
+@media (pointer: coarse) {
+    .trim-handle {
+        width: 1.75rem;
+    }
+
+    .trim-handle[data-edge="end"] {
+        margin-left: -1.75rem;
+    }
 }
