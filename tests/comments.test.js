@@ -1,6 +1,6 @@
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { buildThreads, commentProblem, createCommentStore, friendlyError, MAX_COMMENT } from "../src/sync/comments.js";
+import { buildThreads, commentProblem, createCommentStore, friendlyError, MAX_COMMENT, timeAgo } from "../src/sync/comments.js";
 
 // A recording fake of the parts of the Supabase client the store uses.
 function fake({ rows = [], votes = [], error = null, updateRows = [{ id: "x" }], throws = false } = {}) {
@@ -155,5 +155,25 @@ describe("comment store", () => {
         expect(sb.calls).toContainEqual(["comment_votes", "delete", "eq", "user_id", "me"]);
         expect(await createCommentStore(fake({ error: { code: "23505" } })).report("c1", "me")).toEqual({ ok: true, message: "" });
         expect((await createCommentStore(fake({ error: { code: "P0001", message: "You cannot report your own comment." } })).report("c1", "me")).message).toMatch(/own comment/);
+    });
+});
+
+describe("timeAgo", () => {
+    const now = Date.parse("2026-06-15T12:00:00Z");
+    const ago = (ms) => new Date(now - ms).toISOString();
+    it("uses plain words with correct plurals, then a date", () => {
+        expect(timeAgo(ago(5_000), now)).toBe("just now");
+        expect(timeAgo(ago(60_000), now)).toBe("1 minute ago");
+        expect(timeAgo(ago(5 * 60_000), now)).toBe("5 minutes ago");
+        expect(timeAgo(ago(3600_000), now)).toBe("1 hour ago");
+        expect(timeAgo(ago(23 * 3600_000), now)).toBe("23 hours ago");
+        expect(timeAgo(ago(86400_000), now)).toBe("1 day ago");
+        expect(timeAgo(ago(29 * 86400_000), now)).toBe("29 days ago");
+        expect(timeAgo(ago(40 * 86400_000), now)).toBe("2026-05-06");
+    });
+    it("never says negative time, and gives nothing for a bad date", () => {
+        expect(timeAgo(ago(-10 * 60_000), now)).toBe("just now");
+        expect(timeAgo("nonsense", now)).toBe("");
+        expect(timeAgo(undefined, now)).toBe("");
     });
 });

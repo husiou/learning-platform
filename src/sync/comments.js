@@ -43,6 +43,19 @@ export function buildThreads(rows, order = "top") {
     return tops;
 }
 
+// "just now", "5 minutes ago", "3 days ago", then a date. `now` is passed in so this is easy to test.
+export function timeAgo(iso, now = Date.now()) {
+    const then = Date.parse(iso);
+    if (!Number.isFinite(then)) return "";
+    const seconds = Math.max(0, Math.round((now - then) / 1000));
+    const unit = (n, name) => `${n} ${name}${n === 1 ? "" : "s"} ago`;
+    if (seconds < 60) return "just now";
+    if (seconds < 3600) return unit(Math.floor(seconds / 60), "minute");
+    if (seconds < 86400) return unit(Math.floor(seconds / 3600), "hour");
+    if (seconds < 86400 * 30) return unit(Math.floor(seconds / 86400), "day");
+    return new Date(then).toISOString().slice(0, 10);
+}
+
 export function createCommentStore(supabase) {
     const result = (error) => (error ? { ok: false, message: friendlyError(error) } : { ok: true, message: "" });
     return {
