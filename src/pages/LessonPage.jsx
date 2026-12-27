@@ -93,14 +93,14 @@ export default function LessonPage() {
                     <span aria-current="page">{lesson.title}</span>
                 </nav>
                 <p className="lesson-meta">
-                    {unit ? `Unit ${unit.number} · ${unit.title} · ` : ""}Lesson {index + 1} of {course.subtopics.length} · {lesson.lesson || (lesson.sections && firstPracticeSection(lesson) >= 0) ? "Practice" : "Reading"}{lesson.minutes ? ` · About ${lesson.minutes} min` : ""}
+                    {unit ? `Unit ${unit.number} · ${unit.title} · ` : ""}Lesson {index + 1} of {course.subtopics.length} · {lesson.lesson || (lesson.sections && firstPracticeSection(lesson) >= 0) ? "Interactive" : "Reading"}{lesson.minutes ? ` · About ${lesson.minutes} min` : ""}
                     {progress.isComplete(`${course.id}/${lesson.slug}`, lesson) ? " · Complete" : ""}
                 </p>
                 <h1>{lesson.title}</h1>
 
                 {(hasBottomPractice || (lesson.sections && firstPracticeSection(lesson) >= 0)) && (
                     <p className="jump-practice">
-                        <button type="button" className="start-btn is-secondary" onClick={jumpToPractice}>Jump to the practice &darr;</button>
+                        <button type="button" className="start-btn is-secondary" onClick={jumpToPractice}>Jump to the interactive &darr;</button>
                     </p>
                 )}
 
@@ -122,10 +122,10 @@ export default function LessonPage() {
                 {lesson.lesson && lesson.format !== "task" && (
                     <aside className="interactive-callout" aria-label="Interactive lesson">
                         <div>
-                            <strong>Practice lab</strong>
+                            <strong>Interactive lab</strong>
                             <span>Try it yourself, with a coach if you get stuck.</span>
                         </div>
-                        <a className="start-btn" href={lesson.lesson}>Open the practice lab</a>
+                        <a className="start-btn" href={lesson.lesson}>Open the interactive</a>
                     </aside>
                 )}
 
@@ -149,7 +149,7 @@ export default function LessonPage() {
                 <Quiz
                     key={`${lesson.slug}-quiz`}
                     id={lesson.slug}
-                    title={lesson.sections ? "Practice" : "Check your understanding"}
+                    title={lesson.sections ? "Quick quiz" : "Check your understanding"}
                     questions={lesson.quiz}
                     lessonKey={`${course.id}/${lesson.slug}`}
                     next={progress.isComplete(`${course.id}/${lesson.slug}`, lesson) ? afterLesson(course, lesson) : undefined}
@@ -157,7 +157,7 @@ export default function LessonPage() {
                     perfectNote={
                         progress.isComplete(`${course.id}/${lesson.slug}`, lesson)
                             ? "Lesson complete."
-                            : lesson.format === "task" ? "Quiz passed. Finish the practice task above to complete this lesson." : "Quiz passed. Finish the practice lab above to complete this lesson."
+                            : lesson.format === "task" ? "Quiz passed. Finish the interactive task above to complete this lesson." : "Quiz passed. Finish the interactive lab above to complete this lesson."
                     }
                 />
 

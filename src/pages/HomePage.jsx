@@ -25,7 +25,7 @@ export default function HomePage() {
         <>
             <div className="page-head">
                 <h1>Learn by doing</h1>
-                <p>Short courses with quizzes and hands-on practice. Start with video editing or with how computers work.</p>
+                <p>Short courses with quizzes and hands-on interactive lessons. Start with video editing or with how computers work.</p>
                 {next ? (
                     <div className="start-row">
                         <Link className="start-btn" to={`/courses/${next.course.id}/${next.lesson.slug}`}>

@@ -17,7 +17,7 @@ export default function CourseList({ topic, visible = false }) {
                         <span className="course-row-text">{course.description}</span>
                         <span className="course-meta">
                             {plural(countLessons(course), "lesson")}
-                            {interactive > 0 ? ` · ${interactive} with practice` : ""}
+                            {interactive > 0 ? ` · ${interactive} interactive` : ""}
                             {upcoming > 0 ? ` · ${upcoming} coming up` : ""}
                         </span>
                         <ProgressBar done={done} total={total} />

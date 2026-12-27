@@ -20,9 +20,9 @@ export default function LessonList({ course, visible = false, lessons = course.s
                     <Link className="lesson-title" to={`/courses/${course.id}/${sub.slug}`}>{sub.title}</Link>
                     <span>{sub.summary}</span>
                     {sub.format === "task" || (sub.sections && firstPracticeSection(sub) >= 0) ? (
-                        <span className="tag tag-accent">Practice</span>
+                        <span className="tag tag-accent">Interactive</span>
                     ) : sub.lesson ? (
-                        <a className="interactive-link" href={sub.lesson}>Open the practice</a>
+                        <a className="interactive-link" href={sub.lesson}>Open the interactive</a>
                     ) : (
                         <span className="tag">Reading</span>
                     )}
