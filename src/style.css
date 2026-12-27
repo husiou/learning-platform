@@ -1722,6 +1722,8 @@ main:focus {
 .account-note { color: var(--muted); font-size: 0.85rem; }
 .account-title { font-weight: 700; }
 .account-edit { display: grid; gap: 0.6rem; }
+.account-danger button[type=submit]:not(:disabled) { background: var(--danger, #b3261e); color: #fff; }
+.account-danger button:disabled { opacity: 0.5; cursor: not-allowed; }
 .account-edit summary { cursor: pointer; font-weight: 600; min-height: 32px; display: flex; align-items: center; }
 .account-edit[open] summary { margin-bottom: 0.4rem; }
 .account-sub { display: grid; gap: 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--border); }

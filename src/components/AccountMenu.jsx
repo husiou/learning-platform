@@ -36,6 +36,8 @@ export default function AccountMenu() {
     const [email, setEmail] = useState("");
     const [username, setUsername] = useState("");
     const [newName, setNewName] = useState("");
+    const [newEmail, setNewEmail] = useState("");
+    const [confirmDelete, setConfirmDelete] = useState("");
     const [password, setPassword] = useState("");
     const [show, setShow] = useState(false);
 
@@ -56,6 +58,7 @@ export default function AccountMenu() {
                     <div className="account-panel" role="group" aria-label="Account">
                         <p>Signed in as <strong>{state.username || state.email}</strong></p>
                         {state.username && <p className="account-note">{state.email}</p>}
+                        {state.needsUsername && <p className="account-note">{state.usernameTaken ? "The username you chose was taken. " : ""}Pick a username in Edit account so you can comment.</p>}
                         <p className="account-note" role="status">{state.message}</p>
                         <button type="button" onClick={() => acct.syncNow()}>Sync now</button>
                         <details className="account-edit">
@@ -65,14 +68,25 @@ export default function AccountMenu() {
                                 <input id="account-new-username" type="text" autoComplete="nickname" minLength={2} maxLength={30} required value={newName} onChange={(e) => setNewName(e.target.value)} placeholder={state.username || "2 to 30 characters"} />
                                 <button type="submit">Save username</button>
                             </form>
+                            <form className="account-sub" onSubmit={async (e) => { e.preventDefault(); if (await acct.changeEmail(newEmail)) setNewEmail(""); }}>
+                                <label htmlFor="account-new-email">Change your email</label>
+                                <input id="account-new-email" type="email" autoComplete="email" required value={newEmail} onChange={(e) => setNewEmail(e.target.value)} placeholder={state.email} />
+                                <button type="submit">Save email</button>
+                            </form>
                             <form className="account-sub" onSubmit={async (e) => { e.preventDefault(); if (await acct.setPassword(password)) setPassword(""); }}>
                                 <label htmlFor="account-new-password">Set or change your password</label>
                                 <input id="account-new-password" type={show ? "text" : "password"} autoComplete="new-password" minLength={8} maxLength={72} required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 8 characters" />
                                 {showToggle}
                                 <button type="submit">Save password</button>
                             </form>
+                            <form className="account-sub account-danger" onSubmit={async (e) => { e.preventDefault(); if (await acct.deleteAccount()) { setConfirmDelete(""); setOpen(true); } }}>
+                                <label htmlFor="account-delete">Delete your account</label>
+                                <p className="account-note">This permanently deletes your account, username, comments and saved progress. Progress on this device stays. Type <strong>delete</strong> to confirm.</p>
+                                <input id="account-delete" type="text" autoComplete="off" value={confirmDelete} onChange={(e) => setConfirmDelete(e.target.value)} />
+                                <button type="submit" disabled={confirmDelete.trim().toLowerCase() !== "delete"}>Delete my account</button>
+                            </form>
                         </details>
-                        <button type="button" onClick={() => { acct.signOut(); setOpen(false); setPassword(""); setNewName(""); }}>Sign out</button>
+                        <button type="button" onClick={() => { acct.signOut(); setOpen(false); setPassword(""); setNewName(""); setNewEmail(""); setConfirmDelete(""); }}>Sign out</button>
                     </div>
                 )}
             </div>

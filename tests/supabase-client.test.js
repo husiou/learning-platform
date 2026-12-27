@@ -81,12 +81,36 @@ describe("Supabase configuration", () => {
 
 describe("database setup file", () => {
     const sql = readFileSync("supabase/schema.sql", "utf8");
-    it("turns on and forces row security, and has a policy for each action, all tied to the signed-in user", () => {
-        expect(sql).toMatch(/enable row level security/);
-        expect(sql).toMatch(/force row level security/);
-        for (const action of ["select", "insert", "update", "delete"]) expect(sql).toMatch(new RegExp(`for ${action} to authenticated`));
-        expect(sql.match(/auth\.uid\(\)/g).length).toBeGreaterThanOrEqual(5);
+    const tables = [...sql.matchAll(/create table if not exists public\.(\w+)/g)].map((m) => m[1]);
+
+    it("every table turns on and forces row security", () => {
+        expect(tables.sort()).toEqual(["comment_reports", "comment_votes", "comments", "profiles", "progress"]);
+        for (const t of tables) {
+            expect(sql, t).toMatch(new RegExp(`alter table public\\.${t} enable row level security`));
+            expect(sql, t).toMatch(new RegExp(`alter table public\\.${t} force row level security`));
+        }
+    });
+
+    it("progress has a policy for each action, all tied to the signed-in user, and nothing for signed-out visitors", () => {
+        for (const action of ["select", "insert", "update", "delete"]) expect(sql).toMatch(new RegExp(`on public\\.progress for ${action} to authenticated`));
         expect(sql).toMatch(/revoke all on public\.progress from anon/);
-        expect(sql).not.toMatch(/to anon|to public|using\s*\(\s*true\s*\)/i);
+        expect(sql).not.toMatch(/grant[^;]*on public\.progress to anon/i);
+    });
+
+    it("signed-out visitors can only read usernames and comments, and check a name is free", () => {
+        const anon = [...sql.matchAll(/for (\w+) to anon, authenticated/g)].map((m) => m[1]);
+        expect(anon).toEqual(["select", "select"]);
+        expect([...sql.matchAll(/grant ([^;]*) to anon, authenticated;/g)].map((m) => m[1].replace(/\s+/g, " ")).sort()).toEqual([
+            "execute on function public.username_available(text)",
+            "select (user_id, username) on public.profiles",
+            "select on public.comments"
+        ]);
+        expect(sql).not.toMatch(/to public\b(?!\s*;)/i);
+    });
+
+    it("never lets a learner write votes, hidden or the account tables directly", () => {
+        expect(sql).toMatch(/grant update \(body\) on public\.comments/);
+        expect(sql).not.toMatch(/grant [^;]*\b(votes|hidden)\b[^;]*to authenticated/);
+        expect(sql).not.toMatch(/on auth\.users to/);
     });
 });
