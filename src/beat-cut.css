@@ -1,0 +1,153 @@
+/* The "Cut to the beat" practice: a preview that changes shot on each cut, and a lane of beat marks with a sweeping line. */
+.beat-stage {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: center;
+}
+
+.beat-preview {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(100%, 24rem);
+    aspect-ratio: 16 / 9;
+    color: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #334155;
+    transition: background-color 0.08s;
+}
+
+.beat-preview[data-shot="0"] { background: #334155; }
+.beat-preview[data-shot="1"] { background: #7c2d12; }
+.beat-preview[data-shot="2"] { background: #14532d; }
+.beat-preview[data-shot="3"] { background: #4c1d95; }
+.beat-preview[data-shot="4"] { background: #164e63; }
+.beat-preview[data-shot="5"] { background: #831843; }
+
+.beat-preview.is-pulse {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+}
+
+.beat-shot {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+}
+
+.beat-count {
+    position: absolute;
+    bottom: 0.5rem;
+    margin: 0;
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: 0.875rem;
+}
+
+.beat-goal-count {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.beat-lane {
+    position: relative;
+    height: 7rem;
+    margin: 1rem 0 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.beat-tick {
+    position: absolute;
+    top: 1.25rem;
+    width: 2px;
+    height: 1.5rem;
+    margin-left: -1px;
+    background: var(--muted);
+}
+
+.beat-tick.is-down {
+    height: 2.5rem;
+    width: 3px;
+    background: var(--text);
+}
+
+.beat-tick.is-down::after {
+    content: attr(data-label);
+    position: absolute;
+    top: -1.1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--muted);
+    font-size: 0.6875rem;
+    white-space: nowrap;
+}
+
+/* A ring on the beats you are meant to cut on. */
+.beat-tick.is-target::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -1.6rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    transform: translateX(-50%);
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+}
+
+.beat-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    margin-left: -1.5px;
+    background: var(--accent);
+    z-index: 2;
+}
+
+.beat-flag {
+    position: absolute;
+    bottom: 0.25rem;
+    padding: 0 0.25rem;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--text);
+    border-top: 3px solid var(--muted);
+}
+
+.beat-flag.is-cut { height: 1.2rem; border-top-width: 3px; }
+.beat-flag.is-on { color: var(--good); border-top-color: var(--good); }
+.beat-flag.is-early,
+.beat-flag.is-late { color: #b45309; border-top-color: #b45309; }
+.beat-flag.is-missed,
+.beat-flag.is-stray { color: var(--bad); border-top-color: var(--bad); }
+
+.beat-cut {
+    min-width: 8rem;
+    font-size: 1.125rem;
+}
+
+.beat-sound {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    margin-left: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .beat-preview { transition: none; }
+}
+
+.editor .toolbar {
+    justify-content: center;
+}
+
+.editor .toolbar .check {
+    margin-left: 0;
+}

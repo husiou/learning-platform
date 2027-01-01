@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600&display=swap" rel="stylesheet">
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        <script src="/theme.js"></script>
+        <link rel="stylesheet" href="/src/style.css">
+        <link rel="stylesheet" href="/src/lesson.css">
+        <link rel="stylesheet" href="/src/beat-cut.css">
+        <meta name="description" content="Practice cutting to the beat: press Cut as each beat mark arrives and see whether you landed early, late or right on it.">
+        <title>Cut to the beat - TheLearningTank</title>
+    </head>
+
+    <body>
+        <div class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="/">TheLearningTank</a>
+                <div class="topnav">
+                    <a href="/">Topics</a>
+                    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" hidden>
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"></path></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                </button>
+                </div>
+            </div>
+        </div>
+
+        <header>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Topics</a>
+                <span aria-hidden="true">/</span>
+                <a href="/topics/content-creation">Content Creation</a>
+                <span aria-hidden="true">/</span>
+                <a href="/courses/content-creation/beats-tempo-and-markers">Beats, tempo and markers</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Interactive lesson</span>
+            </nav>
+            <h1>Cut to the beat</h1>
+        </header>
+
+        <main class="lesson" data-lesson="content-creation/beats-tempo-and-markers">
+            <section class="brief">
+                <h2>The goal</h2>
+                <p id="goal-prompt"></p>
+                <details class="how">
+                    <summary>How this works</summary>
+                    <p class="steps">Press <strong>Start</strong>. You get four count-in beats, then the music plays and a line sweeps along the beats. Press <strong>Cut</strong> (or the Space bar) as the line reaches each ringed mark. Each cut shows whether you were early, late or on the beat. No sound? Turn sound on, or just watch the pulse. Stuck? Ask the coach.</p>
+                </details>
+            </section>
+
+            <section class="editor" aria-labelledby="editor-title">
+                <h2 id="editor-title" class="sr-only">Beat cutting</h2>
+
+                <div class="beat-stage">
+                    <div class="beat-preview" id="beat-preview" data-shot="0">
+                        <p class="beat-shot" id="beat-shot">Shot 1</p>
+                        <p class="beat-count" id="beat-count" aria-live="off">Ready</p>
+                    </div>
+                    <p class="beat-goal-count" id="goal-count"></p>
+                </div>
+
+                <div class="beat-lane" id="beat-lane" aria-hidden="true">
+                    <div class="beat-line" id="beat-line"></div>
+                </div>
+
+                <div class="toolbar" role="toolbar" aria-label="Controls">
+                    <button type="button" id="start-btn" class="check">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>
+                        <span id="start-label">Start</span>
+                    </button>
+                    <button type="button" id="cut-btn" class="tool beat-cut" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 6H4v12h4M16 6h4v12h-4"></path></svg>
+                        <span>Cut</span>
+                    </button>
+                    <label class="beat-sound"><input type="checkbox" id="sound-toggle" checked> Sound</label>
+                </div>
+
+                <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+                <section id="coach" aria-label="Coach"></section>
+
+                <p class="shortcuts">Shortcut: Space cuts while the music plays. The cut button keeps focus after you press Start.</p>
+            </section>
+
+            <noscript>Turn on JavaScript to use this practice.</noscript>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 TheLearningTank</p>
+        </footer>
+        <script type="module" src="/src/lessons/beat-cut.js"></script>
+    </body>
+</html>

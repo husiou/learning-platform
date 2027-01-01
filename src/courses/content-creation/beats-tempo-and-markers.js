@@ -3,8 +3,9 @@ export const beatsTempoAndMarkers = {
     slug: "beats-tempo-and-markers",
     title: "Beats, tempo and markers",
     summary: "Hear a song's pulse as places to cut: beats, bars and phrases, and how markers keep your cuts on them.",
-    minutes: 8,
+    minutes: 11,
     format: "task",
+    lesson: "/lessons/cut-to-the-beat.html",
     sections: [
         {
             heading: "The pulse you cut to",
@@ -60,6 +61,16 @@ export const beatsTempoAndMarkers = {
                         "The change has already happened by then."
                     ],
                     explanation: "A new phrase starts where the music changes, so a cut there feels like a real change."
+                }
+            ]
+        },
+        {
+            heading: "Try it",
+            blocks: [
+                {
+                    type: "task", id: "task-cut-to-the-beat", title: "Cut to the beat",
+                    goal: "Press Cut as the line reaches each ringed beat. You will see whether each cut was early, late or on the beat, and the coach helps if you keep missing.",
+                    page: "/lessons/cut-to-the-beat.html"
                 }
             ]
         },
