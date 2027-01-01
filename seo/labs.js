@@ -101,5 +101,9 @@ export const LAB_SEO = {
     "export-settings": {
         title: "Export Settings Practice for Short-Form Video",
         description: "Practice choosing export settings that fit a platform: format, resolution, frame rate and bitrate. A free interactive video export exercise."
+    },
+    "cut-to-the-beat": {
+        title: "Cut to the Beat: Video Editing Rhythm Practice",
+        description: "Practice cutting a video to the beat: press Cut as each beat arrives and see if you were early, late or on it. Free interactive editing practice."
     }
 };
