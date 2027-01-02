@@ -2,7 +2,7 @@
 // own RC/RL calculations and simulations are for the unit project.
 export const rcAndRlTransients = {
     unit: 5,
-    order: 3,
+    order: 4,
     slug: "rc-and-rl-transients",
     title: "RC and RL transients",
     summary: "How capacitors and inductors respond over time: the time constant, the charging curve, and initial and final values.",
