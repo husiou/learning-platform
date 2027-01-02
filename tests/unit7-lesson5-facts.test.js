@@ -6,7 +6,7 @@ const blocks = lesson.sections.flatMap((s) => s.blocks);
 const find = (id) => blocks.find((b) => b.id === id);
 const answerOf = (cell) => (typeof cell === "object" ? cell.answer : cell);
 
-describe("Unit 7 lesson 5: every number checked against the counter models", () => {
+describe("Unit 7 lesson 9 (testbenches): every number checked against the counter models", () => {
     it("tests-trace: results and which tests catch the bug", () => {
         const rows = find("tests-trace").rows;
         expect(rows.length).toBe(TESTS.length);
