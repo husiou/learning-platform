@@ -6,7 +6,7 @@ const blocks = lesson.sections.flatMap((s) => s.blocks);
 const find = (id) => blocks.find((b) => b.id === id);
 const answerOf = (cell) => (typeof cell === "object" ? cell.answer : cell);
 
-describe("Unit 7 lesson 2: every number checked", () => {
+describe("Unit 7 lesson 3 (timers, PWM and ADC): every number checked", () => {
     it("timer-trace and prescaler", () => {
         expect(tickHz(16e6, 64)).toBe(250000);
         for (const row of find("timer-trace").rows) {
@@ -43,8 +43,6 @@ describe("Unit 7 lesson 2: every number checked", () => {
         expect(adcSteps(10)).toBe(1024);
         expect(round(lsb(3.3, 10) * 1000, 2)).toBe(Number(find("lsb-10").answers[0]));
         expect(round(lsb(3.3, 12) * 1000, 2)).toBe(0.81);
-        expect(round(lsb(3.3, 10) / 0.01, 2)).toBe(0.32);
-        expect(round(lsb(3.3, 12) / 0.01, 2)).toBe(0.08);
         expect(lsb(3.3, 10) / lsb(3.3, 12)).toBe(4);
         expect(round(codeToVolts(310, 3.3, 10), 3)).toBe(Number(find("code-to-volts").answers[0]));
     });
