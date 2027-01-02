@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { testingAndPresenting as lesson } from "../src/courses/intro-electronics/lessons/testing-and-presenting.js";
+import { readingsTraceabilityAndReporting as lesson } from "../src/courses/intro-electronics/lessons/readings-traceability-and-reporting.js";
 import { sum } from "../src/sim/project.js";
 
 const blocks = lesson.sections.flatMap((s) => s.blocks);
 const find = (id) => blocks.find((b) => b.id === id);
 const answerOf = (cell) => (typeof cell === "object" ? cell.answer : cell);
 
-describe("testing and presenting lesson: the added numbers", () => {
+describe("readings, traceability and reporting lesson: every number checked", () => {
     const readings = [20.0, 20.1, 19.9, 20.0, 20.1];
 
     it("the five readings: mean, worst deviation and worst error", () => {
@@ -27,6 +27,10 @@ describe("testing and presenting lesson: the added numbers", () => {
         expect(untested).toEqual(["C2", "C4"]);
         expect(untested.length).toBe(Number(find("untested-criteria").answers[0]));
         expect(covered.size / criteria.length).toBe(0.5);
+    });
+
+    it("eight of nine tests is 89 percent", () => {
+        expect(Math.round((8 / 9) * 100)).toBe(Number(find("pass-rate").answers[0]));
     });
 
     it("slides that fit in a 10-minute slot with 2 minutes of questions", () => {
