@@ -6,6 +6,10 @@ import { shortFormAndLongForm } from "./content-creation-growth/short-form-and-l
 import { postingRhythmAndConsistency } from "./content-creation-growth/posting-rhythm-and-consistency.js";
 import { repurposingOneIdea } from "./content-creation-growth/repurposing-one-idea.js";
 import { discoveryDescriptionsAndHashtags } from "./content-creation-growth/discovery-descriptions-and-hashtags.js";
+import { readingYourAnalytics } from "./content-creation-growth/reading-your-analytics.js";
+import { testingOneChangeAtATime } from "./content-creation-growth/testing-one-change-at-a-time.js";
+import { learningFromComments } from "./content-creation-growth/learning-from-comments.js";
+import { reviewingWhatFlopped } from "./content-creation-growth/reviewing-what-flopped.js";
 
 // The third Content Creation course: growing an audience for what you make. It assumes the Basics and Advanced courses
 // (or the skills in them) and covers audience, packaging, platforms, analytics, community and sustainability.
@@ -16,7 +20,8 @@ export const contentCreationGrowth = {
     description: "Finding an audience: who your videos are for, packaging, platforms, analytics, community, and making it last.",
     units: [
         { title: "Audience and packaging", summary: "Who your videos are for, finding ideas people want, titles and covers that promise honestly, and a recognisable identity.", lessons: ["who-its-for-and-the-promise", "finding-ideas-worth-making", "titles-and-thumbnails", "channel-identity"], terms: [{ term: "Audience", definition: "The specific kind of person, with a specific interest or problem, that your videos are made for." }, { term: "Promise", definition: "What a viewer can expect from your videos every time." }, { term: "Niche", definition: "The place where a specific audience and a specific promise meet." }, { term: "Series", definition: "A repeatable format, with the same structure and something new in each episode." }, { term: "Packaging", definition: "The title and cover a viewer sees before they choose to watch." }, { term: "Identity", definition: "The repeated choices, such as colour, cover style and opening, that make your work recognisable." }] },
-        { title: "Platforms and distribution", summary: "How short-form feeds and search-led sites differ, a posting rhythm you can keep, getting several pieces from one idea, and being found.", lessons: ["short-form-and-long-form", "posting-rhythm-and-consistency", "repurposing-one-idea", "discovery-descriptions-and-hashtags"], terms: [{ term: "Feed", definition: "A stream of videos chosen for a viewer by the app, often swiped through one after another." }, { term: "Intent", definition: "Why someone came to a video, such as a question to answer or just browsing, which decides what shape it needs." }, { term: "Buffer", definition: "A small stock of finished videos held back so a busy week does not break your schedule." }, { term: "Repurposing", definition: "Turning one piece of work into several pieces, each adapted for where it will be seen." }, { term: "Hashtag", definition: "A tag that labels what a post is about, best used sparingly and only when it is true." }] }
+        { title: "Platforms and distribution", summary: "How short-form feeds and search-led sites differ, a posting rhythm you can keep, getting several pieces from one idea, and being found.", lessons: ["short-form-and-long-form", "posting-rhythm-and-consistency", "repurposing-one-idea", "discovery-descriptions-and-hashtags"], terms: [{ term: "Feed", definition: "A stream of videos chosen for a viewer by the app, often swiped through one after another." }, { term: "Intent", definition: "Why someone came to a video, such as a question to answer or just browsing, which decides what shape it needs." }, { term: "Buffer", definition: "A small stock of finished videos held back so a busy week does not break your schedule." }, { term: "Repurposing", definition: "Turning one piece of work into several pieces, each adapted for where it will be seen." }, { term: "Hashtag", definition: "A tag that labels what a post is about, best used sparingly and only when it is true." }] },
+        { title: "Analytics and iteration", summary: "Reading what your numbers say, testing one change at a time, learning from comments, and reviewing what did not work.", lessons: ["reading-your-analytics", "testing-one-change-at-a-time", "learning-from-comments", "reviewing-what-flopped"], terms: [{ term: "Impressions", definition: "How many times a platform showed your video to people, before they chose whether to watch." }, { term: "Click-through", definition: "The share of people shown a video who chose to watch it, which tells you how well the package worked." }, { term: "Watch time", definition: "How long people actually watch, which says more about quality than the number of views alone." }, { term: "Test", definition: "Changing one thing on purpose and comparing fairly, so you can learn what made the difference." }, { term: "Review", definition: "A short look back at a video, with a few questions, to find the weakest part and one fix." }] }
     ],
     subtopics: [
         whoItsForAndThePromise,
@@ -26,6 +31,10 @@ export const contentCreationGrowth = {
         shortFormAndLongForm,
         postingRhythmAndConsistency,
         repurposingOneIdea,
-        discoveryDescriptionsAndHashtags
+        discoveryDescriptionsAndHashtags,
+        readingYourAnalytics,
+        testingOneChangeAtATime,
+        learningFromComments,
+        reviewingWhatFlopped
     ]
 };
