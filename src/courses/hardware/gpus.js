@@ -13,7 +13,7 @@ export const gpus = {
                     type: "choice", id: "pretest-gpu", pretest: true,
                     question: "Before we explain it: a screen has about two million pixels, and every pixel's color may need to be worked out again 60 times each second. Which would suit that job best?",
                     choices: [
-                        "A few very strong workers who each do one pixel at a time",
+                        "A few very strong workers who each handle one pixel at a time, in order",
                         "Thousands of simple workers who each handle a few pixels at the same moment",
                         "One worker, as long as it is fast enough"
                     ],
@@ -75,7 +75,7 @@ export const gpus = {
                     type: "choice", id: "gpu-bad-fit",
                     question: "Which job is a poor fit for a GPU?",
                     choices: [
-                        "Working out the color of two million pixels",
+                        "Working out the color of two million pixels at the same time",
                         "A calculation where every step needs the result of the step before it",
                         "Applying the same filter to every frame of a video"
                     ],
@@ -108,7 +108,7 @@ export const gpus = {
                     question: "Why are GPUs so useful for AI?",
                     choices: [
                         "AI models are mostly the same simple math repeated across a huge amount of data",
-                        "GPUs can think like a person",
+                        "GPUs can think and reason about the data the way that a person does",
                         "GPUs store the model's files"
                     ],
                     answer: 0,
@@ -139,7 +139,7 @@ export const gpus = {
                     question: "What is VRAM?",
                     choices: [
                         "Fast memory on a dedicated graphics card, used for the images and data it works on",
-                        "The memory on your SSD",
+                        "The memory inside your SSD that keeps your files when the power is off",
                         "A type of CPU cache"
                     ],
                     answer: 0,
@@ -248,7 +248,7 @@ export const gpus = {
             question: "Which is true?",
             choices: [
                 "A computer still needs a CPU even if it has a powerful GPU",
-                "A strong GPU makes the CPU unnecessary",
+                "A strong GPU makes the CPU completely unnecessary for everyday tasks",
                 "A GPU can only be used for games"
             ],
             answer: 0,
