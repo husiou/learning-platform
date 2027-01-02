@@ -34,7 +34,7 @@ export const designAndBuildInIncrements = {
                     question: "Which of these is a proper interface description between the timer block and the speed block?",
                     choices: [
                         "A count of 1 ms ticks between pulses, as a whole number",
-                        "The timer sends the time somehow",
+                        "The timer sends the time across in some agreed-enough way",
                         "They share some variables"
                     ],
                     answer: 0,
@@ -159,7 +159,7 @@ export const designAndBuildInIncrements = {
                     question: "After adding the debouncing step, the speed readings are wrong at every speed. What is the most useful first move?",
                     choices: [
                         "Compare with the previous commit and look at what the debouncing step changed",
-                        "Rewrite the speed arithmetic, since the numbers are wrong",
+                        "Rewrite the speed arithmetic from scratch, since the numbers are wrong",
                         "Start the project again from the first step"
                     ],
                     answer: 0,
@@ -181,7 +181,7 @@ export const designAndBuildInIncrements = {
                     question: "The accuracy requirement depends on the timer. What is a good first thing to build and test?",
                     choices: [
                         "The timer measuring a fake, perfectly regular pulse train of known period",
-                        "The display layout and how the numbers look",
+                        "The display layout and how the numbers look on the small screen",
                         "Low-power sleep mode and the battery life"
                     ],
                     answer: 0,
@@ -276,13 +276,13 @@ export const designAndBuildInIncrements = {
         },
         {
             question: "What should be built first?",
-            choices: ["The riskiest, requirement-critical block", "The nicest-looking part", "The write-up"],
+            choices: ["The riskiest, requirement-critical block", "The nicest-looking part of the whole project", "The write-up"],
             answer: 0,
             explanation: "Find the problems early."
         },
         {
             question: "What is the problem with testing everything only at the end?",
-            choices: ["You cannot tell which part caused a failure", "It is too slow to compile", "It needs more hardware"],
+            choices: ["You cannot tell which part caused a failure", "It is too slow to compile the whole project", "It needs far more hardware than you own"],
             answer: 0,
             explanation: "Many untested parts hide each other's faults."
         }
