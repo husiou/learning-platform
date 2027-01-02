@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { timersPwmAndAdc as lesson } from "../src/courses/intro-electronics/lessons/timers-pwm-and-adc.js";
+import { timerInterruptsServosAndAdcPractice as lesson } from "../src/courses/intro-electronics/lessons/timer-interrupts-servos-and-adc-practice.js";
 import { adcCode, codeToVolts, duty, lsb, periodSeconds, pwmHz, tickHz } from "../src/sim/pwm.js";
 
 const blocks = lesson.sections.flatMap((s) => s.blocks);
 const find = (id) => blocks.find((b) => b.id === id);
 const answerOf = (cell) => (typeof cell === "object" ? cell.answer : cell);
 
-describe("timers, PWM and ADC lesson: the added numbers", () => {
+describe("timer interrupts, servos and ADC in practice: every number checked", () => {
     it("longest 16-bit period at prescaler 1024, and the one-second timer", () => {
         expect(periodSeconds(16e6, 1024, 65535).toFixed(2)).toBe(find("longest-period").answers[0]);
         expect(tickHz(16e6, 256)).toBe(62500);
