@@ -105,5 +105,9 @@ export const LAB_SEO = {
     "cut-to-the-beat": {
         title: "Cut to the Beat: Video Editing Rhythm Practice",
         description: "Practice cutting a video to the beat: press Cut as each beat arrives and see if you were early, late or on it. Free interactive editing practice."
+    },
+    "fix-and-time-captions": {
+        title: "Fix and Time Auto-Captions: Interactive Practice",
+        description: "Practice fixing auto-captions: correct mistakes, cut filler words, and break and time each caption so it can be read. Free interactive editing practice."
     }
 };

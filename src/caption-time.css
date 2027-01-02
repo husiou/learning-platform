@@ -1,0 +1,170 @@
+/* The "Fix and time the captions" practice: what was said, a preview over the clip, and the captions as editable cards. */
+.cap-said-label,
+.cap-heading {
+    margin: 0.75rem 0 0.25rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.cap-said {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    line-height: 1.8;
+}
+
+.cap-said .is-speaking {
+    padding: 0 0.15rem;
+    color: #fff;
+    background: var(--accent);
+    border-radius: 3px;
+}
+
+.cap-screen {
+    display: grid;
+    align-items: end;
+    justify-items: center;
+    width: min(100%, 26rem);
+    aspect-ratio: 16 / 9;
+    margin: 0.75rem auto;
+    padding: 0.75rem;
+    background: #1e293b;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.cap-now {
+    margin: 0;
+    padding: 0.15rem 0.5rem;
+    max-width: 100%;
+    color: #fff;
+    font-size: 1.125rem;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.75);
+    border-radius: 3px;
+}
+
+.cap-now:empty {
+    display: none;
+}
+
+.cap-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: stretch;
+}
+
+.cap-card {
+    padding: 0.4rem 0.6rem 0.6rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--good);
+    border-radius: var(--radius);
+}
+
+.cap-card.is-fast,
+.cap-card.is-long {
+    border-left-color: var(--bad);
+}
+
+.cap-card-head {
+    margin: 0 0 0.25rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.cap-words {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15rem;
+}
+
+.cap-word {
+    padding: 0.2rem 0.4rem;
+    font: inherit;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.cap-word:hover,
+.cap-word.is-selected {
+    border-color: var(--accent);
+}
+
+.cap-word.is-cut {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.cap-gap {
+    padding: 0 0.15rem;
+    color: var(--muted);
+    font: inherit;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    opacity: 0.5;
+}
+
+.cap-gap:hover,
+.cap-gap:focus-visible {
+    color: var(--accent);
+    opacity: 1;
+}
+
+.cap-join {
+    align-self: center;
+    padding: 0.2rem 0.5rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    background: transparent;
+    border: 1px dashed var(--field-border);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.cap-edit {
+    margin-top: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+}
+
+.cap-edit p {
+    margin: 0 0 0.4rem;
+    font-weight: 700;
+}
+
+.cap-edit-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.cap-edit-row input {
+    padding: 0.3rem 0.5rem;
+    font: inherit;
+    color: var(--text);
+    background: var(--input);
+    border: 1px solid var(--field-border);
+    border-radius: 4px;
+}
+
+.editor .toolbar {
+    justify-content: center;
+}
+
+.editor .toolbar .check {
+    margin-left: 0;
+}
