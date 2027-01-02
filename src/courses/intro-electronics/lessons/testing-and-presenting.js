@@ -16,7 +16,7 @@ export const testingAndPresenting = {
                     question: "Before we explain it: your speed display reads correctly at five ordinary speeds. Is the project tested?",
                     choices: [
                         "Not yet: startup, the edges of the range and failures have not been tried",
-                        "Yes, five passes is plenty",
+                        "Yes, five passes across the range is plenty of evidence already",
                         "Yes, because the display looks good"
                     ],
                     answer: 0,
@@ -77,7 +77,7 @@ export const testingAndPresenting = {
                     question: "Why is a table of true value, measured value and error better evidence than 'it worked'?",
                     choices: [
                         "Anyone can check the numbers against the criterion and repeat the tests",
-                        "It is longer, so it looks like more work",
+                        "It is longer, so it looks like a lot more work was done in total",
                         "It hides the failures"
                     ],
                     answer: 0,
@@ -119,7 +119,7 @@ export const testingAndPresenting = {
                     question: "In a failure test you unplug the sensor and the display freezes on the last speed. The requirement says it should show 0. What do you record?",
                     choices: [
                         "A failed test, with the cause, and a fix or a stated limitation",
-                        "Nothing, since unplugging is unusual",
+                        "Nothing, since unplugging a sensor is an unusual thing to do",
                         "A pass, because it did not crash"
                     ],
                     answer: 0,
@@ -248,9 +248,9 @@ export const testingAndPresenting = {
                     type: "choice", id: "report-claim",
                     question: "Eight of your nine tests pass and one failure test fails. Which summary is most honest and useful?",
                     choices: [
-                        "8 of 9 tests pass. The sensor-unplugged test fails (display freezes); fix planned as the next step.",
-                        "The project works perfectly.",
-                        "The project failed its testing overall."
+                        "8 of 9 pass. Sensor-unplugged fails (display freezes); fix planned.",
+                        "The project works perfectly, with every requirement fully met.",
+                        "The project failed its testing overall, so it cannot be used."
                     ],
                     answer: 0,
                     feedback: [
@@ -351,7 +351,7 @@ export const testingAndPresenting = {
         },
         {
             question: "What should a report separate clearly?",
-            choices: ["Simulation results and real measurements", "Long and short sentences", "Tables and figures"],
+            choices: ["Simulation results and real measurements", "Long and short sentences, for easier reading", "Tables of numbers and figures of graphs"],
             answer: 0,
             explanation: "They support different claims."
         }

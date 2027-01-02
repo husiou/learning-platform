@@ -17,7 +17,7 @@ export const timersPwmAndAdc = {
                     question: "Before we explain it: a microcontroller runs from a 16 MHz clock. A timer counts clock ticks and wraps back to zero after counting to its top value. If you want a period of exactly 1 ms, which do you think you can change?",
                     choices: [
                         "How fast the timer counts, and how high it counts before wrapping",
-                        "Only the clock frequency",
+                        "Only the clock frequency, by swapping the crystal itself",
                         "Nothing: a timer's period is fixed"
                     ],
                     answer: 0,
@@ -82,7 +82,7 @@ export const timersPwmAndAdc = {
                     choices: [
                         "At 5 Hz the eye sees flicker; at 1 kHz it blends into steady brightness",
                         "At 5 Hz the LED would burn out",
-                        "The duty cycle changes with frequency"
+                        "The duty cycle changes whenever the frequency is changed at all"
                     ],
                     answer: 0,
                     feedback: [
@@ -125,7 +125,7 @@ export const timersPwmAndAdc = {
                     choices: [
                         "From about 0.32 °C to about 0.08 °C per code: four times finer",
                         "It stays the same",
-                        "It becomes about 1.3 °C per code"
+                        "It becomes about 1.3 °C per code: four times coarser than before"
                     ],
                     answer: 0,
                     feedback: [
@@ -295,7 +295,7 @@ export const timersPwmAndAdc = {
     quiz: [
         {
             question: "What does a prescaler do?",
-            choices: ["Divides the clock so the timer counts more slowly", "Raises the clock frequency", "Sets the duty cycle"],
+            choices: ["Divides the clock so the timer counts more slowly", "Raises the clock frequency so the timer counts faster", "Sets the duty cycle"],
             answer: 0,
             explanation: "It slows the tick rate."
         },

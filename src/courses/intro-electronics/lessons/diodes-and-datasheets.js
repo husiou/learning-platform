@@ -16,7 +16,7 @@ export const diodesAndDatasheets = {
                     question: "Before we explain it: a diode lets current flow in one direction only. A 5 V supply is connected with the diode the wrong way round, with a resistor in series. What do you expect?",
                     choices: [
                         "Almost no current flows, and nearly all 5 V appears across the diode",
-                        "The same current as if the diode were a wire",
+                        "The same current as if the diode were just a plain piece of wire",
                         "The diode breaks at once"
                     ],
                     answer: 0,
@@ -73,7 +73,7 @@ export const diodesAndDatasheets = {
                     question: "Why is a diode almost never connected straight across a supply with no series resistance?",
                     choices: [
                         "Nothing limits the current once it conducts, so it overheats",
-                        "A diode will not conduct without a resistor",
+                        "A diode will not conduct at all unless a resistor is in series",
                         "The diode would drop the whole supply"
                     ],
                     answer: 0,
@@ -108,7 +108,7 @@ export const diodesAndDatasheets = {
                     question: "Why does a bridge rectifier lose 1.4 V while a half-wave rectifier loses only 0.7 V?",
                     choices: [
                         "The current passes through two diodes in a bridge, and each drops 0.7 V",
-                        "A bridge uses bigger diodes",
+                        "A bridge uses much bigger diodes that drop more voltage each",
                         "The bridge uses a higher frequency"
                     ],
                     answer: 0,
@@ -200,7 +200,7 @@ export const diodesAndDatasheets = {
                     choices: [
                         "The circuit exceeds the limit, so choose a larger resistor or a different diode",
                         "It is fine, because 240 is close to 200",
-                        "It is fine for a short time, so it can be ignored"
+                        "It is fine for a short time, so the limit can safely be ignored"
                     ],
                     answer: 0,
                     feedback: [

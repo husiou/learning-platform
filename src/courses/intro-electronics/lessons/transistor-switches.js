@@ -15,8 +15,8 @@ export const transistorSwitches = {
                     type: "choice", id: "pretest-switch", pretest: true,
                     question: "Before we explain it: a logic pin can supply only a few milliamps, but a lamp needs 100 mA at 12 V. What do you think lets a tiny signal turn the lamp on and off?",
                     choices: [
-                        "A transistor, where a small current into one terminal controls a larger current through two others",
-                        "A bigger resistor between the pin and the lamp",
+                        "A transistor: a small current in one terminal controls a larger one",
+                        "A bigger resistor placed between the pin and the lamp",
                         "A diode in series with the pin"
                     ],
                     answer: 0,
@@ -58,7 +58,7 @@ export const transistorSwitches = {
                     type: "choice", id: "why-forced",
                     question: "The datasheet says the gain is at least 100 at 100 mA. Why design the switch with a forced beta of only 10?",
                     choices: [
-                        "It gives plenty of margin, so the transistor is fully saturated even for weak parts and warm temperatures",
+                        "It leaves margin so weak, warm parts still saturate",
                         "A smaller base current wastes less power in the load",
                         "Beta cannot be more than 10"
                     ],
@@ -101,7 +101,7 @@ export const transistorSwitches = {
                     question: "The calculation gives 430 Ω, but the nearest standard values are 390 Ω and 470 Ω. Which is the safer choice for a switch?",
                     choices: [
                         "390 Ω, which gives a little more base current than the minimum",
-                        "470 Ω, which gives a little less",
+                        "470 Ω, which gives a little less base current than the minimum",
                         "Either, it makes no difference"
                     ],
                     answer: 0,
@@ -142,8 +142,8 @@ export const transistorSwitches = {
                     type: "choice", id: "why-saturate",
                     question: "Why is it important to drive a switching transistor fully on or fully off?",
                     choices: [
-                        "In between, it drops a large voltage while carrying current, so it gets hot",
-                        "In between, it makes the load brighter",
+                        "In between, it drops voltage while carrying current and heats up",
+                        "In between, it makes the load brighter and the circuit more efficient",
                         "In between, it uses no power"
                     ],
                     answer: 0,
@@ -243,7 +243,7 @@ export const transistorSwitches = {
                     question: "A flyback diode is placed across a relay coil, cathode to the supply side. While the relay is on, what does the diode do?",
                     choices: [
                         "Nothing: it is reverse-biased and carries no current",
-                        "It carries the full coil current",
+                        "It carries the full coil current all the while the relay is on",
                         "It short-circuits the supply"
                     ],
                     answer: 0,
@@ -338,7 +338,7 @@ export const transistorSwitches = {
         },
         {
             question: "What does a flyback diode protect against?",
-            choices: ["The voltage spike when an inductive load is switched off", "Too much base current", "A supply connected the wrong way round"],
+            choices: ["The voltage spike when an inductive load is switched off", "Too much base current", "A supply that is connected the wrong way round by mistake"],
             answer: 0,
             explanation: "It gives the coil's current a path at turn-off."
         }
