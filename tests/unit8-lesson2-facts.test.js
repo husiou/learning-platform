@@ -7,7 +7,7 @@ const find = (id) => blocks.find((b) => b.id === id);
 const answerOf = (cell) => (typeof cell === "object" ? cell.answer : cell);
 const periodMs = (kmh) => Math.round((2.1 / (kmh / 3.6)) * 1000);
 
-describe("Unit 8 lesson 2: every number checked", () => {
+describe("Unit 8 lesson 3 (design and build): every number checked", () => {
     it("the pulse periods used in the table", () => {
         expect(periodMs(40)).toBe(189);
         expect(periodMs(20)).toBe(378);
