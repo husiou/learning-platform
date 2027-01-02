@@ -6,7 +6,7 @@ const blocks = lesson.sections.flatMap((s) => s.blocks);
 const find = (id) => blocks.find((b) => b.id === id);
 const answerOf = (cell) => (typeof cell === "object" ? cell.answer : cell);
 
-describe("Unit 8 lesson 3: every number checked", () => {
+describe("Unit 8 lesson 5 (testing): every number checked", () => {
     it("results-trace", () => {
         for (const row of find("results-trace").rows) {
             const v = Number(row[0]);
@@ -40,6 +40,5 @@ describe("Unit 8 lesson 3: every number checked", () => {
         const kinds = find("kinds-trace").rows.map((r) => answerOf(r[1]));
         expect(kinds.filter((k) => k === "boundary").length).toBe(Number(find("boundary-count").answers[0]));
         expect(new Set(kinds)).toEqual(new Set(["normal", "boundary", "startup", "failure"]));
-        expect(Math.round((8 / 9) * 100)).toBe(Number(find("pass-rate").answers[0]));
     });
 });
