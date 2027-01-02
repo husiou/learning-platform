@@ -2,7 +2,7 @@
 // not the learner's own data format for the unit project.
 export const bitOperationsInC = {
     unit: 4,
-    order: 3,
+    order: 5,
     slug: "bit-operations-in-c",
     title: "Bit operations in C",
     summary: "AND, OR, XOR, NOT and shifts; setting, clearing and testing bits with masks; packing and extracting fields.",

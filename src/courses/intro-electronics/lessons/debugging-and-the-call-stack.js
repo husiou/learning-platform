@@ -2,7 +2,7 @@
 // debugging a fault in the learner's own program is for the unit project.
 export const debuggingAndTheCallStack = {
     unit: 4,
-    order: 4,
+    order: 7,
     slug: "debugging-and-the-call-stack",
     title: "The call stack and debugging",
     summary: "How function calls use the stack, what a stack overflow is, and the debugger commands that let you watch a program run.",
