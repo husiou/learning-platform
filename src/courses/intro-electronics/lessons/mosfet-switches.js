@@ -70,7 +70,7 @@ export const mosfetSwitches = {
                 {
                     type: "choice", id: "rds-compare",
                     question: "Two MOSFETs both carry 3 A. One has Rds(on) 10 mΩ, the other 100 mΩ. Which runs hotter?",
-                    choices: ["The 100 mΩ part, ten times hotter", "The 10 mΩ part", "They run the same"],
+                    choices: ["The 100 mΩ part, ten times hotter", "The 10 mΩ part, because it is the smaller one", "They run the same"],
                     answer: 0,
                     feedback: [
                         "",
@@ -98,7 +98,7 @@ export const mosfetSwitches = {
                     choices: [
                         "Rds(on) specified at Vgs = 2.5 V or 3.3 V (logic level)",
                         "Rds(on) specified only at Vgs = 10 V",
-                        "The highest possible threshold voltage"
+                        "The highest possible threshold voltage, for safety margin"
                     ],
                     answer: 0,
                     feedback: [
@@ -283,7 +283,7 @@ export const mosfetSwitches = {
         },
         {
             question: "Why is a 'logic-level' MOSFET needed for a 3.3 V pin?",
-            choices: ["Its Rds(on) is specified at a low gate voltage", "It has no gate", "It needs no threshold"],
+            choices: ["Its Rds(on) is specified at a low gate voltage", "It has no gate, so the pin drives it directly", "It needs no threshold voltage at all to turn on"],
             answer: 0,
             explanation: "Ordinary parts are specified at 10 V."
         },
@@ -301,7 +301,7 @@ export const mosfetSwitches = {
         },
         {
             question: "What is a pull-down resistor for?",
-            choices: ["To keep the gate off when it is not driven", "To raise the gate voltage", "To limit the load current"],
+            choices: ["To keep the gate off when it is not driven", "To raise the gate voltage when the pin is high", "To limit the load current"],
             answer: 0,
             explanation: "It holds the gate at 0 V."
         }
