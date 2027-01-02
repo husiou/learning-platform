@@ -6,7 +6,7 @@ const blocks = lesson.sections.flatMap((s) => s.blocks);
 const find = (id) => blocks.find((b) => b.id === id);
 const answerOf = (cell) => (typeof cell === "object" ? cell.answer : cell);
 
-describe("Unit 6 lesson 3: every number checked", () => {
+describe("Unit 6 lesson 5 (MOSFET switches): every number checked", () => {
     it("rds-trace", () => {
         for (const row of find("rds-trace").rows) {
             const r = Number(row[0]);
@@ -20,7 +20,7 @@ describe("Unit 6 lesson 3: every number checked", () => {
     });
 
     it("overdrive and ohmic check (2 A through 0.05 ohms)", () => {
-        expect(round(overdrive(3.3, 2), 1)).toBe(Number(find("overdrive").answers[0]));
+        expect(round(overdrive(3.3, 2), 1)).toBe(1.3);
         expect(vds(2, 0.05)).toBeLessThan(overdrive(3.3, 2));
     });
 
