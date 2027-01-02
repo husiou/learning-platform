@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600&display=swap" rel="stylesheet">
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        <script src="/theme.js"></script>
+        <link rel="stylesheet" href="/src/style.css">
+        <link rel="stylesheet" href="/src/lesson.css">
+        <link rel="stylesheet" href="/src/caption-time.css">
+        <meta name="description" content="Practice fixing auto-captions: correct the mistakes, cut words that add nothing, and break and time each caption so it can be read.">
+        <title>Fix and time the captions - TheLearningTank</title>
+    </head>
+
+    <body>
+        <div class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="/">TheLearningTank</a>
+                <div class="topnav">
+                    <a href="/">Topics</a>
+                    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" hidden>
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"></path></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                </button>
+                </div>
+            </div>
+        </div>
+
+        <header>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Topics</a>
+                <span aria-hidden="true">/</span>
+                <a href="/topics/content-creation">Content Creation</a>
+                <span aria-hidden="true">/</span>
+                <a href="/courses/content-creation/captions-auto-fixing-and-timing">Captions: auto, fixing and timing</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Interactive lesson</span>
+            </nav>
+            <h1>Fix and time the captions</h1>
+        </header>
+
+        <main class="lesson" data-lesson="content-creation/captions-auto-fixing-and-timing">
+            <section class="brief">
+                <h2>The goal</h2>
+                <p>An app turned this clip's speech into captions in one tap, and it made mistakes. Fix the wrong words, cut words that add nothing, and break the captions so each one can be read in time.</p>
+                <details class="how">
+                    <summary>How this works</summary>
+                    <p class="steps">Compare the captions with <strong>What was said</strong>. Select a word to fix it or cut it. Select the small gap between two words to start or join a caption there. Press <strong>Play</strong> to watch the captions over the clip, then <strong>Check my captions</strong>. Stuck? Ask the coach.</p>
+                </details>
+            </section>
+
+            <section class="editor" aria-labelledby="editor-title">
+                <h2 id="editor-title" class="sr-only">Caption editor</h2>
+
+                <p class="cap-said-label">What was said</p>
+                <p class="cap-said" id="cap-said"></p>
+
+                <div class="cap-screen" id="cap-screen" aria-label="Preview of the captions over the clip">
+                    <p class="cap-now" id="cap-now"></p>
+                </div>
+                <div class="toolbar" role="toolbar" aria-label="Controls">
+                    <button type="button" id="play-btn" class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg><span id="play-label">Play</span></button>
+                    <button type="button" id="reset-btn" class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"></path></svg><span>Start over</span></button>
+                    <button type="button" id="check-btn" class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span>Check my captions</span></button>
+                </div>
+
+                <h3 class="cap-heading">Captions</h3>
+                <div class="cap-list" id="cap-list"></div>
+
+                <div class="cap-edit" id="cap-edit" hidden>
+                    <p id="cap-edit-title"></p>
+                    <div class="cap-edit-row">
+                        <label for="cap-input">Fix the word</label>
+                        <input type="text" id="cap-input" autocomplete="off" spellcheck="false">
+                        <button type="button" id="cap-save" class="tool">Save</button>
+                        <button type="button" id="cap-cut" class="tool">Cut this word</button>
+                        <button type="button" id="cap-close" class="tool">Close</button>
+                    </div>
+                </div>
+
+                <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+                <section id="coach" aria-label="Coach"></section>
+            </section>
+
+            <noscript>Turn on JavaScript to use this practice.</noscript>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 TheLearningTank</p>
+        </footer>
+        <script type="module" src="/src/lessons/caption-time.js"></script>
+    </body>
+</html>

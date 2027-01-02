@@ -3,8 +3,9 @@ export const captionsAutoFixingAndTiming = {
     slug: "captions-auto-fixing-and-timing",
     title: "Captions: auto, fixing and timing",
     summary: "Turn speech into captions in one tap, then fix and time them so people can actually read them, by doing it to a real clip.",
-    minutes: 8,
+    minutes: 11,
     format: "task",
+    lesson: "/lessons/fix-and-time-captions.html",
     sections: [
         {
             heading: "Auto-captions are a first draft",
@@ -60,6 +61,16 @@ export const captionsAutoFixingAndTiming = {
                         "It should follow the words, not the video's start."
                     ],
                     explanation: "Captions that arrive late are confusing, and ones that linger overlap the next sentence."
+                }
+            ]
+        },
+        {
+            heading: "Try it",
+            blocks: [
+                {
+                    type: "task", id: "task-fix-and-time-captions", title: "Fix and time the captions",
+                    goal: "Fix the words an app got wrong, cut words that add nothing, and break the captions so each one can be read in time. Play it back to feel the timing.",
+                    page: "/lessons/fix-and-time-captions.html"
                 }
             ]
         },
