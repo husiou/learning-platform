@@ -2,7 +2,7 @@
 // analysis and SPICE comparison are for the unit project.
 export const acAndResonance = {
     unit: 5,
-    order: 5,
+    order: 6,
     slug: "ac-and-resonance",
     title: "AC, impedance and resonance",
     summary: "RMS values, reactance, filters and resonance: how circuits behave when the source is a sine wave.",
