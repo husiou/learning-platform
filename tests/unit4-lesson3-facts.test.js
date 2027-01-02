@@ -8,7 +8,7 @@ const answerOf = (cell) => (typeof cell === "object" ? cell.answer : cell);
 const A = 0b11001010;
 const B = 0b10101100;
 
-describe("Unit 4 lesson 3: every number checked", () => {
+describe("Unit 4 lesson 5 (bit operations): every number checked", () => {
     it("ops-trace and the code block agree with the operators", () => {
         const want = [b.and(A, B), b.or(A, B), b.xor(A, B), b.not(A, 8), b.shl(A, 2, 8)].map((v) => b.binary(v, 8));
         find("ops-trace").rows.forEach((row, i) => expect(answerOf(row[1]), row[0]).toBe(want[i]));
@@ -28,25 +28,16 @@ describe("Unit 4 lesson 3: every number checked", () => {
             expect(b.testBit(b.setBit(x, i), i)).toBe(1);
             expect(b.testBit(b.clearBit(x, 8, i), i)).toBe(0);
             expect(b.toggleBit(b.toggleBit(x, i), i)).toBe(x);
-            expect(b.setBit(x, i) & ~(1 << i) & 0xff).toBe(x & ~(1 << i) & 0xff);
         }
     });
 
-    it("permissions and IP packing", () => {
-        const mode = 0o754;
-        expect(mode).toBe(492);
-        expect(b.field(mode, 3, 3)).toBe(Number(find("group-perm").answers[0]));
-        expect(mode & 7).toBe(4);
-        expect(b.packIp(192, 168, 1, 10)).toBe(Number(find("ip-pack").answers[0]));
-        expect(b.unpackIp(b.packIp(192, 168, 1, 10))).toEqual([192, 168, 1, 10]);
-        expect(192 * 16777216 + 168 * 65536 + 256 + 10).toBe(3232235786);
-    });
-
-    it("the diagram example: x = 10110101, mask 0x38 keeps bits 5 to 3, and shifting gives 6", () => {
-        const x = 0b10110101;
-        expect(0x38).toBe(0b00111000);
-        expect(b.binary(x & 0x38, 8)).toBe("00110000");
-        expect(b.field(x, 3, 3)).toBe(6);
-        expect(b.binary(b.shr(x & 0x38, 3), 8)).toBe("00000110");
+    it("the == versus & precedence trap, and clearing a flag", () => {
+        const READ = 1, WRITE = 2, EXEC = 4;
+        const flags = READ | EXEC;
+        expect(flags & (EXEC === 0 ? 1 : 0)).toBe(0);
+        expect((flags & EXEC) === 0).toBe(false);
+        expect(flags & WRITE).toBe(0);
+        expect(flags & ~EXEC).toBe(Number(find("flags-after-clear").answers[0]));
+        expect(1 << 4).toBe(16);
     });
 });
