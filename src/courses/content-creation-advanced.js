@@ -6,6 +6,10 @@ import { jCutsAndLCuts } from "./content-creation-advanced/j-cuts-and-l-cuts.js"
 import { matchCutsAndMotion } from "./content-creation-advanced/match-cuts-and-motion.js";
 import { slowMotionAndSpeedRamps } from "./content-creation-advanced/slow-motion-and-speed-ramps.js";
 import { multicamAndSyncing } from "./content-creation-advanced/multicam-and-syncing.js";
+import { keyframesAndEasing } from "./content-creation-advanced/keyframes-and-easing.js";
+import { animatedTextAndMotionGraphics } from "./content-creation-advanced/animated-text-and-motion-graphics.js";
+import { masksAndGreenScreen } from "./content-creation-advanced/masks-and-green-screen.js";
+import { trackingAndStabilization } from "./content-creation-advanced/tracking-and-stabilization.js";
 
 // The second Content Creation course: editing with intent. It assumes the Basics course and moves from
 // "how the tools work" to "why a video holds attention", then to craft, motion, sound and a professional workflow.
@@ -16,7 +20,8 @@ export const contentCreationAdvanced = {
     description: "Editing with intent: hooks and story, sharper cutting, motion and effects, sound design, and a workflow that scales.",
     units: [
         { title: "Story and retention", summary: "Why people stay: the hook, the shape of a short video, keeping attention, and planning the edit before you film.", lessons: ["hooks-and-the-first-seconds", "story-shape-for-short-video", "retention-and-pattern-interrupts", "plan-the-edit-before-you-film"], terms: [{ term: "Hook", definition: "Whatever in the first seconds gives a viewer a reason to keep watching." }, { term: "Payoff", definition: "The result, answer or feeling a video builds to." }, { term: "Pattern interrupt", definition: "A change, such as a new angle, b-roll or a sound, that gives a viewer a fresh reason to look." }, { term: "Open loop", definition: "A question or promise set up early in a video and answered later." }, { term: "Retention graph", definition: "A chart of how many viewers are still watching at each point in a video." }, { term: "Shot list", definition: "A list of the shots you need, in order, with what each shows and what it is for." }] },
-        { title: "Sharper cutting", summary: "Cuts that flow: splitting sound from picture, matching on action and shape, slow motion and speed ramps, and editing several cameras.", lessons: ["j-cuts-and-l-cuts", "match-cuts-and-motion", "slow-motion-and-speed-ramps", "multicam-and-syncing"], terms: [{ term: "J-cut", definition: "A cut where the next shot's sound starts before its picture." }, { term: "L-cut", definition: "A cut where the current shot's sound carries on over the next picture." }, { term: "Match cut", definition: "A cut that links two shots by a shared action, shape or idea, so the eye follows across it." }, { term: "Screen direction", definition: "The direction a subject moves across the frame, which should stay the same between shots." }, { term: "Speed ramp", definition: "A change of speed inside one clip, such as normal speed slowing down at the key moment." }, { term: "Multicam", definition: "Editing together several cameras that filmed the same moment, after syncing them." }] }
+        { title: "Sharper cutting", summary: "Cuts that flow: splitting sound from picture, matching on action and shape, slow motion and speed ramps, and editing several cameras.", lessons: ["j-cuts-and-l-cuts", "match-cuts-and-motion", "slow-motion-and-speed-ramps", "multicam-and-syncing"], terms: [{ term: "J-cut", definition: "A cut where the next shot's sound starts before its picture." }, { term: "L-cut", definition: "A cut where the current shot's sound carries on over the next picture." }, { term: "Match cut", definition: "A cut that links two shots by a shared action, shape or idea, so the eye follows across it." }, { term: "Screen direction", definition: "The direction a subject moves across the frame, which should stay the same between shots." }, { term: "Speed ramp", definition: "A change of speed inside one clip, such as normal speed slowing down at the key moment." }, { term: "Multicam", definition: "Editing together several cameras that filmed the same moment, after syncing them." }] },
+        { title: "Motion and effects", summary: "Animating with keyframes and easing, moving text and graphics with restraint, masks and green screen, and stabilizing and tracking.", lessons: ["keyframes-and-easing", "animated-text-and-motion-graphics", "masks-and-green-screen", "tracking-and-stabilization"], terms: [{ term: "Keyframe", definition: "A setting stored at one moment in time; two keyframes make a movement." }, { term: "Easing", definition: "Making a movement speed up or slow down gently, so it feels natural and not mechanical." }, { term: "Mask", definition: "A shape that decides which part of a layer shows and which part is hidden." }, { term: "Feathering", definition: "Softening the edge of a mask so it blends in." }, { term: "Keying", definition: "Making one colour, often green or blue, transparent so another picture shows behind." }, { term: "Spill", definition: "Light from a coloured backdrop bouncing onto the subject and tinting their edges." }, { term: "Tracking", definition: "Copying the movement of something in a shot onto a graphic or effect so it sticks to it." }] }
     ],
     subtopics: [
         hooksAndTheFirstSeconds,
@@ -26,6 +31,10 @@ export const contentCreationAdvanced = {
         jCutsAndLCuts,
         matchCutsAndMotion,
         slowMotionAndSpeedRamps,
-        multicamAndSyncing
+        multicamAndSyncing,
+        keyframesAndEasing,
+        animatedTextAndMotionGraphics,
+        masksAndGreenScreen,
+        trackingAndStabilization
     ]
 };
