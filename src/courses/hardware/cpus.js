@@ -14,7 +14,7 @@ export const cpus = {
                     question: "Before we explain it: if you opened a program and watched what the CPU spends nearly all of its time doing, what would you guess it is?",
                     choices: [
                         "Following a long list of very small instructions, one after another",
-                        "Storing your files on the drive for later use",
+                        "Storing your files on the drive so that they can be found later",
                         "Drawing the picture on the screen"
                     ],
                     answer: 0,
@@ -97,7 +97,7 @@ export const cpus = {
                     choices: [
                         "Each core runs about 3 billion cycles per second",
                         "It has 3 cores",
-                        "It can store 3 gigabytes"
+                        "It can hold 3 gigabytes of data at once"
                     ],
                     answer: 0,
                     feedback: [
@@ -129,8 +129,8 @@ export const cpus = {
                     question: "What is a boost clock?",
                     choices: [
                         "A higher speed reached for short bursts when power and cooling allow it",
-                        "The speed the CPU always runs at",
-                        "Extra RAM that switches on under load"
+                        "The fixed speed the CPU always runs at, whatever the load or heat",
+                        "Extra RAM that switches on under load to help with big programs"
                     ],
                     answer: 0,
                     feedback: [
@@ -188,7 +188,7 @@ export const cpus = {
     quiz: [
         {
             question: "What is a core?",
-            choices: ["One worker that can run its own stream of instructions", "The cooling fan on the CPU", "A type of storage"],
+            choices: ["One worker that can run its own stream of instructions", "The cooling fan that sits on top of the CPU", "A type of storage built into the chip"],
             answer: 0,
             explanation: "More cores let a computer run more things at the same time."
         },
@@ -230,7 +230,7 @@ export const cpus = {
         },
         {
             question: "What does it mean when a CPU throttles?",
-            choices: ["It lowers its clock speed because it is too hot", "It switches on more cores", "It uses more RAM"],
+            choices: ["It lowers its clock speed because it is too hot", "It switches on extra cores to share the work", "It uses more RAM"],
             answer: 0,
             explanation: "Throttling protects the chip from heat by slowing it down."
         },
