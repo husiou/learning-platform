@@ -1,19 +1,20 @@
-// Unit 5, step 1 of Intro Electronics: DC basics. Concepts and worked numbers only; the learner's own
-// networks, hand analysis and report are for the unit project.
+// Unit 5, step 1 of Intro Electronics: DC basics, in the short task-first shape. The arithmetic stays, because circuits
+// need it, but it is in small worked checks and the practice is a design challenge with real standard parts.
 export const voltageCurrentAndResistance = {
     unit: 5,
     order: 1,
     slug: "voltage-current-and-resistance",
+    format: "task",
     title: "Voltage, current and resistance",
-    summary: "Ohm's law, power, resistors in series and parallel, and the voltage divider, with every number worked out.",
-    minutes: 60,
+    summary: "Ohm's law, power, series and parallel, the voltage divider and the LED resistor, then design two small circuits with real parts.",
+    minutes: 13,
     sections: [
         {
-            heading: "Voltage and current",
+            heading: "Ohm's law",
             blocks: [
                 {
                     type: "choice", id: "pretest-vi", pretest: true,
-                    question: "Before we explain it: think of water in a pipe. If voltage is like the pressure that pushes the water, what is current like?",
+                    question: "Think of water in a pipe. If voltage is like the pressure that pushes the water, what is current like?",
                     choices: [
                         "How much water flows past a point each second",
                         "The width of the pipe",
@@ -27,98 +28,47 @@ export const voltageCurrentAndResistance = {
                     ],
                     explanation: "Voltage pushes. Current is the flow that results: how much charge passes a point each second."
                 },
-                "Voltage is the push that moves charge, measured in volts (V). It is always between two points: the voltage of a battery is the difference between its two ends. Current is the flow of charge, measured in amps (A). A milliamp (mA) is a thousandth of an amp. Resistance is how hard a component makes it for current to flow, measured in ohms (Ω). A kilohm (kΩ) is a thousand ohms.",
+                "Voltage is the push that moves charge, in volts (V), and it is always between two points. Current is the flow of charge, in amps (A); a milliamp (mA) is a thousandth of an amp. Resistance is how hard a part makes it for current to flow, in ohms (Ω); a kilohm (kΩ) is a thousand ohms. Ohm's law ties them together: V = I × R, so I = V / R. Double the voltage and the current doubles. Double the resistance and it halves.",
                 {
-                    type: "fill", id: "ma-to-a",
-                    question: "How many amps is 20 mA? (A decimal number.)",
-                    answers: ["0.02", ".02", "0.020"],
-                    hint: "Milli means a thousandth.",
-                    explanation: "20 divided by 1000 is 0.02 amps."
-                }
-            ]
-        },
-        {
-            heading: "Ohm's law",
-            blocks: [
-                "In many components the current is proportional to the voltage across them. Ohm's law says so: V = I x R. Rearranged, I = V / R and R = V / I. Double the voltage and the current doubles. Double the resistance and the current halves.",
-                {
-                    type: "trace", id: "ohm-trace", finish: { step: 1, of: 1 },
-                    question: "Use I = V / R. Give the current in milliamps, to one decimal place. The first row is done.",
-                    columns: ["Voltage (V)", "Resistance (Ω)", "Current (mA)"],
-                    rowLabels: ["1", "2", "3", "4"],
-                    rows: [
-                        ["5", "1000", "5"],
-                        ["12", "470", { answer: "25.5" }],
-                        ["9", "330", { answer: "27.3" }],
-                        ["3.3", "100", { answer: "33" }]
-                    ],
-                    hint: "Divide, then multiply by 1000 to turn amps into milliamps.",
-                    explanation: "12 / 470 = 0.0255 A = 25.5 mA. 9 / 330 = 0.0273 A = 27.3 mA. 3.3 / 100 = 0.033 A = 33 mA."
+                    type: "fill", id: "ohm-fill",
+                    question: "12 V is across a 470 Ω resistor. What current flows, in milliamps, to one decimal place? (A number.)",
+                    answers: ["25.5"],
+                    hint: "Divide 12 by 470, then multiply by 1000 to turn amps into milliamps.",
+                    explanation: "12 / 470 = 0.0255 A, which is 25.5 mA."
                 },
-                {
-                    type: "choice", id: "ohm-double",
-                    question: "A resistor has 6 V across it and 2 mA flows. The voltage is doubled to 12 V. What is the current now?",
-                    choices: ["4 mA", "2 mA", "1 mA"],
-                    answer: 0,
-                    feedback: [
-                        "",
-                        "The resistance has not changed, so more voltage means more current.",
-                        "The resistance has not changed, so doubling the voltage doubles the current. It does not halve it."
-                    ],
-                    explanation: "The resistor is 3000 ohms. 12 V / 3000 Ω = 4 mA. Current is proportional to voltage."
-                }
-            ]
-        },
-        {
-            heading: "Power",
-            blocks: [
-                "Power is how fast energy is used, measured in watts (W). For a component it is voltage times current: P = V x I. Using Ohm's law you can also write P = I² x R, or P = V² / R. In a resistor all of this power turns into heat, so resistors have a power rating, and exceeding it can burn them out.",
-                {
-                    type: "fill", id: "power-r",
-                    question: "A 100 Ω resistor carries 0.1 A. What power does it dissipate, in watts? (A number.)",
-                    answers: ["1", "1.0", "1 w"],
-                    hint: "P = I x I x R = 0.1 x 0.1 x 100.",
-                    explanation: "0.1 x 0.1 x 100 = 1 watt. That is a lot of heat for a small resistor, and well above the rating of a typical 0.25 W one."
-                },
+                "Power, in watts, is P = V × I. In a resistor it all turns into heat, so every resistor has a power rating, and a part that dissipates more than its rating can burn out.",
                 {
                     type: "choice", id: "power-rating",
-                    question: "A resistor with 12 V across it carries about 25.5 mA. Which power rating is the smallest safe choice?",
+                    question: "That 470 Ω resistor carries 25.5 mA with 12 V across it. Which is the smallest safe power rating?",
                     choices: ["0.5 W", "0.125 W", "0.25 W"],
                     answer: 0,
                     feedback: [
                         "",
-                        "The resistor dissipates about 0.31 W, which is more than this rating.",
+                        "It dissipates about 0.31 W, which is more than this rating.",
                         "0.31 W is more than 0.25 W, so this would overheat."
                     ],
-                    explanation: "P = 12 x 0.0255 = 0.31 W. A 0.5 W resistor is the smallest standard rating above that."
+                    explanation: "P = 12 × 0.0255 = 0.31 W. A 0.5 W resistor is the smallest standard rating above that."
                 }
             ]
         },
         {
-            heading: "Series and parallel",
+            heading: "Combining resistors",
             blocks: [
-                "Resistors in series share one path, so the same current goes through all of them, and their resistances add. Resistors in parallel give the current several paths, so the total is smaller than any one of them. For parallel resistors, add the reciprocals: 1 / R = 1 / R1 + 1 / R2 + ... For two equal resistors in parallel, the result is half of one.",
+                "Resistors in series share one path, so their values add. In parallel the current has several paths, so the total is smaller than the smallest resistor. For two: 1/R = 1/R1 + 1/R2. Two equal resistors in parallel make half of one.",
                 {
-                    type: "trace", id: "sp-trace",
-                    question: "Find the single resistance that is equal to each combination.",
-                    columns: ["Combination", "Total resistance (Ω)"],
-                    rowLabels: ["1", "2", "3", "4"],
-                    rows: [
-                        ["100, 220 and 330 in series", { answer: "650" }],
-                        ["100 and 100 in parallel", { answer: "50" }],
-                        ["100 and 300 in parallel", { answer: "75" }],
-                        ["60 and 30 in parallel", { answer: "20" }]
-                    ],
-                    hint: "Series: add. Parallel: 1/R = 1/R1 + 1/R2.",
-                    explanation: "100 + 220 + 330 = 650. For 100 and 300: 1/100 + 1/300 = 4/300, so 75. For 60 and 30: 1/60 + 1/30 = 3/60, so 20."
+                    type: "fill", id: "parallel-fill",
+                    question: "What single resistance equals 100 Ω and 300 Ω in parallel, in ohms? (A number.)",
+                    answers: ["75"],
+                    hint: "1/100 + 1/300 = 4/300. Then flip it.",
+                    explanation: "1/100 + 1/300 = 4/300, so the total is 300 / 4 = 75 Ω."
                 },
                 {
                     type: "choice", id: "parallel-smaller",
-                    question: "Two resistors, 100 Ω and 1000 Ω, are in parallel. Which is true of the total?",
+                    question: "You put a 100 Ω and a 1000 Ω resistor in parallel. What do you expect the total to be?",
                     choices: [
-                        "It is smaller than 100 Ω",
-                        "It is between 100 and 1000 Ω",
-                        "It is 1100 Ω"
+                        "Smaller than 100 Ω",
+                        "Between 100 and 1000 Ω",
+                        "1100 Ω"
                     ],
                     answer: 0,
                     feedback: [
@@ -126,174 +76,104 @@ export const voltageCurrentAndResistance = {
                         "In parallel the total is lower than the smallest resistor, not in between.",
                         "That is the series total."
                     ],
-                    explanation: "Adding a path never makes it harder for current to flow, so the total is below the smaller resistor. Here it is about 91 Ω."
+                    explanation: "Adding a path never makes it harder for current to flow. Here the total is about 91 Ω."
                 }
             ]
         },
         {
-            heading: "The voltage divider",
+            heading: "Dividers, LEDs and real parts",
             blocks: [
-                "Two resistors in series across a supply share its voltage in proportion to their sizes. The voltage across R2 is Vout = Vin x R2 / (R1 + R2). A 9 V supply with 1 kΩ and 2 kΩ gives 6 V across the 2 kΩ. This is the divider used to turn one voltage into a smaller one.",
+                "Two resistors in series across a supply share its voltage in proportion to their sizes: Vout = Vin × R2 / (R1 + R2). A 9 V supply across 1 kΩ and 2 kΩ gives 6 V across the 2 kΩ. An LED drops a roughly fixed voltage, so its series resistor must drop the rest: R = (supply − LED drop) / current.",
                 { type: "figure", diagram: "voltage-divider", caption: "The current is 3 mA through both resistors. R1 drops 3 V and R2 drops 6 V, which add up to the 9 V supply." },
                 {
-                    type: "fill", id: "divider-out",
-                    question: "A 12 V supply is across R1 = 3 kΩ and R2 = 1 kΩ in series. What is the voltage across R2? (A number, in volts.)",
-                    answers: ["3"],
-                    hint: "Vout = 12 x 1k / (3k + 1k).",
-                    explanation: "12 x 1 / 4 = 3 volts. The smaller resistor gets the smaller share."
-                },
-                "A very common use is limiting the current through an LED. An LED drops about a fixed voltage when on, so the resistor in series must drop the rest. For a 5 V supply, an LED that drops 2 V and a target of 20 mA, the resistor drops 3 V, so R = 3 V / 0.02 A.",
-                {
                     type: "fill", id: "led-r",
-                    question: "What resistor, in ohms, limits the LED to 20 mA from a 5 V supply when the LED drops 2 V? (A number.)",
+                    question: "What resistor, in ohms, limits an LED to 20 mA from a 5 V supply when the LED drops 2 V? (A number.)",
                     answers: ["150"],
-                    hint: "The resistor drops 5 - 2 = 3 volts. Then R = V / I.",
+                    hint: "The resistor drops 5 − 2 = 3 volts. Then R = V / I.",
                     explanation: "3 V / 0.02 A = 150 Ω."
-                }
-            ]
-        },
-        {
-            heading: "Measuring: in series or in parallel",
-            blocks: [
-                "A multimeter measures voltage and current in two different ways, and mixing them up is the classic beginner mistake. To measure voltage, you connect the meter across the component, in parallel, because voltage is a difference between two points. A voltmeter has a very high resistance, so it hardly disturbs the circuit. To measure current, you must break the circuit and put the meter in the path, in series, so that all the current flows through it. An ammeter has a very low resistance, almost a wire.",
-                "That low resistance is why connecting a meter set to current directly across a supply is dangerous: it is almost a short circuit, and a huge current flows through the meter, blowing its fuse or damaging it.",
+                },
+                "Real parts are not exact. A resistor's tolerance, usually 5% or 1%, says how far off it may be, and resistors are sold only in standard values, so the value you calculate is rarely one you can buy. Design for the worst case, not the label.",
+                "Two meter rules. Measure voltage across a part, in parallel, because voltage is between two points. Measure current by opening the circuit and putting the meter in the path, in series. A meter set to current has almost no resistance, so connecting it straight across a supply is nearly a short circuit.",
                 {
                     type: "choice", id: "meter-where",
-                    question: "You want to know the current through an LED. How do you connect the meter, set to measure current?",
+                    question: "You want the current through an LED. How do you connect the meter, set to measure current?",
                     choices: [
-                        "In series with the LED, with the circuit opened so the current flows through the meter",
-                        "In parallel with the LED, across its two legs",
+                        "In series with the LED, with the circuit opened",
+                        "In parallel with the LED, across its legs",
                         "Across the supply, with the LED removed"
                     ],
                     answer: 0,
                     feedback: [
                         "",
-                        "In parallel the meter would act as a short across the LED, which would also stop it lighting.",
-                        "That is the dangerous connection: a current meter directly across a supply is nearly a short circuit."
+                        "In parallel it would short across the LED and stop it lighting.",
+                        "That is the dangerous connection, nearly a short circuit."
                     ],
-                    explanation: "Current is how much flows past a point, so every bit of it has to pass through the meter. Voltage is the opposite: measured across a component without breaking the circuit."
+                    explanation: "Current is how much flows past a point, so all of it has to pass through the meter."
                 }
             ]
         },
         {
-            heading: "Real resistors and real sources",
+            heading: "Make it",
             blocks: [
-                "A resistor labelled 1 kΩ is not exactly 1000 Ω. Its tolerance, usually 5% or 1%, says how far it may be off: a 5% resistor of 1 kΩ can be anywhere from 950 to 1050 Ω. Resistors are also sold only in standard values from preferred series (the E12 series has 10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68 and 82 in each decade), so the value you calculate is rarely one you can buy. When a result matters, design for the worst case, not the label.",
                 {
-                    type: "trace", id: "tolerance-trace",
-                    question: "A divider has R1 = 1 kΩ and R2 = 1 kΩ, both 5% resistors, on a 10 V supply. Find the output when the resistors are at their extremes. Round to two decimal places.",
-                    columns: ["Case", "R1 (Ω)", "R2 (Ω)", "Vout (V)"],
-                    rowLabels: ["1", "2", "3"],
-                    rows: [
-                        ["Both exactly 1 kΩ", "1000", "1000", { answer: "5.00" }],
-                        ["R1 low, R2 high", "950", "1050", { answer: "5.25" }],
-                        ["R1 high, R2 low", "1050", "950", { answer: "4.75" }]
+                    type: "make", id: "make-dc-design", title: "Design two small circuits",
+                    brief: "Design two circuits on paper, with the working shown: an LED circuit from a 5 V supply at about 10 mA, and a voltage divider that turns 9 V into about 3.3 V. Use real standard resistor values, work out the actual result for each, and find the divider's worst-case output at 5% tolerance. If you have parts or a circuit simulator, check your numbers against a real or simulated circuit.",
+                    rules: [
+                        "Pick a standard value for the LED resistor, then work out the real current and the power it dissipates",
+                        "Pick two standard values for the divider and work out its real output",
+                        "Work out the divider's lowest and highest output when both resistors are 5% off",
+                        "Check your numbers with a meter or a simulator if you can, and note any difference"
                     ],
-                    hint: "Vout = 10 x R2 / (R1 + R2).",
-                    explanation: "10 x 1050 / 2000 = 5.25 V and 10 x 950 / 2000 = 4.75 V. A 5% tolerance on two resistors can shift the output by 5% of the supply, which can matter if a threshold is close."
-                },
-                "A real battery or supply is not a perfect source of voltage either. It behaves like an ideal voltage source in series with a small internal resistance. When the load draws current, some voltage is lost across that internal resistance, so the terminal voltage sags below the labelled voltage. The more current, the bigger the sag, and a nearly flat battery has a much larger internal resistance than a fresh one.",
-                {
-                    type: "fill", id: "internal-resistance",
-                    question: "A 9 V battery has an internal resistance of 2 Ω. It is connected to an 18 Ω load. What is the voltage across the load, in volts? (A number.)",
-                    answers: ["8.1"],
-                    hint: "The 2 Ω and 18 Ω are in series across 9 V. Find the current, then the voltage across 18 Ω. Or use the divider.",
-                    explanation: "The current is 9 / (2 + 18) = 0.45 A. The load voltage is 0.45 x 18 = 8.1 V. The other 0.9 V was lost inside the battery."
-                },
-                {
-                    type: "fill", id: "battery-life",
-                    question: "A battery holds 2000 mAh (milliamp-hours) and your circuit draws 50 mA steadily. About how many hours will it last? (A number.)",
-                    answers: ["40"],
-                    hint: "Hours = capacity in mAh divided by the current in mA.",
-                    explanation: "2000 / 50 = 40 hours. In practice, the real figure is lower, since capacity falls at higher currents and the battery cannot be drained completely."
-                }
-            ]
-        },
-        {
-            heading: "Common mistakes",
-            blocks: [
-                {
-                    type: "note", title: "Mixing up milli and kilo",
-                    text: "5 mA is 0.005 A, and 5 kΩ is 5000 Ω. Convert before you divide, or the answer is off by a factor of a thousand or a million."
-                },
-                {
-                    type: "note", title: "Adding parallel resistors",
-                    text: "Parallel resistors do not add. The total is smaller than the smallest one."
-                },
-                {
-                    type: "note", title: "Forgetting that voltage is across and current is through",
-                    text: "Voltage is measured across two points. Current flows through a component, and is the same through resistors in series."
-                },
-                {
-                    type: "note", title: "Ignoring the power rating",
-                    text: "A resistor can have the right value and still burn out if it dissipates more power than it is rated for."
+                    lookFor: ["Is your LED current close to 10 mA, and is the resistor's power rating safe?", "Is the divider's worst-case output still acceptable for what it would feed?"],
+                    push: "Redo the divider with 1% resistors, and see how much the worst case tightens.",
+                    reflect: {
+                        question: "What surprised you most?",
+                        options: [
+                            { label: "How far standard values are from the ideal", next: "That gap is normal. Choose the nearest value on the safe side, then recalculate the real current instead of trusting the ideal one." },
+                            { label: "How much tolerance moved the output", next: "Tolerance matters most when a threshold is close. Use tighter parts, or change the design so it does not depend on an exact value." },
+                            { label: "The power in a small resistor", next: "Small currents can still heat a small part. Always check the power against the rating, and pick the next size up." }
+                        ]
+                    }
                 }
             ]
         }
     ],
     recap: [
-        "Voltage pushes, current flows, resistance resists. Ohm's law: V = I x R.",
-        "Power is P = V x I = I² x R = V² / R. In a resistor it all becomes heat, so check the rating.",
-        "Series resistances add. Parallel resistances combine as 1/R = 1/R1 + 1/R2, and the total is below the smallest.",
-        "A voltage divider gives Vout = Vin x R2 / (R1 + R2). An LED resistor is R = (supply - LED drop) / current.",
-        "Measure voltage in parallel (across a component) and current in series (in the path). A current meter across a supply is nearly a short circuit.",
-        "Real resistors have a tolerance (5% or 1%) and come in standard values, so design for the worst case. Real sources have an internal resistance, so the terminal voltage sags under load.",
-        "Battery life in hours is capacity in mAh divided by the current in mA."
+        "Voltage pushes, current flows, resistance resists: V = I × R. Power is P = V × I, and in a resistor it all becomes heat, so check the rating.",
+        "Series resistances add. Parallel gives a total smaller than the smallest. A divider gives Vout = Vin × R2 / (R1 + R2). An LED resistor is (supply − LED drop) / current.",
+        "Real parts have a tolerance and come in standard values, so design for the worst case.",
+        "Measure voltage across a part and current in the path. A current meter across a supply is nearly a short circuit."
     ],
     quiz: [
         {
-            question: "Which unit measures current?",
-            choices: ["Amp", "Volt", "Ohm"],
+            question: "You want an LED to draw 20 mA from a 5 V supply, and it drops 2 V. What resistor do you use?",
+            choices: ["150 Ω", "250 Ω", "100 Ω"],
             answer: 0,
-            explanation: "Current is in amps."
+            explanation: "(5 − 2) / 0.02 = 150 Ω."
         },
         {
-            question: "What is Ohm's law?",
-            choices: ["V = I x R", "V = I + R", "V = I / R"],
+            question: "You connect two 1 kΩ resistors in parallel. What total do you expect?",
+            choices: ["500 Ω", "2 kΩ", "1 kΩ"],
             answer: 0,
-            explanation: "Voltage equals current times resistance."
-        },
-        {
-            question: "What current flows when 12 V is across 470 Ω?",
-            choices: ["About 25.5 mA", "About 5.6 A", "About 255 mA"],
-            answer: 0,
-            explanation: "12 / 470 = 0.0255 A."
-        },
-        {
-            question: "What power does that resistor dissipate?",
-            choices: ["About 0.31 W", "About 3 W", "About 0.03 W"],
-            answer: 0,
-            explanation: "12 V x 0.0255 A = 0.31 W."
-        },
-        {
-            question: "What is 100, 220 and 330 ohms in series?",
-            choices: ["650 Ω", "60 Ω", "220 Ω"],
-            answer: 0,
-            explanation: "Series resistances add."
-        },
-        {
-            question: "What is 100 and 300 ohms in parallel?",
-            choices: ["75 Ω", "400 Ω", "200 Ω"],
-            answer: 0,
-            explanation: "1/100 + 1/300 = 4/300, so 75."
+            explanation: "Two equal resistors in parallel make half of one."
         },
         {
             question: "A 9 V supply is across 1 kΩ and 2 kΩ in series. What is the voltage across the 2 kΩ?",
             choices: ["6 V", "3 V", "4.5 V"],
             answer: 0,
-            explanation: "9 x 2 / 3 = 6."
+            explanation: "9 × 2 / 3 = 6 V."
         },
         {
-            question: "What current flows through the 9 V, 1 kΩ and 2 kΩ series circuit?",
-            choices: ["3 mA", "9 mA", "6 mA"],
+            question: "Your divider output is a little off from the calculation. What is the most likely cause?",
+            choices: ["Resistor tolerance", "Ohm's law is wrong", "The supply is too steady"],
             answer: 0,
-            explanation: "9 V / 3000 Ω = 3 mA."
+            explanation: "Real resistors are a few percent off their labels, and that shifts the output."
         },
         {
-            question: "What resistor limits an LED (2 V drop) to 20 mA from 5 V?",
-            choices: ["150 Ω", "250 Ω", "100 Ω"],
+            question: "What does Ohm's law say?",
+            choices: ["V = I × R", "V = I + R", "V = I / R"],
             answer: 0,
-            explanation: "(5 - 2) / 0.02 = 150."
+            explanation: "Voltage equals current times resistance."
         }
     ]
 };
