@@ -6,7 +6,7 @@ const blocks = lesson.sections.flatMap((s) => s.blocks);
 const find = (id) => blocks.find((b) => b.id === id);
 const answerOf = (cell) => (typeof cell === "object" ? cell.answer : cell);
 
-describe("Unit 6 lesson 4: every number checked", () => {
+describe("Unit 6 lesson 7 (op-amp circuits): every number checked", () => {
     it("gains", () => {
         expect(nonInvertingGain(10000, 1000)).toBe(Number(find("gain-ni").answers[0]));
         expect(round(invertingGain(47000, 10000))).toBe(-4.7);
