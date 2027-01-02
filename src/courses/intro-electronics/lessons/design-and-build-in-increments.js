@@ -2,7 +2,7 @@
 // The worked example is a made-up coin-cell bicycle speed display; the learner's own design is for the unit project.
 export const designAndBuildInIncrements = {
     unit: 8,
-    order: 2,
+    order: 3,
     slug: "design-and-build-in-increments",
     title: "Design and build in increments",
     summary: "Block diagrams, interfaces, power and processing budgets, and growing a minimum working version one tested step at a time.",

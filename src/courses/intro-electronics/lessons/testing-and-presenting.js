@@ -2,7 +2,7 @@
 // is the made-up bicycle speed display; the learner's own test plan, evidence and report are for the unit project.
 export const testingAndPresenting = {
     unit: 8,
-    order: 3,
+    order: 5,
     slug: "testing-and-presenting",
     title: "Testing, evidence and presenting",
     summary: "Four kinds of tests, results tables that prove a criterion, and a report that states limits and a next step.",
