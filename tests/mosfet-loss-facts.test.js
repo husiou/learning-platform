@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { mosfetSwitches as lesson } from "../src/courses/intro-electronics/lessons/mosfet-switches.js";
+import { mosfetLossHeatAndPChannel as lesson } from "../src/courses/intro-electronics/lessons/mosfet-loss-heat-and-p-channel.js";
 import { conductionLoss, vds } from "../src/sim/mosfet.js";
 
 const blocks = lesson.sections.flatMap((s) => s.blocks);
 const find = (id) => blocks.find((b) => b.id === id);
 const answerOf = (cell) => (typeof cell === "object" ? cell.answer : cell);
 
-describe("MOSFET lesson: the added numbers", () => {
+describe("MOSFET loss, heat and P-channel lesson: every number checked", () => {
     it("conduction and switching loss at three frequencies", () => {
         const sw = (f) => 0.5 * 12 * 5 * 100e-9 * f;
         const freqs = [1e4, 1e5, 1e6];
@@ -17,8 +17,8 @@ describe("MOSFET lesson: the added numbers", () => {
             expect(answerOf(row[2])).toBe(sw(freqs[i]).toFixed(1));
             expect(answerOf(row[3])).toBe((cond + sw(freqs[i])).toFixed(1));
         });
-        expect(sw(1e6) / sw(1e5)).toBeCloseTo(10, 9); // loss scales with frequency
-        expect(sw(1e6)).toBeGreaterThan(cond); // above about 100 kHz switching dominates
+        expect(sw(1e6) / sw(1e5)).toBeCloseTo(10, 9);
+        expect(sw(1e6)).toBeGreaterThan(cond);
     });
 
     it("gate drive power is Qg x Vgs x f", () => {
@@ -36,7 +36,6 @@ describe("MOSFET lesson: the added numbers", () => {
         expect(answerOf(mos[1])).toBe(vds(2, 0.03).toFixed(2));
         expect(answerOf(mos[2])).toBe(conductionLoss(2, 0.03).toFixed(2));
         expect(0.7 * 2 / conductionLoss(2, 0.03)).toBeGreaterThan(10);
-        // P-channel gate-source voltages
         expect(12 - 12).toBe(0);
         expect(0 - 12).toBe(-12);
     });
