@@ -2,7 +2,7 @@
 // the learner's own timer, PWM demo and sensor reading are for the unit project.
 export const timersPwmAndAdc = {
     unit: 7,
-    order: 2,
+    order: 3,
     slug: "timers-pwm-and-adc",
     title: "Timers, PWM and ADC",
     summary: "Counting clock ticks to measure time, switching an output fast to dim it, and turning a voltage into a number.",

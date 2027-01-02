@@ -2,7 +2,7 @@
 // counter with a planted bug; the learner's own testbenches for their own blocks are for the unit project.
 export const testbenchesAndVerification = {
     unit: 7,
-    order: 5,
+    order: 9,
     slug: "testbenches-and-verification",
     title: "Testbenches and verification",
     summary: "Writing tests from requirements, checking boundaries, reading waveforms, and why a passing simulation is not proof.",

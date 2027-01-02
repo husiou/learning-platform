@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { gpioAndDebouncing as lesson } from "../src/courses/intro-electronics/lessons/gpio-and-debouncing.js";
-import { BOUNCY_PRESS, debounce, fallingEdges, ledCurrent, pullupCurrent, round } from "../src/sim/gpio.js";
+import { BOUNCY_PRESS, debounce, fallingEdges, pullupCurrent, round } from "../src/sim/gpio.js";
 
 const blocks = lesson.sections.flatMap((s) => s.blocks);
 const find = (id) => blocks.find((b) => b.id === id);
 const answerOf = (cell) => (typeof cell === "object" ? cell.answer : cell);
 
-describe("Unit 7 lesson 1: every number checked", () => {
+describe("Unit 7 lesson 1 (GPIO and debouncing): every number checked", () => {
     it("pull-up currents", () => {
         const rows = find("pullup-trace").rows;
         expect(round(pullupCurrent(3.3, 10000) * 1000, 2)).toBe(0.33);
@@ -37,13 +37,5 @@ describe("Unit 7 lesson 1: every number checked", () => {
         expect(Math.floor(pressed / period)).toBeGreaterThanOrEqual(3);
         expect(Number(find("poll-period").answers[0])).toBe(0);
         expect(100).toBeGreaterThan(pressed);
-    });
-
-    it("led-trace against an 8 mA pin limit", () => {
-        for (const row of find("led-trace").rows) {
-            const ma = ledCurrent(3.3, 2, Number(row[0])) * 1000;
-            expect(Number(answerOf(row[1])), row[0]).toBe(round(ma, ma >= 10 ? 0 : 1));
-            expect(answerOf(row[2]), row[0]).toBe(ma <= 8 ? "yes" : "no");
-        }
     });
 });

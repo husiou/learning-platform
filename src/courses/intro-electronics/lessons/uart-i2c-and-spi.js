@@ -2,7 +2,7 @@
 // device choice and wiring notes are for the unit project.
 export const uartI2cAndSpi = {
     unit: 7,
-    order: 3,
+    order: 5,
     slug: "uart-i2c-and-spi",
     title: "UART, I2C and SPI",
     summary: "How chips talk with few wires: the signals, the cost in time and the wiring trade-offs of each.",

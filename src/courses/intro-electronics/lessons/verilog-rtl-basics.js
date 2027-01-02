@@ -2,7 +2,7 @@
 // chain, a decade counter and an edge detector; the learner's own counter, FSM and ALU are for the unit project.
 export const verilogRtlBasics = {
     unit: 7,
-    order: 4,
+    order: 7,
     slug: "verilog-rtl-basics",
     title: "Verilog RTL basics",
     summary: "Describing hardware, not a program: combinational and clocked blocks, blocking versus nonblocking assignment, and common traps.",
