@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { designAndBuildInIncrements as lesson } from "../src/courses/intro-electronics/lessons/design-and-build-in-increments.js";
+import { errorBudgetAndCheckpoints as lesson } from "../src/courses/intro-electronics/lessons/error-budget-and-checkpoints.js";
 import { errorPercent, periodForSpeed } from "../src/sim/project.js";
 
 const blocks = lesson.sections.flatMap((s) => s.blocks);
