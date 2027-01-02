@@ -6,13 +6,14 @@ import { firstPracticeSection } from "./lesson-structure.js";
 // Changing a lesson never means touching a component.
 import { contentCreation } from "./courses/content-creation.js";
 import { contentCreationAdvanced } from "./courses/content-creation-advanced.js";
+import { contentCreationGrowth } from "./courses/content-creation-growth.js";
 import { hardware } from "./courses/hardware.js";
 import { introElectronics } from "./courses/intro-electronics.js";
 import { cybersecurity } from "./courses/cybersecurity.js";
 import { coding } from "./courses/coding.js";
 
 export const TOPICS = [
-    { id: "content-creation", title: "Content Creation", description: "Learn about editing, uploading, and algorithms", courses: [contentCreation, contentCreationAdvanced] },
+    { id: "content-creation", title: "Content Creation", description: "Learn about editing, uploading, and algorithms", courses: [contentCreation, contentCreationAdvanced, contentCreationGrowth] },
     { id: "hardware", title: "Hardware", description: "Learn how computers work, from the parts in a PC to the logic and circuits inside them.", courses: [hardware, introElectronics] },
     { id: "cybersecurity", title: "Cybersecurity", description: cybersecurity.description, courses: [cybersecurity] },
     { id: "coding", title: "Coding", description: coding.description, courses: [coding] }
