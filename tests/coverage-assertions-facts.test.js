@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { testbenchesAndVerification as lesson } from "../src/courses/intro-electronics/lessons/testbenches-and-verification.js";
+import { exhaustiveCoverageAndAssertions as lesson } from "../src/courses/intro-electronics/lessons/exhaustive-coverage-and-assertions.js";
 import { runCounter } from "../src/sim/tb.js";
 
 const blocks = lesson.sections.flatMap((s) => s.blocks);
