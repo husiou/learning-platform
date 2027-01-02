@@ -1,6 +1,7 @@
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { verilogRtlBasics as lesson } from "../src/courses/intro-electronics/lessons/verilog-rtl-basics.js";
+import { verilogEdgesWidthsAndStateMachines as lesson } from "../src/courses/intro-electronics/lessons/verilog-edges-widths-and-state-machines.js";
+import { edgeDetector } from "../src/sim/rtl.js";
 
 const blocks = lesson.sections.flatMap((s) => s.blocks);
 const find = (id) => blocks.find((b) => b.id === id);
@@ -12,7 +13,15 @@ const detStep = (state, d) => {
     return next === undefined ? 0 : next;
 };
 
-describe("Verilog lesson: the added examples", () => {
+describe("Verilog edges, widths and state machines lesson: every number checked", () => {
+    it("edge-trace", () => {
+        const rows = find("edge-trace").rows;
+        const sim = edgeDetector(rows.map((r) => Number(r[1])));
+        rows.forEach((row, i) => expect(Number(answerOf(row[3])), `cycle ${i + 1}`).toBe(sim[i].pulse));
+        let prev = 0;
+        rows.forEach((row) => { expect(Number(row[2])).toBe(prev); prev = Number(row[1]); });
+    });
+
     it("4-bit and 5-bit addition, and concatenation", () => {
         const [narrow, whole, carry, concat] = find("width-trace").rows.map((r) => Number(answerOf(r[1])));
         expect(narrow).toBe((9 + 9) & 0xf);
@@ -32,8 +41,7 @@ describe("Verilog lesson: the added examples", () => {
     });
 
     it("a once-per-second tick from 50 MHz needs a 26-bit counter", () => {
-        const needed = Math.ceil(Math.log2(50e6));
-        expect(needed).toBe(Number(find("clock-divider-bits").answers[0]));
+        expect(Math.ceil(Math.log2(50e6))).toBe(Number(find("clock-divider-bits").answers[0]));
         expect(2 ** 25).toBeLessThan(50e6);
         expect(2 ** 26).toBeGreaterThanOrEqual(50e6);
     });
@@ -60,10 +68,9 @@ describe("Verilog lesson: the added examples", () => {
             let st = 0;
             bits.forEach((d, i) => {
                 st = detStep(st, d);
-                const twoInARow = i >= 1 && bits[i] === 1 && bits[i - 1] === 1;
-                expect(st === 2).toBe(twoInARow);
+                expect(st === 2).toBe(i >= 1 && bits[i] === 1 && bits[i - 1] === 1);
             });
         }));
-        expect(detStep(3, 1)).toBe(0); // the unused fourth state recovers
+        expect(detStep(3, 1)).toBe(0);
     });
 });
