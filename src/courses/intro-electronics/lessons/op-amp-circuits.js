@@ -2,7 +2,7 @@
 // signal stage, operating-point check and bandwidth analysis are for the unit project.
 export const opAmpCircuits = {
     unit: 6,
-    order: 4,
+    order: 7,
     slug: "op-amp-circuits",
     title: "Op-amp circuits",
     summary: "Negative feedback sets the gain: inverting and non-inverting amplifiers, rail limits and the gain-bandwidth trade-off.",

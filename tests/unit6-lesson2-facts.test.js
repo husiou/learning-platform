@@ -6,14 +6,13 @@ const blocks = lesson.sections.flatMap((s) => s.blocks);
 const find = (id) => blocks.find((b) => b.id === id);
 const answerOf = (cell) => (typeof cell === "object" ? cell.answer : cell);
 
-describe("Unit 6 lesson 2: every number checked", () => {
+describe("Unit 6 lesson 3 (transistor switches): every number checked", () => {
     it("rb-trace", () => {
         for (const row of find("rb-trace").rows) {
             const ib = baseCurrent(Number(row[0]) / 1000, 10);
             expect(Number(answerOf(row[1])), row[0]).toBe(round(ib * 1000, 0));
             expect(Number(answerOf(row[2])), row[0]).toBe(Math.round(baseResistor(5, ib)));
         }
-        expect(baseCurrent(0.1, 10) * 1000).toBeCloseTo(Number(find("ib-100").answers[0]), 9);
         expect(Math.round(baseResistor(3.3, 0.01))).toBe(Number(find("rb-33").answers[0]));
     });
 

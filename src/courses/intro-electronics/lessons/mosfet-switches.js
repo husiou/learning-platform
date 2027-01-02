@@ -2,7 +2,7 @@
 // the learner's own device choice, calculation and simulation are for the unit project.
 export const mosfetSwitches = {
     unit: 6,
-    order: 3,
+    order: 5,
     slug: "mosfet-switches",
     title: "MOSFET switches",
     summary: "A voltage-controlled switch: threshold voltage, Rds(on), conduction loss, logic-level parts and gate timing.",
