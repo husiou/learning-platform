@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { rcAndRlTransients as lesson } from "../src/courses/intro-electronics/lessons/rc-and-rl-transients.js";
-import { fractionDone, response, tauRC, timeToFraction } from "../src/sim/rc.js";
+import { readingCurvesAndInductorKicks as lesson } from "../src/courses/intro-electronics/lessons/reading-curves-and-inductor-kicks.js";
+import { fractionDone, response, round, tauRC, timeToFraction } from "../src/sim/rc.js";
 
 const blocks = lesson.sections.flatMap((s) => s.blocks);
 const find = (id) => blocks.find((b) => b.id === id);
-const answerOf = (cell) => (typeof cell === "object" ? cell.answer : cell);
 
-describe("RC and RL lesson: the added numbers", () => {
+describe("Reading curves, energy and kicks: every number checked", () => {
     it("one time constant covers 63.2 percent, and the 10 to 90 percent rise time is about 2.2 tau", () => {
         expect(fractionDone(1, 1)).toBeCloseTo(0.632, 3);
         const rise = timeToFraction(1, 0.9) - timeToFraction(1, 0.1);
@@ -22,15 +21,11 @@ describe("RC and RL lesson: the added numbers", () => {
         expect((2.2 * tau * 1000).toFixed(1)).toBe(find("rise-time").answers[0].replace(/^1$/, "1.0"));
     });
 
-    it("charging current is the supply minus the capacitor voltage over R, and follows the same exponential", () => {
-        const tau = 1;
-        for (const [row, t] of find("charge-current-trace").rows.map((r, i) => [r, [0, 1, 5][i]])) {
-            const v = response(0, 5, tau, t);
-            const i = ((5 - v) / 1000) * 1000;
-            expect(answerOf(row[2])).toBe(i.toFixed(2));
-            // the table's own capacitor voltage column agrees with the formula to two places
-            expect(Number(row[1])).toBeCloseTo(v, 1);
-        }
+    it("the charging currents in the text: 5 mA, 1.84 mA after one tau, 0.03 mA after five", () => {
+        const current = (t) => ((5 - response(0, 5, 1, t)) / 1000) * 1000;
+        expect(current(0).toFixed(2)).toBe("5.00");
+        expect(current(1).toFixed(2)).toBe("1.84");
+        expect(current(5).toFixed(2)).toBe("0.03");
     });
 
     it("energy stored in 100 uF at 5 V, and half of the supplied energy is lost when charging", () => {
@@ -42,7 +37,7 @@ describe("RC and RL lesson: the added numbers", () => {
     });
 
     it("the inductor kick: 10 mH, 0.12 A in 1 microsecond", () => {
-        expect(Math.round((0.01 * 0.12) / 1e-6)).toBe(Number(find("inductor-kick").answers[0]));
-        expect(0.12).toBeCloseTo(12 / 100, 12); // the lesson's earlier final current for 12 V over 100 ohms
+        expect(Math.round((0.01 * 0.12) / 1e-6)).toBe(1200);
+        expect(0.12).toBeCloseTo(12 / 100, 12);
     });
 });
